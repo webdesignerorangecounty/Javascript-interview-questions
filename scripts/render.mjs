@@ -84,7 +84,7 @@ The annual standard checked on **29 December 2026** is [ECMAScript 2026 / ECMA-2
 
 ## Run and test locally
 
-Use Node.js 26 (locally verified v26.13.0); no external npm dependencies. CI is configured to also assess Node 24 compatibility on push.
+Use a supported Node.js LTS release (locally verified v24.15.0 and v26.13.0); no external npm dependencies. See [version and benchmark audit](AUDIT.md). Newer features are tested separately with \`npm run test:modern\` and unavailable APIs are reported explicitly.
 
 \`\`\`bash
 git clone https://github.com/mohitdjcet/Javascript-interview-questions.git

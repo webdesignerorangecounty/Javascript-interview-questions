@@ -1,6 +1,6 @@
 # Coding exercises
 
-470 selected standalone JavaScript utility and algorithm implementations, adapted from Mohit Decodes Practice Lab, with starter code, sample solutions and 1410 automated fixture assertions. [Provenance and limitations](../SOURCES.md).
+470 selected standalone JavaScript utility and algorithm implementations, adapted from Mohit Decodes Practice Lab, with starter code, sample solutions and 1428 automated fixture assertions. [Provenance and limitations](../SOURCES.md).
 
 These are educational, bounded contracts—not certified general-purpose polyfills or production libraries. Assume trusted local fixture inputs only unless an exercise explicitly says otherwise. Do not use them for real credentials, private data, authentication, payments or untrusted inputs.
 
@@ -38,7 +38,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Check Isomorphic Strings](problems/check-isomorphic-strings.md) | Beginner | Hashing, Strings | 3 |
 | [Check Monotonic Array](problems/check-monotonic-array.md) | Beginner | Arrays | 3 |
 | [Check Power of Three](problems/check-power-of-three.md) | Beginner | Math | 3 |
-| [Check Power of Two (O(1))](problems/check-power-of-two-o-1.md) | Beginner | Bit Manipulation, Math | 3 |
+| [Check Power of Two (O(1))](problems/check-power-of-two-o-1.md) | Beginner | Bit Manipulation, Math | 4 |
 | [Check Prefix Match Against Array](problems/check-prefix-match-against-array.md) | Beginner | Strings | 3 |
 | [Check Straight Line Through Coordinates](problems/check-straight-line-through-coordinates.md) | Beginner | Math, Arrays | 3 |
 | [Check Strict Mountain Array](problems/check-strict-mountain-array.md) | Beginner | Two Pointers, Arrays | 3 |
@@ -74,7 +74,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Count Jewels Inside Stones](problems/count-jewels-inside-stones.md) | Beginner | Hashing, Strings | 3 |
 | [Count Negative Numbers in Sorted Matrix](problems/count-negative-numbers-in-sorted-matrix.md) | Beginner | Matrix, Binary Search | 3 |
 | [Count Non-Overlapping Substrings](problems/count-non-overlapping-substrings.md) | Beginner | Strings | 3 |
-| [Count Occurrences (countBy)](problems/count-occurrences-countby.md) | Beginner | Arrays, Objects | 3 |
+| [Count Occurrences (countBy)](problems/count-occurrences-countby.md) | Beginner | Arrays, Objects | 4 |
 | [Count Odd Numbers in Interval Range](problems/count-odd-numbers-in-interval-range.md) | Beginner | Math | 3 |
 | [Count Pairs Whose Sum Less Than Target](problems/count-pairs-whose-sum-less-than-target.md) | Beginner | Two Pointers, Sorting | 3 |
 | [Count Pairs With Difference K](problems/count-pairs-with-difference-k.md) | Beginner | Hashing, Arrays | 3 |
@@ -123,7 +123,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Flatten Array Exactly One Level](problems/flatten-array-exactly-one-level.md) | Beginner | Arrays | 3 |
 | [Flatten Deeply Nested Array](problems/flatten-deeply-nested-array.md) | Beginner | Arrays, Recursion | 3 |
 | [Flood Fill 2D Pixel Grid](problems/flood-fill-2d-pixel-grid.md) | Beginner | Matrix, Graphs | 3 |
-| [Format Bytes to Human Size](problems/format-bytes-to-human-size.md) | Beginner | Math, Strings | 3 |
+| [Format Bytes to Human Size](problems/format-bytes-to-human-size.md) | Beginner | Math, Strings | 4 |
 | [Format Milliseconds to `mm:ss`](problems/format-milliseconds-to-mm-ss.md) | Beginner | Strings, Math | 3 |
 | [Format Number in Indian Rupee Grouping](problems/format-number-in-indian-rupee-grouping.md) | Beginner | Strings, Math | 3 |
 | [Generate Pascal's Triangle Rows](problems/generate-pascal-s-triangle-rows.md) | Beginner | Arrays, Dynamic Programming | 3 |
@@ -136,7 +136,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Implement Array Zip](problems/implement-array-zip.md) | Beginner | Arrays | 3 |
 | [Implement Bounded Call History Ring](problems/implement-bounded-call-history-ring.md) | Beginner | Arrays, Design | 3 |
 | [Implement Function Memoization](problems/implement-function-memoization.md) | Beginner | Closures, Caching | 3 |
-| [Implement GroupBy Utility](problems/implement-groupby-utility.md) | Beginner | Arrays, Objects | 3 |
+| [Implement GroupBy Utility](problems/implement-groupby-utility.md) | Beginner | Arrays, Objects | 4 |
 | [Implement Left-to-Right Pipe](problems/implement-left-to-right-pipe.md) | Beginner | Functions, Higher Order Functions | 3 |
 | [Implement Omit Object Utility](problems/implement-omit-object-utility.md) | Beginner | Objects | 3 |
 | [Implement Once Wrapper](problems/implement-once-wrapper.md) | Beginner | Closures, Higher Order Functions | 3 |
@@ -147,7 +147,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Implement Split Utility Without Regex](problems/implement-split-utility-without-regex.md) | Beginner | Strings | 3 |
 | [Implement String padStart Practice implementation of](problems/implement-string-padstart-practice-implementation-of.md) | Beginner | Strings | 3 |
 | [Implement String Repeat Practice implementation of](problems/implement-string-repeat-practice-implementation-of.md) | Beginner | Strings | 3 |
-| [Index Object Array By Key](problems/index-object-array-by-key.md) | Beginner | Arrays, Objects | 3 |
+| [Index Object Array By Key](problems/index-object-array-by-key.md) | Beginner | Arrays, Objects | 4 |
 | [Integer Square Root (Binary Search)](problems/integer-square-root-binary-search.md) | Beginner | Binary Search, Math | 3 |
 | [Invert Binary Tree](problems/invert-binary-tree.md) | Beginner | Trees, Recursion | 3 |
 | [Invert Object Keys and Values](problems/invert-object-keys-and-values.md) | Beginner | Objects | 3 |
@@ -201,18 +201,18 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Number of Identical Good Pairs](problems/number-of-identical-good-pairs.md) | Beginner | Hashing, Arrays | 3 |
 | [Numbers Present in At Least Two Arrays](problems/numbers-present-in-at-least-two-arrays.md) | Beginner | Hashing, Arrays | 3 |
 | [Parse Hex Color to RGB](problems/parse-hex-color-to-rgb.md) | Beginner | Strings, Math | 3 |
-| [Parse HTTP Cookie String Into Object](problems/parse-http-cookie-string-into-object.md) | Beginner | Strings, Objects | 3 |
+| [Parse HTTP Cookie String Into Object](problems/parse-http-cookie-string-into-object.md) | Beginner | Strings, Objects | 4 |
 | [Partition Array by Predicate](problems/partition-array-by-predicate.md) | Beginner | Arrays, Higher Order Functions | 3 |
 | [Peak Index in a Mountain Array](problems/peak-index-in-a-mountain-array.md) | Beginner | Binary Search | 3 |
 | [Plus One to Big Integer Array](problems/plus-one-to-big-integer-array.md) | Beginner | Arrays, Math | 3 |
-| [Practice implementation of Array Every](problems/practice-implementation-of-array-every.md) | Beginner | Arrays | 3 |
-| [Practice implementation of Array Filter Function](problems/practice-implementation-of-array-filter-function.md) | Beginner | Arrays, Higher Order Functions | 3 |
+| [Practice implementation of Array Every](problems/practice-implementation-of-array-every.md) | Beginner | Arrays | 4 |
+| [Practice implementation of Array Filter Function](problems/practice-implementation-of-array-filter-function.md) | Beginner | Arrays, Higher Order Functions | 4 |
 | [Practice implementation of Array findIndex](problems/practice-implementation-of-array-findindex.md) | Beginner | Arrays | 3 |
 | [Practice implementation of Array flatMap](problems/practice-implementation-of-array-flatmap.md) | Beginner | Arrays, Higher Order Functions | 3 |
-| [Practice implementation of Array Map Function](problems/practice-implementation-of-array-map-function.md) | Beginner | Arrays, Higher Order Functions | 3 |
-| [Practice implementation of Array Some](problems/practice-implementation-of-array-some.md) | Beginner | Arrays | 3 |
+| [Practice implementation of Array Map Function](problems/practice-implementation-of-array-map-function.md) | Beginner | Arrays, Higher Order Functions | 4 |
+| [Practice implementation of Array Some](problems/practice-implementation-of-array-some.md) | Beginner | Arrays | 4 |
 | [Practice implementation of Object.entries](problems/practice-implementation-of-object-entries.md) | Beginner | Objects | 3 |
-| [Practice implementation of Object.fromEntries](problems/practice-implementation-of-object-fromentries.md) | Beginner | Objects | 3 |
+| [Practice implementation of Object.fromEntries](problems/practice-implementation-of-object-fromentries.md) | Beginner | Objects | 4 |
 | [Prefix All Keys in Object](problems/prefix-all-keys-in-object.md) | Beginner | Objects | 3 |
 | [Prime Number Checker](problems/prime-number-checker.md) | Beginner | Math | 3 |
 | [PubSub With Unsubscribe Function](problems/pubsub-with-unsubscribe-function.md) | Beginner | Design Patterns | 3 |
@@ -301,7 +301,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Coin Change II (Number of Combinations)](problems/coin-change-ii-number-of-combinations.md) | Intermediate | Dynamic Programming | 3 |
 | [Collect All Values for a Deep Key](problems/collect-all-values-for-a-deep-key.md) | Intermediate | Objects, Recursion | 3 |
 | [Combination Sum (Reuse Allowed)](problems/combination-sum-reuse-allowed.md) | Intermediate | Backtracking, Arrays | 3 |
-| [Compare Semantic Versions](problems/compare-semantic-versions.md) | Intermediate | Strings, Sorting | 3 |
+| [Compare Semantic Versions](problems/compare-semantic-versions.md) | Intermediate | Strings, Sorting | 4 |
 | [Container With Most Water](problems/container-with-most-water.md) | Intermediate | Two Pointers, Arrays | 3 |
 | [Convert Integer to Roman Numeral](problems/convert-integer-to-roman-numeral.md) | Intermediate | Strings, Greedy | 3 |
 | [Count Connected Components (Provinces)](problems/count-connected-components-provinces.md) | Intermediate | Graphs | 3 |
@@ -317,7 +317,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Debounce With Manual Flush Method](problems/debounce-with-manual-flush-method.md) | Intermediate | Closures, Timers | 3 |
 | [Decode `3[a2[c]]` Nested String](problems/decode-3-a2-c-nested-string.md) | Intermediate | Stacks, Strings | 3 |
 | [Decode Ways String Counter](problems/decode-ways-string-counter.md) | Intermediate | Dynamic Programming, Strings | 3 |
-| [Deep Equal Comparison](problems/deep-equal-comparison.md) | Intermediate | Objects, Recursion | 3 |
+| [Deep Equal Comparison](problems/deep-equal-comparison.md) | Intermediate | Objects, Recursion | 4 |
 | [Delete and Earn Points](problems/delete-and-earn-points.md) | Intermediate | Dynamic Programming | 3 |
 | [Diff Changed Keys Between Objects](problems/diff-changed-keys-between-objects.md) | Intermediate | Objects | 3 |
 | [Dynamic URL Path Param Matcher](problems/dynamic-url-path-param-matcher.md) | Intermediate | Strings, Regex | 3 |
@@ -347,7 +347,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [House Robber Maximum Loot](problems/house-robber-maximum-loot.md) | Intermediate | Dynamic Programming | 3 |
 | [Implement Array-Backed Min Priority Queue](problems/implement-array-backed-min-priority-queue.md) | Intermediate | Data Structures, Heaps | 3 |
 | [Implement Debounce Utility](problems/implement-debounce-utility.md) | Intermediate | Closures, Timers, Performance | 3 |
-| [Implement Deep Clone Object](problems/implement-deep-clone-object.md) | Intermediate | Objects, Recursion | 3 |
+| [Implement Deep Clone Object](problems/implement-deep-clone-object.md) | Intermediate | Objects, Recursion | 4 |
 | [Implement Infinite/Fixed Currying](problems/implement-infinite-fixed-currying.md) | Intermediate | Closures, Functions | 3 |
 | [Implement O(1) MinStack Helper](problems/implement-o-1-minstack-helper.md) | Intermediate | Stacks, Design | 3 |
 | [Implement Partial Function Application](problems/implement-partial-function-application.md) | Intermediate | Functions, Closures | 3 |
@@ -392,7 +392,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Mini Dependency Injection Container](problems/mini-dependency-injection-container.md) | Intermediate | Design Patterns, Architecture | 3 |
 | [Minimum Additions to Make Parentheses Valid](problems/minimum-additions-to-make-parentheses-valid.md) | Intermediate | Stacks, Greedy | 3 |
 | [Minimum Intervals to Erase](problems/minimum-intervals-to-erase.md) | Intermediate | Intervals, Greedy | 3 |
-| [Minimum Jumps to Reach End](problems/minimum-jumps-to-reach-end.md) | Intermediate | Greedy, Arrays | 3 |
+| [Minimum Jumps to Reach End](problems/minimum-jumps-to-reach-end.md) | Intermediate | Greedy, Arrays | 4 |
 | [Minimum Meeting Rooms Required](problems/minimum-meeting-rooms-required.md) | Intermediate | Intervals, Sorting | 3 |
 | [Minimum Path Sum in Grid](problems/minimum-path-sum-in-grid.md) | Intermediate | Dynamic Programming, Matrix | 3 |
 | [Minimum Perfect Squares Summing to N](problems/minimum-perfect-squares-summing-to-n.md) | Intermediate | Dynamic Programming, Math | 3 |
@@ -404,7 +404,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Partition Equal Subset Sum](problems/partition-equal-subset-sum.md) | Intermediate | Dynamic Programming | 3 |
 | [Partition String Into Disjoint Label Chunks](problems/partition-string-into-disjoint-label-chunks.md) | Intermediate | Greedy, Two Pointers | 3 |
 | [Permutation in String (Sliding Window)](problems/permutation-in-string-sliding-window.md) | Intermediate | Sliding Window, Strings | 3 |
-| [Practice implementation of Array Reduce Function](problems/practice-implementation-of-array-reduce-function.md) | Intermediate | Arrays, Higher Order Functions | 3 |
+| [Practice implementation of Array Reduce Function](problems/practice-implementation-of-array-reduce-function.md) | Intermediate | Arrays, Higher Order Functions | 4 |
 | [Practice implementation of Promise.allSettled](problems/practice-implementation-of-promise-allsettled.md) | Intermediate | Promises | 3 |
 | [Practice implementation of Promise.race](problems/practice-implementation-of-promise-race.md) | Intermediate | Promises | 3 |
 | [Process Items in Async Batches](problems/process-items-in-async-batches.md) | Intermediate | Promises, Arrays | 3 |
@@ -455,7 +455,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Word Break Dictionary Segmentation](problems/word-break-dictionary-segmentation.md) | Intermediate | Dynamic Programming, Strings | 3 |
 | [Word Search in 2D Character Board](problems/word-search-in-2d-character-board.md) | Intermediate | Matrix, Backtracking | 3 |
 | [Wrap Promise With Timeout](problems/wrap-promise-with-timeout.md) | Intermediate | Promises, Timers | 3 |
-| [Concurrent Async Pool Limit](problems/concurrent-async-pool-limit.md) | Advanced | Promises, Async/Await | 3 |
+| [Concurrent Async Pool Limit](problems/concurrent-async-pool-limit.md) | Advanced | Promises, Async/Await | 4 |
 | [Convert Flat Array With parentId To Tree](problems/convert-flat-array-with-parentid-to-tree.md) | Advanced | Objects, Trees | 3 |
 | [Debounce Async Function Returning Promise](problems/debounce-async-function-returning-promise.md) | Advanced | Promises, Timers | 3 |
 | [Edit Distance (Levenshtein)](problems/edit-distance-levenshtein.md) | Advanced | Dynamic Programming, Strings | 3 |
@@ -468,7 +468,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Memoize Concurrent Async Promises](problems/memoize-concurrent-async-promises.md) | Advanced | Promises, Caching | 3 |
 | [Mini Reactive Observable Stream](problems/mini-reactive-observable-stream.md) | Advanced | Design Patterns, Functions | 3 |
 | [Minimum Window Substring](problems/minimum-window-substring.md) | Advanced | Sliding Window, Strings | 3 |
-| [Parse Single CSV Row Respecting Quotes](problems/parse-single-csv-row-respecting-quotes.md) | Advanced | Strings, Parsing | 3 |
+| [Parse Single CSV Row Respecting Quotes](problems/parse-single-csv-row-respecting-quotes.md) | Advanced | Strings, Parsing | 4 |
 | [Practice implementation of Promise.any](problems/practice-implementation-of-promise-any.md) | Advanced | Promises | 3 |
 | [Resolve Task Dependency Order](problems/resolve-task-dependency-order.md) | Advanced | Graphs, Algorithms | 3 |
 | [Sliding Window Maximum](problems/sliding-window-maximum.md) | Advanced | Sliding Window, Queues | 3 |

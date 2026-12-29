@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Plain objects, arrays (including holes), primitives, Date timestamps and cyclic alias-preserving graphs in one realm. Other objects, symbol keys and non-enumerable properties are out of scope.
 
 ## Example
 
@@ -56,6 +57,14 @@ true
   ```
 
   Expected: `false`
+
+- **Array length, sparse arrays and cyclic graph regression**
+
+  ```js
+  const a={v:1};a.self=a;const b={v:1};b.self=b;return [deepEqual([1],[1,,]),deepEqual(a,b),deepEqual(new Date(0),new Date(1)),deepEqual([,],[undefined])];
+  ```
+
+  Expected: `[false,true,false,false]`
 
 ## Follow-up
 

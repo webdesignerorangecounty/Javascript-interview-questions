@@ -11,6 +11,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Scope
 
 - Do not use external libraries
+- Plain objects, arrays, Date timestamps, primitives and cycles; ignores symbol/non-enumerable keys, descriptor fidelity and custom Date properties.
 
 ## Example
 
@@ -55,6 +56,14 @@ Expected output:
   ```
 
   Expected: `[true]`
+
+- **Additional boundary regression**
+
+  ```js
+  const shared={a:1}; const original={x:shared,y:shared}; original.self=original; const copy=deepClone(original); return [copy!==original,copy.x===copy.y,copy.x!==shared,copy.self===copy];
+  ```
+
+  Expected: `[true,true,true,true]`
 
 ## Follow-up
 

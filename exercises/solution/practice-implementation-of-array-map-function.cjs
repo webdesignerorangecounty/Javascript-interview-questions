@@ -1,5 +1,9 @@
 function myMap(arr, cb) {
-  const out = []; for (let i = 0; i < arr.length; i++) out.push(cb(arr[i], i, arr)); return out;
+  const length = arr.length;
+  const out = new Array(length);
+  if (typeof cb !== 'function') throw new TypeError('Callback required');
+  for (let i=0;i<length;i++) if (i in arr) out[i]=cb(arr[i],i,arr);
+  return out;
 }
 
 module.exports = { myMap };

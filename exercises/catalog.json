@@ -382,11 +382,12 @@
       }
     ],
     "constraints": [
-      "Do not use external libraries"
+      "Do not use external libraries",
+      "Plain objects, arrays, Date timestamps, primitives and cycles; ignores symbol/non-enumerable keys, descriptor fidelity and custom Date properties."
     ],
     "entryFn": "deepClone",
     "starterCode": "function deepClone(value) {\n  // Write your code\n}\nmodule.exports = { deepClone };",
-    "solutionCode": "function deepClone(value) {\n  if (value === null || typeof value !== \"object\") return value;\n  if (value instanceof Date) return new Date(value.getTime());\n  if (Array.isArray(value)) return value.map(deepClone);\n  const out = {};\n  for (const key of Object.keys(value)) out[key] = deepClone(value[key]);\n  return out;\n}\nmodule.exports = { deepClone };",
+    "solutionCode": "function deepClone(value) {\n  const seen = new WeakMap();\n  function visit(v) {\n    if (v === null || typeof v !== 'object') return v;\n    if (seen.has(v)) return seen.get(v);\n    if (v instanceof Date) {\n      const date = new Date(v.getTime()); seen.set(v,date); return date;\n    }\n    const out = Array.isArray(v) ? new Array(v.length) : Object.create(Object.getPrototypeOf(v));\n    seen.set(v,out);\n    for (const key of Object.keys(v)) Object.defineProperty(out,key,{value:visit(v[key]),enumerable:true,writable:true,configurable:true});\n    return out;\n  }\n  return visit(value);\n}\n\nmodule.exports = { deepClone };",
     "tests": [
       {
         "label": "Clones nested objects independently",
@@ -416,6 +417,16 @@
         "label": "Clones Date objects",
         "code": "const d = new Date(1700000000000); const c = deepClone({ d }); c.d.setFullYear(2030); return [d.getFullYear() !== c.d.getFullYear()];",
         "expected": [
+          true
+        ]
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const shared={a:1}; const original={x:shared,y:shared}; original.self=original; const copy=deepClone(original); return [copy!==original,copy.x===copy.y,copy.x!==shared,copy.self===copy];",
+        "expected": [
+          true,
+          true,
+          true,
           true
         ]
       }
@@ -925,11 +936,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Returns a null-prototype dictionary; property keys are converted to strings or symbols."
     ],
     "entryFn": "groupBy",
     "starterCode": "function groupBy(arr, key) {\n  // Write your implementation here\n}\n\nmodule.exports = { groupBy };",
-    "solutionCode": "function groupBy(arr, key) {\n  const out = {}; for (const item of arr) { const k = typeof key === 'function' ? key(item) : item[key]; (out[k] ||= []).push(item); } return out;\n}\n\nmodule.exports = { groupBy };",
+    "solutionCode": "function groupBy(arr, key) {\n  const out = Object.create(null);\n  for (const item of arr) {\n    const k = typeof key === 'function' ? key(item) : item[key];\n    (out[k] ??= []).push(item);\n  }\n  return out;\n}\n\nmodule.exports = { groupBy };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -948,6 +960,15 @@
         "asyncRun": false,
         "code": "return groupBy([], 'a');",
         "expected": {}
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const result=groupBy(['__proto__','constructor','__proto__'],v=>v); return [result.__proto__.length,result.constructor.length,Object.getPrototypeOf(result)===null];",
+        "expected": [
+          2,
+          1,
+          true
+        ]
       }
     ],
     "sourceSlug": "group-by-key"
@@ -1307,11 +1328,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Plain objects, arrays (including holes), primitives, Date timestamps and cyclic alias-preserving graphs in one realm. Other objects, symbol keys and non-enumerable properties are out of scope."
     ],
     "entryFn": "deepEqual",
     "starterCode": "function deepEqual(a, b) {\n  // Write your implementation here\n}\n\nmodule.exports = { deepEqual };",
-    "solutionCode": "function deepEqual(a, b) {\n  if (Object.is(a, b)) return true; if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false; if (Array.isArray(a) !== Array.isArray(b)) return false; const ka = Object.keys(a), kb = Object.keys(b); if (ka.length !== kb.length) return false; return ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEqual(a[k], b[k]));\n}\n\nmodule.exports = { deepEqual };",
+    "solutionCode": "function deepEqual(a, b) {\n  const left=new WeakMap(), right=new WeakMap();\n  function equal(x,y){\n    if(Object.is(x,y))return true;\n    if(!x||!y||typeof x!=='object'||typeof y!=='object')return false;\n    if(Array.isArray(x)!==Array.isArray(y)||Object.getPrototypeOf(x)!==Object.getPrototypeOf(y))return false;\n    if(x instanceof Date)return Object.is(x.getTime(),y.getTime());\n    if(Array.isArray(x)&&x.length!==y.length)return false;\n    if(!Array.isArray(x)&&Object.getPrototypeOf(x)!==Object.prototype&&Object.getPrototypeOf(x)!==null)return false;\n    if(left.has(x)||right.has(y))return left.get(x)===y&&right.get(y)===x;\n    left.set(x,y);right.set(y,x);\n    const kx=Object.keys(x),ky=Object.keys(y);\n    return kx.length===ky.length&&kx.every(k=>Object.hasOwn(y,k)&&equal(x[k],y[k]));\n  }\n  return equal(a,b);\n}\n\nmodule.exports = { deepEqual };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -1330,6 +1352,16 @@
         "asyncRun": false,
         "code": "return deepEqual([1,2], {0:1,1:2});",
         "expected": false
+      },
+      {
+        "label": "Array length, sparse arrays and cyclic graph regression",
+        "code": "const a={v:1};a.self=a;const b={v:1};b.self=b;return [deepEqual([1],[1,,]),deepEqual(a,b),deepEqual(new Date(0),new Date(1)),deepEqual([,],[undefined])];",
+        "expected": [
+          false,
+          true,
+          false,
+          false
+        ]
       }
     ],
     "sourceSlug": "deep-equal-check"
@@ -2001,11 +2033,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Supports ordinary arrays; snapshots initial length, skips absent indices, preserves holes. Not a generic species-aware native polyfill."
     ],
     "entryFn": "myMap",
     "starterCode": "function myMap(arr, cb) {\n  // Write your implementation here\n}\n\nmodule.exports = { myMap };",
-    "solutionCode": "function myMap(arr, cb) {\n  const out = []; for (let i = 0; i < arr.length; i++) out.push(cb(arr[i], i, arr)); return out;\n}\n\nmodule.exports = { myMap };",
+    "solutionCode": "function myMap(arr, cb) {\n  const length = arr.length;\n  const out = new Array(length);\n  if (typeof cb !== 'function') throw new TypeError('Callback required');\n  for (let i=0;i<length;i++) if (i in arr) out[i]=cb(arr[i],i,arr);\n  return out;\n}\n\nmodule.exports = { myMap };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -2030,6 +2063,15 @@
         "expected": [
           "A",
           "B"
+        ]
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const a=[1,,3]; const r=myMap(a,(v,i)=>{if(i===0)a.push(4);return v*2});return [r.length,1 in r,r[2]];",
+        "expected": [
+          3,
+          false,
+          6
         ]
       }
     ],
@@ -2090,11 +2132,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Ordinary arrays; skips absent indices and retains the value before callback mutation."
     ],
     "entryFn": "myFilter",
     "starterCode": "function myFilter(arr, cb) {\n  // Write your implementation here\n}\n\nmodule.exports = { myFilter };",
-    "solutionCode": "function myFilter(arr, cb) {\n  const out = []; for (let i = 0; i < arr.length; i++) if (cb(arr[i], i, arr)) out.push(arr[i]); return out;\n}\n\nmodule.exports = { myFilter };",
+    "solutionCode": "function myFilter(arr, cb) {\n  const length=arr.length, out=[];\n  if (typeof cb!=='function') throw new TypeError('Callback required');\n  for(let i=0;i<length;i++) if(i in arr) { const v=arr[i]; if(cb(v,i,arr))out.push(v); }\n  return out;\n}\n\nmodule.exports = { myFilter };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -2117,6 +2160,14 @@
         "code": "return myFilter(['js','go'], (s,i)=>i===1);",
         "expected": [
           "go"
+        ]
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const a=[1,,3];return myFilter(a,(v,i)=>{if(i===0)a[0]=9;return true});",
+        "expected": [
+          1,
+          3
         ]
       }
     ],
@@ -2177,11 +2228,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Ordinary arrays; skips absent indices and throws if no initial value and no present element."
     ],
     "entryFn": "myReduce",
     "starterCode": "function myReduce(arr, cb, init) {\n  // Write your implementation here\n}\n\nmodule.exports = { myReduce };",
-    "solutionCode": "function myReduce(arr, cb, init) {\n  let hasInit = arguments.length >= 3; if (!hasInit && arr.length === 0) throw new TypeError('Empty'); let acc = hasInit ? init : arr[0]; for (let i = hasInit ? 0 : 1; i < arr.length; i++) acc = cb(acc, arr[i], i, arr); return acc;\n}\n\nmodule.exports = { myReduce };",
+    "solutionCode": "function myReduce(arr, cb, init) {\n  const length = arr.length;\n  if (typeof cb!=='function') throw new TypeError('Callback required');\n  let i=0, acc=init;\n  if (arguments.length<3) {\n    while(i<length && !(i in arr)) i++;\n    if(i===length) throw new TypeError('No initial or present element');\n    acc=arr[i++];\n  }\n  for(;i<length;i++) if(i in arr) acc=cb(acc,arr[i],i,arr);\n  return acc;\n}\n\nmodule.exports = { myReduce };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -2200,6 +2252,14 @@
         "asyncRun": false,
         "code": "return myReduce([], (a,b)=>a+b, 5);",
         "expected": 5
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "let throws=false;try{myReduce(new Array(3),(a,b)=>a+b)}catch(e){throws=e instanceof TypeError} return [myReduce([,2,,4],(a,b)=>a+b),throws];",
+        "expected": [
+          6,
+          true
+        ]
       }
     ],
     "sourceSlug": "custom-array-reduce"
@@ -3004,11 +3064,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Returns a null-prototype dictionary."
     ],
     "entryFn": "countBy",
     "starterCode": "function countBy(arr, by) {\n  // Write your implementation here\n}\n\nmodule.exports = { countBy };",
-    "solutionCode": "function countBy(arr, by) {\n  const counts = {}; for (const x of arr) { const k = typeof by === 'function' ? by(x) : x[by]; counts[k] = (counts[k] || 0) + 1; } return counts;\n}\n\nmodule.exports = { countBy };",
+    "solutionCode": "function countBy(arr, by) {\n  const counts = Object.create(null);\n  for (const x of arr) {\n    const k = typeof by === 'function' ? by(x) : x[by];\n    counts[k] = (counts[k] ?? 0) + 1;\n  }\n  return counts;\n}\n\nmodule.exports = { countBy };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -3033,6 +3094,14 @@
         "asyncRun": false,
         "code": "return countBy([], (x)=>x);",
         "expected": {}
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const result=countBy(['constructor','__proto__','constructor'],x=>x); return [result.constructor,result.__proto__];",
+        "expected": [
+          2,
+          1
+        ]
       }
     ],
     "sourceSlug": "count-by-frequency"
@@ -3440,11 +3509,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Uses powers of 1024 with conventional KB labels; IEC-style units would instead be KiB, MiB, etc."
     ],
     "entryFn": "formatBytes",
     "starterCode": "function formatBytes(bytes) {\n  // Write your implementation here\n}\n\nmodule.exports = { formatBytes };",
-    "solutionCode": "function formatBytes(bytes) {\n  if (bytes === 0) return '0 B'; const units = ['B','KB','MB','GB','TB']; const i = Math.floor(Math.log(bytes)/Math.log(1024)); const val = (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1); return val + ' ' + units[i];\n}\n\nmodule.exports = { formatBytes };",
+    "solutionCode": "function formatBytes(bytes) {\n  if(!Number.isFinite(bytes)||bytes<0)throw new RangeError('Expected nonnegative finite bytes');\n  const units=['B','KB','MB','GB','TB','PB','EB','ZB','YB'];\n  let n=bytes,i=0;\n  while(n>=1024&&i<units.length-1){n/=1024;i++;}\n  return n.toFixed(i===0?0:1)+' '+units[i];\n}\n\nmodule.exports = { formatBytes };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -3467,6 +3537,14 @@
         "asyncRun": false,
         "code": "return formatBytes(1073741824);",
         "expected": "1.0 GB"
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "let invalid=false;try{formatBytes(-1)}catch(e){invalid=e instanceof RangeError}return [formatBytes(2**50),invalid];",
+        "expected": [
+          "1.0 PB",
+          true
+        ]
       }
     ],
     "sourceSlug": "format-bytes-readable"
@@ -3610,11 +3688,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "SemVer precedence with optional one/two-component core shorthand normalized to zero; build metadata ignored; invalid input throws SyntaxError."
     ],
     "entryFn": "compareSemver",
     "starterCode": "function compareSemver(a, b) {\n  // Write your implementation here\n}\n\nmodule.exports = { compareSemver };",
-    "solutionCode": "function compareSemver(a, b) {\n  const pa = a.split('.').map(Number), pb = b.split('.').map(Number); for (let i = 0; i < Math.max(pa.length, pb.length); i++) { const d = (pa[i]||0) - (pb[i]||0); if (d !== 0) return d > 0 ? 1 : -1; } return 0;\n}\n\nmodule.exports = { compareSemver };",
+    "solutionCode": "function compareSemver(a,b) {\n  function parse(s) {\n    const m=/^(0|[1-9]\\d*)(?:\\.(0|[1-9]\\d*))?(?:\\.(0|[1-9]\\d*))?(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?(?:\\+([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$/.exec(s);\n    if(!m)throw new SyntaxError('Invalid version');\n    const pre=m[4]?.split('.')??[];\n    if(pre.some(v=>/^\\d+$/.test(v)&&v.length>1&&v[0]==='0'))throw new SyntaxError('Invalid numeric prerelease identifier');\n    return {core:[BigInt(m[1]),BigInt(m[2]??0),BigInt(m[3]??0)],pre};\n  }\n  const x=parse(a),y=parse(b);\n  const cmp=(u,v)=>u===v?0:u>v?1:-1;\n  for(let i=0;i<3;i++){const d=cmp(x.core[i],y.core[i]);if(d)return d;}\n  if(!x.pre.length||!y.pre.length)return cmp(!x.pre.length,!y.pre.length);\n  for(let i=0;i<Math.min(x.pre.length,y.pre.length);i++){\n    const u=x.pre[i],v=y.pre[i],un=/^\\d+$/.test(u),vn=/^\\d+$/.test(v);\n    const d=un&&vn?cmp(BigInt(u),BigInt(v)):un!==vn?(un?-1:1):cmp(u,v);\n    if(d)return d;\n  }\n  return cmp(x.pre.length,y.pre.length);\n}\n\nmodule.exports = { compareSemver };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -3636,6 +3715,16 @@
         "asyncRun": false,
         "code": "return compareSemver('2.1.3','2.1.2');",
         "expected": 1
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "return [compareSemver('1.0.0-rc.10','1.0.0-rc.2'),compareSemver('1.0.0-alpha','1.0.0'),compareSemver('1.0.0+a','1.0.0+b'),compareSemver('9007199254740993.0.0','9007199254740992.0.0')];",
+        "expected": [
+          1,
+          -1,
+          0,
+          1
+        ]
       }
     ],
     "sourceSlug": "compare-semver-strings"
@@ -4694,11 +4783,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Positive integer concurrency; a rejected task rejects the pool result (already-started work is not canceled)."
     ],
     "entryFn": "promisePool",
     "starterCode": "async function promisePool(tasks, concurrency = 2) {\n  // Write your implementation here\n}\n\nmodule.exports = { promisePool };",
-    "solutionCode": "async function promisePool(tasks, concurrency = 2) {\n  const results = new Array(tasks.length); let idx = 0; async function worker() { while (idx < tasks.length) { const cur = idx++; results[cur] = await tasks[cur](); } } await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, worker)); return results;\n}\n\nmodule.exports = { promisePool };",
+    "solutionCode": "async function promisePool(tasks, concurrency=2) {\n  if(!Number.isInteger(concurrency)||concurrency<1)throw new RangeError('Positive integer concurrency required');\n  const results=new Array(tasks.length);let idx=0;\n  async function worker(){while(idx<tasks.length){const cur=idx++;results[cur]=await tasks[cur]();}}\n  await Promise.all(Array.from({length:Math.min(concurrency,tasks.length)},worker));\n  return results;\n}\n\nmodule.exports = { promisePool };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -4722,6 +4812,14 @@
         "code": "return await promisePool([async()=>'a'], 1);",
         "expected": [
           "a"
+        ]
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "let failed=false;try{await promisePool([()=>1],0)}catch(e){failed=e instanceof RangeError}return [failed,await promisePool([],2)];",
+        "expected": [
+          true,
+          []
         ]
       }
     ],
@@ -6844,11 +6942,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Returns a null-prototype dictionary; last duplicate wins."
     ],
     "entryFn": "keyBy",
     "starterCode": "function keyBy(arr, key) {\n  // Write your implementation here\n}\n\nmodule.exports = { keyBy };",
-    "solutionCode": "function keyBy(arr, key) {\n  const out = {}; for (const item of arr) { const k = typeof key === 'function' ? key(item) : item[key]; out[k] = item; } return out;\n}\n\nmodule.exports = { keyBy };",
+    "solutionCode": "function keyBy(arr, key) {\n  const out = Object.create(null);\n  for (const item of arr) out[typeof key === 'function' ? key(item) : item[key]] = item;\n  return out;\n}\n\nmodule.exports = { keyBy };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -6872,6 +6971,14 @@
         "expected": {
           "x": 9
         }
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const result=keyBy([{id:'__proto__',v:7}],'id'); return [result.__proto__.v,Object.hasOwn(result,'__proto__')];",
+        "expected": [
+          7,
+          true
+        ]
       }
     ],
     "sourceSlug": "key-by-field"
@@ -7658,10 +7765,12 @@
         "output": "[true,true,false,false]"
       }
     ],
-    "constraints": [],
+    "constraints": [
+      "Input is a Number safe integer; BigInt avoids truncating the bitwise operation to 32 bits."
+    ],
     "entryFn": "isPowerOfTwo",
     "starterCode": "function isPowerOfTwo(n) {\n  // Write your solution here\n}\n\nmodule.exports = { isPowerOfTwo };",
-    "solutionCode": "function isPowerOfTwo(n) {\n  return n > 0 && (n & (n - 1)) === 0;\n}\n\nmodule.exports = { isPowerOfTwo };",
+    "solutionCode": "function isPowerOfTwo(n) {\n  if (!Number.isSafeInteger(n) || n<=0) return false;\n  const x=BigInt(n);\n  return (x & (x-1n))===0n;\n}\n\nmodule.exports = { isPowerOfTwo };",
     "tests": [
       {
         "label": "Standard example case",
@@ -7682,6 +7791,16 @@
         "label": "Edge/boundary case",
         "code": "return isPowerOfTwo(1024);",
         "expected": true
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "return [isPowerOfTwo(2**40),isPowerOfTwo(2**40+1),isPowerOfTwo(1.5),isPowerOfTwo(2**53)];",
+        "expected": [
+          true,
+          false,
+          false,
+          false
+        ]
       }
     ],
     "sourceSlug": "power-of-two"
@@ -8018,10 +8137,12 @@
         "output": "2"
       }
     ],
-    "constraints": [],
+    "constraints": [
+      "Nonnegative integer jump lengths; returns -1 when the final position is unreachable."
+    ],
     "entryFn": "minJumps",
     "starterCode": "function minJumps(nums) {\n  // Write your solution here\n}\n\nmodule.exports = { minJumps };",
-    "solutionCode": "function minJumps(nums) {\n  let jumps=0, end=0, far=0; for(let i=0;i<nums.length-1;i++){ far=Math.max(far, i+nums[i]); if(i===end){jumps++; end=far;} } return jumps;\n}\n\nmodule.exports = { minJumps };",
+    "solutionCode": "function minJumps(nums) {\n  if(nums.length<2)return 0;\n  let jumps=0,end=0,far=0;\n  for(let i=0;i<nums.length-1;i++){\n    if(i>far)return -1;\n    far=Math.max(far,i+nums[i]);\n    if(i===end){if(far===end)return -1;jumps++;end=far;if(end>=nums.length-1)return jumps;}\n  }\n  return -1;\n}\n\nmodule.exports = { minJumps };",
     "tests": [
       {
         "label": "Standard example case",
@@ -8037,6 +8158,15 @@
         "label": "Edge/boundary case",
         "code": "return minJumps([0]);",
         "expected": 0
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "return [minJumps([3,2,1,0,4]),minJumps([0,1]),minJumps([2,0,1])];",
+        "expected": [
+          -1,
+          -1,
+          1
+        ]
       }
     ],
     "sourceSlug": "jump-game-min-jumps"
@@ -8187,11 +8317,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Ordinary arrays; empty slots are skipped."
     ],
     "entryFn": "myEvery",
     "starterCode": "function myEvery(arr, pred) {\n  // Write your implementation here\n}\n\nmodule.exports = { myEvery };",
-    "solutionCode": "function myEvery(arr, pred) {\n  for (let i=0;i<arr.length;i++) if (!pred(arr[i], i, arr)) return false; return true;\n}\n\nmodule.exports = { myEvery };",
+    "solutionCode": "function myEvery(arr, pred) {\n  const length=arr.length;\n  if(typeof pred!=='function') throw new TypeError('Callback required');\n  for(let i=0;i<length;i++) if(i in arr && !pred(arr[i],i,arr)) return false;\n  return true;\n}\n\nmodule.exports = { myEvery };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -8213,6 +8344,14 @@
         "asyncRun": false,
         "code": "return myEvery([1], x=>x===1);",
         "expected": true
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "let calls=0; const result=myEvery(new Array(3),()=>{calls++;return false});return [result,calls];",
+        "expected": [
+          true,
+          0
+        ]
       }
     ],
     "sourceSlug": "custom-every"
@@ -8233,11 +8372,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Ordinary arrays; empty slots are skipped."
     ],
     "entryFn": "mySome",
     "starterCode": "function mySome(arr, pred) {\n  // Write your implementation here\n}\n\nmodule.exports = { mySome };",
-    "solutionCode": "function mySome(arr, pred) {\n  for (let i=0;i<arr.length;i++) if (pred(arr[i], i, arr)) return true; return false;\n}\n\nmodule.exports = { mySome };",
+    "solutionCode": "function mySome(arr, pred) {\n  const length=arr.length;\n  if(typeof pred!=='function') throw new TypeError('Callback required');\n  for(let i=0;i<length;i++) if(i in arr && pred(arr[i],i,arr)) return true;\n  return false;\n}\n\nmodule.exports = { mySome };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -8259,6 +8399,14 @@
         "asyncRun": false,
         "code": "return mySome([5], x=>x===5);",
         "expected": true
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "let calls=0; const result=mySome(new Array(3),()=>{calls++;return true});return [result,calls];",
+        "expected": [
+          false,
+          0
+        ]
       }
     ],
     "sourceSlug": "custom-some"
@@ -8509,7 +8657,7 @@
     ],
     "entryFn": "myFromEntries",
     "starterCode": "function myFromEntries(iter) {\n  // Write your implementation here\n}\n\nmodule.exports = { myFromEntries };",
-    "solutionCode": "function myFromEntries(iter) {\n  const out = {}; for (const [k, v] of iter) out[k] = v; return out;\n}\n\nmodule.exports = { myFromEntries };",
+    "solutionCode": "function myFromEntries(iter) {\n  const out = {};\n  for (const entry of iter) {\n    if (entry===null || (typeof entry!=='object' && typeof entry!=='function')) throw new TypeError('Expected an entry object');\n    Object.defineProperty(out, entry[0], {value:entry[1], writable:true, enumerable:true, configurable:true});\n  }\n  return out;\n}\n\nmodule.exports = { myFromEntries };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -8533,6 +8681,15 @@
         "expected": {
           "k": false
         }
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const result=myFromEntries([['__proto__',{x:1}],['constructor',2]]); return [Object.hasOwn(result,'__proto__'),Object.getPrototypeOf(result)===Object.prototype,result.constructor];",
+        "expected": [
+          true,
+          true,
+          2
+        ]
       }
     ],
     "sourceSlug": "custom-object-from-entries"
@@ -14213,11 +14370,12 @@
     ],
     "constraints": [
       "Handle empty/edge inputs cleanly",
-      "Do not mutate input objects/arrays unnecessarily"
+      "Do not mutate input objects/arrays unnecessarily",
+      "Practice only: assumes percent-encoded values when valid, retains invalid encodings, last duplicate wins; not an authentication or complete RFC cookie parser."
     ],
     "entryFn": "parseCookies",
     "starterCode": "function parseCookies(header) {\n  // Write your implementation here\n}\n\nmodule.exports = { parseCookies };",
-    "solutionCode": "function parseCookies(header) {\n  if (!header) return {}; const out={}; for(const p of header.split(';')){ const idx=p.indexOf('='); if(idx!==-1) out[p.slice(0,idx).trim()]=decodeURIComponent(p.slice(idx+1).trim()); } return out;\n}\n\nmodule.exports = { parseCookies };",
+    "solutionCode": "function parseCookies(header) {\n  const out=Object.create(null);\n  if (!header) return out;\n  for(const p of header.split(';')){\n    const idx=p.indexOf('=');if(idx===-1)continue;\n    const key=p.slice(0,idx).trim(), raw=p.slice(idx+1).trim();\n    if(!key)continue;\n    try{out[key]=decodeURIComponent(raw);}catch{out[key]=raw;}\n  }\n  return out;\n}\n\nmodule.exports = { parseCookies };",
     "tests": [
       {
         "label": "Handles standard input case",
@@ -14241,6 +14399,16 @@
         "expected": {
           "a": "1"
         }
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "const c=parseCookies('a=%GG; __proto__=safe; empty=');return [c.a,c.__proto__,c.empty,Object.getPrototypeOf(c)===null];",
+        "expected": [
+          "%GG",
+          "safe",
+          "",
+          true
+        ]
       }
     ],
     "sourceSlug": "parse-cookie-header"
@@ -16153,11 +16321,12 @@
     ],
     "constraints": [
       "Keep function pure where expected",
-      "Handle empty and boundary inputs cleanly"
+      "Handle empty and boundary inputs cleanly",
+      "Single CSV record without external newline; doubled quotes escape quote characters; malformed quoting throws SyntaxError."
     ],
     "entryFn": "parseCsvLine",
     "starterCode": "function parseCsvLine(line) {\n  // Write your implementation here\n}\n\nmodule.exports = { parseCsvLine };",
-    "solutionCode": "function parseCsvLine(line) {\n  const out=[]; let cur='', inQ=false; for(let i=0;i<line.length;i++){ const c=line[i]; if(c==='\"'){ inQ=!inQ; } else if(c===','&&!inQ){ out.push(cur); cur=''; } else cur+=c; } out.push(cur); return out;\n}\n\nmodule.exports = { parseCsvLine };",
+    "solutionCode": "function parseCsvLine(line) {\n  const out=[];let cur='',quoted=false,closed=false;\n  for(let i=0;i<line.length;i++){\n    const c=line[i];\n    if(quoted){\n      if(c!=='\"')cur+=c;\n      else if(line[i+1]==='\"'){cur+='\"';i++;}\n      else{quoted=false;closed=true;}\n    } else if(c===','){out.push(cur);cur='';closed=false;}\n    else if(closed)throw new SyntaxError('Unexpected character after closing quote');\n    else if(c==='\"'){if(cur)throw new SyntaxError('Unexpected quote');quoted=true;}\n    else cur+=c;\n  }\n  if(quoted)throw new SyntaxError('Unclosed quote');\n  out.push(cur);return out;\n}\n\nmodule.exports = { parseCsvLine };",
     "tests": [
       {
         "label": "Handles standard input",
@@ -16182,6 +16351,18 @@
         "code": "return parseCsvLine('');",
         "expected": [
           ""
+        ]
+      },
+      {
+        "label": "Additional boundary regression",
+        "code": "let invalid=false;try{parseCsvLine('\"abc')}catch(e){invalid=e instanceof SyntaxError}return [parseCsvLine('\"say \"\"yes\"\"\",,last'),invalid];",
+        "expected": [
+          [
+            "say \"yes\"",
+            "",
+            "last"
+          ],
+          true
         ]
       }
     ],

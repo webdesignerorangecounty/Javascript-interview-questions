@@ -8,6 +8,10 @@ Return true if `n` is a positive power of 2 using bit operations. Implement `isP
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
+## Scope
+
+- Input is a Number safe integer; BigInt avoids truncating the bitwise operation to 32 bits.
+
 ## Example
 
 ```js
@@ -51,6 +55,14 @@ Expected output:
   ```
 
   Expected: `true`
+
+- **Additional boundary regression**
+
+  ```js
+  return [isPowerOfTwo(2**40),isPowerOfTwo(2**40+1),isPowerOfTwo(1.5),isPowerOfTwo(2**53)];
+  ```
+
+  Expected: `[true,false,false,false]`
 
 ## Follow-up
 

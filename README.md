@@ -5,14 +5,14 @@
   Beginner to Advanced · JavaScript · Browser APIs · Async · DSA
 </p>
 
-**1,019 interview preparation items**: 424 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
+**1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
 Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
 
 ## Learning resources
 
-- [**Complete question and coding index — all 1,019 items**](#question-index)
-- [Theory chapters — 424 questions](#interview-theory)
+- [**Complete question and coding index — all 1,043 items**](#question-index)
+- [Theory chapters — 448 questions](#interview-theory)
 - [Output prediction — 125 exercises](output-prediction/README.md)
 - [Coding — 470 challenges](exercises/README.md)
 - [30-day interview plan](STUDY-PLAN.md)
@@ -48,12 +48,13 @@ Detailed chapter answers are expandable. On this README page, answers and origin
 | [Performance Memory](questions/17-performance-memory.md) | 18 |
 | [Testing Debugging](questions/18-testing-debugging.md) | 19 |
 | [System Design Practices](questions/19-system-design-practices.md) | 20 |
-| [Modern Ecmascript](questions/20-modern-ecmascript.md) | 13 |
+| [Modern Ecmascript](questions/20-modern-ecmascript.md) | 25 |
+| [Browser Runtime Scenarios](questions/21-browser-runtime-scenarios.md) | 12 |
 
 <!-- SAME-PAGE:INDEX:START -->
 ## Question index
 
-**1,019 questions and practice items** · Select any question below to jump directly to its visible answer **on this README page**.
+**1,043 questions and practice items** · Select any question below to jump directly to its visible answer **on this README page**.
 
 [Jump to the answers section](#answers-on-this-page)
 
@@ -540,8 +541,35 @@ Detailed chapter answers are expandable. On this README page, answers and origin
 - [Q422. What is the purpose of Uint8Array base64 and hex helpers?](#q422)
 - [Q423. Why can Error cause improve debugging?](#q423)
 - [Q424. Why does Error.stack not form a stable machine-readable protocol?](#q424)
+- [Q425. What does Math.sumPrecise improve over a simple floating-point loop?](#q425)
+- [Q426. How can Iterator.concat connect separate data sources?](#q426)
+- [Q427. Why use Error.isError instead of instanceof Error across realms?](#q427)
+- [Q428. What does Map.getOrInsert return for an existing key holding undefined?](#q428)
+- [Q429. How does Map.getOrInsertComputed avoid unnecessary work?](#q429)
+- [Q430. When is WeakMap.getOrInsertComputed useful?](#q430)
+- [Q431. How can the third JSON.parse reviver argument help decode a large integer?](#q431)
+- [Q432. How does JSON.rawJSON change a serialization pipeline?](#q432)
+- [Q433. What is Float16Array useful for and what does it sacrifice?](#q433)
+- [Q434. How do inline RegExp flag modifiers differ from global regex flags?](#q434)
+- [Q435. Why is Temporal not identical to a Date replacement available everywhere?](#q435)
+- [Q436. What does Math.f16round simulate without storing a typed array?](#q436)
 
-### 21. Output prediction
+### 21. Browser Runtime Scenarios
+
+- [Q437. What does event.stopPropagation not stop on the current target?](#q437)
+- [Q438. Why can document.write erase a completed page?](#q438)
+- [Q439. How does an import map resolve bare module specifiers in the browser?](#q439)
+- [Q440. What is the distinction between the global object and global lexical bindings?](#q440)
+- [Q441. Why can Promise.resolve not turn an expensive synchronous callback into background computation?](#q441)
+- [Q442. How do web components separate a public API from internal DOM structure?](#q442)
+- [Q443. How should requestIdleCallback be used on a busy page?](#q443)
+- [Q444. How do transferable objects differ from shared memory between workers?](#q444)
+- [Q445. What does the browser Permissions API tell an application?](#q445)
+- [Q446. What is a Web Worker unable to access directly?](#q446)
+- [Q447. Why do browser modules need a server during local testing?](#q447)
+- [Q448. What is a JavaScript realm?](#q448)
+
+### 22. Output prediction
 
 - [O001. Default only for undefined](#o001)
 - [O002. Sparse array membership](#o002)
@@ -669,7 +697,7 @@ Detailed chapter answers are expandable. On this README page, answers and origin
 - [O124. JSON circular throw](#o124)
 - [O125. Number.isInteger precision caveat](#o125)
 
-### 22. Coding exercises and sample solutions
+### 23. Coding exercises and sample solutions
 
 - [C001. Implement Debounce Utility](#c001)
 - [C002. Two Sum (Indices)](#c002)
@@ -1144,7 +1172,7 @@ Detailed chapter answers are expandable. On this README page, answers and origin
 
 <!-- SAME-PAGE:INDEX:END -->
 
-Theory + output difficulty: 65 beginner, 389 intermediate, 95 advanced. Coding tasks have their own source difficulty labels and executable fixtures.
+Theory + output difficulty: 65 beginner, 403 intermediate, 105 advanced. Coding tasks have their own source difficulty labels and executable fixtures.
 
 ## What is current in this edition?
 
@@ -1152,7 +1180,7 @@ The annual standard checked on **29 December 2026** is [ECMAScript 2026 / ECMA-2
 
 ## Run and test locally
 
-Use Node.js 26 (locally verified v26.13.0); no external npm dependencies. CI is configured to also assess Node 24 compatibility on push.
+Use a supported Node.js LTS release (locally verified v24.15.0 and v26.13.0); no external npm dependencies. See [version and benchmark audit](AUDIT.md). Newer features are tested separately with `npm run test:modern` and unavailable APIs are reported explicitly.
 
 ```bash
 git clone https://github.com/mohitdjcet/Javascript-interview-questions.git
@@ -5465,7 +5493,249 @@ Stack formatting and support vary across engines and hosts. Use explicit error t
 
 [↑ Index](#question-index)
 
-## Answers · 21. Output prediction
+### Q425
+
+**What does Math.sumPrecise improve over a simple floating-point loop?**
+
+**Level:** Intermediate
+
+It accumulates an iterable of Number values with less loss caused by mixed magnitudes and cancellation. It still returns a floating-point result, not exact decimal arithmetic. Feature-detect before using it. An empty iterable returns negative zero.
+
+[↑ Index](#question-index)
+
+### Q426
+
+**How can Iterator.concat connect separate data sources?**
+
+**Level:** Intermediate
+
+It lazily consumes iterables one after another instead of eagerly allocating a concatenated array. Iterators remain single-pass; closing or stopping iteration can release the active iterator.
+
+[↑ Index](#question-index)
+
+### Q427
+
+**Why use Error.isError instead of instanceof Error across realms?**
+
+**Level:** Advanced
+
+The static check recognizes genuine Error objects, including those created in another realm. Prototype impersonation alone does not create an Error object. It is not a test that a value is safe to display.
+
+[↑ Index](#question-index)
+
+### Q428
+
+**What does Map.getOrInsert return for an existing key holding undefined?**
+
+**Level:** Intermediate
+
+It returns the stored undefined rather than adding the proposed default because key presence, not the truthiness of the current value, controls insertion. The ordinary get method alone cannot distinguish this situation from a missing key.
+
+[↑ Index](#question-index)
+
+### Q429
+
+**How does Map.getOrInsertComputed avoid unnecessary work?**
+
+**Level:** Advanced
+
+For an absent key it calls a supplied function to compute the value to insert. When the key is already present it returns the stored value and does not call the function. Avoid reentrant modifications to the same entry unless the semantics are intentional.
+
+[↑ Index](#question-index)
+
+### Q430
+
+**When is WeakMap.getOrInsertComputed useful?**
+
+**Level:** Advanced
+
+It can lazily associate metadata with an eligible weak key without a separate presence check. The computed value is not an independent guarantee of the key staying reachable, and the collection still cannot be enumerated.
+
+[↑ Index](#question-index)
+
+### Q431
+
+**How can the third JSON.parse reviver argument help decode a large integer?**
+
+**Level:** Advanced
+
+For primitive values newer engines expose original source text through the context argument. When a schema identifies an integer field, parse its original decimal text as BigInt instead of trusting a Number value which may already be rounded.
+
+[↑ Index](#question-index)
+
+### Q432
+
+**How does JSON.rawJSON change a serialization pipeline?**
+
+**Level:** Advanced
+
+It makes a validated primitive JSON fragment available for direct insertion during stringification. For instance, a BigInt replacer can supply decimal digits instead of a quoted string. The recipient may still round that number if its own parser uses Number.
+
+[↑ Index](#question-index)
+
+### Q433
+
+**What is Float16Array useful for and what does it sacrifice?**
+
+**Level:** Intermediate
+
+It stores binary16 floating-point values in two bytes each, useful for compact numeric data where supported. It has less range and precision than Float32Array; use the compatible DataView operations for explicit endianness.
+
+[↑ Index](#question-index)
+
+### Q434
+
+**How do inline RegExp flag modifiers differ from global regex flags?**
+
+**Level:** Intermediate
+
+A modifier group such as (?i:abc) enables case-insensitive matching only within that group. Supported flag changes are scoped rather than applying to the entire expression. Test the syntax via a constructor on older engines.
+
+[↑ Index](#question-index)
+
+### Q435
+
+**Why is Temporal not identical to a Date replacement available everywhere?**
+
+**Level:** Advanced
+
+Temporal distinguishes concepts such as calendar dates, durations and time-zone-aware timestamps. The rolling specification can contain completed proposals before annual publication; use feature detection or a compatible library and do not assume every engine supports the API.
+
+[↑ Index](#question-index)
+
+### Q436
+
+**What does Math.f16round simulate without storing a typed array?**
+
+**Level:** Intermediate
+
+It returns the nearest binary16 value represented in a Number, so developers can inspect rounding or precision of half-precision data without an intermediate Float16Array.
+
+[↑ Index](#question-index)
+
+## Answers · 21. Browser Runtime Scenarios
+
+### Q437
+
+**What does event.stopPropagation not stop on the current target?**
+
+**Level:** Intermediate
+
+It prevents propagation to additional nodes, but other listeners on the same target still run unless stopImmediatePropagation is used. Neither method automatically cancels default browser behavior.
+
+[↑ Index](#question-index)
+
+### Q438
+
+**Why can document.write erase a completed page?**
+
+**Level:** Intermediate
+
+When used after a document has finished loading, it can implicitly open a new document and replace existing content. It is also an injection-sensitive sink; ordinary DOM construction is safer.
+
+[↑ Index](#question-index)
+
+### Q439
+
+**How does an import map resolve bare module specifiers in the browser?**
+
+**Level:** Intermediate
+
+A document can provide mappings from logical module specifier strings to module URLs. The map must be processed before imports depending on those mappings; it does not rewrite arbitrary fetch requests or provide bundling.
+
+[↑ Index](#question-index)
+
+### Q440
+
+**What is the distinction between the global object and global lexical bindings?**
+
+**Level:** Intermediate
+
+In a classic browser script, top-level let and const are not properties of globalThis, unlike ordinary top-level var declarations under normal global property rules. Module-level declarations remain module-scoped.
+
+[↑ Index](#question-index)
+
+### Q441
+
+**Why can Promise.resolve not turn an expensive synchronous callback into background computation?**
+
+**Level:** Advanced
+
+Promise microtasks still execute on the same JavaScript execution agent. Moving CPU-intensive work off that agent generally requires workers or another host mechanism; awaiting a promise alone cannot prevent UI stalls.
+
+[↑ Index](#question-index)
+
+### Q442
+
+**How do web components separate a public API from internal DOM structure?**
+
+**Level:** Intermediate
+
+Custom elements expose a public interface such as properties, methods, events and slots. Shadow DOM can isolate tree structure and styling rules, but is not a security sandbox.
+
+[↑ Index](#question-index)
+
+### Q443
+
+**How should requestIdleCallback be used on a busy page?**
+
+**Level:** Advanced
+
+Schedule noncritical, interruptible work and consult the deadline; it may be deferred if frames are busy. Supply a timeout when bounded scheduling is needed and feature-detect because support differs.
+
+[↑ Index](#question-index)
+
+### Q444
+
+**How do transferable objects differ from shared memory between workers?**
+
+**Level:** Advanced
+
+A transferred ArrayBuffer changes ownership and its source becomes detached. A SharedArrayBuffer remains concurrently accessible; synchronization with Atomics and relevant host security requirements matters.
+
+[↑ Index](#question-index)
+
+### Q445
+
+**What does the browser Permissions API tell an application?**
+
+**Level:** Intermediate
+
+Where supported, it reports the current permission state for an applicable permission descriptor. It does not itself grant access; actual prompts and API-specific policy still determine permission.
+
+[↑ Index](#question-index)
+
+### Q446
+
+**What is a Web Worker unable to access directly?**
+
+**Level:** Intermediate
+
+A dedicated worker runs without direct access to the page DOM and communicates through messages or deliberately shared memory. It has a worker global context with a different API surface.
+
+[↑ Index](#question-index)
+
+### Q447
+
+**Why do browser modules need a server during local testing?**
+
+**Level:** Advanced
+
+Loading a module graph directly from file URLs can run into origin and module fetch restrictions that differ from a served site. Use a local HTTP server and correct MIME types to model deployment accurately.
+
+[↑ Index](#question-index)
+
+### Q448
+
+**What is a JavaScript realm?**
+
+**Level:** Intermediate
+
+It groups a global environment and intrinsic objects such as its own Array and Error constructors. Objects crossing realms can therefore fail constructor identity tests while retaining their underlying built-in brand.
+
+[↑ Index](#question-index)
+
+## Answers · 22. Output prediction
 
 ### O001
 
@@ -8217,7 +8487,7 @@ The first literal rounds to the representable integer 5; the second exceeds the 
 
 [↑ Index](#question-index)
 
-## Answers · 22. Coding exercises and sample solutions
+## Answers · 23. Coding exercises and sample solutions
 
 ### C001
 
@@ -8428,13 +8698,21 @@ Write `deepClone(value)` that recursively clones plain objects, arrays, and Date
 
 ```js
 function deepClone(value) {
-  if (value === null || typeof value !== "object") return value;
-  if (value instanceof Date) return new Date(value.getTime());
-  if (Array.isArray(value)) return value.map(deepClone);
-  const out = {};
-  for (const key of Object.keys(value)) out[key] = deepClone(value[key]);
-  return out;
+  const seen = new WeakMap();
+  function visit(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (seen.has(v)) return seen.get(v);
+    if (v instanceof Date) {
+      const date = new Date(v.getTime()); seen.set(v,date); return date;
+    }
+    const out = Array.isArray(v) ? new Array(v.length) : Object.create(Object.getPrototypeOf(v));
+    seen.set(v,out);
+    for (const key of Object.keys(v)) Object.defineProperty(out,key,{value:visit(v[key]),enumerable:true,writable:true,configurable:true});
+    return out;
+  }
+  return visit(value);
 }
+
 module.exports = { deepClone };
 ```
 
@@ -8722,7 +9000,12 @@ Group array items by a property name or iteratee function. Implement `groupBy(ar
 
 ```js
 function groupBy(arr, key) {
-  const out = {}; for (const item of arr) { const k = typeof key === 'function' ? key(item) : item[key]; (out[k] ||= []).push(item); } return out;
+  const out = Object.create(null);
+  for (const item of arr) {
+    const k = typeof key === 'function' ? key(item) : item[key];
+    (out[k] ??= []).push(item);
+  }
+  return out;
 }
 
 module.exports = { groupBy };
@@ -8882,7 +9165,20 @@ Compare two values deeply including arrays and nested objects. Implement `deepEq
 
 ```js
 function deepEqual(a, b) {
-  if (Object.is(a, b)) return true; if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false; if (Array.isArray(a) !== Array.isArray(b)) return false; const ka = Object.keys(a), kb = Object.keys(b); if (ka.length !== kb.length) return false; return ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && deepEqual(a[k], b[k]));
+  const left=new WeakMap(), right=new WeakMap();
+  function equal(x,y){
+    if(Object.is(x,y))return true;
+    if(!x||!y||typeof x!=='object'||typeof y!=='object')return false;
+    if(Array.isArray(x)!==Array.isArray(y)||Object.getPrototypeOf(x)!==Object.getPrototypeOf(y))return false;
+    if(x instanceof Date)return Object.is(x.getTime(),y.getTime());
+    if(Array.isArray(x)&&x.length!==y.length)return false;
+    if(!Array.isArray(x)&&Object.getPrototypeOf(x)!==Object.prototype&&Object.getPrototypeOf(x)!==null)return false;
+    if(left.has(x)||right.has(y))return left.get(x)===y&&right.get(y)===x;
+    left.set(x,y);right.set(y,x);
+    const kx=Object.keys(x),ky=Object.keys(y);
+    return kx.length===ky.length&&kx.every(k=>Object.hasOwn(y,k)&&equal(x[k],y[k]));
+  }
+  return equal(a,b);
 }
 
 module.exports = { deepEqual };
@@ -9202,7 +9498,11 @@ Write `myMap(arr, cb)` mirroring `Array.prototype.map` behavior. Implement `myMa
 
 ```js
 function myMap(arr, cb) {
-  const out = []; for (let i = 0; i < arr.length; i++) out.push(cb(arr[i], i, arr)); return out;
+  const length = arr.length;
+  const out = new Array(length);
+  if (typeof cb !== 'function') throw new TypeError('Callback required');
+  for (let i=0;i<length;i++) if (i in arr) out[i]=cb(arr[i],i,arr);
+  return out;
 }
 
 module.exports = { myMap };
@@ -9242,7 +9542,10 @@ Write `myFilter(arr, cb)` returning matching items. Implement `myFilter(arr, cb)
 
 ```js
 function myFilter(arr, cb) {
-  const out = []; for (let i = 0; i < arr.length; i++) if (cb(arr[i], i, arr)) out.push(arr[i]); return out;
+  const length=arr.length, out=[];
+  if (typeof cb!=='function') throw new TypeError('Callback required');
+  for(let i=0;i<length;i++) if(i in arr) { const v=arr[i]; if(cb(v,i,arr))out.push(v); }
+  return out;
 }
 
 module.exports = { myFilter };
@@ -9282,7 +9585,16 @@ Implement `myReduce(arr, cb, initialValue)` handling omitted initialValue. Imple
 
 ```js
 function myReduce(arr, cb, init) {
-  let hasInit = arguments.length >= 3; if (!hasInit && arr.length === 0) throw new TypeError('Empty'); let acc = hasInit ? init : arr[0]; for (let i = hasInit ? 0 : 1; i < arr.length; i++) acc = cb(acc, arr[i], i, arr); return acc;
+  const length = arr.length;
+  if (typeof cb!=='function') throw new TypeError('Callback required');
+  let i=0, acc=init;
+  if (arguments.length<3) {
+    while(i<length && !(i in arr)) i++;
+    if(i===length) throw new TypeError('No initial or present element');
+    acc=arr[i++];
+  }
+  for(;i<length;i++) if(i in arr) acc=cb(acc,arr[i],i,arr);
+  return acc;
 }
 
 module.exports = { myReduce };
@@ -9622,7 +9934,12 @@ Count frequencies grouped by property or callback. Implement `countBy(arr, by)` 
 
 ```js
 function countBy(arr, by) {
-  const counts = {}; for (const x of arr) { const k = typeof by === 'function' ? by(x) : x[by]; counts[k] = (counts[k] || 0) + 1; } return counts;
+  const counts = Object.create(null);
+  for (const x of arr) {
+    const k = typeof by === 'function' ? by(x) : x[by];
+    counts[k] = (counts[k] ?? 0) + 1;
+  }
+  return counts;
 }
 
 module.exports = { countBy };
@@ -9822,7 +10139,11 @@ Format byte counts into KB, MB, or GB with 1 decimal. Implement `formatBytes(byt
 
 ```js
 function formatBytes(bytes) {
-  if (bytes === 0) return '0 B'; const units = ['B','KB','MB','GB','TB']; const i = Math.floor(Math.log(bytes)/Math.log(1024)); const val = (bytes / Math.pow(1024, i)).toFixed(i === 0 ? 0 : 1); return val + ' ' + units[i];
+  if(!Number.isFinite(bytes)||bytes<0)throw new RangeError('Expected nonnegative finite bytes');
+  const units=['B','KB','MB','GB','TB','PB','EB','ZB','YB'];
+  let n=bytes,i=0;
+  while(n>=1024&&i<units.length-1){n/=1024;i++;}
+  return n.toFixed(i===0?0:1)+' '+units[i];
 }
 
 module.exports = { formatBytes };
@@ -9901,8 +10222,24 @@ Compare `v1` and `v2` (`1.10.0` vs `1.2.0`), returning `-1`, `0`, or `1`. Implem
 **Solution:**
 
 ```js
-function compareSemver(a, b) {
-  const pa = a.split('.').map(Number), pb = b.split('.').map(Number); for (let i = 0; i < Math.max(pa.length, pb.length); i++) { const d = (pa[i]||0) - (pb[i]||0); if (d !== 0) return d > 0 ? 1 : -1; } return 0;
+function compareSemver(a,b) {
+  function parse(s) {
+    const m=/^(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:\.(0|[1-9]\d*))?(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(s);
+    if(!m)throw new SyntaxError('Invalid version');
+    const pre=m[4]?.split('.')??[];
+    if(pre.some(v=>/^\d+$/.test(v)&&v.length>1&&v[0]==='0'))throw new SyntaxError('Invalid numeric prerelease identifier');
+    return {core:[BigInt(m[1]),BigInt(m[2]??0),BigInt(m[3]??0)],pre};
+  }
+  const x=parse(a),y=parse(b);
+  const cmp=(u,v)=>u===v?0:u>v?1:-1;
+  for(let i=0;i<3;i++){const d=cmp(x.core[i],y.core[i]);if(d)return d;}
+  if(!x.pre.length||!y.pre.length)return cmp(!x.pre.length,!y.pre.length);
+  for(let i=0;i<Math.min(x.pre.length,y.pre.length);i++){
+    const u=x.pre[i],v=y.pre[i],un=/^\d+$/.test(u),vn=/^\d+$/.test(v);
+    const d=un&&vn?cmp(BigInt(u),BigInt(v)):un!==vn?(un?-1:1):cmp(u,v);
+    if(d)return d;
+  }
+  return cmp(x.pre.length,y.pre.length);
 }
 
 module.exports = { compareSemver };
@@ -10381,8 +10718,12 @@ Execute async task functions with at most `concurrency` running at once. Impleme
 **Solution:**
 
 ```js
-async function promisePool(tasks, concurrency = 2) {
-  const results = new Array(tasks.length); let idx = 0; async function worker() { while (idx < tasks.length) { const cur = idx++; results[cur] = await tasks[cur](); } } await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, worker)); return results;
+async function promisePool(tasks, concurrency=2) {
+  if(!Number.isInteger(concurrency)||concurrency<1)throw new RangeError('Positive integer concurrency required');
+  const results=new Array(tasks.length);let idx=0;
+  async function worker(){while(idx<tasks.length){const cur=idx++;results[cur]=await tasks[cur]();}}
+  await Promise.all(Array.from({length:Math.min(concurrency,tasks.length)},worker));
+  return results;
 }
 
 module.exports = { promisePool };
@@ -11362,7 +11703,9 @@ Implement `keyBy(arr, key)` and export `{ keyBy }`.
 
 ```js
 function keyBy(arr, key) {
-  const out = {}; for (const item of arr) { const k = typeof key === 'function' ? key(item) : item[key]; out[k] = item; } return out;
+  const out = Object.create(null);
+  for (const item of arr) out[typeof key === 'function' ? key(item) : item[key]] = item;
+  return out;
 }
 
 module.exports = { keyBy };
@@ -11722,7 +12065,9 @@ Return true if `n` is a positive power of 2 using bit operations. Implement `isP
 
 ```js
 function isPowerOfTwo(n) {
-  return n > 0 && (n & (n - 1)) === 0;
+  if (!Number.isSafeInteger(n) || n<=0) return false;
+  const x=BigInt(n);
+  return (x & (x-1n))===0n;
 }
 
 module.exports = { isPowerOfTwo };
@@ -11882,7 +12227,14 @@ Return minimum number of jumps to reach last index. Implement `minJumps(nums)` a
 
 ```js
 function minJumps(nums) {
-  let jumps=0, end=0, far=0; for(let i=0;i<nums.length-1;i++){ far=Math.max(far, i+nums[i]); if(i===end){jumps++; end=far;} } return jumps;
+  if(nums.length<2)return 0;
+  let jumps=0,end=0,far=0;
+  for(let i=0;i<nums.length-1;i++){
+    if(i>far)return -1;
+    far=Math.max(far,i+nums[i]);
+    if(i===end){if(far===end)return -1;jumps++;end=far;if(end>=nums.length-1)return jumps;}
+  }
+  return -1;
 }
 
 module.exports = { minJumps };
@@ -11962,7 +12314,10 @@ Implement `myEvery(arr, pred)` and export `{ myEvery }`.
 
 ```js
 function myEvery(arr, pred) {
-  for (let i=0;i<arr.length;i++) if (!pred(arr[i], i, arr)) return false; return true;
+  const length=arr.length;
+  if(typeof pred!=='function') throw new TypeError('Callback required');
+  for(let i=0;i<length;i++) if(i in arr && !pred(arr[i],i,arr)) return false;
+  return true;
 }
 
 module.exports = { myEvery };
@@ -11982,7 +12337,10 @@ Implement `mySome(arr, pred)` and export `{ mySome }`.
 
 ```js
 function mySome(arr, pred) {
-  for (let i=0;i<arr.length;i++) if (pred(arr[i], i, arr)) return true; return false;
+  const length=arr.length;
+  if(typeof pred!=='function') throw new TypeError('Callback required');
+  for(let i=0;i<length;i++) if(i in arr && pred(arr[i],i,arr)) return true;
+  return false;
 }
 
 module.exports = { mySome };
@@ -12102,7 +12460,12 @@ Implement `myFromEntries(iter)` and export `{ myFromEntries }`.
 
 ```js
 function myFromEntries(iter) {
-  const out = {}; for (const [k, v] of iter) out[k] = v; return out;
+  const out = {};
+  for (const entry of iter) {
+    if (entry===null || (typeof entry!=='object' && typeof entry!=='function')) throw new TypeError('Expected an entry object');
+    Object.defineProperty(out, entry[0], {value:entry[1], writable:true, enumerable:true, configurable:true});
+  }
+  return out;
 }
 
 module.exports = { myFromEntries };
@@ -14662,7 +15025,15 @@ Implement `parseCookies(header)` and export `{ parseCookies }`.
 
 ```js
 function parseCookies(header) {
-  if (!header) return {}; const out={}; for(const p of header.split(';')){ const idx=p.indexOf('='); if(idx!==-1) out[p.slice(0,idx).trim()]=decodeURIComponent(p.slice(idx+1).trim()); } return out;
+  const out=Object.create(null);
+  if (!header) return out;
+  for(const p of header.split(';')){
+    const idx=p.indexOf('=');if(idx===-1)continue;
+    const key=p.slice(0,idx).trim(), raw=p.slice(idx+1).trim();
+    if(!key)continue;
+    try{out[key]=decodeURIComponent(raw);}catch{out[key]=raw;}
+  }
+  return out;
 }
 
 module.exports = { parseCookies };
@@ -15562,7 +15933,20 @@ Split a CSV row by comma while keeping quoted commas intact. Implement `parseCsv
 
 ```js
 function parseCsvLine(line) {
-  const out=[]; let cur='', inQ=false; for(let i=0;i<line.length;i++){ const c=line[i]; if(c==='"'){ inQ=!inQ; } else if(c===','&&!inQ){ out.push(cur); cur=''; } else cur+=c; } out.push(cur); return out;
+  const out=[];let cur='',quoted=false,closed=false;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(quoted){
+      if(c!=='"')cur+=c;
+      else if(line[i+1]==='"'){cur+='"';i++;}
+      else{quoted=false;closed=true;}
+    } else if(c===','){out.push(cur);cur='';closed=false;}
+    else if(closed)throw new SyntaxError('Unexpected character after closing quote');
+    else if(c==='"'){if(cur)throw new SyntaxError('Unexpected quote');quoted=true;}
+    else cur+=c;
+  }
+  if(quoted)throw new SyntaxError('Unclosed quote');
+  out.push(cur);return out;
 }
 
 module.exports = { parseCsvLine };

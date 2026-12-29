@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Returns a null-prototype dictionary; last duplicate wins.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `{"x":9}`
+
+- **Additional boundary regression**
+
+  ```js
+  const result=keyBy([{id:'__proto__',v:7}],'id'); return [result.__proto__.v,Object.hasOwn(result,'__proto__')];
+  ```
+
+  Expected: `[7,true]`
 
 ## Follow-up
 

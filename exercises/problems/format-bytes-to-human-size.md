@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Uses powers of 1024 with conventional KB labels; IEC-style units would instead be KiB, MiB, etc.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `"1.0 GB"`
+
+- **Additional boundary regression**
+
+  ```js
+  let invalid=false;try{formatBytes(-1)}catch(e){invalid=e instanceof RangeError}return [formatBytes(2**50),invalid];
+  ```
+
+  Expected: `["1.0 PB",true]`
 
 ## Follow-up
 

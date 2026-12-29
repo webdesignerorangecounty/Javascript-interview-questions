@@ -1,9 +1,17 @@
 function deepClone(value) {
-  if (value === null || typeof value !== "object") return value;
-  if (value instanceof Date) return new Date(value.getTime());
-  if (Array.isArray(value)) return value.map(deepClone);
-  const out = {};
-  for (const key of Object.keys(value)) out[key] = deepClone(value[key]);
-  return out;
+  const seen = new WeakMap();
+  function visit(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (seen.has(v)) return seen.get(v);
+    if (v instanceof Date) {
+      const date = new Date(v.getTime()); seen.set(v,date); return date;
+    }
+    const out = Array.isArray(v) ? new Array(v.length) : Object.create(Object.getPrototypeOf(v));
+    seen.set(v,out);
+    for (const key of Object.keys(v)) Object.defineProperty(out,key,{value:visit(v[key]),enumerable:true,writable:true,configurable:true});
+    return out;
+  }
+  return visit(value);
 }
+
 module.exports = { deepClone };

@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- SemVer precedence with optional one/two-component core shorthand normalized to zero; build metadata ignored; invalid input throws SyntaxError.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `1`
+
+- **Additional boundary regression**
+
+  ```js
+  return [compareSemver('1.0.0-rc.10','1.0.0-rc.2'),compareSemver('1.0.0-alpha','1.0.0'),compareSemver('1.0.0+a','1.0.0+b'),compareSemver('9007199254740993.0.0','9007199254740992.0.0')];
+  ```
+
+  Expected: `[1,-1,0,1]`
 
 ## Follow-up
 

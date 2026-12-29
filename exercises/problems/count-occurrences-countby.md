@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Returns a null-prototype dictionary.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `{}`
+
+- **Additional boundary regression**
+
+  ```js
+  const result=countBy(['constructor','__proto__','constructor'],x=>x); return [result.constructor,result.__proto__];
+  ```
+
+  Expected: `[2,1]`
 
 ## Follow-up
 

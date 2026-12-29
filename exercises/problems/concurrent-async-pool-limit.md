@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Positive integer concurrency; a rejected task rejects the pool result (already-started work is not canceled).
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `["a"]`
+
+- **Additional boundary regression**
+
+  ```js
+  let failed=false;try{await promisePool([()=>1],0)}catch(e){failed=e instanceof RangeError}return [failed,await promisePool([],2)];
+  ```
+
+  Expected: `[true,[]]`
 
 ## Follow-up
 

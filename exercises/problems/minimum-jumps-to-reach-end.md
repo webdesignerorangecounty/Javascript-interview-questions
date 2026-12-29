@@ -8,6 +8,10 @@ Return minimum number of jumps to reach last index. Implement `minJumps(nums)` a
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
+## Scope
+
+- Nonnegative integer jump lengths; returns -1 when the final position is unreachable.
+
 ## Example
 
 ```js
@@ -51,6 +55,14 @@ Expected output:
   ```
 
   Expected: `0`
+
+- **Additional boundary regression**
+
+  ```js
+  return [minJumps([3,2,1,0,4]),minJumps([0,1]),minJumps([2,0,1])];
+  ```
+
+  Expected: `[-1,-1,1]`
 
 ## Follow-up
 

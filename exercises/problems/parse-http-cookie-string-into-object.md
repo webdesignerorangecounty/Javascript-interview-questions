@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Practice only: assumes percent-encoded values when valid, retains invalid encodings, last duplicate wins; not an authentication or complete RFC cookie parser.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `{"a":"1"}`
+
+- **Additional boundary regression**
+
+  ```js
+  const c=parseCookies('a=%GG; __proto__=safe; empty=');return [c.a,c.__proto__,c.empty,Object.getPrototypeOf(c)===null];
+  ```
+
+  Expected: `["%GG","safe","",true]`
 
 ## Follow-up
 

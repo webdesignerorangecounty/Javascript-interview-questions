@@ -15,6 +15,18 @@ Practice explaining the answer before uncovering it. See [all topics](../README.
 - [Q422 · What is the purpose of Uint8Array base64 and hex helpers?](#q422)
 - [Q423 · Why can Error cause improve debugging?](#q423)
 - [Q424 · Why does Error.stack not form a stable machine-readable protocol?](#q424)
+- [Q425 · What does Math.sumPrecise improve over a simple floating-point loop?](#q425)
+- [Q426 · How can Iterator.concat connect separate data sources?](#q426)
+- [Q427 · Why use Error.isError instead of instanceof Error across realms?](#q427)
+- [Q428 · What does Map.getOrInsert return for an existing key holding undefined?](#q428)
+- [Q429 · How does Map.getOrInsertComputed avoid unnecessary work?](#q429)
+- [Q430 · When is WeakMap.getOrInsertComputed useful?](#q430)
+- [Q431 · How can the third JSON.parse reviver argument help decode a large integer?](#q431)
+- [Q432 · How does JSON.rawJSON change a serialization pipeline?](#q432)
+- [Q433 · What is Float16Array useful for and what does it sacrifice?](#q433)
+- [Q434 · How do inline RegExp flag modifiers differ from global regex flags?](#q434)
+- [Q435 · Why is Temporal not identical to a Date replacement available everywhere?](#q435)
+- [Q436 · What does Math.f16round simulate without storing a typed array?](#q436)
 
 ## Q412
 
@@ -217,6 +229,198 @@ Level: Advanced
 <details><summary>Interview answer</summary>
 
 Stack formatting and support vary across engines and hosts. Use explicit error types, codes and context for durable program logic.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q425
+
+**What does Math.sumPrecise improve over a simple floating-point loop?**
+
+Level: Intermediate
+
+<details><summary>Interview answer</summary>
+
+It accumulates an iterable of Number values with less loss caused by mixed magnitudes and cancellation. It still returns a floating-point result, not exact decimal arithmetic. Feature-detect before using it. An empty iterable returns negative zero.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q426
+
+**How can Iterator.concat connect separate data sources?**
+
+Level: Intermediate
+
+<details><summary>Interview answer</summary>
+
+It lazily consumes iterables one after another instead of eagerly allocating a concatenated array. Iterators remain single-pass; closing or stopping iteration can release the active iterator.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q427
+
+**Why use Error.isError instead of instanceof Error across realms?**
+
+Level: Advanced
+
+<details><summary>Interview answer</summary>
+
+The static check recognizes genuine Error objects, including those created in another realm. Prototype impersonation alone does not create an Error object. It is not a test that a value is safe to display.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q428
+
+**What does Map.getOrInsert return for an existing key holding undefined?**
+
+Level: Intermediate
+
+<details><summary>Interview answer</summary>
+
+It returns the stored undefined rather than adding the proposed default because key presence, not the truthiness of the current value, controls insertion. The ordinary get method alone cannot distinguish this situation from a missing key.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q429
+
+**How does Map.getOrInsertComputed avoid unnecessary work?**
+
+Level: Advanced
+
+<details><summary>Interview answer</summary>
+
+For an absent key it calls a supplied function to compute the value to insert. When the key is already present it returns the stored value and does not call the function. Avoid reentrant modifications to the same entry unless the semantics are intentional.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q430
+
+**When is WeakMap.getOrInsertComputed useful?**
+
+Level: Advanced
+
+<details><summary>Interview answer</summary>
+
+It can lazily associate metadata with an eligible weak key without a separate presence check. The computed value is not an independent guarantee of the key staying reachable, and the collection still cannot be enumerated.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q431
+
+**How can the third JSON.parse reviver argument help decode a large integer?**
+
+Level: Advanced
+
+<details><summary>Interview answer</summary>
+
+For primitive values newer engines expose original source text through the context argument. When a schema identifies an integer field, parse its original decimal text as BigInt instead of trusting a Number value which may already be rounded.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q432
+
+**How does JSON.rawJSON change a serialization pipeline?**
+
+Level: Advanced
+
+<details><summary>Interview answer</summary>
+
+It makes a validated primitive JSON fragment available for direct insertion during stringification. For instance, a BigInt replacer can supply decimal digits instead of a quoted string. The recipient may still round that number if its own parser uses Number.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q433
+
+**What is Float16Array useful for and what does it sacrifice?**
+
+Level: Intermediate
+
+<details><summary>Interview answer</summary>
+
+It stores binary16 floating-point values in two bytes each, useful for compact numeric data where supported. It has less range and precision than Float32Array; use the compatible DataView operations for explicit endianness.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q434
+
+**How do inline RegExp flag modifiers differ from global regex flags?**
+
+Level: Intermediate
+
+<details><summary>Interview answer</summary>
+
+A modifier group such as (?i:abc) enables case-insensitive matching only within that group. Supported flag changes are scoped rather than applying to the entire expression. Test the syntax via a constructor on older engines.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q435
+
+**Why is Temporal not identical to a Date replacement available everywhere?**
+
+Level: Advanced
+
+<details><summary>Interview answer</summary>
+
+Temporal distinguishes concepts such as calendar dates, durations and time-zone-aware timestamps. The rolling specification can contain completed proposals before annual publication; use feature detection or a compatible library and do not assume every engine supports the API.
+
+</details>
+
+[Back to chapter](#modern-ecmascript) · [All topics](../README.md#interview-theory)
+
+---
+
+## Q436
+
+**What does Math.f16round simulate without storing a typed array?**
+
+Level: Intermediate
+
+<details><summary>Interview answer</summary>
+
+It returns the nearest binary16 value represented in a Number, so developers can inspect rounding or precision of half-precision data without an intermediate Float16Array.
 
 </details>
 

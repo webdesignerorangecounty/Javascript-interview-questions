@@ -1,5 +1,7 @@
 function isPowerOfTwo(n) {
-  return n > 0 && (n & (n - 1)) === 0;
+  if (!Number.isSafeInteger(n) || n<=0) return false;
+  const x=BigInt(n);
+  return (x & (x-1n))===0n;
 }
 
 module.exports = { isPowerOfTwo };

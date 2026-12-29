@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Returns a null-prototype dictionary; property keys are converted to strings or symbols.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `{}`
+
+- **Additional boundary regression**
+
+  ```js
+  const result=groupBy(['__proto__','constructor','__proto__'],v=>v); return [result.__proto__.length,result.constructor.length,Object.getPrototypeOf(result)===null];
+  ```
+
+  Expected: `[2,1,true]`
 
 ## Follow-up
 

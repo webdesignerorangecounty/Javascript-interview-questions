@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Ordinary arrays; empty slots are skipped.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `true`
+
+- **Additional boundary regression**
+
+  ```js
+  let calls=0; const result=myEvery(new Array(3),()=>{calls++;return false});return [result,calls];
+  ```
+
+  Expected: `[true,0]`
 
 ## Follow-up
 

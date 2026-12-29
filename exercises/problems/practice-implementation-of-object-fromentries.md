@@ -57,6 +57,14 @@ Expected output:
 
   Expected: `{"k":false}`
 
+- **Additional boundary regression**
+
+  ```js
+  const result=myFromEntries([['__proto__',{x:1}],['constructor',2]]); return [Object.hasOwn(result,'__proto__'),Object.getPrototypeOf(result)===Object.prototype,result.constructor];
+  ```
+
+  Expected: `[true,true,2]`
+
 ## Follow-up
 
 Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.

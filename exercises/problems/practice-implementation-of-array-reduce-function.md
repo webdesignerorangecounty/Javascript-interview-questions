@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Ordinary arrays; skips absent indices and throws if no initial value and no present element.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `5`
+
+- **Additional boundary regression**
+
+  ```js
+  let throws=false;try{myReduce(new Array(3),(a,b)=>a+b)}catch(e){throws=e instanceof TypeError} return [myReduce([,2,,4],(a,b)=>a+b),throws];
+  ```
+
+  Expected: `[6,true]`
 
 ## Follow-up
 

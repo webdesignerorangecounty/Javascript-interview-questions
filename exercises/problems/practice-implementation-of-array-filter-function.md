@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Ordinary arrays; skips absent indices and retains the value before callback mutation.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `["go"]`
+
+- **Additional boundary regression**
+
+  ```js
+  const a=[1,,3];return myFilter(a,(v,i)=>{if(i===0)a[0]=9;return true});
+  ```
+
+  Expected: `[1,3]`
 
 ## Follow-up
 

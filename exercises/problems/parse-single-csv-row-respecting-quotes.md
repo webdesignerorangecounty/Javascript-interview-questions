@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
+- Single CSV record without external newline; doubled quotes escape quote characters; malformed quoting throws SyntaxError.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `[""]`
+
+- **Additional boundary regression**
+
+  ```js
+  let invalid=false;try{parseCsvLine('"abc')}catch(e){invalid=e instanceof SyntaxError}return [parseCsvLine('"say ""yes""",,last'),invalid];
+  ```
+
+  Expected: `[["say \"yes\"","","last"],true]`
 
 ## Follow-up
 

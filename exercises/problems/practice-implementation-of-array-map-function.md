@@ -12,6 +12,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
+- Supports ordinary arrays; snapshots initial length, skips absent indices, preserves holes. Not a generic species-aware native polyfill.
 
 ## Example
 
@@ -56,6 +57,14 @@ Expected output:
   ```
 
   Expected: `["A","B"]`
+
+- **Additional boundary regression**
+
+  ```js
+  const a=[1,,3]; const r=myMap(a,(v,i)=>{if(i===0)a.push(4);return v*2});return [r.length,1 in r,r[2]];
+  ```
+
+  Expected: `[3,false,6]`
 
 ## Follow-up
 

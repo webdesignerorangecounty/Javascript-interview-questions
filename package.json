@@ -1,9 +1,16 @@
 {
-  "name":"mohit-decodes-javascript-interview-questions",
-  "version":"1.0.0",
-  "private":true,
-  "type":"module",
-  "description":"Free JavaScript interview theory, output prediction and executable coding exercises",
-  "scripts":{"build":"node scripts/render.mjs","test":"node scripts/check.mjs","qa":"npm run build && npm test"},
-  "engines":{"node":">=24"}
+  "name": "mohit-decodes-javascript-interview-questions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free JavaScript interview theory, output prediction and executable coding exercises",
+  "scripts": {
+    "build": "node scripts/render.mjs",
+    "test": "node scripts/check.mjs",
+    "qa": "npm run build && npm test && npm run test:modern",
+    "test:modern": "node scripts/check-modern.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
 }
