@@ -2,6 +2,14 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/04-objects-prototypes.md)
 
+## Quick comparison cheat sheet
+
+| Feature | Shallow Copy (`{...o}`) | `structuredClone(o)` | `JSON.parse(JSON.stringify(o))` |
+|---|---|---|---|
+| Nested objects | Shared reference | Deep cloned | Deep cloned |
+| `Date` / `Map` / `Set` | Reference | Preserved | Lost / stringified |
+| Cyclic refs | Works | Supported | Throws TypeError |
+
 ## Questions
 
 - [Q076 · How can an object be created without Object.prototype?](#q076)
@@ -82,11 +90,14 @@ Level: Intermediate
 
 **Concept diagram**
 
-```text
-Lookup obj.key
-  obj (own properties) --miss--> prototype
-       --miss--> prototype of prototype --miss--> null
-       First matching descriptor wins; receiver remains obj.
+```mermaid
+flowchart LR
+  A["Lookup obj.key"] --> B{"Own Property?"}
+  B -- "Yes" --> C["Return Descriptor"]
+  B -- "No" --> D["Walk [[Prototype]]"]
+  D --> E{"Found or null?"}
+  E -- "Found" --> C
+  E -- "null" --> F["undefined"]
 ```
 
 **Hinglish:** Property pehle object ke own keys mein search hoti hai, phir prototype chain mein. Accessor ho toh receiver ka context relevant hota hai.

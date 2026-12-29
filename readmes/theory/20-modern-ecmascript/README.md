@@ -66,6 +66,15 @@ Level: Intermediate
 
 **Why it matters / practical detail:** The edition designates an annual standardized revision, not a guarantee that every browser and server implements every feature. Separate edition status from actual runtime support.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Stage 0–2 Proposals (TC39)"] --> B["Stage 3 Candidate"]
+  B --> C["Stage 4 Finished (ES2026 Snapshot)"]
+  C --> D["Browser & Node Runtime Adoption"]
+```
+
 **Hinglish:** ECMAScript 2026 annual specification edition ka naam hai, runtime package version nahi. Living draft next edition ke completed changes include kar sakta hai.
 
 **Example se samjho:** ECMAScript year annual standard edition batata hai, sab engine APIs immediately supported hone ki guarantee nahi. Compatibility separately check karo.

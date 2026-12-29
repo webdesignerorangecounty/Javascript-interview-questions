@@ -2,6 +2,14 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/03-functions-closures.md)
 
+## Quick comparison cheat sheet
+
+| Method | Invocation | `this` Binding | Arguments |
+|---|---|---|---|
+| `fn.call(ctx, a, b)` | Immediate | `ctx` | Comma-separated |
+| `fn.apply(ctx, [a, b])` | Immediate | `ctx` | Array / Array-like |
+| `fn.bind(ctx, a)` | Returns new fn | Locked to `ctx` | Partially applied |
+
 ## Questions
 
 - [Q049 · What makes functions first-class values?](#q049)
@@ -114,11 +122,12 @@ Level: Intermediate
 
 **Concept diagram**
 
-```text
-factory() executes
-  binding count = 0 <------- returned increment()
-  factory frame returns     closure retains binding
-  increment() -> count becomes 1 -> later call sees 1
+```mermaid
+flowchart LR
+  A["factory() runs: count = 0"] --> B["Returns increment()"]
+  B --> C["factory frame pops"]
+  C --> D["Closure retains LexicalEnv (count)"]
+  D --> E["increment() -> 1 -> 2"]
 ```
 
 **Illustration:** Closure per factory

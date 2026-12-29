@@ -2,6 +2,14 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/06-arrays-collections.md)
 
+## Quick comparison cheat sheet
+
+| Structure | Key Types | Ordered | Size Check | GC Behavior |
+|---|---|---|---|---|
+| `Object` | String / Symbol | Mostly | `Object.keys(o).length` | Strong refs |
+| `Map` | Any value | Insertion order | `map.size` | Strong refs |
+| `WeakMap` | Objects / Symbols | Not iterable | None | Weakly held keys |
+
 ## Questions
 
 - [Q116 · What is the difference between slice and splice?](#q116)
@@ -85,6 +93,14 @@ Level: Beginner
 **English:** Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
 
 **Why it matters / practical detail:** Slice is useful for copying a section without changing the input. Splice can remove or insert elements and returns removed elements, making it dangerous if the array is shared application state.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Array [a, b, c, d]"] --> B["slice(1, 3) -> Non-mutating [b, c]"]
+  A --> C["splice(1, 2, x) -> Mutates original to [a, x, d]"]
+```
 
 **Illustration:** Remove versus copied splice
 

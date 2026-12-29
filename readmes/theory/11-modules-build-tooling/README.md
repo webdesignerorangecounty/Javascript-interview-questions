@@ -2,6 +2,14 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/11-modules-build-tooling.md)
 
+## Quick comparison cheat sheet
+
+| Feature | ES Modules (`import`) | CommonJS (`require`) |
+|---|---|---|
+| Loading | Static / Async | Synchronous / Dynamic |
+| Bindings | Live read-only | Value copy at load |
+| Top-level `await` | Supported | Not supported |
+
 ## Questions
 
 - [Q232 · What does an ECMAScript module provide?](#q232)
@@ -51,6 +59,15 @@ Level: Beginner
 **English:** Explicit import/export bindings, module scope and strict semantics. The host handles module loading and resolution according to its environment.
 
 **Why it matters / practical detail:** A module keeps declarations scoped and exposes selected bindings with explicit imports and exports, allowing dependencies to be analyzed before evaluation. It does not imply automatic bundling or network loading in every host.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["ES Module (import/export)"] --> B["Static Parse & Dependency Graph"]
+  B --> C["Live Read-Only Bindings"]
+  C --> D["Tree-Shaking & Top-Level Await"]
+```
 
 **Hinglish:** ES module reusable exports/imports, module scope, strict mode aur statically analyzable dependency declarations provide karta hai.
 

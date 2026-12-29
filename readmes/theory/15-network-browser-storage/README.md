@@ -2,6 +2,15 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/15-network-browser-storage.md)
 
+## Quick comparison cheat sheet
+
+| Storage | Capacity | Lifetime | Sent on HTTP Requests? |
+|---|---|---|---|
+| `localStorage` | ~5–10 MB | Persists across restarts | No |
+| `sessionStorage` | ~5 MB | Current tab session | No |
+| `Cookie` | ~4 KB | `Expires` / `Max-Age` | Yes (matching domain/path) |
+| `IndexedDB` | Large (GBs) | Persistent | No |
+
 ## Questions
 
 - [Q309 · What does fetch return?](#q309)
@@ -67,6 +76,16 @@ Level: Beginner
 **English:** A promise for a Response, usually once response headers become available. Reading the body requires another asynchronous operation.
 
 **Why it matters / practical detail:** Fetch resolves to response metadata and a stream body rather than already parsed application data. Inspect status and then consume the body using the expected format.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["fetch(url, { signal })"] --> B{"Network Error / Abort?"}
+  B -- "Yes" --> C["Promise Rejects"]
+  B -- "HTTP 200 or 404/500" --> D["Promise Resolves with Response"]
+  D --> E["Check response.ok before response.json()"]
+```
 
 **Hinglish:** fetch Response ka promise return karta hai; body separately stream/read/parse hoti hai. Request complete and body fully consumed ek hi cheez nahi.
 

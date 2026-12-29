@@ -54,13 +54,11 @@ Level: Beginner
 
 **Concept diagram**
 
-```text
-GC roots (reachable globals, active bindings, etc.)
-  |
-  +--> object A --> object B     reachable: retain
-
-  object X <-----> object Y     unreachable cycle: collectible
-  Reclamation timing is engine-dependent.
+```mermaid
+flowchart LR
+  A["GC Roots (Globals, Stack, Closures)"] --> B["Mark Reachable Objects"]
+  B --> C["Sweep Unreachable & Cycles"]
+  C --> D["WeakMap / WeakRef Do Not Retain Keys"]
 ```
 
 **Hinglish:** GC unreachable memory reclaim karta hai. Object still reachable ho toh automatically free nahi, chahe business logic usko unnecessary maan le.

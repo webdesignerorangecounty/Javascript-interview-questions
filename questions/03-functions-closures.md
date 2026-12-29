@@ -2,6 +2,14 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Method | Invocation | `this` Binding | Arguments |
+|---|---|---|---|
+| `fn.call(ctx, a, b)` | Immediate | `ctx` | Comma-separated |
+| `fn.apply(ctx, [a, b])` | Immediate | `ctx` | Array / Array-like |
+| `fn.bind(ctx, a)` | Returns new fn | Locked to `ctx` | Partially applied |
+
 - [Q049 · What makes functions first-class values?](#q049)
 - [Q050 · What is a higher-order function?](#q050)
 - [Q051 · What is a pure function?](#q051)

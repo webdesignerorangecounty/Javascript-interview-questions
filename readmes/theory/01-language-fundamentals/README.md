@@ -2,6 +2,14 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/01-language-fundamentals.md)
 
+## Quick comparison cheat sheet
+
+| Keyword | Scope | Hoisted | Reassign | Redeclare | TDZ |
+|---|---|---|---|---|---|
+| `var` | Function / Global | Yes (`undefined`) | Yes | Yes | No |
+| `let` | Block | Yes (uninitialized) | Yes | No | Yes |
+| `const` | Block | Yes (uninitialized) | No (binding) | No | Yes |
+
 ## Questions
 
 - [Q001 · What distinguishes JavaScript from ECMAScript?](#q001)
@@ -75,6 +83,15 @@ Level: Beginner
 **English:** ECMAScript is the language specification; JavaScript is an implementation that may also expose host capabilities. DOM and timers belong to host APIs rather than the core specification.
 
 **Why it matters / practical detail:** A server runtime can implement the same lexical syntax and Promise jobs as a browser but have no document object. When debugging compatibility, separate an ECMAScript edition feature from the host API whose availability depends on the platform.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["ECMAScript Spec (ECMA-262)"] --> B["JS Engine (V8 / SpiderMonkey / JSC)"]
+  B --> C["Host Environment (Browser / Node.js)"]
+  C --> D["Host APIs (DOM, Fetch, Timers, fs)"]
+```
 
 **Hinglish:** ECMAScript language ke rules define karta hai, JavaScript un rules ko implement karti hai. DOM aur setTimeout jaise features browser ya runtime se aate hain.
 

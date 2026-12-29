@@ -46,6 +46,15 @@ Level: Beginner
 
 **Why it matters / practical detail:** Classes provide structured syntax for constructors, prototype methods and inheritance. JavaScript still uses prototype delegation, so class syntax does not replace the object model.
 
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["class Dog extends Animal"] --> B["Dog.prototype.[[Prototype]] -> Animal.prototype"]
+  A --> C["Dog.[[Prototype]] -> Animal (static inheritance)"]
+  B --> D["new Dog() -> instance.[[Prototype]] -> Dog.prototype"]
+```
+
 **Hinglish:** Class syntax constructors, methods, inheritance aur private fields organize karti hai; underlying delegation prototype-based hi hai.
 
 **Example se samjho:** Class constructor aur methods organize karne ka syntax hai; underlying inheritance prototype delegation hi use karti hai, separate class-based runtime nahi.

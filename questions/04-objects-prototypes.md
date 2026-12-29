@@ -2,6 +2,14 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Feature | Shallow Copy (`{...o}`) | `structuredClone(o)` | `JSON.parse(JSON.stringify(o))` |
+|---|---|---|---|
+| Nested objects | Shared reference | Deep cloned | Deep cloned |
+| `Date` / `Map` / `Set` | Reference | Preserved | Lost / stringified |
+| Cyclic refs | Works | Supported | Throws TypeError |
+
 - [Q076 · How can an object be created without Object.prototype?](#q076)
 - [Q077 · How does prototype delegation resolve a property?](#q077)
 - [Q078 · What is the distinction between constructor.prototype and an instance prototype?](#q078)

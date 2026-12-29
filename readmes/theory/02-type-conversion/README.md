@@ -2,6 +2,14 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/02-type-conversion.md)
 
+## Quick comparison cheat sheet
+
+| Operator | Coercion | `NaN === NaN` | `+0 === -0` | Best Use |
+|---|---|---|---|---|
+| `==` | Yes (Abstract) | `false` | `true` | Rarely (`x == null`) |
+| `===` | No (Strict) | `false` | `true` | Default comparisons |
+| `Object.is` | No | `true` | `false` | Exact value identity |
+
 ## Questions
 
 - [Q031 · When does strict equality return true?](#q031)
@@ -51,6 +59,18 @@ Level: Beginner
 **English:** Operands must have the same type; primitives compare by the corresponding value rules, objects by identity. Number NaN is unequal to itself and signed zero values compare equal.
 
 **Why it matters / practical detail:** Strict equality is suitable for stable IDs of the same type; it does not answer whether two independent arrays contain the same elements. Also handle NaN separately when validating numeric calculations.
+
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["a === b"] --> B{"Same Type?"}
+  B -- "No" --> C["false (no coercion)"]
+  B -- "Yes" --> D{"Primitives?"}
+  D -- "Yes (NaN !== NaN, +0 === -0)" --> E["Compare Value"]
+  D -- "Objects" --> F["Compare Reference"]
+  G["a == b"] --> H["Abstract Equality (Coercion)"]
+```
 
 **Hinglish:** Strict equality type coercion nahi karti. Same primitive value match karta hai, objects reference identity se compare hote hain; NaN khud se equal nahi.
 

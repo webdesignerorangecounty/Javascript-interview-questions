@@ -2,6 +2,14 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Keyword | Scope | Hoisted | Reassign | Redeclare | TDZ |
+|---|---|---|---|---|---|
+| `var` | Function / Global | Yes (`undefined`) | Yes | Yes | No |
+| `let` | Block | Yes (uninitialized) | Yes | No | Yes |
+| `const` | Block | Yes (uninitialized) | No (binding) | No | Yes |
+
 - [Q001 · What distinguishes JavaScript from ECMAScript?](#q001)
 - [Q002 · Which values are primitives?](#q002)
 - [Q003 · Why is JS dynamically typed?](#q003)

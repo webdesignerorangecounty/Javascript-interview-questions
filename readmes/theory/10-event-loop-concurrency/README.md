@@ -2,6 +2,14 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/10-event-loop-concurrency.md)
 
+## Quick comparison cheat sheet
+
+| Queue | Priority | Examples |
+|---|---|---|
+| Call Stack | Immediate (Run-to-completion) | Sync function frames |
+| Microtask Queue | Drains completely after each task | `Promise.then`, `queueMicrotask`, `MutationObserver` |
+| Macrotask Queue | One task per loop tick | `setTimeout`, `setInterval`, I/O, UI events |
+
 ## Questions
 
 - [Q214 · Is the browser's JavaScript engine the entire event loop?](#q214)
@@ -54,15 +62,12 @@ Level: Beginner
 
 **Concept diagram**
 
-```text
-Browser event loop (simplified)
-  Task (timer, input, script) -> JS call stack runs
-                  | stack becomes empty
-                  v
-  Microtask checkpoint -> drain promise reactions / queueMicrotask
-                  | when applicable
-                  v
-  Rendering opportunity -> next task
+```mermaid
+flowchart TD
+  A["Task Queue (Timers, I/O, UI)"] --> B["JS Call Stack"]
+  B -- "Stack Empty" --> C["Microtask Queue (Promises, queueMicrotask)"]
+  C -- "Drain All Microtasks" --> D["requestAnimationFrame / Paint"]
+  D --> A
 ```
 
 **Hinglish:** JS engine language execution karta hai, browser host event loop tasks, rendering aur APIs coordinate karta hai. Dono layers identify karo.

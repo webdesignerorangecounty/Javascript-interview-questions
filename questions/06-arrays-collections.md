@@ -2,6 +2,14 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Structure | Key Types | Ordered | Size Check | GC Behavior |
+|---|---|---|---|---|
+| `Object` | String / Symbol | Mostly | `Object.keys(o).length` | Strong refs |
+| `Map` | Any value | Insertion order | `map.size` | Strong refs |
+| `WeakMap` | Objects / Symbols | Not iterable | None | Weakly held keys |
+
 - [Q116 · What is the difference between slice and splice?](#q116)
 - [Q117 · When should you use map?](#q117)
 - [Q118 · What does filter retain?](#q118)

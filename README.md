@@ -2,12 +2,20 @@
 
 <p align="center">
   <strong>Mohit Decodes · Free Coding for All</strong><br>
-  Beginner to Advanced · JavaScript · Browser APIs · Async · DSA
+  Beginner to Advanced · JavaScript · ES2026 · Browser APIs · Async · DSA · Coding Exercises
 </p>
+
+[![Stars](https://img.shields.io/github/stars/mohitdjcet/Javascript-interview-questions?style=flat-square&color=f7df1e)](https://github.com/mohitdjcet/Javascript-interview-questions/stargazers)
+[![Questions](https://img.shields.io/badge/Interview%20Q%26A-1043-2563eb?style=flat-square)](#question-index)
+[![Diagrams](https://img.shields.io/badge/Mermaid%20Diagrams-21-0d9488?style=flat-square)](#interview-theory)
+[![Coding Labs](https://img.shields.io/badge/Tested%20Exercises-470-7c3aed?style=flat-square)](exercises/README.md)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-16a34a?style=flat-square)](LICENSE.md)
 
 [![Mohit Decodes YouTube channel](assets/mohit-decodes-youtube-banner.jpg)](https://www.youtube.com/@MohitDecodes)
 
-**1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
+> ⭐ **Star this repository** if it helps your frontend or full-stack interview preparation!
+
+**1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises + **21 Mermaid architecture diagrams** + comparison cheat sheets.
 
 Every English question includes English reasoning, relevant code/output, then Roman-script Hinglish. Educational interview preparation; no employer question claims.
 
@@ -22,13 +30,20 @@ Every English question includes English reasoning, relevant code/output, then Ro
 - [Coverage, provenance and limitations](SOURCES.md)
 - [Contribute a correction or original example](CONTRIBUTING.md) · [Good first issues](https://github.com/mohitdjcet/Javascript-interview-questions/labels/good%20first%20issue)
 
-## More Mohit Decodes interview guides
+## Complete Mohit Decodes Interview & Live Projects Ecosystem
 
-[React](https://github.com/mohitdjcet/reactjs-Interview-questions) · [Node.js](https://github.com/mohitdjcet/nodejs-Interview-questions) · [Java](https://github.com/mohitdjcet/java-interview-question) · [Python](https://github.com/mohitdjcet/python-interview-question) · [Angular](https://github.com/mohitdjcet/angular-interview-questions)
+| Interview Q&A Guides | Live Interactive Projects (GitHub Pages) |
+|---|---|
+| [JavaScript (1,043 Q&A)](https://github.com/mohitdjcet/Javascript-interview-questions) | [500 JavaScript Projects](https://mohitdjcet.github.io/500-javascript-projects/) |
+| [React 19 (600 Q&A)](https://github.com/mohitdjcet/reactjs-Interview-questions) | [500 React Projects](https://mohitdjcet.github.io/500-react-projects/) |
+| [React Native (550+ Q&A)](https://github.com/mohitdjcet/react-native-interview-questions) | [500 React Native Projects](https://mohitdjcet.github.io/500-react-native-projects/) |
+| [Node.js (575 Q&A)](https://github.com/mohitdjcet/nodejs-Interview-questions) | [500 Python Projects](https://mohitdjcet.github.io/500-python-projects/) |
+| [Python (572 Q&A)](https://github.com/mohitdjcet/python-interview-question) | [500 Angular Projects](https://mohitdjcet.github.io/500-angular-projects/) |
+| [Java 25/27 (650 Q&A)](https://github.com/mohitdjcet/java-interview-question) | [Angular 22 (525 Q&A)](https://github.com/mohitdjcet/angular-interview-questions) |
 
 ## Interview theory
 
-Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and 105 complete coding solutions are inline here. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
+Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, 125 output snippets, 101 tested theory illustrations, **21 interactive Mermaid diagrams** and 59 complete coding solutions inline. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
 
 | Chapter | Questions |
 |---|---:|
@@ -1226,6 +1241,17 @@ English and Hinglish explanations are expanded for direct navigation. Code examp
 
 **English:** ECMAScript is the language specification; JavaScript is an implementation that may also expose host capabilities. DOM and timers belong to host APIs rather than the core specification.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["ECMAScript Spec (ECMA-262)"] --> B["JS Engine (V8 / SpiderMonkey / JSC)"]
+  B --> C["Host Environment (Browser / Node.js)"]
+  C --> D["Host APIs (DOM, Fetch, Timers, fs)"]
+```
+
+[Chapter](readmes/theory/01-language-fundamentals/README.md#q001)
+
 **Hinglish:** ECMAScript language ke rules define karta hai, JavaScript un rules ko implement karti hai. DOM aur setTimeout jaise features browser ya runtime se aate hain.
 
 ### Q002
@@ -1585,6 +1611,20 @@ return [0 || 8, 0 ?? 8, 'ok' && 6, false && 6];
 
 **English:** Operands must have the same type; primitives compare by the corresponding value rules, objects by identity. Number NaN is unequal to itself and signed zero values compare equal.
 
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["a === b"] --> B{"Same Type?"}
+  B -- "No" --> C["false (no coercion)"]
+  B -- "Yes" --> D{"Primitives?"}
+  D -- "Yes (NaN !== NaN, +0 === -0)" --> E["Compare Value"]
+  D -- "Objects" --> F["Compare Reference"]
+  G["a == b"] --> H["Abstract Equality (Coercion)"]
+```
+
+[Chapter](readmes/theory/02-type-conversion/README.md#q031)
+
 **Hinglish:** Strict equality type coercion nahi karti. Same primitive value match karta hai, objects reference identity se compare hote hain; NaN khud se equal nahi.
 
 ### Q032
@@ -1861,11 +1901,12 @@ return [Boolean(x), x.valueOf(), x === false];
 
 **Concept diagram**
 
-```text
-factory() executes
-  binding count = 0 <------- returned increment()
-  factory frame returns     closure retains binding
-  increment() -> count becomes 1 -> later call sees 1
+```mermaid
+flowchart LR
+  A["factory() runs: count = 0"] --> B["Returns increment()"]
+  B --> C["factory frame pops"]
+  C --> D["Closure retains LexicalEnv (count)"]
+  D --> E["increment() -> 1 -> 2"]
 ```
 
 **Illustration:** Closure per factory
@@ -2162,11 +2203,14 @@ return f(1, undefined, 3, 4);
 
 **Concept diagram**
 
-```text
-Lookup obj.key
-  obj (own properties) --miss--> prototype
-       --miss--> prototype of prototype --miss--> null
-       First matching descriptor wins; receiver remains obj.
+```mermaid
+flowchart LR
+  A["Lookup obj.key"] --> B{"Own Property?"}
+  B -- "Yes" --> C["Return Descriptor"]
+  B -- "No" --> D["Walk [[Prototype]]"]
+  D --> E{"Found or null?"}
+  E -- "Found" --> C
+  E -- "null" --> F["undefined"]
 ```
 
 [Chapter](readmes/theory/04-objects-prototypes/README.md#q077)
@@ -2501,6 +2545,17 @@ return [
 
 **English:** A class declaration defines a constructor and associated prototype methods using specific syntax and strict semantics, built on prototype delegation.
 
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["class Dog extends Animal"] --> B["Dog.prototype.[[Prototype]] -> Animal.prototype"]
+  A --> C["Dog.[[Prototype]] -> Animal (static inheritance)"]
+  B --> D["new Dog() -> instance.[[Prototype]] -> Dog.prototype"]
+```
+
+[Chapter](readmes/theory/05-classes-inheritance/README.md#q101)
+
 **Hinglish:** Class syntax constructors, methods, inheritance aur private fields organize karti hai; underlying delegation prototype-based hi hai.
 
 ### Q102
@@ -2679,6 +2734,14 @@ return new B().show();
 **What is the difference between slice and splice?**
 
 **English:** Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Array [a, b, c, d]"] --> B["slice(1, 3) -> Non-mutating [b, c]"]
+  A --> C["splice(1, 2, x) -> Mutates original to [a, x, d]"]
+```
 
 **Illustration:** Remove versus copied splice
 
@@ -3173,6 +3236,15 @@ return [
 
 **English:** Binary floating-point cannot represent all decimal fractions exactly. The sum and 0.3 round to nearby but different representable numbers.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["0.1 + 0.2 in IEEE-754 Binary64"] --> B["Binary rounding approximation"]
+  B --> C["0.30000000000000004"]
+  C --> D["Fix: Number.EPSILON or integer cents / BigInt"]
+```
+
 **Illustration:** Floating rounding formatting
 
 ```js
@@ -3388,6 +3460,17 @@ return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 **How do strings behave under mutation?**
 
 **English:** String values are immutable; methods return new values. Assigning to a character index doesn't rewrite the original primitive.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["let s = 'hello'"] --> B["s[0] = 'H' (ignored / TypeError in strict)"]
+  B --> C["Strings are immutable UTF-16 sequences"]
+  C --> D["s.toUpperCase() creates new string"]
+```
+
+[Chapter](readmes/theory/08-strings-unicode-regexp/README.md#q167)
 
 **Hinglish:** String immutable primitive hai. s[0] change karne se original string update nahi; replace ya slice se new string banti hai.
 
@@ -3672,10 +3755,13 @@ return [s.isWellFormed(), s.toWellFormed()];
 
 **Concept diagram**
 
-```text
-pending --fulfill(value)--> fulfilled(value)
-        \--reject(reason)--> rejected(reason)
-fulfilled/rejected are settled; subsequent attempts cannot change outcome.
+```mermaid
+stateDiagram-v2
+  [*] --> Pending
+  Pending --> Fulfilled: resolve(value)
+  Pending --> Rejected: reject(reason)
+  Fulfilled --> [*]: immutable settled
+  Rejected --> [*]: immutable settled
 ```
 
 [Chapter](readmes/theory/09-promises-async/README.md#q189)
@@ -4032,15 +4118,12 @@ return await f();
 
 **Concept diagram**
 
-```text
-Browser event loop (simplified)
-  Task (timer, input, script) -> JS call stack runs
-                  | stack becomes empty
-                  v
-  Microtask checkpoint -> drain promise reactions / queueMicrotask
-                  | when applicable
-                  v
-  Rendering opportunity -> next task
+```mermaid
+flowchart TD
+  A["Task Queue (Timers, I/O, UI)"] --> B["JS Call Stack"]
+  B -- "Stack Empty" --> C["Microtask Queue (Promises, queueMicrotask)"]
+  C -- "Drain All Microtasks" --> D["requestAnimationFrame / Paint"]
+  D --> A
 ```
 
 [Chapter](readmes/theory/10-event-loop-concurrency/README.md#q214)
@@ -4225,6 +4308,17 @@ return a;
 
 **English:** Explicit import/export bindings, module scope and strict semantics. The host handles module loading and resolution according to its environment.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["ES Module (import/export)"] --> B["Static Parse & Dependency Graph"]
+  B --> C["Live Read-Only Bindings"]
+  C --> D["Tree-Shaking & Top-Level Await"]
+```
+
+[Chapter](readmes/theory/11-modules-build-tooling/README.md#q232)
+
 **Hinglish:** ES module reusable exports/imports, module scope, strict mode aur statically analyzable dependency declarations provide karta hai.
 
 ### Q233
@@ -4372,6 +4466,18 @@ return a;
 **What makes an object iterable?**
 
 **English:** It has a callable Symbol.iterator method returning an iterator. Iterable protocols are used by for-of, spread and several collection constructors.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Iterable [Symbol.iterator]()"] --> B["Iterator Object"]
+  B --> C["next() -> { value, done }"]
+  C -- "done: false" --> C
+  C -- "done: true" --> D["Loop / Spread Stops"]
+```
+
+[Chapter](readmes/theory/12-iterators-generators/README.md#q250)
 
 **Hinglish:** Iterable object Symbol.iterator method provide karta hai jo iterator return karta hai. for-of isi protocol se values consume karta hai.
 
@@ -4592,6 +4698,15 @@ return out;
 
 **English:** A time value representing milliseconds relative to the Unix epoch, or an invalid value. Local display methods interpret the value using host time-zone rules.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Date(ms since 1970-01-01 UTC)"] --> B["Internal UTC Epoch Number"]
+  B --> C["toISOString() -> UTC"]
+  B --> D["toLocaleString() / Intl -> Local TZ"]
+```
+
 **Illustration:** JSON date conversion
 
 ```js
@@ -4808,6 +4923,17 @@ return n;
 **What is the Document Object Model?**
 
 **English:** A tree-oriented API representing a document's nodes and related properties. JavaScript can traverse and modify that tree; DOM is a web platform API, not core ECMAScript.
+
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["Event Capture Phase (Window -> Target)"] --> B["Target Phase (e.target)"]
+  B --> C["Bubble Phase (Target -> Window)"]
+  C --> D["Event Delegation on Parent Container"]
+```
+
+[Chapter](readmes/theory/14-dom-events/README.md#q280)
 
 **Hinglish:** DOM web document ko node tree ki tarah represent karta hai, jise APIs se read, traverse aur modify kar sakte ho.
 
@@ -5044,6 +5170,18 @@ return n;
 **What does fetch return?**
 
 **English:** A promise for a Response, usually once response headers become available. Reading the body requires another asynchronous operation.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["fetch(url, { signal })"] --> B{"Network Error / Abort?"}
+  B -- "Yes" --> C["Promise Rejects"]
+  B -- "HTTP 200 or 404/500" --> D["Promise Resolves with Response"]
+  D --> E["Check response.ok before response.json()"]
+```
+
+[Chapter](readmes/theory/15-network-browser-storage/README.md#q309)
 
 **Hinglish:** fetch Response ka promise return karta hai; body separately stream/read/parse hoti hai. Request complete and body fully consumed ek hi cheez nahi.
 
@@ -5323,6 +5461,17 @@ return [a, b];
 
 **English:** It limits cross-origin access to documents and responses based on scheme, host and port. It is a browser security boundary rather than a server authorization mechanism.
 
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["Origin = Scheme + Host + Port"] --> B{"Same Origin?"}
+  B -- "Yes" --> C["DOM / Storage / Response Allowed"]
+  B -- "No" --> D["Blocked unless Server Sends CORS Headers"]
+```
+
+[Chapter](readmes/theory/16-security/README.md#q335)
+
 **Hinglish:** Same-origin policy malicious site ko doosre origin ki sensitive DOM/data read karne se restrict karti hai. Origin scheme, host aur port se determine hota hai.
 
 ### Q336
@@ -5489,13 +5638,11 @@ return [a, b];
 
 **Concept diagram**
 
-```text
-GC roots (reachable globals, active bindings, etc.)
-  |
-  +--> object A --> object B     reachable: retain
-
-  object X <-----> object Y     unreachable cycle: collectible
-  Reclamation timing is engine-dependent.
+```mermaid
+flowchart LR
+  A["GC Roots (Globals, Stack, Closures)"] --> B["Mark Reachable Objects"]
+  B --> C["Sweep Unreachable & Cycles"]
+  C --> D["WeakMap / WeakRef Do Not Retain Keys"]
 ```
 
 [Chapter](readmes/theory/17-performance-memory/README.md#q355)
@@ -5647,6 +5794,17 @@ GC roots (reachable globals, active bindings, etc.)
 **What is a unit test?**
 
 **English:** A test of a small behavior with controlled inputs and assertions. Keep each test focused so failures point toward a clear contract violation.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Arrange (Setup & Mocks)"] --> B["Act (Invoke Unit)"]
+  B --> C["Assert (Verify Output & Contracts)"]
+  C --> D["Teardown (Restore Timers / Spies)"]
+```
+
+[Chapter](readmes/theory/18-testing-debugging/README.md#q373)
 
 **Hinglish:** Unit test small function/component behavior isolated check karta hai, predictable inputs aur assertions ke saath. External dependencies controlled rakho.
 
@@ -5803,6 +5961,18 @@ GC roots (reachable globals, active bindings, etc.)
 **Why make state transitions explicit in complex UI code?**
 
 **English:** Explicit events and transition rules make behavior inspectable and testable, avoiding combinations of unrelated flags that represent impossible states.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Idle State"] -- "SUBMIT" --> B["Loading State"]
+  B -- "SUCCESS" --> C["Resolved State"]
+  B -- "ERROR" --> D["Error State"]
+  D -- "RETRY" --> B
+```
+
+[Chapter](readmes/theory/19-system-design-practices/README.md#q392)
 
 **Hinglish:** Explicit states/events impossible combinations reduce karte hain aur transition tests easy banate hain. Loading/success/error/canceled flows clear rakho.
 
@@ -5967,6 +6137,17 @@ GC roots (reachable globals, active bindings, etc.)
 **What does the year in ECMAScript 2026 mean?**
 
 **English:** It refers to the annual ECMA-262 publication, not a JavaScript package version. The living specification may already reflect completed proposals for a subsequent edition.
+
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Stage 0–2 Proposals (TC39)"] --> B["Stage 3 Candidate"]
+  B --> C["Stage 4 Finished (ES2026 Snapshot)"]
+  C --> D["Browser & Node Runtime Adoption"]
+```
+
+[Chapter](readmes/theory/20-modern-ecmascript/README.md#q412)
 
 **Hinglish:** ECMAScript 2026 annual specification edition ka naam hai, runtime package version nahi. Living draft next edition ke completed changes include kar sakta hai.
 
@@ -6183,6 +6364,18 @@ return [err.message, err.cause.message];
 **What does event.stopPropagation not stop on the current target?**
 
 **English:** It prevents propagation to additional nodes, but other listeners on the same target still run unless stopImmediatePropagation is used. Neither method automatically cancels default browser behavior.
+
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["Click Button"] --> B["Listener 1 on Button"]
+  B -- "stopPropagation()" --> C["Parent Listener Skipped"]
+  B -- "Still Runs" --> D["Listener 2 on Same Button"]
+  B -- "stopImmediatePropagation()" --> E["Listener 2 Skipped"]
+```
+
+[Chapter](readmes/theory/21-browser-runtime-scenarios/README.md#q437)
 
 **Hinglish:** stopPropagation aage ke nodes block karta hai, same target ke other registered listeners still run kar sakte hain. stopImmediatePropagation same-target remaining bhi rokta hai.
 
@@ -10000,18 +10193,6 @@ module.exports = { singleNumber };
 
 **English:** Insert underscores between lowercase/digit and uppercase transitions, then lowercase.
 
-**Sample solution**
-
-```js
-function toSnakeCase(str) {
-  return String(str)
-    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
-    .toLowerCase();
-}
-
-module.exports = { toSnakeCase };
-```
-
 [Full code & tests](readmes/coding/part-01/README.md#c054)
 
 **Hinglish:** Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
@@ -10031,16 +10212,6 @@ module.exports = { toSnakeCase };
 **Convert snake_case to camelCase**
 
 **English:** Replace underscore followed by a lowercase letter/digit with its uppercase form.
-
-**Sample solution**
-
-```js
-function toCamelCase(str) {
-  return String(str).replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
-}
-
-module.exports = { toCamelCase };
-```
 
 [Full code & tests](readmes/coding/part-01/README.md#c056)
 
@@ -10182,18 +10353,6 @@ module.exports = { clamp };
 
 **English:** Swap enumerable object values and keys in a new record, with later collisions overwriting.
 
-**Sample solution**
-
-```js
-function invertObject(obj) {
-  const out = {};
-  for (const [k, v] of Object.entries(obj)) out[String(v)] = k;
-  return out;
-}
-
-module.exports = { invertObject };
-```
-
 [Full code & tests](readmes/coding/part-01/README.md#c068)
 
 **Hinglish:** Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
@@ -10214,18 +10373,6 @@ module.exports = { invertObject };
 
 **English:** Apply the mapper to each own enumerable value while retaining its key.
 
-**Sample solution**
-
-```js
-function mapValues(obj, fn) {
-  const out = {};
-  for (const [k, v] of Object.entries(obj)) out[k] = fn(v, k);
-  return out;
-}
-
-module.exports = { mapValues };
-```
-
 [Full code & tests](readmes/coding/part-01/README.md#c070)
 
 **Hinglish:** Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
@@ -10245,18 +10392,6 @@ module.exports = { mapValues };
 **Transform Object Keys**
 
 **English:** Compute a new key for each entry from its value and key, keeping the original value.
-
-**Sample solution**
-
-```js
-function mapKeys(obj, fn) {
-  const out = {};
-  for (const [k, v] of Object.entries(obj)) out[fn(v, k)] = v;
-  return out;
-}
-
-module.exports = { mapKeys };
-```
 
 [Full code & tests](readmes/coding/part-01/README.md#c072)
 
@@ -10468,18 +10603,6 @@ module.exports = { findKthLargest };
 
 **English:** Await task functions one by one, storing results in invocation order.
 
-**Sample solution**
-
-```js
-async function runSequential(tasks) {
-  const out = [];
-  for (const t of tasks) out.push(await t());
-  return out;
-}
-
-module.exports = { runSequential };
-```
-
 [Full code & tests](readmes/coding/part-01/README.md#c092)
 
 **Hinglish:** for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
@@ -10660,16 +10783,6 @@ module.exports = { runSequential };
 
 **English:** Return a wrapper applying the original function with fixed receiver and preset arguments.
 
-**Sample solution**
-
-```js
-function myBind(fn, ctx, ...preset) {
-  return (...later) => fn.apply(ctx, [...preset, ...later]);
-}
-
-module.exports = { myBind };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c110)
 
 **Hinglish:** Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
@@ -10699,16 +10812,6 @@ module.exports = { myBind };
 **Sort Objects By Property**
 
 **English:** Sort a copied array using the specified property as comparator key.
-
-**Sample solution**
-
-```js
-function sortBy(arr, key) {
-  return [...arr].sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0));
-}
-
-module.exports = { sortBy };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c113)
 
@@ -10749,16 +10852,6 @@ module.exports = { sortBy };
 **Truncate Text With Ellipsis**
 
 **English:** Return original short text or the specified leading characters followed by ellipsis.
-
-**Sample solution**
-
-```js
-function truncate(str, maxLen) {
-  return str.length > maxLen ? str.slice(0, maxLen) + '...' : str;
-}
-
-module.exports = { truncate };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c117)
 
@@ -10809,16 +10902,6 @@ module.exports = { countVowels };
 **Reverse Words in Sentence**
 
 **English:** Trim, split on whitespace, reverse word order, and join with a single space.
-
-**Sample solution**
-
-```js
-function reverseWords(str) {
-  return String(str).trim().split(/\s+/).filter(Boolean).reverse().join(' ');
-}
-
-module.exports = { reverseWords };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c121)
 
@@ -10879,21 +10962,6 @@ module.exports = { reverseWords };
 **Safe JSON Validator**
 
 **English:** Try JSON.parse and return false if syntax parsing throws.
-
-**Sample solution**
-
-```js
-function isValidJson(str) {
-  try {
-    JSON.parse(str);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-module.exports = { isValidJson };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c127)
 
@@ -10994,17 +11062,6 @@ module.exports = { union };
 **Remove Specified Values From Array**
 
 **English:** Build a Set of values to remove and filter all matching occurrences.
-
-**Sample solution**
-
-```js
-function without(arr, ...drop) {
-  const s = new Set(drop);
-  return arr.filter((x) => !s.has(x));
-}
-
-module.exports = { without };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c135)
 
@@ -11117,17 +11174,6 @@ module.exports = { kthSmallestMatrix };
 
 **English:** Sum values and divide by length; empty input follows zero contract.
 
-**Sample solution**
-
-```js
-function average(arr) {
-  if (!arr.length) return 0;
-  return arr.reduce((a, b) => a + b, 0) / arr.length;
-}
-
-module.exports = { average };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c143)
 
 **Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
@@ -11137,17 +11183,6 @@ module.exports = { average };
 **Maximum Depth of Binary Tree**
 
 **English:** Recursively return one plus larger depth of left/right subtree, null depth zero.
-
-**Sample solution**
-
-```js
-function maxDepth(root) {
-  if (!root) return 0;
-  return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
-}
-
-module.exports = { maxDepth };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c144)
 
@@ -11258,18 +11293,6 @@ module.exports = { maxDepth };
 **Convert Key-Value Pairs to Object**
 
 **English:** Convert [key,value] pairs to properties in an object, with duplicate keys overwritten.
-
-**Sample solution**
-
-```js
-function fromPairs(pairs) {
-  const out = {};
-  for (const [k, v] of pairs) out[k] = v;
-  return out;
-}
-
-module.exports = { fromPairs };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c155)
 
@@ -11413,18 +11436,6 @@ module.exports = { factorial };
 
 **English:** Check candidate divisibility only up to its square root after rejecting numbers below two.
 
-**Sample solution**
-
-```js
-function isPrime(n) {
-  if (n < 2) return false;
-  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
-  return true;
-}
-
-module.exports = { isPrime };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c168)
 
 **Hinglish:** n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
@@ -11444,21 +11455,6 @@ module.exports = { isPrime };
 **Greatest Common Divisor (GCD)**
 
 **English:** Apply Euclid's algorithm, replacing the pair with divisor and remainder until remainder is zero.
-
-**Sample solution**
-
-```js
-function gcd(a, b) {
-  a = Math.abs(a);
-  b = Math.abs(b);
-  while (b) {
-    [a, b] = [b, a % b];
-  }
-  return a;
-}
-
-module.exports = { gcd };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c170)
 
@@ -11550,16 +11546,6 @@ module.exports = { cToF };
 
 **English:** Match letter-plus-decimal-count runs with a regex and repeat each matched letter by its count.
 
-**Sample solution**
-
-```js
-function rleDecode(str) {
-  return String(str).replace(/([a-zA-Z])(\d+)/g, (_, c, n) => c.repeat(Number(n)));
-}
-
-module.exports = { rleDecode };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c178)
 
 **Hinglish:** Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
@@ -11640,17 +11626,6 @@ module.exports = { rleDecode };
 
 **English:** Scan initial length and return the index of the first predicate success, or -1.
 
-**Sample solution**
-
-```js
-function myFindIndex(arr, pred) {
-  for (let i = 0; i < arr.length; i++) if (pred(arr[i], i, arr)) return i;
-  return -1;
-}
-
-module.exports = { myFindIndex };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c186)
 
 **Hinglish:** Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
@@ -11670,18 +11645,6 @@ module.exports = { myFindIndex };
 **Practice implementation of Object.entries**
 
 **English:** Collect pairs of each own enumerable string key and its value.
-
-**Sample solution**
-
-```js
-function myEntries(obj) {
-  const out = [];
-  for (const k of Object.keys(obj)) out.push([k, obj[k]]);
-  return out;
-}
-
-module.exports = { myEntries };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c188)
 
@@ -11755,18 +11718,6 @@ module.exports = { negate };
 
 **English:** Capture initial arguments and return a wrapper appending the later arguments when called.
 
-**Sample solution**
-
-```js
-function partial(fn, ...bound) {
-  return function (...rest) {
-    return fn.apply(this, [...bound, ...rest]);
-  };
-}
-
-module.exports = { partial };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c194)
 
 **Hinglish:** Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
@@ -11787,18 +11738,6 @@ module.exports = { partial };
 
 **English:** Invoke a callback n times with successive indices and collect its return values.
 
-**Sample solution**
-
-```js
-function times(n, fn) {
-  const out = [];
-  for (let i = 0; i < n; i++) out.push(fn(i));
-  return out;
-}
-
-module.exports = { times };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c196)
 
 **Hinglish:** Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
@@ -11818,20 +11757,6 @@ module.exports = { times };
 **Combine Keys and Values Arrays**
 
 **English:** Pair keys with values by index, substituting null for missing or nullish values.
-
-**Sample solution**
-
-```js
-function zipObject(keys, vals) {
-  const out = {};
-  keys.forEach((k, i) => {
-    out[k] = vals[i] ?? null;
-  });
-  return out;
-}
-
-module.exports = { zipObject };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c198)
 
@@ -11932,20 +11857,6 @@ module.exports = { startsWithAny };
 **Fibonacci Number (O(1) Space)**
 
 **English:** Start with the two base Fibonacci values and roll the pair n times.
-
-**Sample solution**
-
-```js
-function fib(n) {
-  if (n <= 1) return n;
-  let a = 0,
-    b = 1;
-  for (let i = 2; i <= n; i++) [a, b] = [b, a + b];
-  return b;
-}
-
-module.exports = { fib };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c207)
 
@@ -12327,18 +12238,6 @@ module.exports = { trimStr };
 
 **English:** Repeat-string implementation concatenates the original text count times.
 
-**Sample solution**
-
-```js
-function repeatStr(s, count) {
-  let out = '';
-  for (let i = 0; i < count; i++) out += s;
-  return out;
-}
-
-module.exports = { repeatStr };
-```
-
 [Full code & tests](readmes/coding/part-03/README.md#c243)
 
 **Hinglish:** Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
@@ -12418,16 +12317,6 @@ module.exports = { repeatStr };
 **Count Target Value Occurrences**
 
 **English:** Count array values strictly matching the target.
-
-**Sample solution**
-
-```js
-function countVal(arr, target) {
-  return arr.reduce((c, x) => c + (Object.is(x, target) ? 1 : 0), 0);
-}
-
-module.exports = { countVal };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c251)
 
@@ -12649,16 +12538,6 @@ module.exports = { mapAsync };
 
 **English:** If present remove matching items; otherwise append value to a new array.
 
-**Sample solution**
-
-```js
-function toggleItem(arr, val) {
-  return arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val];
-}
-
-module.exports = { toggleItem };
-```
-
 [Full code & tests](readmes/coding/part-03/README.md#c272)
 
 **Hinglish:** Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
@@ -12849,17 +12728,6 @@ module.exports = { sortDesc };
 
 **English:** Deduplicate numbers, sort descending and return the requested distinct rank.
 
-**Sample solution**
-
-```js
-function nthLargest(arr, n) {
-  const u = Array.from(new Set(arr)).sort((a, b) => b - a);
-  return u[n - 1] ?? null;
-}
-
-module.exports = { nthLargest };
-```
-
 [Full code & tests](readmes/coding/part-03/README.md#c289)
 
 **Hinglish:** Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
@@ -12951,18 +12819,6 @@ module.exports = { digitalRoot };
 
 **English:** Repeatedly divide positive number by 2,3,5 until no such factor remains; check for one.
 
-**Sample solution**
-
-```js
-function isUgly(n) {
-  if (n <= 0) return false;
-  for (const p of [2, 3, 5]) while (n % p === 0) n /= p;
-  return n === 1;
-}
-
-module.exports = { isUgly };
-```
-
 [Full code & tests](readmes/coding/part-03/README.md#c297)
 
 **Hinglish:** Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
@@ -12982,18 +12838,6 @@ module.exports = { isUgly };
 **Check Power of Three**
 
 **English:** Divide positive integer repeatedly by three while divisible; accept final one.
-
-**Sample solution**
-
-```js
-function isPowerOfThree(n) {
-  if (n < 1) return false;
-  while (n % 3 === 0) n /= 3;
-  return n === 1;
-}
-
-module.exports = { isPowerOfThree };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c299)
 
@@ -13178,18 +13022,6 @@ module.exports = { runningSum };
 
 **English:** Interleave corresponding elements of first and second halves.
 
-**Sample solution**
-
-```js
-function shufflePairs(nums, n) {
-  const out = [];
-  for (let i = 0; i < n; i++) out.push(nums[i], nums[i + n]);
-  return out;
-}
-
-module.exports = { shufflePairs };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c314)
 
 **Hinglish:** i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
@@ -13209,16 +13041,6 @@ module.exports = { shufflePairs };
 **Richest Customer Wealth in 2D Matrix**
 
 **English:** Sum each customer's account row and keep highest row total.
-
-**Sample solution**
-
-```js
-function maximumWealth(accounts) {
-  return Math.max(0, ...accounts.map((r) => r.reduce((a, b) => a + b, 0)));
-}
-
-module.exports = { maximumWealth };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c316)
 
@@ -13250,16 +13072,6 @@ module.exports = { maximumWealth };
 
 **English:** Collect lowercase English alphabet characters and test whether all 26 occur.
 
-**Sample solution**
-
-```js
-function checkIfPangram(s) {
-  return new Set(s.toLowerCase().replace(/[^a-z]/g, '')).size === 26;
-}
-
-module.exports = { checkIfPangram };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c319)
 
 **Hinglish:** Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
@@ -13289,16 +13101,6 @@ module.exports = { checkIfPangram };
 **Check String Rotation Match**
 
 **English:** Require equal lengths and check if goal occurs as substring inside s+s.
-
-**Sample solution**
-
-```js
-function rotateString(s, goal) {
-  return s.length === goal.length && (s + s).includes(goal);
-}
-
-module.exports = { rotateString };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c322)
 
@@ -13360,18 +13162,6 @@ module.exports = { countOdds };
 
 **English:** Interpret uppercase column letters as base-26 digits A=1 through Z=26.
 
-**Sample solution**
-
-```js
-function titleToNumber(col) {
-  let ans = 0;
-  for (const c of col) ans = ans * 26 + (c.charCodeAt(0) - 64);
-  return ans;
-}
-
-module.exports = { titleToNumber };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c327)
 
 **Hinglish:** Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
@@ -13402,18 +13192,6 @@ module.exports = { titleToNumber };
 
 **English:** Split or match delimiters and convert following character to uppercase for camel case.
 
-**Sample solution**
-
-```js
-function camelize(str) {
-  return String(str)
-    .trim()
-    .replace(/[-_\s]+(.)?/g, (_, c) => (c ? c.toUpperCase() : ''));
-}
-
-module.exports = { camelize };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c330)
 
 **Hinglish:** Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
@@ -13423,16 +13201,6 @@ module.exports = { camelize };
 **Sort Array By Even-Odd Parity**
 
 **English:** Group evens and odds so evens appear first, retaining appropriate group-order contract.
-
-**Sample solution**
-
-```js
-function sortArrayByParity(nums) {
-  return [...nums.filter((x) => x % 2 === 0), ...nums.filter((x) => x % 2 !== 0)];
-}
-
-module.exports = { sortArrayByParity };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c331)
 
@@ -13514,18 +13282,6 @@ module.exports = { sortArrayByParity };
 
 **English:** Normalize endpoints and use arithmetic-series formula for inclusive integer range.
 
-**Sample solution**
-
-```js
-function sumBetween(a, b) {
-  const lo = Math.min(a, b),
-    hi = Math.max(a, b);
-  return ((hi - lo + 1) * (lo + hi)) / 2;
-}
-
-module.exports = { sumBetween };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c339)
 
 **Hinglish:** lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
@@ -13545,16 +13301,6 @@ module.exports = { sumBetween };
 **Merge Multiple Arrays Sorted Unique**
 
 **English:** Combine values across arrays, remove duplicates and numeric-sort ascending.
-
-**Sample solution**
-
-```js
-function mergeUniqueSorted(...arrays) {
-  return Array.from(new Set(arrays.flat())).sort((a, b) => a - b);
-}
-
-module.exports = { mergeUniqueSorted };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c341)
 
@@ -13805,16 +13551,6 @@ module.exports = { truncateSentence };
 **Distribute Candies Max Variety**
 
 **English:** Maximize distinct candy types subject to half-total share, using Set cardinality.
-
-**Sample solution**
-
-```js
-function distributeCandies(candyType) {
-  return Math.min(new Set(candyType).size, candyType.length / 2);
-}
-
-module.exports = { distributeCandies };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c364)
 
@@ -14116,16 +13852,6 @@ module.exports = { isHexColor };
 
 **English:** Split each sentence into words and retain maximum count.
 
-**Sample solution**
-
-```js
-function mostWordsFound(sentences) {
-  return Math.max(0, ...sentences.map((s) => s.trim().split(/\s+/).length));
-}
-
-module.exports = { mostWordsFound };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c393)
 
 **Hinglish:** Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
@@ -14285,16 +14011,6 @@ module.exports = { checkABeforeB };
 **Find Distance Value Between Two Arrays**
 
 **English:** For each value in first array, ensure all second-array distances exceed d, then count successes.
-
-**Sample solution**
-
-```js
-function findTheDistanceValue(a, b, d) {
-  return a.filter((x) => b.every((y) => Math.abs(x - y) > d)).length;
-}
-
-module.exports = { findTheDistanceValue };
-```
 
 [Full code & tests](readmes/coding/part-05/README.md#c406)
 
@@ -14466,17 +14182,6 @@ module.exports = { maximum69Number };
 
 **English:** Deduplicate and sort values descending; return third rank if present, otherwise maximum.
 
-**Sample solution**
-
-```js
-function thirdMax(nums) {
-  const u = [...new Set(nums)].sort((a, b) => b - a);
-  return u.length >= 3 ? u[2] : u[0];
-}
-
-module.exports = { thirdMax };
-```
-
 [Full code & tests](readmes/coding/part-05/README.md#c422)
 
 **Hinglish:** Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
@@ -14567,18 +14272,6 @@ module.exports = { sameSign };
 
 **English:** Recover original sequence by XORing previous recovered value with next encoded element.
 
-**Sample solution**
-
-```js
-function decodeXor(enc, first) {
-  const res = [first];
-  for (const x of enc) res.push(res[res.length - 1] ^ x);
-  return res;
-}
-
-module.exports = { decodeXor };
-```
-
 [Full code & tests](readmes/coding/part-05/README.md#c430)
 
 **Hinglish:** Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
@@ -14588,18 +14281,6 @@ module.exports = { decodeXor };
 **XOR Operation in Arithmetic Array**
 
 **English:** Apply XOR across n values generated by start+2*i.
-
-**Sample solution**
-
-```js
-function xorOperation(n, start) {
-  let ans = 0;
-  for (let i = 0; i < n; i++) ans ^= start + 2 * i;
-  return ans;
-}
-
-module.exports = { xorOperation };
-```
 
 [Full code & tests](readmes/coding/part-05/README.md#c431)
 
@@ -14980,17 +14661,6 @@ module.exports = { xorOperation };
 **Sum All Node Values in Binary Tree**
 
 **English:** Recursively add current node value and both child subtree sums.
-
-**Sample solution**
-
-```js
-function sumTreeVals(root) {
-  if (!root) return 0;
-  return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
-}
-
-module.exports = { sumTreeVals };
-```
 
 [Full code & tests](readmes/coding/part-05/README.md#c469)
 

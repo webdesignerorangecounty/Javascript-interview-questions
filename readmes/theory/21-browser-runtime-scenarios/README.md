@@ -40,6 +40,16 @@ Level: Intermediate
 
 **Why it matters / practical detail:** StopPropagation prevents propagation to other nodes, but other listeners on the current target can still run. StopImmediatePropagation differs for that listener-order case.
 
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["Click Button"] --> B["Listener 1 on Button"]
+  B -- "stopPropagation()" --> C["Parent Listener Skipped"]
+  B -- "Still Runs" --> D["Listener 2 on Same Button"]
+  B -- "stopImmediatePropagation()" --> E["Listener 2 Skipped"]
+```
+
 **Hinglish:** stopPropagation aage ke nodes block karta hai, same target ke other registered listeners still run kar sakte hain. stopImmediatePropagation same-target remaining bhi rokta hai.
 
 **Example se samjho:** stopPropagation se doosre nodes tak propagation rukti hai, same target ke listeners run ho sakte hain. Immediate version stronger hai.

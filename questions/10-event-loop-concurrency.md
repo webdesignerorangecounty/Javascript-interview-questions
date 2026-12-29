@@ -2,6 +2,14 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Queue | Priority | Examples |
+|---|---|---|
+| Call Stack | Immediate (Run-to-completion) | Sync function frames |
+| Microtask Queue | Drains completely after each task | `Promise.then`, `queueMicrotask`, `MutationObserver` |
+| Macrotask Queue | One task per loop tick | `setTimeout`, `setInterval`, I/O, UI events |
+
 - [Q214 · Is the browser's JavaScript engine the entire event loop?](#q214)
 - [Q215 · What is run-to-completion execution?](#q215)
 - [Q216 · When do promise reactions normally execute in a browser?](#q216)
