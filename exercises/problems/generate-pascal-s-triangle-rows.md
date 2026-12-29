@@ -8,17 +8,6 @@ Return the first `numRows` of Pascal's triangle. Implement `generatePascal(rows)
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-generatePascal(4);
-```
-Expected output:
-
-```text
-[[1],[1,1],[1,2,1],[1,3,3,1]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/generate-pascal-s-triangle-rows.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Build each Pascal row from adjacent values in the previous row, keeping edge ones.
 
-**Hinglish:** First/last 1; interior previous row ke do adjacent terms sum. Requested rows collect.
+## Example
+
+```js
+generatePascal(4);
+```
+Expected output:
+
+```text
+[[1],[1,1],[1,2,1],[1,3,3,1]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { generatePascal };
   ```
 
   Expected: `[]`
+
+**Hinglish:** First/last 1; interior previous row ke do adjacent terms sum. Requested rows collect.
 
 ## Follow-up
 

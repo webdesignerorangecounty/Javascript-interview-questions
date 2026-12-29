@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-firstUniqueChar('leetcode');
-```
-Expected output:
-
-```text
-"l"
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-first-non-repeating-character.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Count character frequencies, then scan original order for first character with count one.
 
-**Hinglish:** Pehle Map frequency banao, second scan original order mein count===1 first character return; none par null.
+## Example
+
+```js
+firstUniqueChar('leetcode');
+```
+Expected output:
+
+```text
+"l"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { firstUniqueChar };
   ```
 
   Expected: `"t"`
+
+**Hinglish:** Pehle Map frequency banao, second scan original order mein count===1 first character return; none par null.
 
 ## Follow-up
 

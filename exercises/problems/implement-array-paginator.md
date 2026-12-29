@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-paginate([1,2,3,4,5], 2, 2);
-```
-Expected output:
-
-```text
-{"items":[3,4],"page":2,"totalPages":3}
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-array-paginator.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Calculate page count, clamp page, slice requested segment and report metadata.
 
-**Hinglish:** Array length/pageSize ceiling se total pages; requested page 1..total bound. Offset se items slice aur page stats.
+## Example
+
+```js
+paginate([1,2,3,4,5], 2, 2);
+```
+Expected output:
+
+```text
+{"items":[3,4],"page":2,"totalPages":3}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { paginate };
   ```
 
   Expected: `{"items":[],"page":1,"totalPages":1}`
+
+**Hinglish:** Array length/pageSize ceiling se total pages; requested page 1..total bound. Offset se items slice aur page stats.
 
 ## Follow-up
 

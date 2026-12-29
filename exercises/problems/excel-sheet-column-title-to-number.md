@@ -8,17 +8,6 @@ Convert Excel column header (`A`->1, `AB`->28) to integer. Implement `titleToNum
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[titleToNumber('A'), titleToNumber('AB'), titleToNumber('ZY')];
-```
-Expected output:
-
-```text
-[1,28,701]
-```
-
 ## Start
 
 1. Open [starter code](../starter/excel-sheet-column-title-to-number.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Interpret uppercase column letters as base-26 digits A=1 through Z=26.
 
-**Hinglish:** Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
+## Example
+
+```js
+[titleToNumber('A'), titleToNumber('AB'), titleToNumber('ZY')];
+```
+Expected output:
+
+```text
+[1,28,701]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { titleToNumber };
   ```
 
   Expected: `2147483647`
+
+**Hinglish:** Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
 
 ## Follow-up
 

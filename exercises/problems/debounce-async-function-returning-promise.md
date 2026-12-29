@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const d = debouncePromise(async x => x * 2, 20); const res = await Promise.all([d(2), d(5)]); return res;
-```
-Expected output:
-
-```text
-[10,10]
-```
-
 ## Start
 
 1. Open [starter code](../starter/debounce-async-function-returning-promise.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Debounce asynchronous invocations and settle all waiters for the burst with the latest call result.
 
-**Hinglish:** Each call promise waiter register aur timer reset. Latest args se fn run, burst ke all promises same value/error receive.
+## Example
+
+```js
+const d = debouncePromise(async x => x * 2, 20); const res = await Promise.all([d(2), d(5)]); return res;
+```
+Expected output:
+
+```text
+[10,10]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { debouncePromise };
   ```
 
   Expected: `"err"`
+
+**Hinglish:** Each call promise waiter register aur timer reset. Latest args se fn run, burst ke all promises same value/error receive.
 
 ## Follow-up
 

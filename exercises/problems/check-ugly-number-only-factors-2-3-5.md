@@ -8,17 +8,6 @@ Return true if positive integer's prime factors only include 2, 3, and 5. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isUgly(6), isUgly(1), isUgly(14)];
-```
-Expected output:
-
-```text
-[true,true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-ugly-number-only-factors-2-3-5.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Repeatedly divide positive number by 2,3,5 until no such factor remains; check for one.
 
-**Hinglish:** Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
+## Example
+
+```js
+[isUgly(6), isUgly(1), isUgly(14)];
+```
+Expected output:
+
+```text
+[true,true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isUgly };
   ```
 
   Expected: `false`
+
+**Hinglish:** Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
 
 ## Follow-up
 

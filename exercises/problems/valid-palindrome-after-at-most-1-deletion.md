@@ -8,17 +8,6 @@ Check if `s` can become palindrome by deleting at most one character. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[validPalindromeII('abca'), validPalindromeII('abc')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/valid-palindrome-after-at-most-1-deletion.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Scan inward and at first mismatch test whether skipping either offending character leaves a palindrome.
 
-**Hinglish:** Two pointers match. Ek mismatch par left+1 ya right-1 substring palindrome check; at most one deletion.
+## Example
+
+```js
+[validPalindromeII('abca'), validPalindromeII('abc')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { validPalindromeII };
   ```
 
   Expected: `true`
+
+**Hinglish:** Two pointers match. Ek mismatch par left+1 ya right-1 substring palindrome check; at most one deletion.
 
 ## Follow-up
 

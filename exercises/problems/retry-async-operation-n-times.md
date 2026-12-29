@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-let n = 0; return await retryAsync(async()=>{ n++; if(n<3) throw 'no'; return 'yes'; }, 3);
-```
-Expected output:
-
-```text
-"yes"
-```
-
 ## Start
 
 1. Open [starter code](../starter/retry-async-operation-n-times.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Attempt the operation initially and up to the configured retry count, throwing the last failure.
 
-**Hinglish:** fn await karo, throw par retry count ke andar dobara. Success immediately return; exhausted par last error.
+## Example
+
+```js
+let n = 0; return await retryAsync(async()=>{ n++; if(n<3) throw 'no'; return 'yes'; }, 3);
+```
+Expected output:
+
+```text
+"yes"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { retryAsync };
   ```
 
   Expected: `42`
+
+**Hinglish:** fn await karo, throw par retry count ke andar dobara. Success immediately return; exhausted par last error.
 
 ## Follow-up
 

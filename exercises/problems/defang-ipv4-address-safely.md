@@ -8,17 +8,6 @@ Replace every `.` in IPv4 string with `[.]`. Implement `defangIPaddr(ip)` and ex
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-defangIPaddr('1.1.1.1');
-```
-Expected output:
-
-```text
-"1[.]1[.]1[.]1"
-```
-
 ## Start
 
 1. Open [starter code](../starter/defang-ipv4-address-safely.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Replace every dot in IPv4 text with bracketed dot.
 
-**Hinglish:** String '.' ko '[.]' replace; ye defanged display hai, address validity validate nahi.
+## Example
+
+```js
+defangIPaddr('1.1.1.1');
+```
+Expected output:
+
+```text
+"1[.]1[.]1[.]1"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { defangIPaddr };
   ```
 
   Expected: `"0[.]0[.]0[.]0"`
+
+**Hinglish:** String '.' ko '[.]' replace; ye defanged display hai, address validity validate nahi.
 
 ## Follow-up
 

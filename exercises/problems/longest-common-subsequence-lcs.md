@@ -8,17 +8,6 @@ Return length of longest common subsequence between strings `a` and `b`. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-lcs('abcde', 'ace');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-common-subsequence-lcs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use prefix DP; matching letters extend diagonal LCS, otherwise take max of excluding either last character.
 
-**Hinglish:** Characters match par 1+diagonal, mismatch par max(top,left). DP final cell longest common subsequence length.
+## Example
+
+```js
+lcs('abcde', 'ace');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { lcs };
   ```
 
   Expected: `0`
+
+**Hinglish:** Characters match par 1+diagonal, mismatch par max(top,left). DP final cell longest common subsequence length.
 
 ## Follow-up
 

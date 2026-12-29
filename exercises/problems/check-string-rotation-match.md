@@ -8,17 +8,6 @@ Return true if `s` can become `goal` after cyclic shifts. Implement `rotateStrin
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[rotateString('abcde','cdeab'), rotateString('abcde','abced')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-string-rotation-match.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Require equal lengths and check if goal occurs as substring inside s+s.
 
-**Hinglish:** Rotation cut-and-join ko doubled string mein substring represent kar sakte hain. Length same required.
+## Example
+
+```js
+[rotateString('abcde','cdeab'), rotateString('abcde','abced')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { rotateString };
   ```
 
   Expected: `false`
+
+**Hinglish:** Rotation cut-and-join ko doubled string mein substring represent kar sakte hain. Length same required.
 
 ## Follow-up
 

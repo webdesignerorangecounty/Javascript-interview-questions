@@ -8,17 +8,6 @@ Return length of longest subsequence of `s` that is a palindrome. Implement `lon
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[longestPalindromeSubseq('bbbab'), longestPalindromeSubseq('cbbd')];
-```
-Expected output:
-
-```text
-[4,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-palindromic-subsequence-length.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use interval DP: matching endpoints extend inside palindrome, otherwise drop one endpoint optimally.
 
-**Hinglish:** s[l]===s[r] then 2+inner LPS; mismatch max LPS(l+1,r),LPS(l,r-1). Longest subsequence contiguous nahi.
+## Example
+
+```js
+[longestPalindromeSubseq('bbbab'), longestPalindromeSubseq('cbbd')];
+```
+Expected output:
+
+```text
+[4,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { longestPalindromeSubseq };
   ```
 
   Expected: `1`
+
+**Hinglish:** s[l]===s[r] then 2+inner LPS; mismatch max LPS(l+1,r),LPS(l,r-1). Longest subsequence contiguous nahi.
 
 ## Follow-up
 

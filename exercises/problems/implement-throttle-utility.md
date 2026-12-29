@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Execute leading call immediately
 - Ignore intermediate calls inside cooldown window
 
-## Example
-
-```js
-const t = throttle(fn, 100); t(1); t(2); t(3);
-```
-Expected output:
-
-```text
-fn runs immediately with (1)
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-throttle-utility.cjs).
@@ -35,7 +24,16 @@ fn runs immediately with (1)
 
 **English:** Run the first call, set a throttle flag, and reopen the gate after the interval.
 
-**Hinglish:** Pehli call immediately chalao, flag laga do. Timer khatam hone tak calls ignore karo; ye leading-only throttle hai.
+## Example
+
+```js
+const t = throttle(fn, 100); t(1); t(2); t(3);
+```
+Expected output:
+
+```text
+fn runs immediately with (1)
+```
 
 ## Full sample solution
 
@@ -81,6 +79,8 @@ module.exports = { throttle };
   ```
 
   Expected: `21`
+
+**Hinglish:** Pehli call immediately chalao, flag laga do. Timer khatam hone tak calls ignore karo; ye leading-only throttle hai.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Count minimum `(` or `)` insertions required to balance parentheses string. Impl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[minAddToMakeValid('())'), minAddToMakeValid('((('), minAddToMakeValid('()')];
-```
-Expected output:
-
-```text
-[1,3,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-additions-to-make-parentheses-valid.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track unmatched open parentheses and extra closing ones; their sum gives required insertions.
 
-**Hinglish:** ')' ke liye open available ho toh decrement, otherwise missing open count. End unmatched opens + missing opens.
+## Example
+
+```js
+[minAddToMakeValid('())'), minAddToMakeValid('((('), minAddToMakeValid('()')];
+```
+Expected output:
+
+```text
+[1,3,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minAddToMakeValid };
   ```
 
   Expected: `0`
+
+**Hinglish:** ')' ke liye open available ho toh decrement, otherwise missing open count. End unmatched opens + missing opens.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if 3 `(x, y)` points are distinct and not on one straight line. Impl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isBoomerang([[1,1],[2,3],[3,2]]), isBoomerang([[1,1],[2,2],[3,3]])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-three-points-are-non-collinear.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute cross product of vectors between three points; nonzero implies noncollinearity.
 
-**Hinglish:** Cross product (x2-x1)*(y3-y1)-(y2-y1)*(x3-x1) zero ho toh straight line. Nonzero par three points collinear nahi.
+## Example
+
+```js
+[isBoomerang([[1,1],[2,3],[3,2]]), isBoomerang([[1,1],[2,2],[3,3]])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isBoomerang };
   ```
 
   Expected: `false`
+
+**Hinglish:** Cross product (x2-x1)*(y3-y1)-(y2-y1)*(x3-x1) zero ho toh straight line. Nonzero par three points collinear nahi.
 
 ## Follow-up
 

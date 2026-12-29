@@ -8,17 +8,6 @@ Reverse English letters while keeping non-letters in original positions. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-reverseOnlyLetters('ab-cd');
-```
-Expected output:
-
-```text
-"dc-ba"
-```
-
 ## Start
 
 1. Open [starter code](../starter/reverse-only-alphabetical-letters.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use two pointers to swap only alphabetic characters while keeping other positions fixed.
 
-**Hinglish:** Left/right non-letter skip; letters swap. Digits/punctuation original indices par unchanged.
+## Example
+
+```js
+reverseOnlyLetters('ab-cd');
+```
+Expected output:
+
+```text
+"dc-ba"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { reverseOnlyLetters };
   ```
 
   Expected: `"123"`
+
+**Hinglish:** Left/right non-letter skip; letters swap. Digits/punctuation original indices par unchanged.
 
 ## Follow-up
 

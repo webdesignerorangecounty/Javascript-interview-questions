@@ -8,17 +8,6 @@ Return shortest transformation length from `begin` to `end` changing 1 char per 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-ladderLength('hit','cog',['hot','dot','dog','lot','log','cog']);
-```
-Expected output:
-
-```text
-5
-```
-
 ## Start
 
 1. Open [starter code](../starter/word-ladder-shortest-transformation.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** BFS from begin word through one-letter dictionary mutations; remove enqueued words to avoid revisits.
 
-**Hinglish:** Har word ke ek character ko a-z replace karo, dictionary valid neighbor queue. Level count shortest transformation.
+## Example
+
+```js
+ladderLength('hit','cog',['hot','dot','dog','lot','log','cog']);
+```
+Expected output:
+
+```text
+5
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { ladderLength };
   ```
 
   Expected: `2`
+
+**Hinglish:** Har word ke ek character ko a-z replace karo, dictionary valid neighbor queue. Level count shortest transformation.
 
 ## Follow-up
 

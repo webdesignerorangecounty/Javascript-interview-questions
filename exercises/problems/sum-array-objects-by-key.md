@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-sumBy([{p:10},{p:25}], 'p');
-```
-Expected output:
-
-```text
-35
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-array-objects-by-key.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Add property or callback values across items, using the exercise's missing-property fallback.
 
-**Hinglish:** Object key ya callback se numeric measure nikalo aur reduce total. Missing property zero behavior defined hai.
+## Example
+
+```js
+sumBy([{p:10},{p:25}], 'p');
+```
+Expected output:
+
+```text
+35
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { sumBy };
   ```
 
   Expected: `0`
+
+**Hinglish:** Object key ya callback se numeric measure nikalo aur reduce total. Missing property zero behavior defined hai.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Alice eats `n/2` candies. Return max distinct candy types she can eat. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[distributeCandies([1,1,2,2,3,3]), distributeCandies([6,6,6,6])];
-```
-Expected output:
-
-```text
-[3,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/distribute-candies-max-variety.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maximize distinct candy types subject to half-total share, using Set cardinality.
 
-**Hinglish:** Unique candy types count aur maximum n/2 candies allowed; smaller value max variety.
+## Example
+
+```js
+[distributeCandies([1,1,2,2,3,3]), distributeCandies([6,6,6,6])];
+```
+Expected output:
+
+```text
+[3,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { distributeCandies };
   ```
 
   Expected: `1`
+
+**Hinglish:** Unique candy types count aur maximum n/2 candies allowed; smaller value max variety.
 
 ## Follow-up
 

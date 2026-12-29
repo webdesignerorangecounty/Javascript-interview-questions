@@ -8,17 +8,6 @@ Return true if array is entirely non-decreasing or non-increasing. Implement `is
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isMonotonic([1,2,2,3]), isMonotonic([1,3,2])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-monotonic-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track whether adjacent elements remain nondecreasing or nonincreasing; accept either.
 
-**Hinglish:** Increasing aur decreasing flags rakho; adjacent relation opposite ho toh flag false. Equal values dono directions allow.
+## Example
+
+```js
+[isMonotonic([1,2,2,3]), isMonotonic([1,3,2])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isMonotonic };
   ```
 
   Expected: `true`
+
+**Hinglish:** Increasing aur decreasing flags rakho; adjacent relation opposite ho toh flag false. Equal values dono directions allow.
 
 ## Follow-up
 

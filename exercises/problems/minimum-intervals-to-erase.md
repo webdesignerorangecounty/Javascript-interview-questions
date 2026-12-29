@@ -8,17 +8,6 @@ Return minimum number of intervals to remove so rest do not overlap. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-eraseOverlap([[1,2],[2,3],[3,4],[1,3]]);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-intervals-to-erase.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Choose intervals by earliest end; count those overlapping the current selected end.
 
-**Hinglish:** End time sort se maximum nonoverlapping intervals keep karte hain. Start<last end ho toh remove count++.
+## Example
+
+```js
+eraseOverlap([[1,2],[2,3],[3,4],[1,3]]);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { eraseOverlap };
   ```
 
   Expected: `0`
+
+**Hinglish:** End time sort se maximum nonoverlapping intervals keep karte hain. Start<last end ho toh remove count++.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ For each element in `sub`, find its next greater element in `nums`, else `-1`. I
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-nextGreaterElement([4,1,2], [1,3,4,2]);
-```
-Expected output:
-
-```text
-[-1,3,-1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/next-greater-element-in-subset.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Map each relevant number to its next greater value using a monotonic stack over reference array.
 
-**Hinglish:** Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
+## Example
+
+```js
+nextGreaterElement([4,1,2], [1,3,4,2]);
+```
+Expected output:
+
+```text
+[-1,3,-1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { nextGreaterElement };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
 
 ## Follow-up
 

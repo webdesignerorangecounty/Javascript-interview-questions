@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-capitalizeWords('hello world js');
-```
-Expected output:
-
-```text
-"Hello World Js"
-```
-
 ## Start
 
 1. Open [starter code](../starter/capitalize-first-letter-of-each-word.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Split into words, uppercase initial letter, lowercase remainder, then rejoin.
 
-**Hinglish:** Whitespace normalize karke har word ka first capital aur baaki small, space se join.
+## Example
+
+```js
+capitalizeWords('hello world js');
+```
+Expected output:
+
+```text
+"Hello World Js"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { capitalizeWords };
   ```
 
   Expected: `"Mohit"`
+
+**Hinglish:** Whitespace normalize karke har word ka first capital aur baaki small, space se join.
 
 ## Follow-up
 

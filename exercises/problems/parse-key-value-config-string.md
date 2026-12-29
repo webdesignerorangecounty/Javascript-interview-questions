@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-parseEnvText('# db\nHOST=localhost\nPORT=3100');
-```
-Expected output:
-
-```text
-{"HOST":"localhost","PORT":"3100"}
-```
-
 ## Start
 
 1. Open [starter code](../starter/parse-key-value-config-string.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Split text into lines, ignore blank/comments, parse first equals into key and value.
 
-**Hinglish:** Line trim; '#' comment skip. First '=' se key aur remaining value split, whitespace trim. Trusted simple config parser.
+## Example
+
+```js
+parseEnvText('# db\nHOST=localhost\nPORT=3100');
+```
+Expected output:
+
+```text
+{"HOST":"localhost","PORT":"3100"}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { parseEnvText };
   ```
 
   Expected: `{"A":"1=2"}`
+
+**Hinglish:** Line trim; '#' comment skip. First '=' se key aur remaining value split, whitespace trim. Trusted simple config parser.
 
 ## Follow-up
 

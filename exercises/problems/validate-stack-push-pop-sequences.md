@@ -8,17 +8,6 @@ Return true if `popped` sequence can result from pushing `pushed`. Implement `va
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[validateStackSequences([1,2,3,4,5],[4,5,3,2,1]), validateStackSequences([1,2,3,4,5],[4,3,5,1,2])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/validate-stack-push-pop-sequences.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Simulate pushes and pop matching desired sequence items as soon as stack top agrees.
 
-**Hinglish:** Each pushed value stack par, while top equals next popped value pop. Entire sequence processed toh valid.
+## Example
+
+```js
+[validateStackSequences([1,2,3,4,5],[4,5,3,2,1]), validateStackSequences([1,2,3,4,5],[4,3,5,1,2])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { validateStackSequences };
   ```
 
   Expected: `true`
+
+**Hinglish:** Each pushed value stack par, while top equals next popped value pop. Entire sequence processed toh valid.
 
 ## Follow-up
 

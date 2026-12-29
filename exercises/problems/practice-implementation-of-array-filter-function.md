@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Ordinary arrays; skips absent indices and retains the value before callback mutation.
 
-## Example
-
-```js
-myFilter([1,2,3,4], (x)=>x%2===0);
-```
-Expected output:
-
-```text
-[2,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-array-filter-function.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Visit present indices, capture original value before callback, and append accepted items.
 
-**Hinglish:** Array hole skip, value callback se pehle save. Predicate true ho toh wahi captured value result mein push.
+## Example
+
+```js
+myFilter([1,2,3,4], (x)=>x%2===0);
+```
+Expected output:
+
+```text
+[2,4]
+```
 
 ## Full sample solution
 
@@ -84,6 +82,8 @@ module.exports = { myFilter };
   ```
 
   Expected: `[1,3]`
+
+**Hinglish:** Array hole skip, value callback se pehle save. Predicate true ho toh wahi captured value result mein push.
 
 ## Follow-up
 

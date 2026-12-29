@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-let c=0; const f = onceByKey((k)=>{c++; return k.toUpperCase();}); return [f('a'), f('a'), f('b'), c];
-```
-Expected output:
-
-```text
-["A","A","B",2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/run-initializer-once-per-key.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Memoize initializer result separately per key; future calls for that key return stored value.
 
-**Hinglish:** Map key missing par fn(key,rest) execute, stored result later reuse. Different keys independent initialize.
+## Example
+
+```js
+let c=0; const f = onceByKey((k)=>{c++; return k.toUpperCase();}); return [f('a'), f('a'), f('b'), c];
+```
+Expected output:
+
+```text
+["A","A","B",2]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { onceByKey };
   ```
 
   Expected: `"ok"`
+
+**Hinglish:** Map key missing par fn(key,rest) execute, stored result later reuse. Different keys independent initialize.
 
 ## Follow-up
 

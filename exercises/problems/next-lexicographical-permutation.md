@@ -8,17 +8,6 @@ Rearrange `nums` into the next lexicographically greater permutation in-place. I
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-nextPermutation([1,2,3]);
-```
-Expected output:
-
-```text
-[1,3,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/next-lexicographical-permutation.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Find rightmost increasing pivot, swap with next larger suffix element, then reverse suffix.
 
-**Hinglish:** Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
+## Example
+
+```js
+nextPermutation([1,2,3]);
+```
+Expected output:
+
+```text
+[1,3,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { nextPermutation };
   ```
 
   Expected: `[1,5,1]`
+
+**Hinglish:** Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
 
 ## Follow-up
 

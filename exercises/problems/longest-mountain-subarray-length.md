@@ -8,17 +8,6 @@ Return length of longest contiguous subarray that strictly increases then strict
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[longestMountain([2,1,4,7,3,2,5]), longestMountain([2,2,2])];
-```
-Expected output:
-
-```text
-[5,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-mountain-subarray-length.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Find strictly rising then strictly falling contiguous segments and retain longest mountain with both sides.
 
-**Hinglish:** Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
+## Example
+
+```js
+[longestMountain([2,1,4,7,3,2,5]), longestMountain([2,2,2])];
+```
+Expected output:
+
+```text
+[5,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { longestMountain };
   ```
 
   Expected: `0`
+
+**Hinglish:** Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
 
 ## Follow-up
 

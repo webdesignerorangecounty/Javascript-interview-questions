@@ -8,17 +8,6 @@ Determine if exact change can be returned to every $5/$10/$20 customer. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[lemonadeChange([5,5,5,10,20]), lemonadeChange([5,5,10,10,20])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/lemonade-change-exact-tender.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track five- and ten-dollar bills; make change for each payment greedily with available denominations.
 
-**Hinglish:** Queue payment order maintain. 10 ke liye 5 return; 20 par 10+5 prefer else 3 five; unavailable false.
+## Example
+
+```js
+[lemonadeChange([5,5,5,10,20]), lemonadeChange([5,5,10,10,20])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { lemonadeChange };
   ```
 
   Expected: `true`
+
+**Hinglish:** Queue payment order maintain. 10 ke liye 5 return; 20 par 10+5 prefer else 3 five; unavailable false.
 
 ## Follow-up
 

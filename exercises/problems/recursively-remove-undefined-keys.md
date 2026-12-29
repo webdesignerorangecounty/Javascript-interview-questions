@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-stripUndefinedDeep({a:1, b:undefined, c:{d:undefined, e:2}});
-```
-Expected output:
-
-```text
-{"a":1,"c":{"e":2}}
-```
-
 ## Start
 
 1. Open [starter code](../starter/recursively-remove-undefined-keys.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Walk arrays and records recursively, omitting undefined record properties while retaining other values.
 
-**Hinglish:** Undefined object fields drop, nested object/array recursively transform. Array positions remove karne ki claim nahi.
+## Example
+
+```js
+stripUndefinedDeep({a:1, b:undefined, c:{d:undefined, e:2}});
+```
+Expected output:
+
+```text
+{"a":1,"c":{"e":2}}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { stripUndefinedDeep };
   ```
 
   Expected: `null`
+
+**Hinglish:** Undefined object fields drop, nested object/array recursively transform. Array positions remove karne ki claim nahi.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Reconstruct words ending with 1-based position index (e.g., `is2 sentence4 This1
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-sortSentence('is2 sentence4 This1 a3');
-```
-Expected output:
-
-```text
-"This is a sentence"
-```
-
 ## Start
 
 1. Open [starter code](../starter/reconstruct-shuffled-indexed-sentence.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort tokens by their final single-digit position, strip each trailing digit, then join in sorted order.
 
-**Hinglish:** Each word ka last digit index compare karke sort; suffix hatao aur join. Single-digit positions ka contract hai.
+## Example
+
+```js
+sortSentence('is2 sentence4 This1 a3');
+```
+Expected output:
+
+```text
+"This is a sentence"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sortSentence };
   ```
 
   Expected: `"One"`
+
+**Hinglish:** Each word ka last digit index compare karke sort; suffix hatao aur join. Single-digit positions ka contract hai.
 
 ## Follow-up
 

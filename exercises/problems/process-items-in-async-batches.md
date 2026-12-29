@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-batchAsync([1,2,3,4,5], 2, async x => x * 10);
-```
-Expected output:
-
-```text
-[10,20,30,40,50]
-```
-
 ## Start
 
 1. Open [starter code](../starter/process-items-in-async-batches.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Split items into fixed-size groups, await parallel results within each group, and append in order.
 
-**Hinglish:** Batch slice par Promise.all simultaneous mapping; next batch tab start jab current complete, output original order.
+## Example
+
+```js
+batchAsync([1,2,3,4,5], 2, async x => x * 10);
+```
+Expected output:
+
+```text
+[10,20,30,40,50]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { batchAsync };
   ```
 
   Expected: `[8]`
+
+**Hinglish:** Batch slice par Promise.all simultaneous mapping; next batch tab start jab current complete, output original order.
 
 ## Follow-up
 

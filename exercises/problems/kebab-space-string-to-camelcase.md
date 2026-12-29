@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-camelize('font-size-small');
-```
-Expected output:
-
-```text
-"fontSizeSmall"
-```
-
 ## Start
 
 1. Open [starter code](../starter/kebab-space-string-to-camelcase.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Split or match delimiters and convert following character to uppercase for camel case.
 
-**Hinglish:** Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
+## Example
+
+```js
+camelize('font-size-small');
+```
+Expected output:
+
+```text
+"fontSizeSmall"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { camelize };
   ```
 
   Expected: `"plain"`
+
+**Hinglish:** Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
 
 ## Follow-up
 

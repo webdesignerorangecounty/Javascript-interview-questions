@@ -8,17 +8,6 @@ Return fewest perfect squares (`1, 4, 9, ...`) that sum to `n`. Implement `numSq
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[numSquares(12), numSquares(13)];
-```
-Expected output:
-
-```text
-[3,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-perfect-squares-summing-to-n.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use dp[i] as minimum square count and minimize over subtracting each square not exceeding i.
 
-**Hinglish:** Perfect squares 1,4,9... candidate subtract; dp[i-square]+1 ka minimum. Base dp[0]=0.
+## Example
+
+```js
+[numSquares(12), numSquares(13)];
+```
+Expected output:
+
+```text
+[3,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { numSquares };
   ```
 
   Expected: `1`
+
+**Hinglish:** Perfect squares 1,4,9... candidate subtract; dp[i-square]+1 ka minimum. Base dp[0]=0.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return largest integer whose value equals its frequency, or `-1`. Implement `fin
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findLucky([2,2,3,4]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-largest-lucky-integer-in-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count integer frequencies, and select the largest value equal to its own count.
 
-**Hinglish:** Frequency Map mein n ka count n ho toh lucky; largest such number track, no match -1.
+## Example
+
+```js
+findLucky([2,2,3,4]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findLucky };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Frequency Map mein n ka count n ho toh lucky; largest such number track, no match -1.
 
 ## Follow-up
 

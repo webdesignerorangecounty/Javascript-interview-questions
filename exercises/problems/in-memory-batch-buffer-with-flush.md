@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const b = createBatcher(2); b.push(1); b.push(2); b.push(3); return b.flush();
-```
-Expected output:
-
-```text
-[[1,2],[3]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/in-memory-batch-buffer-with-flush.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Buffer incoming items, emit a saved batch on reaching capacity, and flush any remainder.
 
-**Hinglish:** Push buffer mein add; size limit par flushed list mein chunk save aur reset. flush leftover partial batch bhi collect.
+## Example
+
+```js
+const b = createBatcher(2); b.push(1); b.push(2); b.push(3); return b.flush();
+```
+Expected output:
+
+```text
+[[1,2],[3]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createBatcher };
   ```
 
   Expected: `[[9,8]]`
+
+**Hinglish:** Push buffer mein add; size limit par flushed list mein chunk save aur reset. flush leftover partial batch bhi collect.
 
 ## Follow-up
 

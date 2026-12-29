@@ -8,17 +8,6 @@ Find smallest substring of `s` containing all characters of `t`. Implement `minW
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minWindow('ADOBECODEBANC', 'ABC');
-```
-Expected output:
-
-```text
-"BANC"
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-window-substring.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use required character frequencies and a shrinking window; save shortest window satisfying all counts.
 
-**Hinglish:** Right expand jab tak t ke counts covered, left shrink karke minimal length track; missing char badhe toh expand again.
+## Example
+
+```js
+minWindow('ADOBECODEBANC', 'ABC');
+```
+Expected output:
+
+```text
+"BANC"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minWindow };
   ```
 
   Expected: `"a"`
+
+**Hinglish:** Right expand jab tak t ke counts covered, left shrink karke minimal length track; missing char badhe toh expand again.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if non-zero integers `a` and `b` share the same sign using bitwise X
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[sameSign(5, 10), sameSign(-3, -9), sameSign(-3, 9)];
-```
-Expected output:
-
-```text
-[true,true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-if-two-numbers-have-same-sign.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use signed 32-bit XOR sign bit under the exercise's integer domain.
 
-**Hinglish:** a XOR b nonnegative means sign bits same. Ye 32-bit signed convention hai, arbitrary large Numbers/fraction sign test nahi.
+## Example
+
+```js
+[sameSign(5, 10), sameSign(-3, -9), sameSign(-3, 9)];
+```
+Expected output:
+
+```text
+[true,true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sameSign };
   ```
 
   Expected: `false`
+
+**Hinglish:** a XOR b nonnegative means sign bits same. Ye 32-bit signed convention hai, arbitrary large Numbers/fraction sign test nahi.
 
 ## Follow-up
 

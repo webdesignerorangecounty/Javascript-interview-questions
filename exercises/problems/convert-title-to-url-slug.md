@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-slugify('Learn Next.js 16 & React!');
-```
-Expected output:
-
-```text
-"learn-next-js-16-react"
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-title-to-url-slug.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Lowercase, trim and collapse non-ASCII-alphanumeric runs into hyphens, then remove edge hyphens.
 
-**Hinglish:** Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
+## Example
+
+```js
+slugify('Learn Next.js 16 & React!');
+```
+Expected output:
+
+```text
+"learn-next-js-16-react"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { slugify };
   ```
 
   Expected: `""`
+
+**Hinglish:** Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
 
 ## Follow-up
 

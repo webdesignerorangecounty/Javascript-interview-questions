@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-let out=0; const d = flushDebounce(x=>{out=x;}, 500); d(42); d.flush(); return out;
-```
-Expected output:
-
-```text
-42
-```
-
 ## Start
 
 1. Open [starter code](../starter/debounce-with-manual-flush-method.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Save latest arguments with debounce timeout; flush cancels pending timer and invokes immediately.
 
-**Hinglish:** Calls timer reset aur args save. flush pending ho toh clear timeout, latest fn ek baar immediately run.
+## Example
+
+```js
+let out=0; const d = flushDebounce(x=>{out=x;}, 500); d(42); d.flush(); return out;
+```
+Expected output:
+
+```text
+42
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { flushDebounce };
   ```
 
   Expected: `0`
+
+**Hinglish:** Calls timer reset aur args save. flush pending ho toh clear timeout, latest fn ek baar immediately run.
 
 ## Follow-up
 

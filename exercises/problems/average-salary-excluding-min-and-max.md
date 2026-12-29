@@ -8,17 +8,6 @@ Compute average excluding lowest and highest unique salary values. Implement `av
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-averageSalary([4000,3000,1000,2000]);
-```
-Expected output:
-
-```text
-2500
-```
-
 ## Start
 
 1. Open [starter code](../starter/average-salary-excluding-min-and-max.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Exclude minimum and maximum salary from sum, then divide by remaining count.
 
-**Hinglish:** Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
+## Example
+
+```js
+averageSalary([4000,3000,1000,2000]);
+```
+Expected output:
+
+```text
+2500
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { averageSalary };
   ```
 
   Expected: `25`
+
+**Hinglish:** Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
 
 ## Follow-up
 

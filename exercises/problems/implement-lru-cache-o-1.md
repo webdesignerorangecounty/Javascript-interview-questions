@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Do not use external libraries
 
-## Example
-
-```js
-const lru = createLRUCache(2); lru.put(1, 1); lru.put(2, 2); const a = lru.get(1); lru.put(3, 3); return [a, lru.get(2), lru.get(3)];
-```
-Expected output:
-
-```text
-[1,-1,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-lru-cache-o-1.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Use Map insertion order for recency; refresh accessed entries and remove the oldest on overflow.
 
-**Hinglish:** get/put existing key delete-reinsert karke recent banata hai; capacity cross ho toh first Map key evict.
+## Example
+
+```js
+const lru = createLRUCache(2); lru.put(1, 1); lru.put(2, 2); const a = lru.get(1); lru.put(3, 3); return [a, lru.get(2), lru.get(3)];
+```
+Expected output:
+
+```text
+[1,-1,3]
+```
 
 ## Full sample solution
 
@@ -87,6 +85,8 @@ module.exports = { createLRUCache };
   ```
 
   Expected: `[-1,8]`
+
+**Hinglish:** get/put existing key delete-reinsert karke recent banata hai; capacity cross ho toh first Map key evict.
 
 ## Follow-up
 

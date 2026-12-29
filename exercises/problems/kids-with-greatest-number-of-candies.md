@@ -8,17 +8,6 @@ For each kid, return whether `candies[i] + extra >= max(candies)`. Implement `ki
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-kidsWithCandies([2,3,5,1,3], 3);
-```
-Expected output:
-
-```text
-[true,true,true,false,true]
-```
-
 ## Start
 
 1. Open [starter code](../starter/kids-with-greatest-number-of-candies.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Find highest initial candy count and compare every child's candies plus extra against it.
 
-**Hinglish:** Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
+## Example
+
+```js
+kidsWithCandies([2,3,5,1,3], 3);
+```
+Expected output:
+
+```text
+[true,true,true,false,true]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { kidsWithCandies };
   ```
 
   Expected: `[true,false,true]`
+
+**Hinglish:** Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Determine if valid path exists between `src` and `dst` in `n` vertices. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-validPath(3, [[0,1],[1,2],[2,0]], 0, 2);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-if-path-exists-in-undirected-graph.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Build undirected adjacency and perform graph traversal from source to destination.
 
-**Hinglish:** Dono directions edges store, visited nodes mark karke BFS/DFS. Destination reachable true.
+## Example
+
+```js
+validPath(3, [[0,1],[1,2],[2,0]], 0, 2);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { validPath };
   ```
 
   Expected: `true`
+
+**Hinglish:** Dono directions edges store, visited nodes mark karke BFS/DFS. Destination reachable true.
 
 ## Follow-up
 

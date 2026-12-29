@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-weightedAvg([{v:10,w:1},{v:20,w:3}]);
-```
-Expected output:
-
-```text
-17.5
-```
-
 ## Start
 
 1. Open [starter code](../starter/compute-weighted-average-value.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Compute weighted value sum divided by total weight, returning zero for zero total weight and two-decimal rounding.
 
-**Hinglish:** Sum(v*w)/sum(w) se weighted measure calculate karo. Total weight zero ho toh zero; otherwise 2 decimal rounding.
+## Example
+
+```js
+weightedAvg([{v:10,w:1},{v:20,w:3}]);
+```
+Expected output:
+
+```text
+17.5
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { weightedAvg };
   ```
 
   Expected: `5`
+
+**Hinglish:** Sum(v*w)/sum(w) se weighted measure calculate karo. Total weight zero ho toh zero; otherwise 2 decimal rounding.
 
 ## Follow-up
 

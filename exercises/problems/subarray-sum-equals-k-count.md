@@ -8,17 +8,6 @@ Count total continuous subarrays whose sum equals `k`. Implement `subarraySum(nu
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-subarraySum([1,1,1], 2);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/subarray-sum-equals-k-count.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Accumulate prefix sums; each previously seen sum-k contributes a target-sum subarray.
 
-**Hinglish:** Current prefix minus k agar pehle mila tha toh uske baad ka subarray sum k hai. Map count se sab matches add.
+## Example
+
+```js
+subarraySum([1,1,1], 2);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { subarraySum };
   ```
 
   Expected: `0`
+
+**Hinglish:** Current prefix minus k agar pehle mila tha toh uske baad ka subarray sum k hai. Map count se sab matches add.
 
 ## Follow-up
 

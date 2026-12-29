@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Positive integer concurrency; a rejected task rejects the pool result (already-started work is not canceled).
 
-## Example
-
-```js
-promisePool([async()=>1, async()=>2, async()=>3], 2);
-```
-Expected output:
-
-```text
-[1,2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/concurrent-async-pool-limit.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Start a bounded number of workers sharing a next-task index; store each result at its original position.
 
-**Hinglish:** Concurrency positive integer validate; workers next index claim karte hain. Completion alag ho sakti hai, result position stable.
+## Example
+
+```js
+promisePool([async()=>1, async()=>2, async()=>3], 2);
+```
+Expected output:
+
+```text
+[1,2,3]
+```
 
 ## Full sample solution
 
@@ -85,6 +83,8 @@ module.exports = { promisePool };
   ```
 
   Expected: `[true,[]]`
+
+**Hinglish:** Concurrency positive integer validate; workers next index claim karte hain. Completion alag ho sakti hai, result position stable.
 
 ## Follow-up
 

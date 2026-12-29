@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-hexToRgb('#7c3aed');
-```
-Expected output:
-
-```text
-{"r":124,"g":58,"b":237}
-```
-
 ## Start
 
 1. Open [starter code](../starter/parse-hex-color-to-rgb.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Expand 3-digit shorthand, parse hex, and extract red, green, blue bytes with shifts/masks.
 
-**Hinglish:** #abc ko aabbcc bana kar integer parse; right shift aur 255 mask se teen channel values.
+## Example
+
+```js
+hexToRgb('#7c3aed');
+```
+Expected output:
+
+```text
+{"r":124,"g":58,"b":237}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { hexToRgb };
   ```
 
   Expected: `{"r":0,"g":0,"b":0}`
+
+**Hinglish:** #abc ko aabbcc bana kar integer parse; right shift aur 255 mask se teen channel values.
 
 ## Follow-up
 

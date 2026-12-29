@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-rleDecode('a3b2c1');
-```
-Expected output:
-
-```text
-"aaabbc"
-```
-
 ## Start
 
 1. Open [starter code](../starter/run-length-string-decoding.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Match letter-plus-decimal-count runs with a regex and repeat each matched letter by its count.
 
-**Hinglish:** Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
+## Example
+
+```js
+rleDecode('a3b2c1');
+```
+Expected output:
+
+```text
+"aaabbc"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { rleDecode };
   ```
 
   Expected: `"zzzz"`
+
+**Hinglish:** Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find starting gas station index to complete circular route, or `-1`. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-canCompleteCircuit([1,2,3,4,5],[3,4,5,1,2]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/gas-station-circular-tour.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track total net gas and current suffix tank; reset candidate after deficit, return start if total nonnegative.
 
-**Hinglish:** Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
+## Example
+
+```js
+canCompleteCircuit([1,2,3,4,5],[3,4,5,1,2]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canCompleteCircuit };
   ```
 
   Expected: `0`
+
+**Hinglish:** Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
 
 ## Follow-up
 

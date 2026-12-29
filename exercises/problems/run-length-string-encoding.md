@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-rleEncode('aaabbc');
-```
-Expected output:
-
-```text
-"a3b2c1"
-```
-
 ## Start
 
 1. Open [starter code](../starter/run-length-string-encoding.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Count consecutive runs of the same character and append character plus run length.
 
-**Hinglish:** String scan mein same char streak increment; next different aaye toh previous char/count emit. Runs only, global frequency nahi.
+## Example
+
+```js
+rleEncode('aaabbc');
+```
+Expected output:
+
+```text
+"a3b2c1"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { rleEncode };
   ```
 
   Expected: `"x1"`
+
+**Hinglish:** String scan mein same char streak increment; next different aaye toh previous char/count emit. Runs only, global frequency nahi.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find maximum possible sum of a non-empty circular subarray. Implement `maxSubarr
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxSubarraySumCircular([5,-3,5]);
-```
-Expected output:
-
-```text
-10
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-sum-circular-subarray.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute maximum and minimum linear subarray sums; wrapping candidate is total minus minimum, handling all-negative input.
 
-**Hinglish:** Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
+## Example
+
+```js
+maxSubarraySumCircular([5,-3,5]);
+```
+Expected output:
+
+```text
+10
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxSubarraySumCircular };
   ```
 
   Expected: `-2`
+
+**Hinglish:** Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
 
 ## Follow-up
 

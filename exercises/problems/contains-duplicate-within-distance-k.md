@@ -8,17 +8,6 @@ Return true if two equal elements have `|i - j| <= k`. Implement `containsNearby
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[containsNearbyDuplicate([1,2,3,1],3), containsNearbyDuplicate([1,2,3,1,2,3],2)];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/contains-duplicate-within-distance-k.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track previous occurrence indices or maintain recent-window membership, accepting repeats within k positions.
 
-**Hinglish:** Same value ki last index se current distance <=k toh true; older repeats enough nahi.
+## Example
+
+```js
+[containsNearbyDuplicate([1,2,3,1],3), containsNearbyDuplicate([1,2,3,1,2,3],2)];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { containsNearbyDuplicate };
   ```
 
   Expected: `false`
+
+**Hinglish:** Same value ki last index se current distance <=k toh true; older repeats enough nahi.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Picking value `x` earns `x` points and deletes `x-1` and `x+1`. Maximize points.
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-deleteAndEarn([3,4,2]);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/delete-and-earn-points.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Aggregate points by value, then apply nonadjacent-value dynamic programming to choose maximum earnings.
 
-**Hinglish:** Same values total points combine; value n pick se n-1,n+1 conflict, house robber jaisa select/skip.
+## Example
+
+```js
+deleteAndEarn([3,4,2]);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { deleteAndEarn };
   ```
 
   Expected: `0`
+
+**Hinglish:** Same values total points combine; value n pick se n-1,n+1 conflict, house robber jaisa select/skip.
 
 ## Follow-up
 

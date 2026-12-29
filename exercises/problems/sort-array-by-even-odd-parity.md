@@ -8,17 +8,6 @@ Move all even integers before all odd integers. Implement `sortArrayByParity(num
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-sortArrayByParity([3,1,2,4]);
-```
-Expected output:
-
-```text
-[2,4,3,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sort-array-by-even-odd-parity.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Group evens and odds so evens appear first, retaining appropriate group-order contract.
 
-**Hinglish:** Parity check n%2===0. Evens first, odds afterward; sorting by value required nahi.
+## Example
+
+```js
+sortArrayByParity([3,1,2,4]);
+```
+Expected output:
+
+```text
+[2,4,3,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sortArrayByParity };
   ```
 
   Expected: `[1,3]`
+
+**Hinglish:** Parity check n%2===0. Evens first, odds afterward; sorting by value required nahi.
 
 ## Follow-up
 

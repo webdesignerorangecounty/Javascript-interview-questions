@@ -8,17 +8,6 @@ Generate all possible permutations of an array of distinct numbers. Implement `p
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-permute([1,2]);
-```
-Expected output:
-
-```text
-[[1,2],[2,1]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/all-permutations-of-distinct-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Backtrack over unused indices, snapshotting complete arrangements and undoing choices.
 
-**Hinglish:** Har recursion level unused index choose, push, recurse, pop, mark unused. Full length par permutation copy.
+## Example
+
+```js
+permute([1,2]);
+```
+Expected output:
+
+```text
+[[1,2],[2,1]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { permute };
   ```
 
   Expected: `[[]]`
+
+**Hinglish:** Har recursion level unused index choose, push, recurse, pop, mark unused. Full length par permutation copy.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Maximize children satisfied when cookie `s[j] >= g[i]`. Implement `findContentCh
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findContentChildren([1,2,3], [1,1]);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/assign-cookies-maximize-content-children.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort appetites and cookies ascending; match the smallest satisfying cookie to each child.
 
-**Hinglish:** Smallest acceptable cookie se child satisfy karo; too-small cookies skip. Har satisfied child ka count badhao, greedy maximum milega.
+## Example
+
+```js
+findContentChildren([1,2,3], [1,1]);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findContentChildren };
   ```
 
   Expected: `0`
+
+**Hinglish:** Smallest acceptable cookie se child satisfy karo; too-small cookies skip. Har satisfied child ka count badhao, greedy maximum milega.
 
 ## Follow-up
 

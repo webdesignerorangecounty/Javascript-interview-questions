@@ -8,17 +8,6 @@ Count negative numbers in row/col descending sorted matrix. Implement `countNega
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countNegatives([[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]);
-```
-Expected output:
-
-```text
-8
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-negative-numbers-in-sorted-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Scan from upper-right corner of a nonincreasing matrix; a negative cell means all cells below in that column are negative.
 
-**Hinglish:** Top-right se scan. Negative mila toh neeche remaining rows ka count add aur left move; nonnegative par down move.
+## Example
+
+```js
+countNegatives([[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]);
+```
+Expected output:
+
+```text
+8
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countNegatives };
   ```
 
   Expected: `1`
+
+**Hinglish:** Top-right se scan. Negative mila toh neeche remaining rows ka count add aur left move; nonnegative par down move.
 
 ## Follow-up
 

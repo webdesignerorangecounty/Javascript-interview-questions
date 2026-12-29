@@ -8,17 +8,6 @@ Find contiguous subarray with largest product. Implement `maxProduct(nums)` and 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxProduct([2,3,-2,4]);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-product-subarray.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track minimum and maximum products ending at each index because negative multiplication can swap them.
 
-**Hinglish:** Negative value min ko max bana sakti hai. Current, current*prevMax, current*prevMin compare aur global maximum.
+## Example
+
+```js
+maxProduct([2,3,-2,4]);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxProduct };
   ```
 
   Expected: `24`
+
+**Hinglish:** Negative value min ko max bana sakti hai. Current, current*prevMax, current*prevMin compare aur global maximum.
 
 ## Follow-up
 

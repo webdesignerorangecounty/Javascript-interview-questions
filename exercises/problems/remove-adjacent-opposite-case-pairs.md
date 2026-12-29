@@ -8,17 +8,6 @@ Remove adjacent lowercase/uppercase pairs of same letter until none remain. Impl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[makeGood('leEeetcode'), makeGood('abBAcC')];
-```
-Expected output:
-
-```text
-["leetcode",""]
-```
-
 ## Start
 
 1. Open [starter code](../starter/remove-adjacent-opposite-case-pairs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use a stack to cancel adjacent same-letter pairs with opposite case, then join survivors.
 
-**Hinglish:** Top aur current same lowercase but different original case ho toh pop; cascading pairs bhi remove.
+## Example
+
+```js
+[makeGood('leEeetcode'), makeGood('abBAcC')];
+```
+Expected output:
+
+```text
+["leetcode",""]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { makeGood };
   ```
 
   Expected: `""`
+
+**Hinglish:** Top aur current same lowercase but different original case ho toh pop; cascading pairs bhi remove.
 
 ## Follow-up
 

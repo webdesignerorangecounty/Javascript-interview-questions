@@ -8,17 +8,6 @@ Find the contiguous subarray with the largest sum. Implement `maxSubArray(nums)`
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxSubArray([-2,1,-3,4,-1,2,1,-5,4]);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-subarray-kadane-s.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track best subarray ending here as max(current, previous plus current); track global maximum.
 
-**Hinglish:** Har index par decide karo naya subarray shuru ya existing continue. Sabse bada running sum answer hai, negative-only input bhi handle.
+## Example
+
+```js
+maxSubArray([-2,1,-3,4,-1,2,1,-5,4]);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxSubArray };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Har index par decide karo naya subarray shuru ya existing continue. Sabse bada running sum answer hai, negative-only input bhi handle.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return all letter combinations represented by keypad digits `2..9`. Implement `l
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-letterCombinations('23');
-```
-Expected output:
-
-```text
-["ad","ae","af","bd","be","bf","cd","ce","cf"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/letter-combinations-of-a-phone-number.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Backtrack by choosing each keypad letter for each digit, collecting completed combinations.
 
-**Hinglish:** Digit->letters mapping. Har position available char choose, next recurse; all digits processed par string save.
+## Example
+
+```js
+letterCombinations('23');
+```
+Expected output:
+
+```text
+["ad","ae","af","bd","be","bf","cd","ce","cf"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { letterCombinations };
   ```
 
   Expected: `["a","b","c"]`
+
+**Hinglish:** Digit->letters mapping. Har position available char choose, next recurse; all digits processed par string save.
 
 ## Follow-up
 

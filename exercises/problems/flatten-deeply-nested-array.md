@@ -13,6 +13,17 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not use `Array.prototype.flat`
 - Support custom `depth` including 0 and Infinity
 
+## Start
+
+1. Open [starter code](../starter/flatten-deeply-nested-array.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs flatten-deeply-nested-array starter` from the repository root.
+4. Review the [sample solution](../solution/flatten-deeply-nested-array.cjs) and compare approaches.
+
+## Solution explained
+
+**English:** Recursively expand nested arrays until the requested depth is exhausted; preserve other elements.
+
 ## Example
 
 ```js
@@ -32,19 +43,6 @@ Expected output:
 ```text
 [1, 2, [3]]
 ```
-
-## Start
-
-1. Open [starter code](../starter/flatten-deeply-nested-array.cjs).
-2. Implement the exported function.
-3. Run `node scripts/check.mjs flatten-deeply-nested-array starter` from the repository root.
-4. Review the [sample solution](../solution/flatten-deeply-nested-array.cjs) and compare approaches.
-
-## Solution explained
-
-**English:** Recursively expand nested arrays until the requested depth is exhausted; preserve other elements.
-
-**Hinglish:** Array item nested ho toh depth decrement karke recursively flatten karo; depth zero par remaining nesting preserve.
 
 ## Full sample solution
 
@@ -90,6 +88,8 @@ module.exports = { flattenArray };
   ```
 
   Expected: `[1,[2]]`
+
+**Hinglish:** Array item nested ho toh depth decrement karke recursively flatten karo; depth zero par remaining nesting preserve.
 
 ## Follow-up
 

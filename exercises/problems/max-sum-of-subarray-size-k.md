@@ -8,17 +8,6 @@ Find maximum sum of any contiguous subarray of exact size `k`. Implement `maxSum
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxSumSubarrayK([2,1,5,1,3,2], 3);
-```
-Expected output:
-
-```text
-9
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-sum-of-subarray-size-k.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use a fixed k-length rolling window to maintain maximum sum.
 
-**Hinglish:** First k sum, next value add aur outgoing subtract; har window ka largest sum compare.
+## Example
+
+```js
+maxSumSubarrayK([2,1,5,1,3,2], 3);
+```
+Expected output:
+
+```text
+9
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxSumSubarrayK };
   ```
 
   Expected: `0`
+
+**Hinglish:** First k sum, next value add aur outgoing subtract; har window ka largest sum compare.
 
 ## Follow-up
 

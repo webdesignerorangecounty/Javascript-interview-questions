@@ -8,17 +8,6 @@ Using horizontal/vertical/diagonal 1-unit steps, compute min time across points.
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minTimeToVisitAllPoints([[1,1],[3,4],[-1,0]]);
-```
-Expected output:
-
-```text
-7
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-time-visiting-all-2d-points.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sum Chebyshev distance max(abs(dx),abs(dy)) for each consecutive point.
 
-**Hinglish:** Diagonal movement x/y simultaneously cover karta hai, time max(dx,dy). Har adjacent points ka total add.
+## Example
+
+```js
+minTimeToVisitAllPoints([[1,1],[3,4],[-1,0]]);
+```
+Expected output:
+
+```text
+7
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minTimeToVisitAllPoints };
   ```
 
   Expected: `0`
+
+**Hinglish:** Diagonal movement x/y simultaneously cover karta hai, time max(dx,dy). Har adjacent points ka total add.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Interleave characters from `word1` and `word2`, appending remaining suffix. Impl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[mergeAlternately('abc','pqr'), mergeAlternately('ab','pqrs')];
-```
-Expected output:
-
-```text
-["apbqcr","apbqrs"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/merge-strings-alternately.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Alternate available characters from both strings and append any remaining tail.
 
-**Hinglish:** i se first char, second char push; shorter exhausted hone par longer remainder continue.
+## Example
+
+```js
+[mergeAlternately('abc','pqr'), mergeAlternately('ab','pqrs')];
+```
+Expected output:
+
+```text
+["apbqcr","apbqrs"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { mergeAlternately };
   ```
 
   Expected: `"x"`
+
+**Hinglish:** i se first char, second char push; shorter exhausted hone par longer remainder continue.
 
 ## Follow-up
 

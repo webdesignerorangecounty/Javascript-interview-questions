@@ -8,17 +8,6 @@ Count `(r, c)` pairs where row `r` equals column `c` identically. Implement `equ
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-equalPairs([[3,2,1],[1,7,6],[2,7,7]]);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/equal-row-and-column-pairs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Represent each row and column as an ordered sequence and count equal row-column pairs.
 
-**Hinglish:** Rows sequence keys count karo, har column sequence matching row frequency add. Order equality required.
+## Example
+
+```js
+equalPairs([[3,2,1],[1,7,6],[2,7,7]]);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { equalPairs };
   ```
 
   Expected: `1`
+
+**Hinglish:** Rows sequence keys count karo, har column sequence matching row frequency add. Order equality required.
 
 ## Follow-up
 

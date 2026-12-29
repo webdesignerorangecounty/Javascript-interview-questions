@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-countSubstr('ababab', 'ab');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-non-overlapping-substrings.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Search substring from current cursor; after match advance by substring length to prevent overlap.
 
-**Hinglish:** indexOf match position; count++ aur cursor match+sub.length. Empty substring explicitly zero.
+## Example
+
+```js
+countSubstr('ababab', 'ab');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { countSubstr };
   ```
 
   Expected: `0`
+
+**Hinglish:** indexOf match position; count++ aur cursor match+sub.length. Empty substring explicitly zero.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if indices `i != j` exist such that `arr[i] == 2 * arr[j]`. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[checkIfDoubleExist([10,2,5,3]), checkIfDoubleExist([3,1,7,11])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-if-n-and-its-double-exist.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use membership tracking to find two distinct positions whose values are double/half of each other.
 
-**Hinglish:** Current x ke liye prior 2*x ya x/2 check, then current add. Two zeroes special valid pair.
+## Example
+
+```js
+[checkIfDoubleExist([10,2,5,3]), checkIfDoubleExist([3,1,7,11])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { checkIfDoubleExist };
   ```
 
   Expected: `false`
+
+**Hinglish:** Current x ke liye prior 2*x ya x/2 check, then current add. Two zeroes special valid pair.
 
 ## Follow-up
 

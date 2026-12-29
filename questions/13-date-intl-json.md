@@ -29,8 +29,6 @@ Level: Intermediate
 
 **English:** A time value representing milliseconds relative to the Unix epoch, or an invalid value. Local display methods interpret the value using host time-zone rules.
 
-**Hinglish:** Date internally UTC epoch se milliseconds timestamp number store karta hai, timezone label nahi. Local getters runtime timezone apply karte hain.
-
 **Runnable illustration — JSON date conversion**
 
 ```js
@@ -44,6 +42,8 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o070)
+
+**Hinglish:** Date internally UTC epoch se milliseconds timestamp number store karta hai, timezone label nahi. Local getters runtime timezone apply karte hain.
 
 </details>
 
@@ -79,8 +79,6 @@ Level: Intermediate
 
 **English:** They extract year using local and UTC time respectively. The same instant may fall in different calendar years in different zones.
 
-**Hinglish:** getFullYear local timezone ka year return karta hai; getUTCFullYear UTC interpretation. Midnight boundary ke aas-paas results differ ho sakte hain.
-
 **Runnable illustration — UTC calendar rollover**
 
 ```js
@@ -94,6 +92,8 @@ const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getU
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o071)
+
+**Hinglish:** getFullYear local timezone ka year return karta hai; getUTCFullYear UTC interpretation. Midnight boundary ke aas-paas results differ ho sakte hain.
 
 </details>
 
@@ -129,8 +129,6 @@ Level: Intermediate
 
 **English:** Test Number.isNaN(date.getTime()) after verifying it is an appropriate Date. Invalid date formatting methods may throw or return special strings.
 
-**Hinglish:** Invalid Date object bhi object hai, so instance check enough nahi. Number.isNaN(date.getTime()) use karke invalid timestamp detect karo.
-
 **Runnable illustration — Invalid Date detection**
 
 ```js
@@ -144,6 +142,8 @@ true
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o072)
+
+**Hinglish:** Invalid Date object bhi object hai, so instance check enough nahi. Number.isNaN(date.getTime()) use karke invalid timestamp detect karo.
 
 </details>
 
@@ -269,8 +269,6 @@ Level: Intermediate
 
 **English:** Undefined properties in objects are omitted and undefined array entries become null under ordinary serialization. A top-level undefined yields undefined rather than a JSON string.
 
-**Hinglish:** Object mein undefined property omit hoti hai; array mein undefined null ban jata hai; standalone undefined ka stringify undefined return kar sakta hai.
-
 **Runnable illustration — JSON omission and array nulls**
 
 ```js
@@ -284,6 +282,8 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o067)
+
+**Hinglish:** Object mein undefined property omit hoti hai; array mein undefined null ban jata hai; standalone undefined ka stringify undefined return kar sakta hai.
 
 </details>
 
@@ -301,8 +301,6 @@ Level: Intermediate
 
 **English:** It lets the serializer transform or omit values as the traversal proceeds. Use it deliberately for supported data representations and never assume it makes all object graphs safe.
 
-**Hinglish:** Replacer stringify ke dauran key/value transform ya omit karne deta hai. Root key empty string hoti hai; output valid JSON representable values hona chahiye.
-
 **Runnable illustration — JSON replacer omit key**
 
 ```js
@@ -316,6 +314,8 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o068)
+
+**Hinglish:** Replacer stringify ke dauran key/value transform ya omit karne deta hai. Root key empty string hoti hai; output valid JSON representable values hona chahiye.
 
 </details>
 
@@ -333,8 +333,6 @@ Level: Intermediate
 
 **English:** It transforms parsed values in a bottom-up traversal. Returning undefined deletes the property or possibly the top-level result.
 
-**Hinglish:** Reviver parsed JSON values ko bottom-up transform karta hai. undefined return property delete kar sakta hai; use schema-based restoration mein carefully karo.
-
 **Runnable illustration — JSON reviver removes field**
 
 ```js
@@ -348,6 +346,8 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o069)
+
+**Hinglish:** Reviver parsed JSON values ko bottom-up transform karta hai. undefined return property delete kar sakta hai; use schema-based restoration mein carefully karo.
 
 </details>
 
@@ -383,8 +383,6 @@ Level: Advanced
 
 **English:** Ordinary serialization throws for cycles. Use domain-specific references or structured cloning for compatible in-memory graphs, not ad hoc cycle stripping without documenting the information loss.
 
-**Hinglish:** JSON.stringify cyclic reference graph par TypeError throw karta hai, kyunki JSON tree representation mein reference cycles express nahi hote.
-
 **Runnable illustration — JSON circular throw**
 
 ```js
@@ -398,6 +396,8 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o124)
+
+**Hinglish:** JSON.stringify cyclic reference graph par TypeError throw karta hai, kyunki JSON tree representation mein reference cycles express nahi hote.
 
 </details>
 

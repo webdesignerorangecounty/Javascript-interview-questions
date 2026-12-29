@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-padLeft('5', 3, '0');
-```
-Expected output:
-
-```text
-"005"
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-string-padstart-practice-implementation-of.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Build enough repeated fill text, slice exact required prefix, prepend to original string.
 
-**Hinglish:** TargetLen-currentLen pad length; fill repeat until sufficient aur exact prefix slice. Nonempty fill contract.
+## Example
+
+```js
+padLeft('5', 3, '0');
+```
+Expected output:
+
+```text
+"005"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { padLeft };
   ```
 
   Expected: `"xya"`
+
+**Hinglish:** TargetLen-currentLen pad length; fill repeat until sufficient aur exact prefix slice. Nonempty fill contract.
 
 ## Follow-up
 

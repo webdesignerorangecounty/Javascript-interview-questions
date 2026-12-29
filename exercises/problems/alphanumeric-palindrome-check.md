@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[isPalindromeStr('A man, a plan, a canal: Panama'), isPalindromeStr('hello')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/alphanumeric-palindrome-check.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Normalize to lowercase alphanumeric characters and compare from both ends.
 
-**Hinglish:** Punctuation/spaces hatao aur case normalize karo. Left/right se chars match till center; dono match hon toh palindrome.
+## Example
+
+```js
+[isPalindromeStr('A man, a plan, a canal: Panama'), isPalindromeStr('hello')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isPalindromeStr };
   ```
 
   Expected: `false`
+
+**Hinglish:** Punctuation/spaces hatao aur case normalize karo. Left/right se chars match till center; dono match hon toh palindrome.
 
 ## Follow-up
 

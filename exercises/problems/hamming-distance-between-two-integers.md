@@ -8,17 +8,6 @@ Count differing bit positions between integers `x` and `y`. Implement `hammingDi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-hammingDistance(1, 4);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/hamming-distance-between-two-integers.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** XOR two bounded integers, then count set bits representing differing positions.
 
-**Hinglish:** Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
+## Example
+
+```js
+hammingDistance(1, 4);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { hammingDistance };
   ```
 
   Expected: `0`
+
+**Hinglish:** Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
 
 ## Follow-up
 

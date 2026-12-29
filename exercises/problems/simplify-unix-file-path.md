@@ -8,17 +8,6 @@ Convert absolute Unix path into canonical simplified path. Implement `simplifyPa
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[simplifyPath('/home//foo/'), simplifyPath('/a/./b/../../c/')];
-```
-Expected output:
-
-```text
-["/home/foo","/c"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/simplify-unix-file-path.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use a stack of path components, ignoring dot/empty and popping for dot-dot.
 
-**Hinglish:** Unix path split '/'; '.' ignore, '..' previous directory pop, others push. Root slash se rebuild normalized path.
+## Example
+
+```js
+[simplifyPath('/home//foo/'), simplifyPath('/a/./b/../../c/')];
+```
+Expected output:
+
+```text
+["/home/foo","/c"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { simplifyPath };
   ```
 
   Expected: `"/"`
+
+**Hinglish:** Unix path split '/'; '.' ignore, '..' previous directory pop, others push. Root slash se rebuild normalized path.
 
 ## Follow-up
 

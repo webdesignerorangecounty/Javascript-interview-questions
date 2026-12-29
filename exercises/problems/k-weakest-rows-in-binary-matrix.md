@@ -8,17 +8,6 @@ Rank matrix rows by number of 1s ascending, tie-breaking by row index. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-kWeakestRows([[1,1,0,0,0],[1,1,1,1,0],[1,0,0,0,0],[1,1,0,0,0],[1,1,1,1,1]], 3);
-```
-Expected output:
-
-```text
-[2,0,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/k-weakest-rows-in-binary-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count soldiers per row and sort row indices by count then original index.
 
-**Hinglish:** Rows ki 1s count, weakness ascending and tie smaller row index. First k indices output.
+## Example
+
+```js
+kWeakestRows([[1,1,0,0,0],[1,1,1,1,0],[1,0,0,0,0],[1,1,0,0,0],[1,1,1,1,1]], 3);
+```
+Expected output:
+
+```text
+[2,0,3]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { kWeakestRows };
   ```
 
   Expected: `[0]`
+
+**Hinglish:** Rows ki 1s count, weakness ascending and tie smaller row index. First k indices output.
 
 ## Follow-up
 

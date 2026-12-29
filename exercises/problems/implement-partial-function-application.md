@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const add10 = partial((a,b,c)=>a+b+c, 4, 6); return add10(5);
-```
-Expected output:
-
-```text
-15
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-partial-function-application.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Capture initial arguments and return a wrapper appending the later arguments when called.
 
-**Hinglish:** Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
+## Example
+
+```js
+const add10 = partial((a,b,c)=>a+b+c, 4, 6); return add10(5);
+```
+Expected output:
+
+```text
+15
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { partial };
   ```
 
   Expected: `9`
+
+**Hinglish:** Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
 
 ## Follow-up
 

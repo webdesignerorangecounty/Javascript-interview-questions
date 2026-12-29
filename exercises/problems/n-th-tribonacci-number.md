@@ -8,17 +8,6 @@ T(n) = T(n-1) + T(n-2) + T(n-3) starting `0, 1, 1`. Implement `tribonacci(n)` an
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[tribonacci(4), tribonacci(25)];
-```
-Expected output:
-
-```text
-[4,1389537]
-```
-
 ## Start
 
 1. Open [starter code](../starter/n-th-tribonacci-number.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track previous three Tribonacci values and replace them with next total.
 
-**Hinglish:** T(n)=T(n-1)+T(n-2)+T(n-3); fixed three variables se nth result.
+## Example
+
+```js
+[tribonacci(4), tribonacci(25)];
+```
+Expected output:
+
+```text
+[4,1389537]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { tribonacci };
   ```
 
   Expected: `1`
+
+**Hinglish:** T(n)=T(n-1)+T(n-2)+T(n-3); fixed three variables se nth result.
 
 ## Follow-up
 

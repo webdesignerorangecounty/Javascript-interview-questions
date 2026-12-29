@@ -8,17 +8,6 @@ Count positions where `heights[i]` differs from sorted `heights`. Implement `hei
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-heightChecker([1,1,4,2,1,3]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-indices-differing-from-sorted-order.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort a copy and count positions whose original values differ from sorted arrangement.
 
-**Hinglish:** Expected sorted copy; i par original !== sorted toh mismatch count. Source order intact.
+## Example
+
+```js
+heightChecker([1,1,4,2,1,3]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { heightChecker };
   ```
 
   Expected: `0`
+
+**Hinglish:** Expected sorted copy; i par original !== sorted toh mismatch count. Source order intact.
 
 ## Follow-up
 

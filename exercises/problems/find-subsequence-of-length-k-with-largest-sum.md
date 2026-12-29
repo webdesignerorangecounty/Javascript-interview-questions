@@ -8,17 +8,6 @@ Pick `k` elements preserving original order maximizing total sum. Implement `max
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[maxSubsequenceK([2,1,3,3], 2), maxSubsequenceK([-1,-2,3,4], 3)];
-```
-Expected output:
-
-```text
-[[3,3],[-1,3,4]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-subsequence-of-length-k-with-largest-sum.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Select k largest indexed values, then sort selected indices to restore original subsequence order.
 
-**Hinglish:** Value sort descending se top k choose, indices sort ascending. Subsequence order preserved, sum maximum.
+## Example
+
+```js
+[maxSubsequenceK([2,1,3,3], 2), maxSubsequenceK([-1,-2,3,4], 3)];
+```
+Expected output:
+
+```text
+[[3,3],[-1,3,4]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxSubsequenceK };
   ```
 
   Expected: `[5]`
+
+**Hinglish:** Value sort descending se top k choose, indices sort ascending. Subsequence order preserved, sum maximum.
 
 ## Follow-up
 

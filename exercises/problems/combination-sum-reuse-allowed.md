@@ -8,17 +8,6 @@ Find unique combinations summing to `target` where numbers can be reused. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-combinationSum([2,3,6,7], 7);
-```
-Expected output:
-
-```text
-[[2,2,3],[7]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/combination-sum-reuse-allowed.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Backtrack from the current candidate index, allowing reuse while remaining target stays nonnegative.
 
-**Hinglish:** Current candidate subtract karke same index reuse possible. Remaining zero par combination save, negative par stop.
+## Example
+
+```js
+combinationSum([2,3,6,7], 7);
+```
+Expected output:
+
+```text
+[[2,2,3],[7]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { combinationSum };
   ```
 
   Expected: `[[2,2,2],[3,3]]`
+
+**Hinglish:** Current candidate subtract karke same index reuse possible. Remaining zero par combination save, negative par stop.
 
 ## Follow-up
 

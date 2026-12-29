@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-range(0, 5);
-```
-Expected output:
-
-```text
-[0,1,2,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/create-numeric-range-array.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Advance by step toward exclusive end, supporting descending ranges and rejecting zero step with empty output.
 
-**Hinglish:** Positive step i<end, negative i>end tak values push. End included nahi, zero step empty.
+## Example
+
+```js
+range(0, 5);
+```
+Expected output:
+
+```text
+[0,1,2,3,4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { range };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Positive step i<end, negative i>end tak values push. End included nahi, zero step empty.
 
 ## Follow-up
 

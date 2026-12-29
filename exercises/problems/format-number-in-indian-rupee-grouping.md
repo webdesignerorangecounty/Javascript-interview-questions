@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[formatInr(199), formatInr(125000)];
-```
-Expected output:
-
-```text
-["₹199","₹1,25,000"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/format-number-in-indian-rupee-grouping.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use Indian English number grouping and prepend rupee symbol.
 
-**Hinglish:** Intl.NumberFormat('en-IN') lakhs/crores grouping apply, '₹' prepend. Ye display formatter, currency conversion nahi.
+## Example
+
+```js
+[formatInr(199), formatInr(125000)];
+```
+Expected output:
+
+```text
+["₹199","₹1,25,000"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { formatInr };
   ```
 
   Expected: `"₹1,000"`
+
+**Hinglish:** Intl.NumberFormat('en-IN') lakhs/crores grouping apply, '₹' prepend. Ye display formatter, currency conversion nahi.
 
 ## Follow-up
 

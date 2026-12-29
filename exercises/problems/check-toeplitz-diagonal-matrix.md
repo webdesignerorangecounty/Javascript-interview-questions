@@ -8,17 +8,6 @@ Return true if every top-left to bottom-right diagonal holds identical values. I
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-isToeplitzMatrix([[1,2,3,4],[5,1,2,3],[9,5,1,2]]);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-toeplitz-diagonal-matrix.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Compare each nonfirst-row/nonfirst-column element to its upper-left diagonal neighbor.
 
-**Hinglish:** Toeplitz mein down-right diagonals same value hote hain. m[r][c] !== m[r-1][c-1] toh false.
+## Example
+
+```js
+isToeplitzMatrix([[1,2,3,4],[5,1,2,3],[9,5,1,2]]);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isToeplitzMatrix };
   ```
 
   Expected: `true`
+
+**Hinglish:** Toeplitz mein down-right diagonals same value hote hain. m[r][c] !== m[r-1][c-1] toh false.
 
 ## Follow-up
 

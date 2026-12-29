@@ -8,17 +8,6 @@ Return true if `n` new flowers can be planted without two adjacent 1s. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[canPlaceFlowers([1,0,0,0,1],1), canPlaceFlowers([1,0,0,0,1],2)];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/can-place-n-non-adjacent-flowers.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Scan flowerbed, planting only if current and adjacent positions free; count possible placements.
 
-**Hinglish:** Empty spot aur neighbors 0/out-of-bound hon toh plant mark. Immediate adjacent future placement prevented.
+## Example
+
+```js
+[canPlaceFlowers([1,0,0,0,1],1), canPlaceFlowers([1,0,0,0,1],2)];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canPlaceFlowers };
   ```
 
   Expected: `true`
+
+**Hinglish:** Empty spot aur neighbors 0/out-of-bound hon toh plant mark. Immediate adjacent future placement prevented.
 
 ## Follow-up
 

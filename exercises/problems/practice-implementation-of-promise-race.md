@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-myPromiseRace([new Promise(r=>setTimeout(()=>r('slow'),30)), Promise.resolve('fast')]);
-```
-Expected output:
-
-```text
-"fast"
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-promise-race.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Attach resolve/reject handlers to every normalized promise; first settlement wins.
 
-**Hinglish:** Har promise ko Promise.resolve se normalize aur same resolver attach. First settle output decide; losers continue.
+## Example
+
+```js
+myPromiseRace([new Promise(r=>setTimeout(()=>r('slow'),30)), Promise.resolve('fast')]);
+```
+Expected output:
+
+```text
+"fast"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { myPromiseRace };
   ```
 
   Expected: `"err"`
+
+**Hinglish:** Har promise ko Promise.resolve se normalize aur same resolver attach. First settle output decide; losers continue.
 
 ## Follow-up
 

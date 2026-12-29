@@ -8,17 +8,6 @@ Return min increments (+1) needed so `nums[i] > nums[i-1]`. Implement `minOperat
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minOperationsInc([1,1,1]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-operations-to-make-array-strictly-increasing.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Ensure each next value is at least previous+1; add required increments and track adjusted value.
 
-**Hinglish:** Strict increasing means current>previous. Nahi toh current ko prev+1 tak badhao, difference operations count.
+## Example
+
+```js
+minOperationsInc([1,1,1]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minOperationsInc };
   ```
 
   Expected: `0`
+
+**Hinglish:** Strict increasing means current>previous. Nahi toh current ko prev+1 tak badhao, difference operations count.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Binary search minimum weight capacity of ship to deliver weights in order within
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-shipWithinDays([1,2,3,4,5,6,7,8,9,10], 5);
-```
-Expected output:
-
-```text
-15
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-ship-capacity-within-d-days.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search ship capacity; greedily pack ordered weights and count required days.
 
-**Hinglish:** Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
+## Example
+
+```js
+shipWithinDays([1,2,3,4,5,6,7,8,9,10], 5);
+```
+Expected output:
+
+```text
+15
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { shipWithinDays };
   ```
 
   Expected: `3`
+
+**Hinglish:** Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
 
 ## Follow-up
 

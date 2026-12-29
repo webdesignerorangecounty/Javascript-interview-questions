@@ -8,17 +8,6 @@ Ball `i` (`low..high`) goes to box `digitSum(i)`. Return max balls in any box. I
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[countBalls(1,10), countBalls(5,15)];
-```
-Expected output:
-
-```text
-[2,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-box-with-maximum-count.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute digit sum for each number in inclusive interval, group balls by that sum and track maximum bucket size.
 
-**Hinglish:** Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
+## Example
+
+```js
+[countBalls(1,10), countBalls(5,15)];
+```
+Expected output:
+
+```text
+[2,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countBalls };
   ```
 
   Expected: `1`
+
+**Hinglish:** Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
 
 ## Follow-up
 

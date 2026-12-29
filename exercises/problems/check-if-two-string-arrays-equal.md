@@ -8,17 +8,6 @@ Return true if concatenating `word1` equals concatenating `word2`. Implement `ar
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[arrayStringsAreEqual(['ab','c'],['a','bc']), arrayStringsAreEqual(['a','cb'],['ab','c'])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-if-two-string-arrays-equal.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Join the array segments into strings and compare the concatenated values.
 
-**Hinglish:** Segment boundaries matter nahi: ['ab','c'] aur ['a','bc'] dono 'abc', equality true.
+## Example
+
+```js
+[arrayStringsAreEqual(['ab','c'],['a','bc']), arrayStringsAreEqual(['a','cb'],['ab','c'])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { arrayStringsAreEqual };
   ```
 
   Expected: `true`
+
+**Hinglish:** Segment boundaries matter nahi: ['ab','c'] aur ['a','bc'] dono 'abc', equality true.
 
 ## Follow-up
 

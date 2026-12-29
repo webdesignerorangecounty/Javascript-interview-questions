@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-mapKeys({a:1, b:2}, (_, k)=>k.toUpperCase());
-```
-Expected output:
-
-```text
-{"A":1,"B":2}
-```
-
 ## Start
 
 1. Open [starter code](../starter/transform-object-keys.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Compute a new key for each entry from its value and key, keeping the original value.
 
-**Hinglish:** Callback key map karta hai, value unchanged. Key conflict par later assignment overwrite kar sakta hai.
+## Example
+
+```js
+mapKeys({a:1, b:2}, (_, k)=>k.toUpperCase());
+```
+Expected output:
+
+```text
+{"A":1,"B":2}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { mapKeys };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Callback key map karta hai, value unchanged. Key conflict par later assignment overwrite kar sakta hai.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Compute total units of rainwater trapped between elevation bars. Implement `trap
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-trap([0,1,0,2,1,0,1,3,2,1,2,1]);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/trapping-rain-water.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Advance the smaller boundary while tracking maximum walls on either side and accumulating trapped depth.
 
-**Hinglish:** Left/right boundary max track karo; chhoti side par max-height difference water hai, pointer aage badhao.
+## Example
+
+```js
+trap([0,1,0,2,1,0,1,3,2,1,2,1]);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { trap };
   ```
 
   Expected: `0`
+
+**Hinglish:** Left/right boundary max track karo; chhoti side par max-height difference water hai, pointer aage badhao.
 
 ## Follow-up
 

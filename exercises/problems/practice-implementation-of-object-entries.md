@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-myEntries({a:1, b:2});
-```
-Expected output:
-
-```text
-[["a",1],["b",2]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-object-entries.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Collect pairs of each own enumerable string key and its value.
 
-**Hinglish:** Object.keys se enumerable own keys, har key ke value ko [key,value] array mein add.
+## Example
+
+```js
+myEntries({a:1, b:2});
+```
+Expected output:
+
+```text
+[["a",1],["b",2]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { myEntries };
   ```
 
   Expected: `[["x",null]]`
+
+**Hinglish:** Object.keys se enumerable own keys, har key ke value ko [key,value] array mein add.
 
 ## Follow-up
 

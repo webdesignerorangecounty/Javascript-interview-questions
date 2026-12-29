@@ -8,17 +8,6 @@ Sum integers appearing exactly once in `nums`. Implement `sumOfUnique(nums)` and
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[sumOfUnique([1,2,3,2]), sumOfUnique([1,1,1,1])];
-```
-Expected output:
-
-```text
-[4,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-of-unique-elements.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count frequencies, then sum values occurring exactly once.
 
-**Hinglish:** Frequency Map banao, count===1 wale numbers add; duplicate group total omit.
+## Example
+
+```js
+[sumOfUnique([1,2,3,2]), sumOfUnique([1,1,1,1])];
+```
+Expected output:
+
+```text
+[4,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sumOfUnique };
   ```
 
   Expected: `0`
+
+**Hinglish:** Frequency Map banao, count===1 wale numbers add; duplicate group total omit.
 
 ## Follow-up
 

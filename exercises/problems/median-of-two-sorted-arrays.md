@@ -8,17 +8,6 @@ Find median of two sorted arrays cleanly. Implement `findMedianSortedArrays(a, b
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findMedianSortedArrays([1,3], [2]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/median-of-two-sorted-arrays.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search partition of the shorter array until left-side maxima do not exceed right-side minima.
 
-**Hinglish:** Shorter sorted array partition search aur combined half size se second partition. Odd max-left, even average boundary values.
+## Example
+
+```js
+findMedianSortedArrays([1,3], [2]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findMedianSortedArrays };
   ```
 
   Expected: `5`
+
+**Hinglish:** Shorter sorted array partition search aur combined half size se second partition. Odd max-left, even average boundary values.
 
 ## Follow-up
 

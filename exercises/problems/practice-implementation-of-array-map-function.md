@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Supports ordinary arrays; snapshots initial length, skips absent indices, preserves holes. Not a generic species-aware native polyfill.
 
-## Example
-
-```js
-myMap([1,2,3], (x, i) => x * 2 + i);
-```
-Expected output:
-
-```text
-[2,5,8]
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-array-map-function.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Snapshot initial length and map only present indices into a fresh sparse array.
 
-**Hinglish:** arr length pehle save karo, holes skip aur corresponding output indices preserve. Callback result same position par.
+## Example
+
+```js
+myMap([1,2,3], (x, i) => x * 2 + i);
+```
+Expected output:
+
+```text
+[2,5,8]
+```
 
 ## Full sample solution
 
@@ -85,6 +83,8 @@ module.exports = { myMap };
   ```
 
   Expected: `[3,false,6]`
+
+**Hinglish:** arr length pehle save karo, holes skip aur corresponding output indices preserve. Callback result same position par.
 
 ## Follow-up
 

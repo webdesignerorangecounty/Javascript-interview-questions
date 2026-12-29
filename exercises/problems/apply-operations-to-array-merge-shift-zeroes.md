@@ -8,17 +8,6 @@ Double adjacent equals (`nums[i]*=2, nums[i+1]=0`) then push zeroes right. Imple
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-applyArrayOps([1,2,2,1,1,0]);
-```
-Expected output:
-
-```text
-[1,4,2,0,0,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/apply-operations-to-array-merge-shift-zeroes.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Merge adjacent equal values by doubling the first and zeroing the second, then move nonzeros forward.
 
-**Hinglish:** Left-to-right equal neighbors par x*=2 and next=0; phir all zeros end mein compact stable nonzero order.
+## Example
+
+```js
+applyArrayOps([1,2,2,1,1,0]);
+```
+Expected output:
+
+```text
+[1,4,2,0,0,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { applyArrayOps };
   ```
 
   Expected: `[4,0]`
+
+**Hinglish:** Left-to-right equal neighbors par x*=2 and next=0; phir all zeros end mein compact stable nonzero order.
 
 ## Follow-up
 

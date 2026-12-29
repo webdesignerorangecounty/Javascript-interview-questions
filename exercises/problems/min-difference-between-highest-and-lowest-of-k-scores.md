@@ -8,17 +8,6 @@ Pick `k` scores minimizing `max - min` difference. Implement `minimumDifferenceK
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[minimumDifferenceK([90],1), minimumDifferenceK([9,4,1,7],2)];
-```
-Expected output:
-
-```text
-[0,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/min-difference-between-highest-and-lowest-of-k-scores.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort scores and minimize s[i+k-1]-s[i] over every k-sized sorted window.
 
-**Hinglish:** Sorted array ke k consecutive scores lo aur highest-lowest gap calculate karo. Sab windows mein minimum difference answer.
+## Example
+
+```js
+[minimumDifferenceK([90],1), minimumDifferenceK([9,4,1,7],2)];
+```
+Expected output:
+
+```text
+[0,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minimumDifferenceK };
   ```
 
   Expected: `9`
+
+**Hinglish:** Sorted array ke k consecutive scores lo aur highest-lowest gap calculate karo. Sab windows mein minimum difference answer.
 
 ## Follow-up
 

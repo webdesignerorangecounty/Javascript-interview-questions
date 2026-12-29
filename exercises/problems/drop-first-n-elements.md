@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-drop([1,2,3], 2);
-```
-Expected output:
-
-```text
-[3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/drop-first-n-elements.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Slice from max(0,n) onward, preserving original array.
 
-**Hinglish:** Positive n first values drop; negative n ko zero clamp karke no drop. New slice result.
+## Example
+
+```js
+drop([1,2,3], 2);
+```
+Expected output:
+
+```text
+[3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { drop };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Positive n first values drop; negative n ko zero clamp karke no drop. New slice result.
 
 ## Follow-up
 

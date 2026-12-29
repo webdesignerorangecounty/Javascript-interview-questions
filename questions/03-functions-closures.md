@@ -94,8 +94,6 @@ Level: Intermediate
 
 **English:** The created function carries a reference to its lexical environment. When invoked elsewhere, it resolves outer bindings according to where it was defined.
 
-**Hinglish:** Closure apne lexical environment ki binding access karta hai, even outer function return ho gaya ho. Counter factory mein private count isi tarah retain hota hai.
-
 **Runnable illustration — Closure per factory**
 
 ```js
@@ -109,6 +107,8 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o034)
+
+**Hinglish:** Closure apne lexical environment ki binding access karta hai, even outer function return ho gaya ho. Counter factory mein private count isi tarah retain hota hai.
 
 </details>
 
@@ -180,8 +180,6 @@ Level: Intermediate
 
 **English:** An arrow resolves this through its surrounding scope. call, apply and bind cannot change that captured this, although bind can prefill arguments.
 
-**Hinglish:** Arrow function apna this create nahi karta; surrounding lexical this capture karta hai. call/bind se arrow ka this change nahi hoga.
-
 **Runnable illustration — Arrow call receiver ignored**
 
 ```js
@@ -195,6 +193,8 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o039)
+
+**Hinglish:** Arrow function apna this create nahi karta; surrounding lexical this capture karta hai. call/bind se arrow ka this change nahi hoga.
 
 </details>
 
@@ -266,8 +266,6 @@ Level: Intermediate
 
 **English:** A new bound function with a stored target, receiver and initial arguments. Constructor calls on suitable bound functions use construction semantics instead of the bound receiver.
 
-**Hinglish:** bind naya wrapper function return karta hai jo receiver aur optional starting arguments remember karta hai. Original function immediately execute nahi hota.
-
 **Runnable illustration — Bound arguments precedence**
 
 ```js
@@ -281,6 +279,8 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o038)
+
+**Hinglish:** bind naya wrapper function return karta hai jo receiver aur optional starting arguments remember karta hai. Original function immediately execute nahi hota.
 
 </details>
 
@@ -316,8 +316,6 @@ Level: Intermediate
 
 **English:** At each invocation, when that parameter's value is undefined. Evaluation happens left to right, enabling defaults that refer to earlier parameters.
 
-**Hinglish:** Default expressions har call mein evaluate hoti hain jab corresponding argument undefined hai. Isliye default object har invocation mein fresh ho sakta hai.
-
 **Runnable illustration — Destructuring lazy default**
 
 ```js
@@ -331,6 +329,8 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o042)
+
+**Hinglish:** Default expressions har call mein evaluate hoti hain jab corresponding argument undefined hai. Isliye default object har invocation mein fresh ho sakta hai.
 
 </details>
 
@@ -348,8 +348,6 @@ Level: Advanced
 
 **English:** Parameter initializers execute in a parameter environment that cannot see declarations in the later function body environment.
 
-**Hinglish:** Parameter defaults ka apna evaluation environment function body se pehle hota hai. Body ke local declarations default expression ko visible nahi hote.
-
 **Runnable illustration — Default parameter environment**
 
 ```js
@@ -363,6 +361,8 @@ const x=4; function f(a=x){let x=8;return a} return f();
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o041)
+
+**Hinglish:** Parameter defaults ka apna evaluation environment function body se pehle hota hai. Body ke local declarations default expression ko visible nahi hote.
 
 </details>
 
@@ -524,8 +524,6 @@ Level: Intermediate
 
 **English:** Formal parameters before the first parameter with a default; rest parameters are excluded. It is not proof of how many arguments callers actually supply.
 
-**Hinglish:** Function.length pehle default parameter se pehle tak declared parameters count karta hai; rest parameter count nahi hota.
-
 **Runnable illustration — Rest parameter length**
 
 ```js
@@ -539,6 +537,8 @@ function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o040)
+
+**Hinglish:** Function.length pehle default parameter se pehle tak declared parameters count karta hai; rest parameter count nahi hota.
 
 </details>
 

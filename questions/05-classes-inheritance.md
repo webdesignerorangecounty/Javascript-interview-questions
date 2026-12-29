@@ -100,8 +100,6 @@ Level: Intermediate
 
 **English:** Names beginning with # are lexically scoped private elements enforced by language operations. They aren't ordinary string properties and cannot be reached with obj['#x'].
 
-**Hinglish:** #private field lexical class declaration se bound hai; outside code ordinary property names ki tarah access nahi kar sakta.
-
 **Runnable illustration — Private fields inherited methods**
 
 ```js
@@ -115,6 +113,8 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o029)
+
+**Hinglish:** #private field lexical class declaration se bound hai; outside code ordinary property names ki tarah access nahi kar sakta.
 
 </details>
 
@@ -186,8 +186,6 @@ Level: Intermediate
 
 **English:** It runs during class evaluation and can initialize static state while accessing private static elements. It cannot use await in an ordinary static block.
 
-**Hinglish:** Static initialization block class definition ke waqt run hota hai. Complex static setup aur private static fields ke liye useful hai.
-
 **Runnable illustration — Static field initialization count**
 
 ```js
@@ -201,6 +199,8 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o030)
+
+**Hinglish:** Static initialization block class definition ke waqt run hota hai. Complex static setup aur private static fields ke liye useful hai.
 
 </details>
 
@@ -218,8 +218,6 @@ Level: Advanced
 
 **English:** It starts lookup at the prototype of the method's home object but invokes the method with the current this. It is not equivalent to simply calling a method on the parent constructor.
 
-**Hinglish:** super.method lookup parent prototype se start karta hai, lekin current this receiver remain karta hai. Method ka home object lookup base decide karta hai.
-
 **Runnable illustration — Subclass method receiver**
 
 ```js
@@ -233,6 +231,8 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o031)
+
+**Hinglish:** super.method lookup parent prototype se start karta hai, lekin current this receiver remain karta hai. Method ka home object lookup base decide karta hai.
 
 </details>
 

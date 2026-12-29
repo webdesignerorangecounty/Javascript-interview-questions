@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const gen = idMaker('item'); return [gen(), gen(), gen()];
-```
-Expected output:
-
-```text
-["item_1","item_2","item_3"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/scoped-auto-incrementing-id-maker.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Capture a private incrementing counter and return prefix plus incremented number per call.
 
-**Hinglish:** Closure mein n private state; next call ++n se prefix_1, prefix_2, etc. Separate factory independent.
+## Example
+
+```js
+const gen = idMaker('item'); return [gen(), gen(), gen()];
+```
+Expected output:
+
+```text
+["item_1","item_2","item_3"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { idMaker };
   ```
 
   Expected: `["a_1","a_1"]`
+
+**Hinglish:** Closure mein n private state; next call ++n se prefix_1, prefix_2, etc. Separate factory independent.
 
 ## Follow-up
 

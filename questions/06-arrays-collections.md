@@ -48,8 +48,6 @@ Level: Beginner
 
 **English:** Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
 
-**Hinglish:** slice selected elements ki shallow copy return karta hai; splice original array se remove/insert karke removed elements return karta hai.
-
 **Runnable illustration — Remove versus copied splice**
 
 ```js
@@ -63,6 +61,8 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o007)
+
+**Hinglish:** slice selected elements ki shallow copy return karta hai; splice original array se remove/insert karke removed elements return karta hai.
 
 </details>
 
@@ -116,8 +116,6 @@ Level: Intermediate
 
 **English:** Without an initial accumulator, reduce searches for a present first element and throws if there is none. Pass an appropriate initial value.
 
-**Hinglish:** Empty array aur missing initial accumulator mein reduce start value nahi dhoondh sakta, so TypeError. Initial value dene se contract clear hota hai.
-
 **Runnable illustration — Reduce sparse array without initial**
 
 ```js
@@ -131,6 +129,8 @@ return [,5,,2].reduce((a,b)=>a-b);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o012)
+
+**Hinglish:** Empty array aur missing initial accumulator mein reduce start value nahi dhoondh sakta, so TypeError. Initial value dene se contract clear hota hai.
 
 </details>
 
@@ -184,8 +184,6 @@ Level: Intermediate
 
 **English:** Without a comparator, values are compared as string representations. A numeric ascending comparator uses a-b for finite numbers.
 
-**Hinglish:** Default sort values ko strings ki tarah compare karta hai. Numeric array ke liye (a,b)=>a-b comparator use karo.
-
 **Runnable illustration — Numeric string sorting**
 
 ```js
@@ -199,6 +197,8 @@ return [22,3,12,1].sort();
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o004)
+
+**Hinglish:** Default sort values ko strings ki tarah compare karta hai. Numeric array ke liye (a,b)=>a-b comparator use karo.
 
 </details>
 
@@ -234,8 +234,6 @@ Level: Intermediate
 
 **English:** Modern ECMAScript requires stable sorting, preserving the relative order of equal comparator results. Sort still mutates the original array.
 
-**Hinglish:** Stable sort mein comparator zero dene par elements ka previous relative order preserve hota hai. Modern ECMAScript stable sort require karta hai.
-
 **Runnable illustration — Stable order under equal comparison**
 
 ```js
@@ -249,6 +247,8 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o005)
+
+**Hinglish:** Stable sort mein comparator zero dene par elements ka previous relative order preserve hota hai. Modern ECMAScript stable sort require karta hai.
 
 </details>
 
@@ -266,8 +266,6 @@ Level: Intermediate
 
 **English:** It returns a sorted copy instead of changing the original array. It is useful for immutable updates and is available in modern engines.
 
-**Hinglish:** toSorted sorted fresh array return karta hai aur receiver intact rakhta hai. Nested objects references fir bhi shared ho sakte hain.
-
 **Runnable illustration — Sort copy mutation check**
 
 ```js
@@ -281,6 +279,8 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o006)
+
+**Hinglish:** toSorted sorted fresh array return karta hai aur receiver intact rakhta hai. Nested objects references fir bhi shared ho sakte hain.
 
 </details>
 
@@ -316,8 +316,6 @@ Level: Intermediate
 
 **English:** When you want an array with changed positions but need to preserve the original array. It returns the updated copy rather than an array of removed elements.
 
-**Hinglish:** toSpliced update ka copy result deta hai jab state mutation avoid karna ho. splice original ko edit karta hai.
-
 **Runnable illustration — Remove versus copied splice**
 
 ```js
@@ -331,6 +329,8 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o007)
+
+**Hinglish:** toSpliced update ka copy result deta hai jab state mutation avoid karna ho. splice original ko edit karta hai.
 
 </details>
 
@@ -348,8 +348,6 @@ Level: Intermediate
 
 **English:** It returns a copy with one indexed position replaced, and supports negative indices. Out-of-range indices throw RangeError.
 
-**Hinglish:** array.with(index,value) ek position replace karke new array deta hai. Negative index end se count aur invalid index RangeError.
-
 **Runnable illustration — Negative with index**
 
 ```js
@@ -363,6 +361,8 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o008)
+
+**Hinglish:** array.with(index,value) ek position replace karke new array deta hai. Negative index end se count aur invalid index RangeError.
 
 </details>
 
@@ -398,8 +398,6 @@ Level: Intermediate
 
 **English:** SameValueZero, allowing includes(NaN) to find NaN unlike indexOf. It doesn't recursively compare object contents.
 
-**Hinglish:** includes SameValueZero equality use karta hai. Isliye [NaN].includes(NaN) true aur signed zeros equal hote hain.
-
 **Runnable illustration — Sparse array membership**
 
 ```js
@@ -413,6 +411,8 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o002)
+
+**Hinglish:** includes SameValueZero equality use karta hai. Isliye [NaN].includes(NaN) true aur signed zeros equal hote hain.
 
 </details>
 
@@ -430,8 +430,6 @@ Level: Intermediate
 
 **English:** A hole lacks an own indexed property. Methods such as map skip many missing elements, while array iteration values can produce undefined for a hole.
 
-**Hinglish:** Sparse hole actual absent property hai, undefined stored value nahi. map hole skip aur includes usse undefined read kar sakta hai.
-
 **Runnable illustration — Sparse array membership**
 
 ```js
@@ -445,6 +443,8 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o002)
+
+**Hinglish:** Sparse hole actual absent property hai, undefined stored value nahi. map hole skip aur includes usse undefined read kar sakta hai.
 
 </details>
 
@@ -480,8 +480,6 @@ Level: Intermediate
 
 **English:** It consumes iterable values into a new array and can apply a mapping function. It also supports array-like objects with length when no iterator is supplied.
 
-**Hinglish:** Array.from iterable consume karke values ki array banata hai. Optional mapper conversion ke waqt transform kar sakta hai.
-
 **Runnable illustration — Array.from map callback**
 
 ```js
@@ -495,6 +493,8 @@ return Array.from({length:4},(_,i)=>2*i+1);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o013)
+
+**Hinglish:** Array.from iterable consume karke values ki array banata hai. Optional mapper conversion ke waqt transform kar sakta hai.
 
 </details>
 
@@ -512,8 +512,6 @@ Level: Intermediate
 
 **English:** Array.of(3) creates [3], whereas new Array(3) creates an array with length three and holes. Of always treats arguments as elements.
 
-**Hinglish:** Array.of(4) single element 4 banata hai; new Array(4) length 4 with holes banata hai. Number input ambiguity avoid hoti hai.
-
 **Runnable illustration — Array constructor versus of**
 
 ```js
@@ -527,6 +525,8 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o014)
+
+**Hinglish:** Array.of(4) single element 4 banata hai; new Array(4) length 4 with holes banata hai. Number input ambiguity avoid hoti hai.
 
 </details>
 
@@ -544,8 +544,6 @@ Level: Intermediate
 
 **English:** It maps visited elements and flattens returned arrays one level. It is useful when one input produces zero, one or several result elements.
 
-**Hinglish:** flatMap ek mapping ke baad one-level flatten karta hai; callback empty array return karke item omit bhi kar sakta hai.
-
 **Runnable illustration — FlatMap with missing items**
 
 ```js
@@ -559,6 +557,8 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o010)
+
+**Hinglish:** flatMap ek mapping ke baad one-level flatten karta hai; callback empty array return karke item omit bhi kar sakta hai.
 
 </details>
 
@@ -594,8 +594,6 @@ Level: Intermediate
 
 **English:** Construct new Set(values) and spread its iteration result into an array. It preserves initial insertion order and follows SameValueZero equality.
 
-**Hinglish:** Set primitive duplicates ko equality rules ke hisab se remove karta hai. Spread se unique values insertion order mein wapas array bana lo.
-
 **Runnable illustration — Set objects and primitive identities**
 
 ```js
@@ -609,6 +607,8 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o016)
+
+**Hinglish:** Set primitive duplicates ko equality rules ke hisab se remove karta hai. Spread se unique values insertion order mein wapas array bana lo.
 
 </details>
 
@@ -644,8 +644,6 @@ Level: Intermediate
 
 **English:** Iteration follows first insertion order for existing keys. Changing a key's value preserves position; deleting and reinserting moves it to the end.
 
-**Hinglish:** Map insertion order retain karta hai; existing key update position same rakhta hai, delete aur reinsert end mein append karta hai.
-
 **Runnable illustration — Map reinsertion order**
 
 ```js
@@ -659,6 +657,8 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o017)
+
+**Hinglish:** Map insertion order retain karta hai; existing key update position same rakhta hai, delete aur reinsert end mein append karta hai.
 
 </details>
 
@@ -766,8 +766,6 @@ Level: Intermediate
 
 **English:** Object.groupBy groups under property keys in a null-prototype object, coercing keys; Map.groupBy preserves arbitrary key identities in a Map.
 
-**Hinglish:** Object.groupBy keys property strings/symbols mein convert karta hai; Map.groupBy actual key identity preserve karta hai. Object result null-prototype hota hai.
-
 **Runnable illustration — GroupBy key coercion**
 
 ```js
@@ -781,6 +779,8 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o018)
+
+**Hinglish:** Object.groupBy keys property strings/symbols mein convert karta hai; Map.groupBy actual key identity preserve karta hai. Object result null-prototype hota hai.
 
 </details>
 
@@ -834,8 +834,6 @@ Level: Intermediate
 
 **English:** Reading and writing multi-byte numeric values in an ArrayBuffer with explicit offsets and endianness. Typed arrays use their own element layout.
 
-**Hinglish:** DataView raw buffer par mixed binary types read/write karta hai; explicit endianness aur byte offsets binary protocol parsing mein useful hain.
-
 **Runnable illustration — DataView endian reading**
 
 ```js
@@ -849,6 +847,8 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o074)
+
+**Hinglish:** DataView raw buffer par mixed binary types read/write karta hai; explicit endianness aur byte offsets binary protocol parsing mein useful hain.
 
 </details>
 
@@ -866,8 +866,6 @@ Level: Advanced
 
 **English:** Normal unsigned eight-bit conversion maps values modulo 256 after numeric conversion. Uint8ClampedArray instead clamps and rounds into the representable range.
 
-**Hinglish:** Uint8Array unsigned 8-bit conversion karti hai, so 256 zero aur -1 255 ban sakta hai. Clamped array ka behavior different hai.
-
 **Runnable illustration — Typed array wrap and clamp**
 
 ```js
@@ -881,6 +879,8 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o073)
+
+**Hinglish:** Uint8Array unsigned 8-bit conversion karti hai, so 256 zero aur -1 255 ban sakta hai. Clamped array ka behavior different hai.
 
 </details>
 

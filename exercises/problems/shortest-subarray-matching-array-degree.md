@@ -8,17 +8,6 @@ Find shortest contiguous subarray sharing maximum frequency degree of `nums`. Im
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findShortestSubArray([1,2,2,3,1]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/shortest-subarray-matching-array-degree.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track first/last positions and occurrence count per value; choose smallest span among max-frequency values.
 
-**Hinglish:** Degree highest frequency. Same degree wale each value ke first-last span min select, shortest subarray ka length.
+## Example
+
+```js
+findShortestSubArray([1,2,2,3,1]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findShortestSubArray };
   ```
 
   Expected: `1`
+
+**Hinglish:** Degree highest frequency. Same degree wale each value ke first-last span min select, shortest subarray ka length.
 
 ## Follow-up
 

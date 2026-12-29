@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-addBinary('1010', '1011');
-```
-Expected output:
-
-```text
-"10101"
-```
-
 ## Start
 
 1. Open [starter code](../starter/add-two-binary-strings.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Add binary digits from right to left with carry, building reversed result then correcting order.
 
-**Hinglish:** Last bits plus carry sum, sum%2 output bit aur floor(sum/2) carry. Dono strings aur carry finish tak.
+## Example
+
+```js
+addBinary('1010', '1011');
+```
+Expected output:
+
+```text
+"10101"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { addBinary };
   ```
 
   Expected: `"100"`
+
+**Hinglish:** Last bits plus carry sum, sum%2 output bit aur floor(sum/2) carry. Dono strings aur carry finish tak.
 
 ## Follow-up
 

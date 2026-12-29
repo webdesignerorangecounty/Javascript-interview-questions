@@ -8,17 +8,6 @@ Return indices of two numbers adding up to `target`. Implement `twoSum(nums, tar
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-twoSum([2,7,11,15], 9);
-```
-Expected output:
-
-```text
-[0,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/two-sum-indices.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Store previous values and indices in a Map; find target minus current value before inserting it.
 
-**Hinglish:** Har number ke liye target-current Map mein dhoondho. Pehle mila index aur current index answer hain, same element reuse nahi.
+## Example
+
+```js
+twoSum([2,7,11,15], 9);
+```
+Expected output:
+
+```text
+[0,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { twoSum };
   ```
 
   Expected: `[0,1]`
+
+**Hinglish:** Har number ke liye target-current Map mein dhoondho. Pehle mila index aur current index answer hain, same element reuse nahi.
 
 ## Follow-up
 

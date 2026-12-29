@@ -45,8 +45,6 @@ Level: Intermediate
 
 **English:** An object with value and done, where done is converted to boolean. A done:true result represents completion; callers do not usually consume its value during for-of.
 
-**Hinglish:** next() object deta hai jisme value aur done boolean hota hai. done true exhaustion indicate karta hai; terminal value alag ho sakta hai.
-
 **Runnable illustration — Generator receive value**
 
 ```js
@@ -60,6 +58,8 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o078)
+
+**Hinglish:** next() object deta hai jisme value aur done boolean hota hai. done true exhaustion indicate karta hai; terminal value alag ho sakta hai.
 
 </details>
 
@@ -95,8 +95,6 @@ Level: Intermediate
 
 **English:** A next(value) call supplies the value observed as the result of the current yield expression. The first next's input has no suspended yield to receive it.
 
-**Hinglish:** Suspended yield expression ka result next(value) se supply kar sakte ho. First next ka argument generally ignored hota hai because no yield yet.
-
 **Runnable illustration — Generator receive value**
 
 ```js
@@ -110,6 +108,8 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o078)
+
+**Hinglish:** Suspended yield expression ka result next(value) se supply kar sakte ho. First next ka argument generally ignored hota hai because no yield yet.
 
 </details>
 
@@ -127,8 +127,6 @@ Level: Advanced
 
 **English:** Yield* forwards iteration operations to a delegate and yields its successive values. Ordinary yield returns the iterator object as a single yielded value.
 
-**Hinglish:** yield* delegated iterator ki values forward karta hai, while yield iterator object ko single value ki tarah emit karta hai.
-
 **Runnable illustration — Generator delegation result**
 
 ```js
@@ -142,6 +140,8 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o080)
+
+**Hinglish:** yield* delegated iterator ki values forward karta hai, while yield iterator object ko single value ki tarah emit karta hai.
 
 </details>
 
@@ -177,8 +177,6 @@ Level: Advanced
 
 **English:** Several consuming operations call an iterator's return method when ending early, allowing resource cleanup. Implement return for custom iterators owning resources.
 
-**Hinglish:** for-of early break ya certain errors par iterator.return() invoke karke cleanup attempt karta hai. Resource-based iterator ko return implement karna useful hai.
-
 **Runnable illustration — Iterator close via break**
 
 ```js
@@ -192,6 +190,8 @@ true
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o079)
+
+**Hinglish:** for-of early break ya certain errors par iterator.return() invoke karke cleanup attempt karta hai. Resource-based iterator ko return implement karna useful hai.
 
 </details>
 
@@ -227,8 +227,6 @@ Level: Advanced
 
 **English:** Modern Iterator.prototype helpers operate lazily over iterators rather than eagerly creating arrays. Check runtime support and avoid expecting a consumed iterator to restart.
 
-**Hinglish:** Iterator helpers lazy transformations combine karte hain; arrays generally eager result arrays allocate karte hain. Terminal consume operation par values evaluate hoti hain.
-
 **Runnable illustration — Iterator laziness**
 
 ```js
@@ -242,6 +240,8 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o081)
+
+**Hinglish:** Iterator helpers lazy transformations combine karte hain; arrays generally eager result arrays allocate karte hain. Terminal consume operation par values evaluate hoti hain.
 
 </details>
 
@@ -313,8 +313,6 @@ Level: Intermediate
 
 **English:** It can consume both asynchronous and synchronous iterables, adapting sync iteration to asynchronous consumption and awaiting produced values.
 
-**Hinglish:** for-await-of sync iterable ko async iterator-compatible wrapper se consume kar sakta hai, promise-valued entries await hoti hain.
-
 **Runnable illustration — Async iterator sequence**
 
 ```js
@@ -328,6 +326,8 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o082)
+
+**Hinglish:** for-await-of sync iterable ko async iterator-compatible wrapper se consume kar sakta hai, promise-valued entries await hoti hain.
 
 </details>
 

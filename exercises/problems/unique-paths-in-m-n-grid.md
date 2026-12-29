@@ -8,17 +8,6 @@ Count unique right/down paths from top-left to bottom-right of m×n grid. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-uniquePaths(3, 7);
-```
-Expected output:
-
-```text
-28
-```
-
 ## Start
 
 1. Open [starter code](../starter/unique-paths-in-m-n-grid.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use one row of DP initialized to one; each cell adds paths from above and left.
 
-**Hinglish:** Top/left boundaries one path. dp[c] purana upper count aur dp[c-1] current left count add karke total.
+## Example
+
+```js
+uniquePaths(3, 7);
+```
+Expected output:
+
+```text
+28
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { uniquePaths };
   ```
 
   Expected: `1`
+
+**Hinglish:** Top/left boundaries one path. dp[c] purana upper count aur dp[c-1] current left count add karke total.
 
 ## Follow-up
 

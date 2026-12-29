@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-[formatCompact(950), formatCompact(1500), formatCompact(2500000)];
-```
-Expected output:
-
-```text
-["950","1.5K","2.5M"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/compact-count-formatter-1-2k-3-4m.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Scale counts at thousand/million thresholds and round to one decimal, otherwise output original number text.
 
-**Hinglish:** 1000 se upar K aur million se upar M unit choose karo. One decimal tak rounded display hai, exact raw count nahi.
+## Example
+
+```js
+[formatCompact(950), formatCompact(1500), formatCompact(2500000)];
+```
+Expected output:
+
+```text
+["950","1.5K","2.5M"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { formatCompact };
   ```
 
   Expected: `"1K"`
+
+**Hinglish:** 1000 se upar K aur million se upar M unit choose karo. One decimal tak rounded display hai, exact raw count nahi.
 
 ## Follow-up
 

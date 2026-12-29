@@ -8,17 +8,6 @@ Deduplicate sorted array in-place and return new unique length. Implement `remov
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-removeDuplicates([1,1,2]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/remove-duplicates-from-sorted-array-length.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Keep a write pointer for distinct values in sorted array and return the new logical length.
 
-**Hinglish:** Sorted adjacent duplicates skip karo; unique value write index par overwrite aur final write count return.
+## Example
+
+```js
+removeDuplicates([1,1,2]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { removeDuplicates };
   ```
 
   Expected: `0`
+
+**Hinglish:** Sorted adjacent duplicates skip karo; unique value write index par overwrite aur final write count return.
 
 ## Follow-up
 

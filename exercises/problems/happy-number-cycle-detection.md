@@ -8,17 +8,6 @@ Return true if repeatedly summing squared digits eventually reaches `1`. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isHappy(19), isHappy(2)];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/happy-number-cycle-detection.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Repeatedly sum squares of digits and detect repeated intermediate values to rule out cycles.
 
-**Hinglish:** Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
+## Example
+
+```js
+[isHappy(19), isHappy(2)];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isHappy };
   ```
 
   Expected: `true`
+
+**Hinglish:** Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
 
 ## Follow-up
 

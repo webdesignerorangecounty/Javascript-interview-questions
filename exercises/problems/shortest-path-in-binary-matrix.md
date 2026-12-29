@@ -8,17 +8,6 @@ Find shortest 8-directional clear (0) path from `(0,0)` to `(n-1,n-1)` or `-1`. 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-shortestPathBinaryMatrix([[0,1],[1,0]]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/shortest-path-in-binary-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** BFS through open grid cells with permitted eight-direction neighbors to find shortest path length.
 
-**Hinglish:** Open start aur end validate karo, phir BFS level-wise eight neighbors visit. Destination pehli baar mile toh shortest path; impossible par -1.
+## Example
+
+```js
+shortestPathBinaryMatrix([[0,1],[1,0]]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { shortestPathBinaryMatrix };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Open start aur end validate karo, phir BFS level-wise eight neighbors visit. Destination pehli baar mile toh shortest path; impossible par -1.
 
 ## Follow-up
 

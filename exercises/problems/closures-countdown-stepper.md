@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const c = countdownFrom(3); return [c(), c(), c(), c()];
-```
-Expected output:
-
-```text
-[3,2,1,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/closures-countdown-stepper.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Close over the current counter; return and decrement until zero, then remain zero.
 
-**Hinglish:** Factory n capture karti hai; each call current number return aur decrement. Zero reach ke baad zero hi.
+## Example
+
+```js
+const c = countdownFrom(3); return [c(), c(), c(), c()];
+```
+Expected output:
+
+```text
+[3,2,1,0]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { countdownFrom };
   ```
 
   Expected: `[1,0]`
+
+**Hinglish:** Factory n capture karti hai; each call current number return aur decrement. Zero reach ke baad zero hi.
 
 ## Follow-up
 

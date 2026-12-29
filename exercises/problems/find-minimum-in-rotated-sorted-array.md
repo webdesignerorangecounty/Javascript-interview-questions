@@ -8,17 +8,6 @@ Find minimum element in a rotated sorted array in O(log n). Implement `findMinRo
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findMinRotated([3,4,5,1,2]);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-minimum-in-rotated-sorted-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compare midpoint with right endpoint to locate the rotation minimum.
 
-**Hinglish:** Mid value right se bada toh minimum right half mein; otherwise mid include left half. Final index minimum.
+## Example
+
+```js
+findMinRotated([3,4,5,1,2]);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findMinRotated };
   ```
 
   Expected: `11`
+
+**Hinglish:** Mid value right se bada toh minimum right half mein; otherwise mid include left half. Final index minimum.
 
 ## Follow-up
 

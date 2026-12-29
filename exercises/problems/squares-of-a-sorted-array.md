@@ -8,17 +8,6 @@ Return squares of sorted numbers (possibly negative) in sorted order in O(n). Im
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-sortedSquares([-4,-1,0,3,10]);
-```
-Expected output:
-
-```text
-[0,1,9,16,100]
-```
-
 ## Start
 
 1. Open [starter code](../starter/squares-of-a-sorted-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compare absolute values at both ends and fill largest squared values from the end.
 
-**Hinglish:** Negative side ka square bada ho sakta hai. Dono absolute compare, bigger square last unused position mein.
+## Example
+
+```js
+sortedSquares([-4,-1,0,3,10]);
+```
+Expected output:
+
+```text
+[0,1,9,16,100]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sortedSquares };
   ```
 
   Expected: `[0]`
+
+**Hinglish:** Negative side ka square bada ho sakta hai. Dono absolute compare, bigger square last unused position mein.
 
 ## Follow-up
 

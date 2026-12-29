@@ -8,17 +8,6 @@ Group `2n` numbers into pairs maximizing sum of pair minimums. Implement `arrayP
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-arrayPairSum([1,4,3,2]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/array-partition-maximizing-pair-minimums.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort array and sum smaller value of each adjacent pair to maximize total pair minima.
 
-**Hinglish:** Ascending sort ke positions 0,2,4,... pair min. Adjacent pairing greedy maximum min sum.
+## Example
+
+```js
+arrayPairSum([1,4,3,2]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { arrayPairSum };
   ```
 
   Expected: `1`
+
+**Hinglish:** Ascending sort ke positions 0,2,4,... pair min. Adjacent pairing greedy maximum min sum.
 
 ## Follow-up
 

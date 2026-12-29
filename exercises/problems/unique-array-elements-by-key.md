@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-uniqBy([{id:1},{id:2},{id:1}], 'id').length;
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/unique-array-elements-by-key.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Derive a deduplication key for each value; retain the first occurrence of each key.
 
-**Hinglish:** Callback/property se unique key banao. Seen Set mein absent key ki first item output mein push.
+## Example
+
+```js
+uniqBy([{id:1},{id:2},{id:1}], 'id').length;
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { uniqBy };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Callback/property se unique key banao. Seen Set mein absent key ki first item output mein push.
 
 ## Follow-up
 

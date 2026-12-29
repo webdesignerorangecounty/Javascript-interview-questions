@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-chunk([1,2,3,4,5], 2);
-```
-Expected output:
-
-```text
-[[1,2],[3,4],[5]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/chunk-array-into-sizes.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Advance by a positive chunk size and slice each consecutive segment.
 
-**Hinglish:** Index size-size badhao aur slice lo. Last chunk chhota ho sakta hai, nonpositive size par empty output.
+## Example
+
+```js
+chunk([1,2,3,4,5], 2);
+```
+Expected output:
+
+```text
+[[1,2],[3,4],[5]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { chunk };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Index size-size badhao aur slice lo. Last chunk chhota ho sakta hai, nonpositive size par empty output.
 
 ## Follow-up
 

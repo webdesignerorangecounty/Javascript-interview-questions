@@ -8,17 +8,6 @@ Each boat carries max 2 people up to `limit`. Return minimum boats needed. Imple
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[numRescueBoats([1,2],3), numRescueBoats([3,2,2,1],3), numRescueBoats([3,5,3,4],5)];
-```
-Expected output:
-
-```text
-[1,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/boats-to-save-people-weight-limit.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort weights; pair lightest with heaviest if they fit, otherwise seat heaviest alone.
 
-**Hinglish:** Heaviest boat required; lightest allowed ho toh pair and consume both. Every iteration one boat count.
+## Example
+
+```js
+[numRescueBoats([1,2],3), numRescueBoats([3,2,2,1],3), numRescueBoats([3,5,3,4],5)];
+```
+Expected output:
+
+```text
+[1,3,4]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { numRescueBoats };
   ```
 
   Expected: `2`
+
+**Hinglish:** Heaviest boat required; lightest allowed ho toh pair and consume both. Every iteration one boat count.
 
 ## Follow-up
 

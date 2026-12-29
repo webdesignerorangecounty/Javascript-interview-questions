@@ -8,17 +8,6 @@ Sort every top-left to bottom-right diagonal ascending. Implement `diagonalSort(
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-diagonalSort([[3,3,1,1],[2,2,1,2],[1,1,1,2]]);
-```
-Expected output:
-
-```text
-[[1,1,1,1],[1,2,2,2],[1,2,3,3]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sort-matrix-diagonally.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Collect values by row-minus-column diagonal, sort and write them back in traversal order.
 
-**Hinglish:** Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
+## Example
+
+```js
+diagonalSort([[3,3,1,1],[2,2,1,2],[1,1,1,2]]);
+```
+Expected output:
+
+```text
+[[1,1,1,1],[1,2,2,2],[1,2,3,3]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { diagonalSort };
   ```
 
   Expected: `[[1,1],[3,2]]`
+
+**Hinglish:** Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
 
 ## Follow-up
 

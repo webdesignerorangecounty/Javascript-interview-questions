@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-binarySearch([1,3,5,7,9], 7);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/binary-search-index-finder.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Binary-search sorted values, narrowing left or right until target is found or bounds cross.
 
-**Hinglish:** Mid compare, smaller target left aur bigger right. Match index, no match -1.
+## Example
+
+```js
+binarySearch([1,3,5,7,9], 7);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { binarySearch };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Mid compare, smaller target left aur bigger right. Match index, no match -1.
 
 ## Follow-up
 

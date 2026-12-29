@@ -8,17 +8,6 @@ Find minimum top-to-bottom path sum on triangular array where step moves to `i` 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minimumTotalTriangle([[2],[3,4],[6,5,7],[4,1,8,3]]);
-```
-Expected output:
-
-```text
-11
-```
-
 ## Start
 
 1. Open [starter code](../starter/triangle-minimum-path-sum.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Run DP from bottom row upward, adding each cell to smaller of its two child path totals.
 
-**Hinglish:** Triangle bottom row base lo, upper parent value + min(child1,child2) se update karo. Top cell lowest path sum hai.
+## Example
+
+```js
+minimumTotalTriangle([[2],[3,4],[6,5,7],[4,1,8,3]]);
+```
+Expected output:
+
+```text
+11
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minimumTotalTriangle };
   ```
 
   Expected: `3`
+
+**Hinglish:** Triangle bottom row base lo, upper parent value + min(child1,child2) se update karo. Top cell lowest path sum hai.
 
 ## Follow-up
 

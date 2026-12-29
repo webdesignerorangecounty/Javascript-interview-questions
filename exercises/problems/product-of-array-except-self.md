@@ -8,17 +8,6 @@ Return array where `out[i]` equals product of all other elements without divisio
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-productExceptSelf([1,2,3,4]);
-```
-Expected output:
-
-```text
-[24,12,8,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/product-of-array-except-self.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Write prefix products then multiply by suffix products, avoiding division.
 
-**Hinglish:** Har index par left ka product store aur right se suffix multiply. Zero values ke liye bhi division ki zarurat nahi.
+## Example
+
+```js
+productExceptSelf([1,2,3,4]);
+```
+Expected output:
+
+```text
+[24,12,8,6]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { productExceptSelf };
   ```
 
   Expected: `[0,3,0]`
+
+**Hinglish:** Har index par left ka product store aur right se suffix multiply. Zero values ke liye bhi division ki zarurat nahi.
 
 ## Follow-up
 

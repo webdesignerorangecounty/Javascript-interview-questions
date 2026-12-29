@@ -8,17 +8,6 @@ Compute minimum cost to reach top of stair array starting at index 0 or 1. Imple
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minCostClimbingStairs([10,15,20]);
-```
-Expected output:
-
-```text
-15
-```
-
 ## Start
 
 1. Open [starter code](../starter/min-cost-climbing-stairs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** For each stair endpoint, choose the cheaper arrival from previous one or two paid stairs.
 
-**Hinglish:** DP mein cost to reach step previous two path costs plus respective step fee ka min. Top tak min cost.
+## Example
+
+```js
+minCostClimbingStairs([10,15,20]);
+```
+Expected output:
+
+```text
+15
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minCostClimbingStairs };
   ```
 
   Expected: `5`
+
+**Hinglish:** DP mein cost to reach step previous two path costs plus respective step fee ka min. Top tak min cost.
 
 ## Follow-up
 

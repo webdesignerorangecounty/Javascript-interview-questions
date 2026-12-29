@@ -8,17 +8,6 @@ Return the `k` most frequent elements sorted by frequency descending. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-topKFrequent([1,1,1,2,2,3], 2);
-```
-Expected output:
-
-```text
-[1,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/top-k-frequent-elements.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count each number, sort frequency entries descending, and take the first k keys.
 
-**Hinglish:** Map frequencies count karke highest counts sort karo. First k numbers answer, equal frequency ka tie order contract par.
+## Example
+
+```js
+topKFrequent([1,1,1,2,2,3], 2);
+```
+Expected output:
+
+```text
+[1,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { topKFrequent };
   ```
 
   Expected: `[5,2]`
+
+**Hinglish:** Map frequencies count karke highest counts sort karo. First k numbers answer, equal frequency ka tie order contract par.
 
 ## Follow-up
 

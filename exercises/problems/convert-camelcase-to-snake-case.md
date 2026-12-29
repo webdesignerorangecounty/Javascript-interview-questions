@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-toSnakeCase('userFirstName');
-```
-Expected output:
-
-```text
-"user_first_name"
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-camelcase-to-snake-case.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Insert underscores between lowercase/digit and uppercase transitions, then lowercase.
 
-**Hinglish:** Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
+## Example
+
+```js
+toSnakeCase('userFirstName');
+```
+Expected output:
+
+```text
+"user_first_name"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { toSnakeCase };
   ```
 
   Expected: `"simple"`
+
+**Hinglish:** Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
 
 ## Follow-up
 

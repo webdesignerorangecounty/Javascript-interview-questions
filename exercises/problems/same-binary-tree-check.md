@@ -8,17 +8,6 @@ Return true if two binary trees have identical structure and values. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-isSameTree({val:1,left:{val:2}}, {val:1,left:{val:2}});
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/same-binary-tree-check.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Compare paired nodes recursively, requiring identical structure and values.
 
-**Hinglish:** Dono null true, ek null false; val aur left-left/right-right recursively equal check.
+## Example
+
+```js
+isSameTree({val:1,left:{val:2}}, {val:1,left:{val:2}});
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isSameTree };
   ```
 
   Expected: `true`
+
+**Hinglish:** Dono null true, ek null false; val aur left-left/right-right recursively equal check.
 
 ## Follow-up
 

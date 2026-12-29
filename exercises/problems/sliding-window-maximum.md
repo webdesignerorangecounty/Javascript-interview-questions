@@ -8,17 +8,6 @@ Return maximum value in every contiguous window of size `k` in O(n). Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxSlidingWindow([1,3,-1,-3,5,3,6,7], 3);
-```
-Expected output:
-
-```text
-[3,3,5,5,6,7]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sliding-window-maximum.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain a deque of indices with decreasing values; expire old indices and report front maximum.
 
-**Hinglish:** Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
+## Example
+
+```js
+maxSlidingWindow([1,3,-1,-3,5,3,6,7], 3);
+```
+Expected output:
+
+```text
+[3,3,5,5,6,7]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxSlidingWindow };
   ```
 
   Expected: `[11]`
+
+**Hinglish:** Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
 
 ## Follow-up
 

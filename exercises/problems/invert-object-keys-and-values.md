@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-invertObject({a:1, b:2});
-```
-Expected output:
-
-```text
-{"1":"a","2":"b"}
-```
-
 ## Start
 
 1. Open [starter code](../starter/invert-object-keys-and-values.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Swap enumerable object values and keys in a new record, with later collisions overwriting.
 
-**Hinglish:** Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
+## Example
+
+```js
+invertObject({a:1, b:2});
+```
+Expected output:
+
+```text
+{"1":"a","2":"b"}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { invertObject };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
 
 ## Follow-up
 

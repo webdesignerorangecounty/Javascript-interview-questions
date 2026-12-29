@@ -8,17 +8,6 @@ Return all integers in `[1..n]` absent from array. Implement `findDisappearedNum
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findDisappearedNumbers([4,3,2,7,8,2,3,1]);
-```
-Expected output:
-
-```text
-[5,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-all-missing-numbers-in-1-n.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Identify expected numbers in 1..n not present in input using membership or marked positions.
 
-**Hinglish:** Input presence track karo; 1 se n tak absent values output list. Duplicate visits missing count alter nahi.
+## Example
+
+```js
+findDisappearedNumbers([4,3,2,7,8,2,3,1]);
+```
+Expected output:
+
+```text
+[5,6]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findDisappearedNumbers };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Input presence track karo; 1 se n tak absent values output list. Duplicate visits missing count alter nahi.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return edge length of longest path between any two tree nodes. Implement `diamet
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-diameterOfTree({val:1,left:{val:2,left:{val:4},right:{val:5}},right:{val:3}});
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/diameter-of-binary-tree.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute subtree heights and maximize left-height plus right-height across every node.
 
-**Hinglish:** Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
+## Example
+
+```js
+diameterOfTree({val:1,left:{val:2,left:{val:4},right:{val:5}},right:{val:3}});
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { diameterOfTree };
   ```
 
   Expected: `0`
+
+**Hinglish:** Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
 
 ## Follow-up
 

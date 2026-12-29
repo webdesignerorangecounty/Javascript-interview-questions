@@ -8,17 +8,6 @@ Find area of largest island of 1s in binary grid. Implement `maxAreaOfIsland(gri
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxAreaOfIsland([[0,0,1,0,0],[0,1,1,1,0],[0,0,1,0,0]]);
-```
-Expected output:
-
-```text
-5
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-area-of-island.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Traverse each unseen land component, count its cells and retain maximum area.
 
-**Hinglish:** Four-neighbor connected 1s ko visit mark karo aur size count. Har island ka largest count area answer hai.
+## Example
+
+```js
+maxAreaOfIsland([[0,0,1,0,0],[0,1,1,1,0],[0,0,1,0,0]]);
+```
+Expected output:
+
+```text
+5
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxAreaOfIsland };
   ```
 
   Expected: `1`
+
+**Hinglish:** Four-neighbor connected 1s ko visit mark karo aur size count. Har island ka largest count area answer hai.
 
 ## Follow-up
 

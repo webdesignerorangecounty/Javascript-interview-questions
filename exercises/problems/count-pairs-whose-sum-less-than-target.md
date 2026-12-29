@@ -8,17 +8,6 @@ Count `i < j` pairs where `nums[i] + nums[j] < target`. Implement `countPairsLes
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countPairsLess([-1,1,2,3,1], 2);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-pairs-whose-sum-less-than-target.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort a copy, then use two pointers: when smallest plus largest is below target, all intermediate pairs with smallest also qualify.
 
-**Hinglish:** Sorted endpoints ka sum<target ho toh left ke saath right-left pairs valid, count add aur left++; otherwise right--.
+## Example
+
+```js
+countPairsLess([-1,1,2,3,1], 2);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countPairsLess };
   ```
 
   Expected: `0`
+
+**Hinglish:** Sorted endpoints ka sum<target ho toh left ke saath right-left pairs valid, count add aur left++; otherwise right--.
 
 ## Follow-up
 

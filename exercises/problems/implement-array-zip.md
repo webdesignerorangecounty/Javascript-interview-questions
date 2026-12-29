@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-zip(['a','b'], [1,2]);
-```
-Expected output:
-
-```text
-[["a",1],["b",2]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-array-zip.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Pair aligned positions until the longer input ends, filling missing/nullish entries with null.
 
-**Hinglish:** Dono arrays max length tak index-wise pair; missing ya undefined/null ke liye null placeholder.
+## Example
+
+```js
+zip(['a','b'], [1,2]);
+```
+Expected output:
+
+```text
+[["a",1],["b",2]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { zip };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Dono arrays max length tak index-wise pair; missing ya undefined/null ke liye null placeholder.
 
 ## Follow-up
 

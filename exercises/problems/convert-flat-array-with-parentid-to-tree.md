@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const t = buildTree([{id:1,parentId:null},{id:2,parentId:1},{id:3,parentId:1}]); return [t.length, t[0].children.length];
-```
-Expected output:
-
-```text
-[1,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-flat-array-with-parentid-to-tree.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Create all ID-indexed nodes first, then attach children to parents and collect root objects.
 
-**Hinglish:** Pehle har id ke liye node aur empty children banao; parentId se child attach karo. Null parentId root list mein jata hai.
+## Example
+
+```js
+const t = buildTree([{id:1,parentId:null},{id:2,parentId:1},{id:3,parentId:1}]); return [t.length, t[0].children.length];
+```
+Expected output:
+
+```text
+[1,2]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { buildTree };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Pehle har id ke liye node aur empty children banao; parentId se child attach karo. Null parentId root list mein jata hai.
 
 ## Follow-up
 

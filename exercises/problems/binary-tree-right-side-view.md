@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-rightSideView({val:1,left:{val:2,right:{val:5}},right:{val:3,right:{val:4}}});
-```
-Expected output:
-
-```text
-[1,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/binary-tree-right-side-view.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Traverse tree level by level and record the final node value of each breadth-first layer.
 
-**Hinglish:** BFS mein har level ka size pehle save karo; us level ke last visited node ki value right-side view mein add.
+## Example
+
+```js
+rightSideView({val:1,left:{val:2,right:{val:5}},right:{val:3,right:{val:4}}});
+```
+Expected output:
+
+```text
+[1,3,4]
+```
 
 ## Full sample solution
 
@@ -71,6 +69,8 @@ module.exports = { rightSideView };
   ```
 
   Expected: `[1,2]`
+
+**Hinglish:** BFS mein har level ka size pehle save karo; us level ke last visited node ki value right-side view mein add.
 
 ## Follow-up
 

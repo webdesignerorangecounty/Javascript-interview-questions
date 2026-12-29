@@ -8,17 +8,6 @@ Find lowest common ancestor value of nodes `p` and `q` in BST. Implement `lowest
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-lowestCommonAncestorBST({val:6,left:{val:2,left:{val:0},right:{val:4}},right:{val:8}}, 2, 8);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/lowest-common-ancestor-of-bst.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Walk down the BST while both targets lie on the same side; otherwise current node splits their paths.
 
-**Hinglish:** Dono target values root se chhoti toh left, dono badi toh right. Split ya root match par common ancestor.
+## Example
+
+```js
+lowestCommonAncestorBST({val:6,left:{val:2,left:{val:0},right:{val:4}},right:{val:8}}, 2, 8);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { lowestCommonAncestorBST };
   ```
 
   Expected: `2`
+
+**Hinglish:** Dono target values root se chhoti toh left, dono badi toh right. Split ya root match par common ancestor.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-average([10, 20, 30]);
-```
-Expected output:
-
-```text
-20
-```
-
 ## Start
 
 1. Open [starter code](../starter/compute-numeric-average.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Sum values and divide by length; empty input follows zero contract.
 
-**Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
+## Example
+
+```js
+average([10, 20, 30]);
+```
+Expected output:
+
+```text
+20
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { average };
   ```
 
   Expected: `5`
+
+**Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
 
 ## Follow-up
 

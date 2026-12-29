@@ -8,17 +8,6 @@ Reverse only vowels `a,e,i,o,u` (upper or lower) in string. Implement `reverseVo
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[reverseVowels('hello'), reverseVowels('leetcode')];
-```
-Expected output:
-
-```text
-["holle","leotcede"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/reverse-only-vowels-of-a-string.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Swap vowels at left/right positions while skipping consonants and preserving their indices.
 
-**Hinglish:** Left/right vowel positions find karo aur swap. Non-vowels skip hote hain, so consonants apni positions par remain.
+## Example
+
+```js
+[reverseVowels('hello'), reverseVowels('leetcode')];
+```
+Expected output:
+
+```text
+["holle","leotcede"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { reverseVowels };
   ```
 
   Expected: `"bcdf"`
+
+**Hinglish:** Left/right vowel positions find karo aur swap. Non-vowels skip hote hain, so consonants apni positions par remain.
 
 ## Follow-up
 

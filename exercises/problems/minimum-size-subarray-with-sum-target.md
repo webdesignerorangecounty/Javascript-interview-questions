@@ -8,17 +8,6 @@ Return minimal length of contiguous subarray summing to `>= target`, else `0`. I
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minSubArrayLen(7, [2,3,1,2,4,3]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-size-subarray-with-sum-target.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Expand positive-number window until sum reaches target, then shrink to minimize length.
 
-**Hinglish:** Right add; sum >=target par left remove karte hue shortest length save. No valid window contract 0.
+## Example
+
+```js
+minSubArrayLen(7, [2,3,1,2,4,3]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minSubArrayLen };
   ```
 
   Expected: `1`
+
+**Hinglish:** Right add; sum >=target par left remove karte hue shortest length save. No valid window contract 0.
 
 ## Follow-up
 

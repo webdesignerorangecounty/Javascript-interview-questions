@@ -8,17 +8,6 @@ Return true if left and right subtrees of every node differ in height by at most
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-isBalancedTree({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-height-balanced-binary-tree.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Compute height while detecting any subtree height difference beyond one.
 
-**Hinglish:** Recursive left/right heights compare karo. Difference ek se bada ho toh subtree unbalanced hai, failure parent tak propagate karo.
+## Example
+
+```js
+isBalancedTree({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isBalancedTree };
   ```
 
   Expected: `true`
+
+**Hinglish:** Recursive left/right heights compare karo. Difference ek se bada ho toh subtree unbalanced hai, failure parent tak propagate karo.
 
 ## Follow-up
 

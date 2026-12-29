@@ -8,17 +8,6 @@ Reverse decimal digits of signed integer `x`, returning `0` on 32-bit overflow. 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[reverseInt(123), reverseInt(-120)];
-```
-Expected output:
-
-```text
-[321,-21]
-```
-
 ## Start
 
 1. Open [starter code](../starter/reverse-32-bit-signed-integer.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Reverse signed integer digits, reapply sign and reject results outside the 32-bit signed range.
 
-**Hinglish:** Absolute digits reverse aur sign restore; -2^31..2^31-1 ke outside result 0 contract.
+## Example
+
+```js
+[reverseInt(123), reverseInt(-120)];
+```
+Expected output:
+
+```text
+[321,-21]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { reverseInt };
   ```
 
   Expected: `0`
+
+**Hinglish:** Absolute digits reverse aur sign restore; -2^31..2^31-1 ke outside result 0 contract.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return index of any peak element strictly greater than neighbors. Implement `fin
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[findPeakElement([1,2,3,1]), findPeakElement([5])];
-```
-Expected output:
-
-```text
-[2,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-peak-element-index.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compare midpoint to next element and move toward the uphill side until pointers meet.
 
-**Hinglish:** m aur m+1 compare, upward slope toh right, downward toh left include mid. Final peak index milta hai.
+## Example
+
+```js
+[findPeakElement([1,2,3,1]), findPeakElement([5])];
+```
+Expected output:
+
+```text
+[2,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findPeakElement };
   ```
 
   Expected: `0`
+
+**Hinglish:** m aur m+1 compare, upward slope toh right, downward toh left include mid. Final peak index milta hai.
 
 ## Follow-up
 

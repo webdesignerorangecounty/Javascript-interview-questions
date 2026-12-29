@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Plain objects, arrays (including holes), primitives, Date timestamps and cyclic alias-preserving graphs in one realm. Other objects, symbol keys and non-enumerable properties are out of scope.
 
-## Example
-
-```js
-deepEqual({a:1,b:[2,3]}, {b:[2,3],a:1});
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/deep-equal-comparison.cjs).
@@ -36,7 +25,16 @@ true
 
 **English:** Compare types, own keys and recursively paired values; track object pairs for cycles and alias relationships.
 
-**Hinglish:** Nested objects ki keys/values compare; WeakMaps repeated pair aur cycle match karte hain. Array holes/length aur Date timestamp alag check.
+## Example
+
+```js
+deepEqual({a:1,b:[2,3]}, {b:[2,3],a:1});
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -94,6 +92,8 @@ module.exports = { deepEqual };
   ```
 
   Expected: `[false,true,false,false]`
+
+**Hinglish:** Nested objects ki keys/values compare; WeakMaps repeated pair aur cycle match karte hain. Array holes/length aur Date timestamp alag check.
 
 ## Follow-up
 

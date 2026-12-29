@@ -8,17 +8,6 @@ Decode nested `k[encoded_string]` format strings. Implement `decodeString(s)` an
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-decodeString('3[a2[c]]');
-```
-Expected output:
-
-```text
-"accaccacc"
-```
-
 ## Start
 
 1. Open [starter code](../starter/decode-3-a2-c-nested-string.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain nested count/string stack and expand bracketed segment on closing bracket.
 
-**Hinglish:** Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
+## Example
+
+```js
+decodeString('3[a2[c]]');
+```
+Expected output:
+
+```text
+"accaccacc"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { decodeString };
   ```
 
   Expected: `"abc"`
+
+**Hinglish:** Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
 
 ## Follow-up
 

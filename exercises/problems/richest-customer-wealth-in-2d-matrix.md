@@ -8,17 +8,6 @@ Return largest row sum across all customer bank accounts. Implement `maximumWeal
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maximumWealth([[1,2,3],[3,2,1]]);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/richest-customer-wealth-in-2d-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sum each customer's account row and keep highest row total.
 
-**Hinglish:** 2D accounts mein each row wealth sum, maximum compare. Input row components total one customer.
+## Example
+
+```js
+maximumWealth([[1,2,3],[3,2,1]]);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maximumWealth };
   ```
 
   Expected: `0`
+
+**Hinglish:** 2D accounts mein each row wealth sum, maximum compare. Input row components total one customer.
 
 ## Follow-up
 

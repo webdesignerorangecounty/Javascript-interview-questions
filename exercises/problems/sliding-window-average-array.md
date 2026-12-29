@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-movingAvg([1,3,2,6,-1], 3);
-```
-Expected output:
-
-```text
-[2,3.67,2.33]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sliding-window-average-array.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Maintain rolling sum of last k numbers and report rounded average for each complete window.
 
-**Hinglish:** Right element add aur index>=k par outgoing subtract; full k window sum/k ko two decimal round.
+## Example
+
+```js
+movingAvg([1,3,2,6,-1], 3);
+```
+Expected output:
+
+```text
+[2,3.67,2.33]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { movingAvg };
   ```
 
   Expected: `[6]`
+
+**Hinglish:** Right element add aur index>=k par outgoing subtract; full k window sum/k ko two decimal round.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return `x` if exactly `x` values in `nums` are `>= x`, else `-1`. Implement `spe
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[specialArray([3,5]), specialArray([0,0]), specialArray([0,4,3,0,4])];
-```
-Expected output:
-
-```text
-[2,-1,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/special-array-with-x-elements-x.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort input and test candidate x from one to length against the number of values at least x.
 
-**Hinglish:** Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
+## Example
+
+```js
+[specialArray([3,5]), specialArray([0,0]), specialArray([0,4,3,0,4])];
+```
+Expected output:
+
+```text
+[2,-1,3]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { specialArray };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
 
 ## Follow-up
 

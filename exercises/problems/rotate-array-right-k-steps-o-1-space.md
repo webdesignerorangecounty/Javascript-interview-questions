@@ -8,17 +8,6 @@ Rotate array right by `k` steps using reversal trick. Implement `rotateArr(nums,
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-rotateArr([1,2,3,4,5,6,7], 3);
-```
-Expected output:
-
-```text
-[5,6,7,1,2,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/rotate-array-right-k-steps-o-1-space.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Normalize rotation count and reverse entire array and the two segments to rotate right.
 
-**Hinglish:** k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
+## Example
+
+```js
+rotateArr([1,2,3,4,5,6,7], 3);
+```
+Expected output:
+
+```text
+[5,6,7,1,2,3,4]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { rotateArr };
   ```
 
   Expected: `[]`
+
+**Hinglish:** k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
 
 ## Follow-up
 

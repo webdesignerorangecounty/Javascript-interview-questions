@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-symDiff([1,2,3], [2,3,4]);
-```
-Expected output:
-
-```text
-[1,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/symmetric-difference-between-arrays.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Return unique values that occur in one input but not the other.
 
-**Hinglish:** A aur B ke Set differences concatenate; dono mein common items exclude, unique result order stable by implementation.
+## Example
+
+```js
+symDiff([1,2,3], [2,3,4]);
+```
+Expected output:
+
+```text
+[1,4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { symDiff };
   ```
 
   Expected: `[5]`
+
+**Hinglish:** A aur B ke Set differences concatenate; dono mein common items exclude, unique result order stable by implementation.
 
 ## Follow-up
 

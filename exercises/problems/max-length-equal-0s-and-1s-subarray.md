@@ -8,17 +8,6 @@ Find maximum length of contiguous subarray with equal number of 0 and 1. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[findMaxLengthBinary([0,1]), findMaxLengthBinary([0,1,0])];
-```
-Expected output:
-
-```text
-[2,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-length-equal-0s-and-1s-subarray.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Treat zero as minus one and one as plus one; equal prefix sums imply balanced subarray, track earliest index.
 
-**Hinglish:** Zeros/ones count balance prefix; same balance repeat toh interval equal counts. First occurrence se longest gap.
+## Example
+
+```js
+[findMaxLengthBinary([0,1]), findMaxLengthBinary([0,1,0])];
+```
+Expected output:
+
+```text
+[2,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findMaxLengthBinary };
   ```
 
   Expected: `0`
+
+**Hinglish:** Zeros/ones count balance prefix; same balance repeat toh interval equal counts. First occurrence se longest gap.
 
 ## Follow-up
 

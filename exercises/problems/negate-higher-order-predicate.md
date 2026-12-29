@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const isOdd = negate(n => n % 2 === 0); return [1,2,3,4].filter(isOdd);
-```
-Expected output:
-
-```text
-[1,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/negate-higher-order-predicate.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Return a wrapper that calls a supplied predicate and negates its truthiness.
 
-**Hinglish:** Higher-order negate callback ke args forward karta hai aur predicate result ka boolean opposite return.
+## Example
+
+```js
+const isOdd = negate(n => n % 2 === 0); return [1,2,3,4].filter(isOdd);
+```
+Expected output:
+
+```text
+[1,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { negate };
   ```
 
   Expected: `true`
+
+**Hinglish:** Higher-order negate callback ke args forward karta hai aur predicate result ka boolean opposite return.
 
 ## Follow-up
 

@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Ordinary arrays; skips absent indices and throws if no initial value and no present element.
 
-## Example
-
-```js
-myReduce([1,2,3,4], (a,b)=>a+b, 0);
-```
-Expected output:
-
-```text
-10
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-array-reduce-function.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Use explicit initial accumulator or first present element, then invoke callback over remaining present indices.
 
-**Hinglish:** Initial argument ho toh use lo; nahi toh first existing slot. Empty without initial error; holes skip karke accumulator update.
+## Example
+
+```js
+myReduce([1,2,3,4], (a,b)=>a+b, 0);
+```
+Expected output:
+
+```text
+10
+```
 
 ## Full sample solution
 
@@ -90,6 +88,8 @@ module.exports = { myReduce };
   ```
 
   Expected: `[6,true]`
+
+**Hinglish:** Initial argument ho toh use lo; nahi toh first existing slot. Empty without initial error; holes skip karke accumulator update.
 
 ## Follow-up
 

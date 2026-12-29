@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-truncate('Mohit Decodes', 5);
-```
-Expected output:
-
-```text
-"Mohit..."
-```
-
 ## Start
 
 1. Open [starter code](../starter/truncate-text-with-ellipsis.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Return original short text or the specified leading characters followed by ellipsis.
 
-**Hinglish:** Length maxLen cross kare toh first maxLen characters + '...'; total returned length maxLen+3 ho sakti hai.
+## Example
+
+```js
+truncate('Mohit Decodes', 5);
+```
+Expected output:
+
+```text
+"Mohit..."
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { truncate };
   ```
 
   Expected: `"abc"`
+
+**Hinglish:** Length maxLen cross kare toh first maxLen characters + '...'; total returned length maxLen+3 ho sakti hai.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-lcm(4, 6);
-```
-Expected output:
-
-```text
-12
-```
-
 ## Start
 
 1. Open [starter code](../starter/least-common-multiple-lcm.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use absolute product divided by greatest common divisor, respecting zero input.
 
-**Hinglish:** LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
+## Example
+
+```js
+lcm(4, 6);
+```
+Expected output:
+
+```text
+12
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { lcm };
   ```
 
   Expected: `21`
+
+**Hinglish:** LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
 
 ## Follow-up
 

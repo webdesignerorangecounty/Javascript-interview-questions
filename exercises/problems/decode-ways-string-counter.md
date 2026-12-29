@@ -8,17 +8,6 @@ Count ways to decode numeric string where `'1'->A .. '26'->Z`. Implement `numDec
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-numDecodings('226');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/decode-ways-string-counter.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count valid one-digit and two-digit decodings using two rolling DP states.
 
-**Hinglish:** Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
+## Example
+
+```js
+numDecodings('226');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { numDecodings };
   ```
 
   Expected: `2`
+
+**Hinglish:** Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
 
 ## Follow-up
 

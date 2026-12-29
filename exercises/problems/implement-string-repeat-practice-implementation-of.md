@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-repeatStr('ab', 3);
-```
-Expected output:
-
-```text
-"ababab"
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-string-repeat-practice-implementation-of.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Repeat-string implementation concatenates the original text count times.
 
-**Hinglish:** Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
+## Example
+
+```js
+repeatStr('ab', 3);
+```
+Expected output:
+
+```text
+"ababab"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { repeatStr };
   ```
 
   Expected: `"js"`
+
+**Hinglish:** Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
 
 ## Follow-up
 

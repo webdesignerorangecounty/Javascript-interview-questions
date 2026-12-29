@@ -8,17 +8,6 @@ Find index of `target` in rotated sorted array in O(log n), else `-1`. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-searchRotated([4,5,6,7,0,1,2], 0);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/search-in-rotated-sorted-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use modified binary search: one half remains sorted, so decide whether target lies in that half.
 
-**Hinglish:** Rotated array mein at least ek half sorted hai; target range check se wrong half discard, result index ya -1.
+## Example
+
+```js
+searchRotated([4,5,6,7,0,1,2], 0);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { searchRotated };
   ```
 
   Expected: `0`
+
+**Hinglish:** Rotated array mein at least ek half sorted hai; target range check se wrong half discard, result index ya -1.
 
 ## Follow-up
 

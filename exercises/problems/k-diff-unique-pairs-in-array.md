@@ -8,17 +8,6 @@ Count unique `(a, b)` value pairs with `|a - b| === k` (`k >= 0`). Implement `fi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[findPairs([3,1,4,1,5],2), findPairs([1,3,1,5,4],0)];
-```
-Expected output:
-
-```text
-[2,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/k-diff-unique-pairs-in-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use frequency or membership counts to count unique pairs with absolute difference k; handle k=0 duplicates separately.
 
-**Hinglish:** k>0 par x+k exists toh unique pair, k=0 par frequency>=2. Negative k invalid under contract.
+## Example
+
+```js
+[findPairs([3,1,4,1,5],2), findPairs([1,3,1,5,4],0)];
+```
+Expected output:
+
+```text
+[2,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findPairs };
   ```
 
   Expected: `0`
+
+**Hinglish:** k>0 par x+k exists toh unique pair, k=0 par frequency>=2. Negative k invalid under contract.
 
 ## Follow-up
 

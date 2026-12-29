@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-pick({a:1,b:2,c:3}, ['a','c']);
-```
-Expected output:
-
-```text
-{"a":1,"c":3}
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-pick-object-utility.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Copy only requested own keys into a new object.
 
-**Hinglish:** Keys list iterate karke hasOwn true wali property copy karo. Missing/inherited keys skip.
+## Example
+
+```js
+pick({a:1,b:2,c:3}, ['a','c']);
+```
+Expected output:
+
+```text
+{"a":1,"c":3}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { pick };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Keys list iterate karke hasOwn true wali property copy karo. Missing/inherited keys skip.
 
 ## Follow-up
 

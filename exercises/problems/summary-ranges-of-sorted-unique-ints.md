@@ -8,17 +8,6 @@ Format consecutive integer runs as `['a->b', 'c']`. Implement `summaryRanges(num
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-summaryRanges([0,1,2,4,5,7]);
-```
-Expected output:
-
-```text
-["0->2","4->5","7"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/summary-ranges-of-sorted-unique-ints.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Group runs of adjacent integers and express singleton or start-to-end strings.
 
-**Hinglish:** Sorted unique ints mein current previous+1 ho toh range continue. Gap par range format 'a->b' ya single number.
+## Example
+
+```js
+summaryRanges([0,1,2,4,5,7]);
+```
+Expected output:
+
+```text
+["0->2","4->5","7"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { summaryRanges };
   ```
 
   Expected: `["0","2->4","6","8->9"]`
+
+**Hinglish:** Sorted unique ints mein current previous+1 ho toh range continue. Gap par range format 'a->b' ya single number.
 
 ## Follow-up
 

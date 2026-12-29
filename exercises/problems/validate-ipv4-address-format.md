@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-[isValidIPv4('192.168.1.1'), isValidIPv4('256.1.1.1'), isValidIPv4('01.2.3.4')];
-```
-Expected output:
-
-```text
-[true,false,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/validate-ipv4-address-format.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Require four decimal parts, reject leading zeros except zero, and validate 0–255 range.
 
-**Hinglish:** IPv4 dot split exactly 4; digit syntax no extra leading zeros, each <=255. Network ownership validation nahi.
+## Example
+
+```js
+[isValidIPv4('192.168.1.1'), isValidIPv4('256.1.1.1'), isValidIPv4('01.2.3.4')];
+```
+Expected output:
+
+```text
+[true,false,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isValidIPv4 };
   ```
 
   Expected: `false`
+
+**Hinglish:** IPv4 dot split exactly 4; digit syntax no extra leading zeros, each <=255. Network ownership validation nahi.
 
 ## Follow-up
 

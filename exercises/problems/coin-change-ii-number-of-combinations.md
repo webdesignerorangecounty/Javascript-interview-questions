@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-[coinWays(5,[1,2,5]), coinWays(3,[2])];
-```
-Expected output:
-
-```text
-[4,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/coin-change-ii-number-of-combinations.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Initialize one way for amount zero, loop coins outside amounts to count combinations without ordering duplicates.
 
-**Hinglish:** dp[0]=1. Har coin outer loop mein process karo aur amount ascending update. Combination counting mein order duplicates avoid hote hain.
+## Example
+
+```js
+[coinWays(5,[1,2,5]), coinWays(3,[2])];
+```
+Expected output:
+
+```text
+[4,0]
+```
 
 ## Full sample solution
 
@@ -71,6 +69,8 @@ module.exports = { coinWays };
   ```
 
   Expected: `1`
+
+**Hinglish:** dp[0]=1. Har coin outer loop mein process karo aur amount ascending update. Combination counting mein order duplicates avoid hote hain.
 
 ## Follow-up
 

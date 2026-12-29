@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[median([3,1,2]), median([1,2,3,4])];
-```
-Expected output:
-
-```text
-[2,2.5]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-array-median.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Sort values; choose center for odd length or mean of two centers for even.
 
-**Hinglish:** Sorted copy ke odd center directly, even middle pair average; empty contract null.
+## Example
+
+```js
+[median([3,1,2]), median([1,2,3,4])];
+```
+Expected output:
+
+```text
+[2,2.5]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { median };
   ```
 
   Expected: `9`
+
+**Hinglish:** Sorted copy ke odd center directly, even middle pair average; empty contract null.
 
 ## Follow-up
 

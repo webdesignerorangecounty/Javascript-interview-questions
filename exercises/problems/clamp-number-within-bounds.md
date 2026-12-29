@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[clamp(15, 0, 10), clamp(-5, 0, 10), clamp(6, 0, 10)];
-```
-Expected output:
-
-```text
-[10,0,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/clamp-number-within-bounds.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Clamp from below with max and above with min.
 
-**Hinglish:** Math.max(n,min) lower bound ensure, Math.min(...,max) upper bound cap karta hai.
+## Example
+
+```js
+[clamp(15, 0, 10), clamp(-5, 0, 10), clamp(6, 0, 10)];
+```
+Expected output:
+
+```text
+[10,0,6]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { clamp };
   ```
 
   Expected: `-5`
+
+**Hinglish:** Math.max(n,min) lower bound ensure, Math.min(...,max) upper bound cap karta hai.
 
 ## Follow-up
 

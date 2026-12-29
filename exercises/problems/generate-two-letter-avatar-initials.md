@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[getInitials('Mohit Kumar'), getInitials('Mohit'), getInitials('')];
-```
-Expected output:
-
-```text
-["MK","MO",""]
-```
-
 ## Start
 
 1. Open [starter code](../starter/generate-two-letter-avatar-initials.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Trim and split name; use first two letters of single word or first and last initials.
 
-**Hinglish:** Single name first 2 uppercase; multi-word first word aur last word ka initial uppercase, empty returns ''.
+## Example
+
+```js
+[getInitials('Mohit Kumar'), getInitials('Mohit'), getInitials('')];
+```
+Expected output:
+
+```text
+["MK","MO",""]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { getInitials };
   ```
 
   Expected: `"A"`
+
+**Hinglish:** Single name first 2 uppercase; multi-word first word aur last word ka initial uppercase, empty returns ''.
 
 ## Follow-up
 

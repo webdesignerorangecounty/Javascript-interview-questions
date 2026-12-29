@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-const pq=createMinPQ(); [5,1,3,2].forEach(x=>pq.push(x)); return [pq.pop(), pq.pop(), pq.size()];
-```
-Expected output:
-
-```text
-[1,2,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-array-backed-min-priority-queue.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Maintain array-backed min heap using bubble-up on push and sift-down on pop.
 
-**Hinglish:** New item end aur parent se swap until heap valid. Pop root minimum, last root par move aur smaller child se sift.
+## Example
+
+```js
+const pq=createMinPQ(); [5,1,3,2].forEach(x=>pq.push(x)); return [pq.pop(), pq.pop(), pq.size()];
+```
+Expected output:
+
+```text
+[1,2,2]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createMinPQ };
   ```
 
   Expected: `9`
+
+**Hinglish:** New item end aur parent se swap until heap valid. Pop root minimum, last root par move aur smaller child se sift.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find longest subsequence where `max - min === 1`. Implement `findLHS(nums)` and 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findLHS([1,3,2,2,5,2,3,7]);
-```
-Expected output:
-
-```text
-5
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-harmonious-subsequence.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count frequencies and maximize combined count for value v and v+1 when both exist.
 
-**Hinglish:** Harmonious subsequence max-min exactly 1. Frequency Map mein adjacent values ke counts sum ka maximum.
+## Example
+
+```js
+findLHS([1,3,2,2,5,2,3,7]);
+```
+Expected output:
+
+```text
+5
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findLHS };
   ```
 
   Expected: `0`
+
+**Hinglish:** Harmonious subsequence max-min exactly 1. Frequency Map mein adjacent values ke counts sum ka maximum.
 
 ## Follow-up
 

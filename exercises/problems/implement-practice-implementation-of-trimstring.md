@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-trimStr('   mohit decodes \n ');
-```
-Expected output:
-
-```text
-"mohit decodes"
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-practice-implementation-of-trimstring.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Remove leading and trailing whitespace with anchored regex replacements.
 
-**Hinglish:** Regex start/end whitespace remove; beech ke spaces preserved. String conversion se input contract.
+## Example
+
+```js
+trimStr('   mohit decodes \n ');
+```
+Expected output:
+
+```text
+"mohit decodes"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { trimStr };
   ```
 
   Expected: `"ok"`
+
+**Hinglish:** Regex start/end whitespace remove; beech ke spaces preserved. String conversion se input contract.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if array can be rearranged into constant-difference arithmetic seque
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[canMakeAP([3,5,1]), canMakeAP([1,2,4])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/can-form-arithmetic-progression.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort values and check if all adjacent differences equal the first difference.
 
-**Hinglish:** Ascending sort possible progression order; consecutive gap same ho toh true.
+## Example
+
+```js
+[canMakeAP([3,5,1]), canMakeAP([1,2,4])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canMakeAP };
   ```
 
   Expected: `true`
+
+**Hinglish:** Ascending sort possible progression order; consecutive gap same ho toh true.
 
 ## Follow-up
 

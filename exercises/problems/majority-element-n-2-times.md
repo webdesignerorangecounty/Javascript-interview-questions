@@ -8,17 +8,6 @@ Find the majority element appearing more than floor(n/2) times using Boyer-Moore
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-majorityElement([3,2,3]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/majority-element-n-2-times.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use Boyer-Moore cancellation to retain a majority candidate under the guaranteed-majority contract.
 
-**Hinglish:** Different value par count decrement, zero count par naya candidate. Guaranteed majority cancellation ke baad candidate hi bachta hai.
+## Example
+
+```js
+majorityElement([3,2,3]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { majorityElement };
   ```
 
   Expected: `9`
+
+**Hinglish:** Different value par count decrement, zero count par naya candidate. Guaranteed majority cancellation ke baad candidate hi bachta hai.
 
 ## Follow-up
 

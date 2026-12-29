@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-reverseWords('  learn  mern stack  ');
-```
-Expected output:
-
-```text
-"stack mern learn"
-```
-
 ## Start
 
 1. Open [starter code](../starter/reverse-words-in-sentence.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Trim, split on whitespace, reverse word order, and join with a single space.
 
-**Hinglish:** Words mein split aur array reverse; letters ka order same, extra spaces normalize hote hain.
+## Example
+
+```js
+reverseWords('  learn  mern stack  ');
+```
+Expected output:
+
+```text
+"stack mern learn"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { reverseWords };
   ```
 
   Expected: `"single"`
+
+**Hinglish:** Words mein split aur array reverse; letters ka order same, extra spaces normalize hote hain.
 
 ## Follow-up
 

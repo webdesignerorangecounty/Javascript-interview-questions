@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-countLeaves({a:1, b:{c:2, d:[3,4]}});
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-leaf-values-in-nested-object.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Treat primitive/null as one leaf; recursively total children of each nested container.
 
-**Hinglish:** Object/array values recursively visit karo. Non-object ya null ek leaf, empty container no leaves.
+## Example
+
+```js
+countLeaves({a:1, b:{c:2, d:[3,4]}});
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { countLeaves };
   ```
 
   Expected: `0`
+
+**Hinglish:** Object/array values recursively visit karo. Non-object ya null ek leaf, empty container no leaves.
 
 ## Follow-up
 

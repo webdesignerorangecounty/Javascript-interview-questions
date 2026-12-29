@@ -8,17 +8,6 @@ Reverse characters inside every individual word keeping word order. Implement `r
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-reverseWordsChars("Let's take MohitDecodes");
-```
-Expected output:
-
-```text
-"s'teL ekat sedoceDtihoM"
-```
-
 ## Start
 
 1. Open [starter code](../starter/reverse-each-word-in-sentence-preserving-order.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Reverse characters within each word and keep the original word sequence.
 
-**Hinglish:** Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
+## Example
+
+```js
+reverseWordsChars("Let's take MohitDecodes");
+```
+Expected output:
+
+```text
+"s'teL ekat sedoceDtihoM"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { reverseWordsChars };
   ```
 
   Expected: `"a"`
+
+**Hinglish:** Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-mapValues({a:1, b:2}, (v)=>v*10);
-```
-Expected output:
-
-```text
-{"a":10,"b":20}
-```
-
 ## Start
 
 1. Open [starter code](../starter/map-over-object-values.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Apply the mapper to each own enumerable value while retaining its key.
 
-**Hinglish:** Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
+## Example
+
+```js
+mapValues({a:1, b:2}, (v)=>v*10);
+```
+Expected output:
+
+```text
+{"a":10,"b":20}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { mapValues };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
 
 ## Follow-up
 

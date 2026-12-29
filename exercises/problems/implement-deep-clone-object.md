@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not use external libraries
 - Plain objects, arrays, Date timestamps, primitives and cycles; ignores symbol/non-enumerable keys, descriptor fidelity and custom Date properties.
 
-## Example
-
-```js
-const orig = { a: 1, b: { c: [2, 3] } }; const copy = deepClone(orig); copy.b.c.push(4); return [orig.b.c, copy.b.c];
-```
-Expected output:
-
-```text
-[[2,3],[2,3,4]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-deep-clone-object.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use WeakMap to preserve cycles/shared references; recreate arrays, Dates and plain object properties.
 
-**Hinglish:** Nested objects recurse se copy karo; WeakMap pehle se cloned reference reuse karti hai, cycle infinite recursion nahi banegi.
+## Example
+
+```js
+const orig = { a: 1, b: { c: [2, 3] } }; const copy = deepClone(orig); copy.b.c.push(4); return [orig.b.c, copy.b.c];
+```
+Expected output:
+
+```text
+[[2,3],[2,3,4]]
+```
 
 ## Full sample solution
 
@@ -92,6 +90,8 @@ module.exports = { deepClone };
   ```
 
   Expected: `[true,true,true,true]`
+
+**Hinglish:** Nested objects recurse se copy karo; WeakMap pehle se cloned reference reuse karti hai, cycle infinite recursion nahi banegi.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Choose `i != j` maximizing `(nums[i]-1) * (nums[j]-1)`. Implement `maxProductTwo
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxProductTwo([3,4,5,2]);
-```
-Expected output:
-
-```text
-12
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-product-of-two-elements.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Identify two largest elements and compute product after subtracting one from each under positive-value contract.
 
-**Hinglish:** Largest two values choose karke (max1-1)*(max2-1) calculate; sorted or scan approach.
+## Example
+
+```js
+maxProductTwo([3,4,5,2]);
+```
+Expected output:
+
+```text
+12
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxProductTwo };
   ```
 
   Expected: `12`
+
+**Hinglish:** Largest two values choose karke (max1-1)*(max2-1) calculate; sorted or scan approach.
 
 ## Follow-up
 

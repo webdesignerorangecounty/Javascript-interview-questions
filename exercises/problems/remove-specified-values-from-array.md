@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-without([1,2,3,2,4], 2, 4);
-```
-Expected output:
-
-```text
-[1,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/remove-specified-values-from-array.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Build a Set of values to remove and filter all matching occurrences.
 
-**Hinglish:** Drop values Set mein, arr filter se matching values ke saare occurrences hatao, baaki order preserve.
+## Example
+
+```js
+without([1,2,3,2,4], 2, 4);
+```
+Expected output:
+
+```text
+[1,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { without };
   ```
 
   Expected: `[1,2]`
+
+**Hinglish:** Drop values Set mein, arr filter se matching values ke saare occurrences hatao, baaki order preserve.
 
 ## Follow-up
 

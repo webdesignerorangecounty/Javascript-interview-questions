@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-mergeSorted([1,3,5], [2,4,6]);
-```
-Expected output:
-
-```text
-[1,2,3,4,5,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/merge-two-sorted-arrays.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use two indices to choose smaller next element from sorted arrays and append remaining values.
 
-**Hinglish:** Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
+## Example
+
+```js
+mergeSorted([1,3,5], [2,4,6]);
+```
+Expected output:
+
+```text
+[1,2,3,4,5,6]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { mergeSorted };
   ```
 
   Expected: `[1]`
+
+**Hinglish:** Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
 
 ## Follow-up
 

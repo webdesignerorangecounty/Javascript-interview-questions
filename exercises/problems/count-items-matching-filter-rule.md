@@ -8,17 +8,6 @@ Count `[type, color, name]` items matching `ruleKey` (`type`/`color`/`name`) == 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countMatches([['phone','blue','pixel'],['computer','silver','lenovo'],['phone','gold','iphone']], 'color', 'silver');
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-items-matching-filter-rule.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Resolve the selected field according to the exercise's rule key and count matching values.
 
-**Hinglish:** Each item ka requested property compare ruleValue se; exactly match par count++. Other properties don't affect.
+## Example
+
+```js
+countMatches([['phone','blue','pixel'],['computer','silver','lenovo'],['phone','gold','iphone']], 'color', 'silver');
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countMatches };
   ```
 
   Expected: `0`
+
+**Hinglish:** Each item ka requested property compare ruleValue se; exactly match par count++. Other properties don't affect.
 
 ## Follow-up
 

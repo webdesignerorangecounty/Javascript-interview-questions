@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-fromPairs([['a',1],['b',2]]);
-```
-Expected output:
-
-```text
-{"a":1,"b":2}
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-key-value-pairs-to-object.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Convert [key,value] pairs to properties in an object, with duplicate keys overwritten.
 
-**Hinglish:** Pairs destructure k,v aur object mein assign; duplicate key ka last value final.
+## Example
+
+```js
+fromPairs([['a',1],['b',2]]);
+```
+Expected output:
+
+```text
+{"a":1,"b":2}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { fromPairs };
   ```
 
   Expected: `{"x":null}`
+
+**Hinglish:** Pairs destructure k,v aur object mein assign; duplicate key ka last value final.
 
 ## Follow-up
 

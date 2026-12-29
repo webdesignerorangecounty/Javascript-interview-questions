@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const allow = createRateLimiter(2, 1000); return [allow('u1', 100), allow('u1', 200), allow('u1', 300), allow('u1', 1200)];
-```
-Expected output:
-
-```text
-[true,true,false,true]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sliding-window-rate-limiter.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Maintain recent timestamps per ID; discard expired ones and reject calls at the limit.
 
-**Hinglish:** Har key ke timestamps window se purane filter; count limit reach toh false, allowed par current time store.
+## Example
+
+```js
+const allow = createRateLimiter(2, 1000); return [allow('u1', 100), allow('u1', 200), allow('u1', 300), allow('u1', 1200)];
+```
+Expected output:
+
+```text
+[true,true,false,true]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createRateLimiter };
   ```
 
   Expected: `false`
+
+**Hinglish:** Har key ke timestamps window se purane filter; count limit reach toh false, allowed par current time store.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Count words whose characters all exist inside `allowed`. Implement `countConsist
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countConsistentStrings('ab', ['ad','bd','aaab','baa','badab']);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-strings-using-allowed-alphabet.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Build Set of allowed characters and count words whose every character belongs to it.
 
-**Hinglish:** Each word ke har letter allowed Set mein hona chahiye. Ek disallowed letter word reject.
+## Example
+
+```js
+countConsistentStrings('ab', ['ad','bd','aaab','baa','badab']);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countConsistentStrings };
   ```
 
   Expected: `0`
+
+**Hinglish:** Each word ke har letter allowed Set mein hona chahiye. Ek disallowed letter word reject.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Count contiguous subarrays whose sum is divisible by `k`. Implement `subarraysDi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-subarraysDivByK([4,5,0,-2,-3,1], 5);
-```
-Expected output:
-
-```text
-7
-```
-
 ## Start
 
 1. Open [starter code](../starter/subarray-sums-divisible-by-k.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain normalized prefix remainders; equal remainders indicate subarray sum divisible by k.
 
-**Hinglish:** Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
+## Example
+
+```js
+subarraysDivByK([4,5,0,-2,-3,1], 5);
+```
+Expected output:
+
+```text
+7
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { subarraysDivByK };
   ```
 
   Expected: `3`
+
+**Hinglish:** Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
 
 ## Follow-up
 

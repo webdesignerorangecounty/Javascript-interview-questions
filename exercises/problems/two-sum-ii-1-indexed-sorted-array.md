@@ -8,17 +8,6 @@ Return 1-based indices `[i, j]` adding to `target` in sorted array. Implement `t
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-twoSumSorted([2,7,11,15], 9);
-```
-Expected output:
-
-```text
-[1,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/two-sum-ii-1-indexed-sorted-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use two pointers on sorted input, adjusting based on sum; convert zero-based indices to one-based.
 
-**Hinglish:** Sum chhota toh left badhao, bada toh right ghatao. Match par indices mein 1 add karke return.
+## Example
+
+```js
+twoSumSorted([2,7,11,15], 9);
+```
+Expected output:
+
+```text
+[1,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { twoSumSorted };
   ```
 
   Expected: `[1,2]`
+
+**Hinglish:** Sum chhota toh left badhao, bada toh right ghatao. Match par indices mein 1 add karke return.
 
 ## Follow-up
 

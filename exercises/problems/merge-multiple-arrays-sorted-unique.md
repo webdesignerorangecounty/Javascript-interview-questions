@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-mergeUniqueSorted([3,1], [2,3,5], [4,1]);
-```
-Expected output:
-
-```text
-[1,2,3,4,5]
-```
-
 ## Start
 
 1. Open [starter code](../starter/merge-multiple-arrays-sorted-unique.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Combine values across arrays, remove duplicates and numeric-sort ascending.
 
-**Hinglish:** Arrays flatten karke Set mein unique values lo aur a-b sort karo. Source arrays unchanged, output sorted hai.
+## Example
+
+```js
+mergeUniqueSorted([3,1], [2,3,5], [4,1]);
+```
+Expected output:
+
+```text
+[1,2,3,4,5]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { mergeUniqueSorted };
   ```
 
   Expected: `[2,9]`
+
+**Hinglish:** Arrays flatten karke Set mein unique values lo aur a-b sort karo. Source arrays unchanged, output sorted hai.
 
 ## Follow-up
 

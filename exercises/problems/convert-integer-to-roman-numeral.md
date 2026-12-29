@@ -8,17 +8,6 @@ Convert positive integer (1..3999) into Roman numeral representation. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[intToRoman(3), intToRoman(1994)];
-```
-Expected output:
-
-```text
-["III","MCMXCIV"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-integer-to-roman-numeral.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Greedily emit descending Roman denominations including subtractive pairs.
 
-**Hinglish:** Largest possible Roman unit repeatedly append aur remainder subtract; 900 CM jaise special pairs list mein included.
+## Example
+
+```js
+[intToRoman(3), intToRoman(1994)];
+```
+Expected output:
+
+```text
+["III","MCMXCIV"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { intToRoman };
   ```
 
   Expected: `"IX"`
+
+**Hinglish:** Largest possible Roman unit repeatedly append aur remainder subtract; 900 CM jaise special pairs list mein included.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Split `0`/`1` string into two non-empty halves maximizing zerosLeft + onesRight.
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[maxScoreSplit('011101'), maxScoreSplit('00111')];
-```
-Expected output:
-
-```text
-[5,5]
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-score-splitting-binary-string.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** For each valid split between characters, maximize left zero count plus right one count.
 
-**Hinglish:** Split both nonempty. Left move par zero count add, right se removed one subtract, best score.
+## Example
+
+```js
+[maxScoreSplit('011101'), maxScoreSplit('00111')];
+```
+Expected output:
+
+```text
+[5,5]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxScoreSplit };
   ```
 
   Expected: `1`
+
+**Hinglish:** Split both nonempty. Left move par zero count add, right se removed one subtract, best score.
 
 ## Follow-up
 

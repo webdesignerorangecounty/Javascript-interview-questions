@@ -8,17 +8,6 @@ Find smallest missing positive integer in O(n) time & O(1) space. Implement `fir
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-firstMissingPositive([3,4,-1,1]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/first-missing-positive-integer.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Place each positive n-range value at index value-1, then scan for the first mismatched position.
 
-**Hinglish:** In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
+## Example
+
+```js
+firstMissingPositive([3,4,-1,1]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { firstMissingPositive };
   ```
 
   Expected: `1`
+
+**Hinglish:** In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
 
 ## Follow-up
 

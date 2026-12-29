@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[isPrime(1), isPrime(2), isPrime(17), isPrime(18)];
-```
-Expected output:
-
-```text
-[false,true,true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/prime-number-checker.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Check candidate divisibility only up to its square root after rejecting numbers below two.
 
-**Hinglish:** n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
+## Example
+
+```js
+[isPrime(1), isPrime(2), isPrime(17), isPrime(18)];
+```
+Expected output:
+
+```text
+[false,true,true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isPrime };
   ```
 
   Expected: `false`
+
+**Hinglish:** n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
 
 ## Follow-up
 

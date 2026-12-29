@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[sumBetween(1, 5), sumBetween(5, 1)];
-```
-Expected output:
-
-```text
-[15,15]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-all-numbers-between-a-and-b.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Normalize endpoints and use arithmetic-series formula for inclusive integer range.
 
-**Hinglish:** lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
+## Example
+
+```js
+[sumBetween(1, 5), sumBetween(5, 1)];
+```
+Expected output:
+
+```text
+[15,15]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { sumBetween };
   ```
 
   Expected: `4`
+
+**Hinglish:** lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
 
 ## Follow-up
 

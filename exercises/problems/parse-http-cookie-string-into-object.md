@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Practice only: assumes percent-encoded values when valid, retains invalid encodings, last duplicate wins; not an authentication or complete RFC cookie parser.
 
-## Example
-
-```js
-parseCookies('theme=dark; token=abc%3D1');
-```
-Expected output:
-
-```text
-{"theme":"dark","token":"abc=1"}
-```
-
 ## Start
 
 1. Open [starter code](../starter/parse-http-cookie-string-into-object.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Split cookie pairs on semicolons and first equals, decode valid encoded values and preserve malformed encoding.
 
-**Hinglish:** Cookie key/value segments trim; decodeURIComponent try, invalid percent text retain. Null-prototype dictionary; auth parser nahi.
+## Example
+
+```js
+parseCookies('theme=dark; token=abc%3D1');
+```
+Expected output:
+
+```text
+{"theme":"dark","token":"abc=1"}
+```
 
 ## Full sample solution
 
@@ -89,6 +87,8 @@ module.exports = { parseCookies };
   ```
 
   Expected: `["%GG","safe","",true]`
+
+**Hinglish:** Cookie key/value segments trim; decodeURIComponent try, invalid percent text retain. Null-prototype dictionary; auth parser nahi.
 
 ## Follow-up
 

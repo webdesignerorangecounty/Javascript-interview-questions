@@ -8,17 +8,6 @@ Simulate positive (right) and negative (left) asteroids colliding by magnitude. 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-asteroidCollision([5,10,-5]);
-```
-Expected output:
-
-```text
-[5,10]
-```
-
 ## Start
 
 1. Open [starter code](../starter/asteroid-collision-simulation.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use a stack; only positive previous asteroid and negative current asteroid can collide, cancel smaller magnitudes.
 
-**Hinglish:** Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
+## Example
+
+```js
+asteroidCollision([5,10,-5]);
+```
+Expected output:
+
+```text
+[5,10]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { asteroidCollision };
   ```
 
   Expected: `[10]`
+
+**Hinglish:** Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
 
 ## Follow-up
 

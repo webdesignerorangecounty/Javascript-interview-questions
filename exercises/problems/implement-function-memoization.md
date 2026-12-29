@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Do not use external libraries
 
-## Example
-
-```js
-let calls = 0; const m = memoize((a, b) => { calls++; return a + b; }); return [m(2, 3), m(2, 3), m(4, 1), calls];
-```
-Expected output:
-
-```text
-[5,5,5,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-function-memoization.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Serialize arguments into a Map key and cache computed results for supported input contracts.
 
-**Hinglish:** Arguments ka JSON key banao, pehle computed result reuse karo. Nonserializable args aur differing receivers ke limitations samjho.
+## Example
+
+```js
+let calls = 0; const m = memoize((a, b) => { calls++; return a + b; }); return [m(2, 3), m(2, 3), m(4, 1), calls];
+```
+Expected output:
+
+```text
+[5,5,5,2]
+```
 
 ## Full sample solution
 
@@ -77,6 +75,8 @@ module.exports = { memoize };
   ```
 
   Expected: `1`
+
+**Hinglish:** Arguments ka JSON key banao, pehle computed result reuse karo. Nonserializable args aur differing receivers ke limitations samjho.
 
 ## Follow-up
 

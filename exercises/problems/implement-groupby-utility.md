@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Returns a null-prototype dictionary; property keys are converted to strings or symbols.
 
-## Example
-
-```js
-Object.keys(groupBy([{t:'a',v:1},{t:'b',v:2},{t:'a',v:3}], 't')).length;
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-groupby-utility.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Derive a key for each item and append to a bucket in a null-prototype dictionary.
 
-**Hinglish:** Property ya callback se group key nikalo, corresponding array mein item push. Null prototype special keys safely store karta hai.
+## Example
+
+```js
+Object.keys(groupBy([{t:'a',v:1},{t:'b',v:2},{t:'a',v:3}], 't')).length;
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -86,6 +84,8 @@ module.exports = { groupBy };
   ```
 
   Expected: `[2,1,true]`
+
+**Hinglish:** Property ya callback se group key nikalo, corresponding array mein item push. Null prototype special keys safely store karta hai.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Parse leading whitespace, optional sign, digits, and clamp to 32-bit signed rang
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[myAtoi('   -42'), myAtoi('4193 with words'), myAtoi('words 987')];
-```
-Expected output:
-
-```text
-[-42,4193,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/string-to-integer-myatoi.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Trim whitespace, read optional sign and contiguous digits, then clamp result to signed 32-bit bounds.
 
-**Hinglish:** Atoi mein leading spaces skip, optional sign read, digits non-digit tak parse karo. Signed 32-bit bounds ke outside clamp.
+## Example
+
+```js
+[myAtoi('   -42'), myAtoi('4193 with words'), myAtoi('words 987')];
+```
+Expected output:
+
+```text
+[-42,4193,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { myAtoi };
   ```
 
   Expected: `0`
+
+**Hinglish:** Atoi mein leading spaces skip, optional sign read, digits non-digit tak parse karo. Signed 32-bit bounds ke outside clamp.
 
 ## Follow-up
 

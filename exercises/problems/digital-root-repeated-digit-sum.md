@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[digitalRoot(38), digitalRoot(0), digitalRoot(99)];
-```
-Expected output:
-
-```text
-[2,0,9]
-```
-
 ## Start
 
 1. Open [starter code](../starter/digital-root-repeated-digit-sum.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use the arithmetic digital-root identity 1+((n-1)%9) for positive integers, with zero handled separately.
 
-**Hinglish:** Digits repeated sum ka equivalent remainder-9 formula hai. n=0 par 0; positive n ke liye 1+((n-1)%9).
+## Example
+
+```js
+[digitalRoot(38), digitalRoot(0), digitalRoot(99)];
+```
+Expected output:
+
+```text
+[2,0,9]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { digitalRoot };
   ```
 
   Expected: `1`
+
+**Hinglish:** Digits repeated sum ka equivalent remainder-9 formula hai. n=0 par 0; positive n ke liye 1+((n-1)%9).
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-kebabCase('backgroundColorPrimary');
-```
-Expected output:
-
-```text
-"background-color-primary"
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-camelcase-space-to-kebab-case.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Insert separators at camel transitions and spaces, lowercase, and normalize into kebab case.
 
-**Hinglish:** Camel boundary aur whitespace ko hyphens mein convert, lower-case se URL-style words.
+## Example
+
+```js
+kebabCase('backgroundColorPrimary');
+```
+Expected output:
+
+```text
+"background-color-primary"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { kebabCase };
   ```
 
   Expected: `"btn"`
+
+**Hinglish:** Camel boundary aur whitespace ko hyphens mein convert, lower-case se URL-style words.
 
 ## Follow-up
 

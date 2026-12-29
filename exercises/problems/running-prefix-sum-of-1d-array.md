@@ -8,17 +8,6 @@ Return cumulative running sum array. Implement `runningSum(nums)` and export `{ 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-runningSum([1,2,3,4]);
-```
-Expected output:
-
-```text
-[1,3,6,10]
-```
-
 ## Start
 
 1. Open [starter code](../starter/running-prefix-sum-of-1d-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain running total and append it for every encountered element.
 
-**Hinglish:** Har number accumulator mein add aur current sum output; i-th result first i+1 numbers ka prefix total.
+## Example
+
+```js
+runningSum([1,2,3,4]);
+```
+Expected output:
+
+```text
+[1,3,6,10]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { runningSum };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Har number accumulator mein add aur current sum output; i-th result first i+1 numbers ka prefix total.
 
 ## Follow-up
 

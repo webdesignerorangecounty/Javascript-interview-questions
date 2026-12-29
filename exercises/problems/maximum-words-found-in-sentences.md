@@ -8,17 +8,6 @@ Return max number of space-separated words in any single sentence. Implement `mo
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-mostWordsFound(['alice and bob love leetcode', 'i think so too', 'this is great thanks very much']);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-words-found-in-sentences.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Split each sentence into words and retain maximum count.
 
-**Hinglish:** Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
+## Example
+
+```js
+mostWordsFound(['alice and bob love leetcode', 'i think so too', 'this is great thanks very much']);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { mostWordsFound };
   ```
 
   Expected: `1`
+
+**Hinglish:** Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
 
 ## Follow-up
 

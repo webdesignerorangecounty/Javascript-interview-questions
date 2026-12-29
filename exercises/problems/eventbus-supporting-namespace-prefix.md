@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const b = createBus(); const out=[]; b.on('user:*', (e,d)=>out.push(e+':'+d)); b.emit('user:login', 'M'); b.emit('auth:fail', 'x'); return out;
-```
-Expected output:
-
-```text
-["user:login:M"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/eventbus-supporting-namespace-prefix.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Store subscriptions and invoke exact or trailing-wildcard prefix matches when emitting events.
 
-**Hinglish:** Event name exact match ya prefix ending '*' ho toh callback deliver. Simple prefix matching, arbitrary glob support nahi.
+## Example
+
+```js
+const b = createBus(); const out=[]; b.on('user:*', (e,d)=>out.push(e+':'+d)); b.emit('user:login', 'M'); b.emit('auth:fail', 'x'); return out;
+```
+Expected output:
+
+```text
+["user:login:M"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createBus };
   ```
 
   Expected: `9`
+
+**Hinglish:** Event name exact match ya prefix ending '*' ho toh callback deliver. Simple prefix matching, arbitrary glob support nahi.
 
 ## Follow-up
 

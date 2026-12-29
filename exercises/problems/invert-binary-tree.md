@@ -8,17 +8,6 @@ Mirror a binary tree `{ val, left, right }` recursively. Implement `invertTree(r
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-invertTree({val:2,left:{val:1},right:{val:3}});
-```
-Expected output:
-
-```text
-{"val":2,"left":{"val":3,"left":null,"right":null},"right":{"val":1,"left":null,"right":null}}
-```
-
 ## Start
 
 1. Open [starter code](../starter/invert-binary-tree.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Recursively construct a new tree swapping left and right branches.
 
-**Hinglish:** Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
+## Example
+
+```js
+invertTree({val:2,left:{val:1},right:{val:3}});
+```
+Expected output:
+
+```text
+{"val":2,"left":{"val":3,"left":null,"right":null},"right":{"val":1,"left":null,"right":null}}
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { invertTree };
   ```
 
   Expected: `{"val":1,"left":null,"right":null}`
+
+**Hinglish:** Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
 
 ## Follow-up
 

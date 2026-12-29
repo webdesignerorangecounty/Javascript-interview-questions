@@ -8,17 +8,6 @@ Reverse a singly linked list `{ val, next }` iteratively. Implement `reverseList
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-const h=reverseList({val:1,next:{val:2,next:{val:3,next:null}}}); return [h.val, h.next.val, h.next.next.val];
-```
-Expected output:
-
-```text
-[3,2,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/reverse-linked-list-nodes.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Reverse each link while retaining the next node, then return the new head.
 
-**Hinglish:** Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
+## Example
+
+```js
+const h=reverseList({val:1,next:{val:2,next:{val:3,next:null}}}); return [h.val, h.next.val, h.next.next.val];
+```
+Expected output:
+
+```text
+[3,2,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { reverseList };
   ```
 
   Expected: `9`
+
+**Hinglish:** Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
 
 ## Follow-up
 

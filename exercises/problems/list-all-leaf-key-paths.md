@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-listPaths({user:{name:'M', id:1}, active:true});
-```
-Expected output:
-
-```text
-["user.name","user.id","active"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/list-all-leaf-key-paths.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Walk nested records building dot-separated prefixes; treat arrays and primitive values as terminal leaves.
 
-**Hinglish:** Each property path parent.key bana kar recurse. Leaf ya array reached toh path output, empty record no leaf.
+## Example
+
+```js
+listPaths({user:{name:'M', id:1}, active:true});
+```
+Expected output:
+
+```text
+["user.name","user.id","active"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { listPaths };
   ```
 
   Expected: `["a.b"]`
+
+**Hinglish:** Each property path parent.key bana kar recurse. Leaf ya array reached toh path output, empty record no leaf.
 
 ## Follow-up
 

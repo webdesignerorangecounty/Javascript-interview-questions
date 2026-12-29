@@ -8,17 +8,6 @@ Sum values of all left leaves in binary tree `{ val, left, right }`. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-sumOfLeftLeaves({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
-```
-Expected output:
-
-```text
-24
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-of-left-leaves-in-binary-tree.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Walk the binary tree, adding a leaf value only when it is reached as a left child.
 
-**Hinglish:** Left child leaf check (no child). Root/rightness ke leaves add nahi, remaining subtrees traverse.
+## Example
+
+```js
+sumOfLeftLeaves({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+```
+Expected output:
+
+```text
+24
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sumOfLeftLeaves };
   ```
 
   Expected: `0`
+
+**Hinglish:** Left child leaf check (no child). Root/rightness ke leaves add nahi, remaining subtrees traverse.
 
 ## Follow-up
 

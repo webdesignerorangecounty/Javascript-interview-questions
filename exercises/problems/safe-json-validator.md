@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[isValidJson('{"a":1}'), isValidJson('{bad}')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/safe-json-validator.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Try JSON.parse and return false if syntax parsing throws.
 
-**Hinglish:** Valid JSON syntax parse success true; invalid JSON catch false. Application data schema separately validate karo.
+## Example
+
+```js
+[isValidJson('{"a":1}'), isValidJson('{bad}')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isValidJson };
   ```
 
   Expected: `false`
+
+**Hinglish:** Valid JSON syntax parse success true; invalid JSON catch false. Application data schema separately validate karo.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find minimum conference rooms required for overlapping meetings. Implement `minM
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minMeetingRooms([[0,30],[5,10],[15,20]]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-meeting-rooms-required.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort start/end times separately; reuse an ended room or allocate another when starts overlap.
 
-**Hinglish:** Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
+## Example
+
+```js
+minMeetingRooms([[0,30],[5,10],[15,20]]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minMeetingRooms };
   ```
 
   Expected: `0`
+
+**Hinglish:** Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Reshape `m` into `r × c` matrix in row-major order if element count matches, el
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-matrixReshape([[1,2],[3,4]], 1, 4);
-```
-Expected output:
-
-```text
-[[1,2,3,4]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/reshape-matrix-dimensions-safely.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Check total element counts match, then map flattened elements into target row/column dimensions; otherwise return original.
 
-**Hinglish:** Old rows*cols equals required dimensions ho toh flatten and chunk; mismatch original matrix return.
+## Example
+
+```js
+matrixReshape([[1,2],[3,4]], 1, 4);
+```
+Expected output:
+
+```text
+[[1,2,3,4]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { matrixReshape };
   ```
 
   Expected: `[[1,2],[3,4]]`
+
+**Hinglish:** Old rows*cols equals required dimensions ho toh flatten and chunk; mismatch original matrix return.
 
 ## Follow-up
 

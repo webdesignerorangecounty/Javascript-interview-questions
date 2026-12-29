@@ -8,17 +8,6 @@ Count odd integers between inclusive `[low, high]` in O(1). Implement `countOdds
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[countOdds(3, 7), countOdds(8, 10)];
-```
-Expected output:
-
-```text
-[3,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-odd-numbers-in-interval-range.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count integers in inclusive interval whose remainder parity is odd, via boundary-aware arithmetic.
 
-**Hinglish:** Odd values har second integer par hote hain. Low/high bounds include karke odd count calculate.
+## Example
+
+```js
+[countOdds(3, 7), countOdds(8, 10)];
+```
+Expected output:
+
+```text
+[3,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countOdds };
   ```
 
   Expected: `0`
+
+**Hinglish:** Odd values har second integer par hote hain. Low/high bounds include karke odd count calculate.
 
 ## Follow-up
 

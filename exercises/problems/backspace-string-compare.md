@@ -8,17 +8,6 @@ Compare two strings where `#` represents backspace deletion. Implement `backspac
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[backspaceCompare('ab#c','ad#c'), backspaceCompare('a#c','b')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/backspace-string-compare.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Process each string using a stack where backspace removes previous surviving character, then compare results.
 
-**Hinglish:** '#' aate hi stack pop; normal char push. End strings compare toh same edited text check.
+## Example
+
+```js
+[backspaceCompare('ab#c','ad#c'), backspaceCompare('a#c','b')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { backspaceCompare };
   ```
 
   Expected: `true`
+
+**Hinglish:** '#' aate hi stack pop; normal char push. End strings compare toh same edited text check.
 
 ## Follow-up
 

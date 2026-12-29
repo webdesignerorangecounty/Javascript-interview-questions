@@ -8,17 +8,6 @@ Count distinct pairs `(a,b)` with `|a-b| == k`. Implement `countKDifference(nums
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countKDifference([1,2,2,1], 1);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-pairs-with-difference-k.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Inspect every distinct index pair i<j and count absolute differences equal to k.
 
-**Hinglish:** Nested loop har pair once visit karta hai; abs(nums[i]-nums[j])===k par count++. Quadratic sample solution.
+## Example
+
+```js
+countKDifference([1,2,2,1], 1);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countKDifference };
   ```
 
   Expected: `3`
+
+**Hinglish:** Nested loop har pair once visit karta hai; abs(nums[i]-nums[j])===k par count++. Quadratic sample solution.
 
 ## Follow-up
 

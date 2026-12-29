@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-nthLargest([3,2,3,1,5], 2);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-nth-largest-unique-number.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Deduplicate numbers, sort descending and return the requested distinct rank.
 
-**Hinglish:** Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
+## Example
+
+```js
+nthLargest([3,2,3,1,5], 2);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { nthLargest };
   ```
 
   Expected: `9`
+
+**Hinglish:** Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
 
 ## Follow-up
 

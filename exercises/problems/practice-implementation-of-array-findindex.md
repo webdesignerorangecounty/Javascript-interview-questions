@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-myFindIndex([10,20,30], x=>x>15);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-array-findindex.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Scan initial length and return the index of the first predicate success, or -1.
 
-**Hinglish:** Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
+## Example
+
+```js
+myFindIndex([10,20,30], x=>x>15);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { myFindIndex };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
 
 ## Follow-up
 

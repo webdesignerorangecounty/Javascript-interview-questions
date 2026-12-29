@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[fastPow(2, 10), fastPow(2, -2), fastPow(5, 0)];
-```
-Expected output:
-
-```text
-[1024,0.25,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/fast-integer-power-x-n.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Exponentiation by squaring halves exponent and multiplies selected powers; invert for negative exponent.
 
-**Hinglish:** Power binary decomposition se repeatedly square base; odd exponent par product multiply. Negative power reciprocal.
+## Example
+
+```js
+[fastPow(2, 10), fastPow(2, -2), fastPow(5, 0)];
+```
+Expected output:
+
+```text
+[1024,0.25,1]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { fastPow };
   ```
 
   Expected: `1`
+
+**Hinglish:** Power binary decomposition se repeatedly square base; odd exponent par product multiply. Negative power reciprocal.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-longestWord('Master React and TypeScript quickly!');
-```
-Expected output:
-
-```text
-"TypeScript"
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-longest-word-in-sentence.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Match alphanumeric word tokens and retain the first strictly longest one.
 
-**Hinglish:** Regex letters/digits wale words nikalti hai, reduce mein strict longer word hi replace karta hai. Tie pe pehla word.
+## Example
+
+```js
+longestWord('Master React and TypeScript quickly!');
+```
+Expected output:
+
+```text
+"TypeScript"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { longestWord };
   ```
 
   Expected: `"go"`
+
+**Hinglish:** Regex letters/digits wale words nikalti hai, reduce mein strict longer word hi replace karta hai. Tie pe pehla word.
 
 ## Follow-up
 

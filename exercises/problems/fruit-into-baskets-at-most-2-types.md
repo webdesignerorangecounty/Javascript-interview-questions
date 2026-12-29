@@ -8,17 +8,6 @@ Find longest contiguous subarray containing at most 2 distinct values. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-totalFruit([1,2,3,2,2]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/fruit-into-baskets-at-most-2-types.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Keep a sliding window with counts of at most two value types, removing from left on third type.
 
-**Hinglish:** Fruit types frequency Map; third unique aaye toh left shrink until only two. Largest valid length.
+## Example
+
+```js
+totalFruit([1,2,3,2,2]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { totalFruit };
   ```
 
   Expected: `1`
+
+**Hinglish:** Fruit types frequency Map; third unique aaye toh left shrink until only two. Largest valid length.
 
 ## Follow-up
 

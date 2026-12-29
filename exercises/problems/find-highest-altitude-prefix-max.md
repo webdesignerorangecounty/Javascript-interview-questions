@@ -8,17 +8,6 @@ Given net altitude gains starting from `0`, return highest reached altitude. Imp
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-largestAltitude([-5,1,5,0,-7]);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-highest-altitude-prefix-max.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Accumulate altitude gains from zero and track maximum altitude reached.
 
-**Hinglish:** Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
+## Example
+
+```js
+largestAltitude([-5,1,5,0,-7]);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { largestAltitude };
   ```
 
   Expected: `0`
+
+**Hinglish:** Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
 
 ## Follow-up
 

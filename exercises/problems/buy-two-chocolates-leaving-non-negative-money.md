@@ -8,17 +8,6 @@ If two cheapest chocolates cost `<= money`, return leftover money; else return `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[buyChoco([1,2,2], 3), buyChoco([3,2,3], 3)];
-```
-Expected output:
-
-```text
-[0,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/buy-two-chocolates-leaving-non-negative-money.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Find two smallest prices; buy if their sum fits money, otherwise retain all money.
 
-**Hinglish:** Cheapest two chocolates choose, total<=money toh remaining money-total; warna full amount return.
+## Example
+
+```js
+[buyChoco([1,2,2], 3), buyChoco([3,2,3], 3)];
+```
+Expected output:
+
+```text
+[0,3]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { buyChoco };
   ```
 
   Expected: `2`
+
+**Hinglish:** Cheapest two chocolates choose, total<=money toh remaining money-total; warna full amount return.
 
 ## Follow-up
 

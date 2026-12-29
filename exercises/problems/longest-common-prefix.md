@@ -8,17 +8,6 @@ Find longest shared prefix among an array of strings. Implement `longestCommonPr
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-longestCommonPrefix(['flower','flow','flight']);
-```
-Expected output:
-
-```text
-"fl"
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-common-prefix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Shrink the initial word's prefix until every subsequent word starts with it.
 
-**Hinglish:** First string prefix maan kar next words test karo; mismatch par last character hatao until common.
+## Example
+
+```js
+longestCommonPrefix(['flower','flow','flight']);
+```
+Expected output:
+
+```text
+"fl"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { longestCommonPrefix };
   ```
 
   Expected: `""`
+
+**Hinglish:** First string prefix maan kar next words test karo; mismatch par last character hatao until common.
 
 ## Follow-up
 

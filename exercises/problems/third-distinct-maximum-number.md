@@ -8,17 +8,6 @@ Return 3rd distinct max if present, otherwise return overall max. Implement `thi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[thirdMax([3,2,1]), thirdMax([1,2]), thirdMax([2,2,3,1])];
-```
-Expected output:
-
-```text
-[1,2,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/third-distinct-maximum-number.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Deduplicate and sort values descending; return third rank if present, otherwise maximum.
 
-**Hinglish:** Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
+## Example
+
+```js
+[thirdMax([3,2,1]), thirdMax([1,2]), thirdMax([2,2,3,1])];
+```
+Expected output:
+
+```text
+[1,2,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { thirdMax };
   ```
 
   Expected: `2`
+
+**Hinglish:** Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Compute depth of tree node objects `{ val, left, right }`. Implement `maxDepth(r
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxDepth({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-depth-of-binary-tree.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Recursively return one plus larger depth of left/right subtree, null depth zero.
 
-**Hinglish:** Leaf node ki depth 1 aur null ki 0 hai. Har parent par deeper child ki depth+1 se root ka maximum depth milta hai.
+## Example
+
+```js
+maxDepth({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxDepth };
   ```
 
   Expected: `1`
+
+**Hinglish:** Leaf node ki depth 1 aur null ki 0 hai. Har parent par deeper child ki depth+1 se root ka maximum depth milta hai.
 
 ## Follow-up
 

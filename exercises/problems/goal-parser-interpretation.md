@@ -8,17 +8,6 @@ Interpret `G`->`G`, `()`->`o`, `(al)`->`al`. Implement `interpretGoal(cmd)` and 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-interpretGoal('G()(al)');
-```
-Expected output:
-
-```text
-"Goal"
-```
-
 ## Start
 
 1. Open [starter code](../starter/goal-parser-interpretation.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Replace '()' with o and '(al)' with al, leaving G tokens untouched.
 
-**Hinglish:** Goal command encoded forms fixed replacements se decode: G same, ()->o, (al)->al.
+## Example
+
+```js
+interpretGoal('G()(al)');
+```
+Expected output:
+
+```text
+"Goal"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { interpretGoal };
   ```
 
   Expected: `"alGalooG"`
+
+**Hinglish:** Goal command encoded forms fixed replacements se decode: G same, ()->o, (al)->al.
 
 ## Follow-up
 

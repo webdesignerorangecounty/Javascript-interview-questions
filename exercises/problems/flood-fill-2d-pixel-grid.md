@@ -8,17 +8,6 @@ Recolor connected 4-directional region starting at `(sr, sc)` to `color`. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-floodFill([[1,1,1],[1,1,0],[1,0,1]], 1, 1, 2);
-```
-Expected output:
-
-```text
-[[2,2,2],[2,2,0],[2,0,1]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/flood-fill-2d-pixel-grid.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Flood-fill connected cells of the original color using traversal, marking them new color.
 
-**Hinglish:** Starting color save karo; matching four-neighbor cells nayi color se recolor. Old aur new same hon toh repeat traversal avoid.
+## Example
+
+```js
+floodFill([[1,1,1],[1,1,0],[1,0,1]], 1, 1, 2);
+```
+Expected output:
+
+```text
+[[2,2,2],[2,2,0],[2,0,1]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { floodFill };
   ```
 
   Expected: `[[9]]`
+
+**Hinglish:** Starting color save karo; matching four-neighbor cells nayi color se recolor. Old aur new same hon toh repeat traversal avoid.
 
 ## Follow-up
 

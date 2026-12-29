@@ -8,17 +8,6 @@ Return `|sum(elements) - sum(all digits)|`. Implement `differenceOfSum(nums)` an
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-differenceOfSum([1,15,6,3]);
-```
-Expected output:
-
-```text
-9
-```
-
 ## Start
 
 1. Open [starter code](../starter/element-sum-minus-digit-sum.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sum original array values and total of their decimal digits, then return absolute difference.
 
-**Hinglish:** Element sum alag; each number ke digits add karke digit sum. Dono difference absolute.
+## Example
+
+```js
+differenceOfSum([1,15,6,3]);
+```
+Expected output:
+
+```text
+9
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { differenceOfSum };
   ```
 
   Expected: `9`
+
+**Hinglish:** Element sum alag; each number ke digits add karke digit sum. Dono difference absolute.
 
 ## Follow-up
 

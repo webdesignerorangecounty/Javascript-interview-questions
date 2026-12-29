@@ -8,17 +8,6 @@ Return start indices of all anagrams of `p` inside `s`. Implement `findAnagrams(
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[findAnagrams('cbaebabacd','abc'), findAnagrams('abab','ab')];
-```
-Expected output:
-
-```text
-[[0,6],[0,1,2]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-all-anagram-start-indices-in-string.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain a fixed-length character frequency window matching the pattern counts; return matching starts.
 
-**Hinglish:** Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
+## Example
+
+```js
+[findAnagrams('cbaebabacd','abc'), findAnagrams('abab','ab')];
+```
+Expected output:
+
+```text
+[[0,6],[0,1,2]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findAnagrams };
   ```
 
   Expected: `[0]`
+
+**Hinglish:** Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
 
 ## Follow-up
 

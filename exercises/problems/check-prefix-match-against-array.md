@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[startsWithAny('/api/users', ['/api','/auth']), startsWithAny('/home', ['/api'])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-prefix-match-against-array.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use some over prefixes with startsWith, testing whether any candidate matches the beginning.
 
-**Hinglish:** Prefixes list mein at least ek str.startsWith(prefix) true ho toh success; empty list false.
+## Example
+
+```js
+[startsWithAny('/api/users', ['/api','/auth']), startsWithAny('/home', ['/api'])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { startsWithAny };
   ```
 
   Expected: `true`
+
+**Hinglish:** Prefixes list mein at least ek str.startsWith(prefix) true ho toh success; empty list false.
 
 ## Follow-up
 

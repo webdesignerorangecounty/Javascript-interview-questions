@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { blocks, verify } from './same-page.mjs';
 import { readmeGroups } from './readme-groups.mjs';
-import { attachBilingual, bilingual } from './bilingual.mjs';
+import { sampleIds } from './sample-ids.mjs';
+import { attachBilingual, englishAnswer, hinglishAnswer } from './bilingual.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,9 +17,43 @@ const label=s=>s.replace(/^\d+-/,'').split('-').map(w=>w==='dom'?'DOM':w==='intl
 const theoryReadme=concepts.map((r,i)=>({...r,id:'Q'+String(i+1).padStart(3,'0')}));
 const outputReadme=lines('content/outputs.txt').map((x,i)=>{const [title,level,body,expected,explanation]=x.split('~!~');return {id:'O'+String(i+1).padStart(3,'0'),title,level,body,expected,explanation}});
 const languageCoverage=attachBilingual(theoryReadme,outputReadme,exercises);
-for(const r of theoryReadme) assert.ok(read('questions/'+r.topic+'.md').includes(bilingual(r.answer,r.hinglish)),'Missing chapter bilingual answer '+r.id);
-for(const r of outputReadme) assert.ok(read('output-prediction/README.md').includes(bilingual(r.explanation,r.hinglish)),'Missing output bilingual answer '+r.id);
-for(const r of exercises){const doc=read('exercises/problems/'+r.slug+'.md');assert.ok(doc.includes(bilingual(r.explanation,r.hinglish))&&doc.includes(r.solutionCode),'Missing coding explanation or code '+r.slug);}
+// Validate each canonical question independently, not by searching for a shared label.
+function ordered(body,parts,id){
+ let cursor=0;
+ for(const part of parts){
+  const at=body.indexOf(part,cursor);
+  assert.ok(at>=cursor, 'Missing or misplaced content: '+id+' / '+part.slice(0,80));
+  cursor=at+part.length;
+ }
+ assert.equal((body.match(/\*\*English:\*\*/g)||[]).length,1,id+' English label');
+ assert.equal((body.match(/\*\*Hinglish:\*\*/g)||[]).length,1,id+' Hinglish label');
+ const tail=body.slice(body.indexOf(parts.at(-1))+parts.at(-1).length);
+ assert.ok(!tail.includes('```'),id+' code must precede Hinglish');
+}
+function questionBody(doc,id){
+ const marker='## '+id+'\n';
+ const start=doc.indexOf(marker);
+ assert.ok(start>=0,'Missing question heading '+id);
+ const end=doc.indexOf('\n---\n',start);
+ return doc.slice(start,end<0?undefined:end);
+}
+for(const r of theoryReadme){
+ const body=questionBody(read('questions/'+r.topic+'.md'),r.id);
+ const parts=[englishAnswer(r.answer)];
+ if(sampleIds[r.id]){
+  const sample=outputReadme[sampleIds[r.id]-1];
+  parts.push(sample.body,sample.expected);
+ }
+ parts.push(hinglishAnswer(r.hinglish));
+ ordered(body,parts,r.id);
+}
+for(const r of outputReadme){
+ ordered(questionBody(read('output-prediction/README.md'),r.id),[englishAnswer(r.explanation),r.body,r.expected,hinglishAnswer(r.hinglish)],r.id);
+}
+for(const r of exercises){
+ const doc=read('exercises/problems/'+r.slug+'.md');
+ ordered(doc,[englishAnswer(r.explanation),r.solutionCode,'## Fixture contract',hinglishAnswer(r.hinglish)],r.slug);
+}
 const groups=readmeGroups(theoryReadme,outputReadme,exercises,label), same=blocks(groups), readme=read('README.md');
 assert.ok(readme.includes(same.index)&&readme.includes(same.answers),'README navigation drift: run npm run build');
 verify(readme,groups);

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-chunkString('abcdefg', 3);
-```
-Expected output:
-
-```text
-["abc","def","g"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/split-string-into-equal-chunks.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Slice the string into consecutive size-length pieces, including a shorter final piece.
 
-**Hinglish:** Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
+## Example
+
+```js
+chunkString('abcdefg', 3);
+```
+Expected output:
+
+```text
+["abc","def","g"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { chunkString };
   ```
 
   Expected: `["ab"]`
+
+**Hinglish:** Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
 
 ## Follow-up
 

@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Preserve output index order regardless of resolution timing
 
-## Example
-
-```js
-await myPromiseAll([Promise.resolve(1), 2, Promise.resolve(3)])
-```
-Expected output:
-
-```text
-[1, 2, 3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-promise-all-practice-implementation-of.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Resolve each input, write its result at original index, count completions, and reject on failure.
 
-**Hinglish:** Completion order alag ho sakti hai; index ke hisab se result rakho. Sab resolve par array return, ek reject par overall reject.
+## Example
+
+```js
+await myPromiseAll([Promise.resolve(1), 2, Promise.resolve(3)])
+```
+Expected output:
+
+```text
+[1, 2, 3]
+```
 
 ## Full sample solution
 
@@ -83,6 +81,8 @@ module.exports = { myPromiseAll };
   ```
 
   Expected: `"boom"`
+
+**Hinglish:** Completion order alag ho sakti hai; index ke hisab se result rakho. Sab resolve par array return, ek reject par overall reject.
 
 ## Follow-up
 

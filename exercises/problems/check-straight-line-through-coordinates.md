@@ -8,17 +8,6 @@ Check if all `(x, y)` coordinates lie on the same straight line. Implement `chec
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[checkStraightLine([[1,2],[2,3],[3,4],[4,5]]), checkStraightLine([[1,1],[2,2],[3,4]])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-straight-line-through-coordinates.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compare cross products relative to first segment for all remaining points, avoiding division by slope.
 
-**Hinglish:** Vertical line bhi handle: dx*dy2===dy*dx2. Koi point relation mismatch toh not straight.
+## Example
+
+```js
+[checkStraightLine([[1,2],[2,3],[3,4],[4,5]]), checkStraightLine([[1,1],[2,2],[3,4]])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { checkStraightLine };
   ```
 
   Expected: `true`
+
+**Hinglish:** Vertical line bhi handle: dx*dy2===dy*dx2. Koi point relation mismatch toh not straight.
 
 ## Follow-up
 

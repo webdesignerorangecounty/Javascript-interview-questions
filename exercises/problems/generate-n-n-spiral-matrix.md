@@ -8,17 +8,6 @@ Fill an n×n matrix with integers `1..n^2` in clockwise spiral order. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-generateSpiral(3);
-```
-Expected output:
-
-```text
-[[1,2,3],[8,9,4],[7,6,5]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/generate-n-n-spiral-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Fill square cells in clockwise boundary order while incrementing the next number.
 
-**Hinglish:** 1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
+## Example
+
+```js
+generateSpiral(3);
+```
+Expected output:
+
+```text
+[[1,2,3],[8,9,4],[7,6,5]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { generateSpiral };
   ```
 
   Expected: `[[1,2],[4,3]]`
+
+**Hinglish:** 1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find contiguous subarray of length `k` having maximum average value. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findMaxAverage([1,12,-5,-6,50,3], 4);
-```
-Expected output:
-
-```text
-12.75
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-average-subarray-of-length-k.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain rolling sum of k consecutive elements and maximize sum/k.
 
-**Hinglish:** First k ka sum; next window mein entering add aur leaving subtract. Maximum sum divided by k answer.
+## Example
+
+```js
+findMaxAverage([1,12,-5,-6,50,3], 4);
+```
+Expected output:
+
+```text
+12.75
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findMaxAverage };
   ```
 
   Expected: `4`
+
+**Hinglish:** First k ka sum; next window mein entering add aur leaving subtract. Maximum sum divided by k answer.
 
 ## Follow-up
 

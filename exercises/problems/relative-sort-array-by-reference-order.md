@@ -8,17 +8,6 @@ Sort `arr1` matching relative order in `arr2`; append remaining elements ascendi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-relativeSortArray([2,3,1,3,2,4,6,7,9,2,19], [2,1,4,3,9,6]);
-```
-Expected output:
-
-```text
-[2,2,2,1,4,3,3,9,6,7,19]
-```
-
 ## Start
 
 1. Open [starter code](../starter/relative-sort-array-by-reference-order.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use reference ordering for specified values and numeric ascending order for all remaining values.
 
-**Hinglish:** Second array rank Map; first array values known ranks par sort. Unlisted elements ascending last.
+## Example
+
+```js
+relativeSortArray([2,3,1,3,2,4,6,7,9,2,19], [2,1,4,3,9,6]);
+```
+Expected output:
+
+```text
+[2,2,2,1,4,3,3,9,6,7,19]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { relativeSortArray };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Second array rank Map; first array values known ranks par sort. Unlisted elements ascending last.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Count total occurrences of `target` in sorted array in O(log n). Implement `coun
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countOccurrencesSorted([1,2,2,2,3,4], 2);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/binary-search-count-target-occurrences.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Perform first and last binary searches for equal target, then calculate last-first+1.
 
-**Hinglish:** First occurrence left search, last right search; both boundaries se count. Absent target zero.
+## Example
+
+```js
+countOccurrencesSorted([1,2,2,2,3,4], 2);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countOccurrencesSorted };
   ```
 
   Expected: `0`
+
+**Hinglish:** First occurrence left search, last right search; both boundaries se count. Absent target zero.
 
 ## Follow-up
 

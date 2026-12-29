@@ -8,17 +8,6 @@ Pick minimum distinct numbers whose removal leaves `<= n/2` elements. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[minSetSize([3,3,3,3,5,5,5,2,2,7]), minSetSize([7,7,7,7,7,7])];
-```
-Expected output:
-
-```text
-[2,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/reduce-array-size-to-the-half.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count frequencies, choose values by descending frequency until at least half of array positions removed.
 
-**Hinglish:** Highest frequencies ke numbers pehle remove karo, taaki fewer distinct values se half array remove ho. Cumulative removed threshold track.
+## Example
+
+```js
+[minSetSize([3,3,3,3,5,5,5,2,2,7]), minSetSize([7,7,7,7,7,7])];
+```
+Expected output:
+
+```text
+[2,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minSetSize };
   ```
 
   Expected: `2`
+
+**Hinglish:** Highest frequencies ke numbers pehle remove karo, taaki fewer distinct values se half array remove ho. Cumulative removed threshold track.
 
 ## Follow-up
 

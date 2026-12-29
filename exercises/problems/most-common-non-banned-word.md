@@ -8,17 +8,6 @@ Find most frequent lowercase word in paragraph not present in `banned`. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-mostCommonWord('Bob hit a ball, the hit BALL flew far after it was hit.', ['hit']);
-```
-Expected output:
-
-```text
-"ball"
-```
-
 ## Start
 
 1. Open [starter code](../starter/most-common-non-banned-word.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Tokenize and normalize paragraph, exclude banned words and choose most frequent allowed word.
 
-**Hinglish:** Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
+## Example
+
+```js
+mostCommonWord('Bob hit a ball, the hit BALL flew far after it was hit.', ['hit']);
+```
+Expected output:
+
+```text
+"ball"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { mostCommonWord };
   ```
 
   Expected: `"bye"`
+
+**Hinglish:** Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
 
 ## Follow-up
 

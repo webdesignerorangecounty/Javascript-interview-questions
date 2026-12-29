@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[toggleItem([1,2], 2), toggleItem([1], 2)];
-```
-Expected output:
-
-```text
-[[1],[1,2]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/toggle-item-presence-in-array.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** If present remove matching items; otherwise append value to a new array.
 
-**Hinglish:** Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
+## Example
+
+```js
+[toggleItem([1,2], 2), toggleItem([1], 2)];
+```
+Expected output:
+
+```text
+[[1],[1,2]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { toggleItem };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
 
 ## Follow-up
 

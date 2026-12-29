@@ -8,17 +8,6 @@ Return the `k`th largest element (not distinct) in unsorted array. Implement `fi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findKthLargest([3,2,1,5,6,4], 2);
-```
-Expected output:
-
-```text
-5
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-kth-largest-element.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort a copy descending and select index k-1.
 
-**Hinglish:** Original mutate na ho isliye copy sort descending, k-th item zero-based k-1 par milta hai.
+## Example
+
+```js
+findKthLargest([3,2,1,5,6,4], 2);
+```
+Expected output:
+
+```text
+5
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findKthLargest };
   ```
 
   Expected: `1`
+
+**Hinglish:** Original mutate na ho isliye copy sort descending, k-th item zero-based k-1 par milta hai.
 
 ## Follow-up
 

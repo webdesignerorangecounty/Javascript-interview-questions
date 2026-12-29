@@ -8,17 +8,6 @@ Return elements minimum in their row and maximum in their column. Implement `luc
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-luckyNumbers([[3,7,8],[9,11,13],[15,16,17]]);
-```
-Expected output:
-
-```text
-[15]
-```
-
 ## Start
 
 1. Open [starter code](../starter/lucky-numbers-in-matrix-min-row-max-col.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Calculate each row minimum and each column maximum; return values satisfying both in the defined distinct-value domain.
 
-**Hinglish:** Row mins nikalo aur column maxima check. Dono sets common value lucky number (distinct input assumption).
+## Example
+
+```js
+luckyNumbers([[3,7,8],[9,11,13],[15,16,17]]);
+```
+Expected output:
+
+```text
+[15]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { luckyNumbers };
   ```
 
   Expected: `[7]`
+
+**Hinglish:** Row mins nikalo aur column maxima check. Dono sets common value lucky number (distinct input assumption).
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if array strictly rises then strictly falls with peak not at ends. I
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[validMountainArray([0,3,2,1]), validMountainArray([3,5,5]), validMountainArray([2,1])];
-```
-Expected output:
-
-```text
-[true,false,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-strict-mountain-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Require a strictly ascending prefix followed by strictly descending suffix with an interior peak.
 
-**Hinglish:** Pehle increase until peak; peak endpoints valid nahi. Phir strict decrease to end. Plateau fail.
+## Example
+
+```js
+[validMountainArray([0,3,2,1]), validMountainArray([3,5,5]), validMountainArray([2,1])];
+```
+Expected output:
+
+```text
+[true,false,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { validMountainArray };
   ```
 
   Expected: `false`
+
+**Hinglish:** Pehle increase until peak; peak endpoints valid nahi. Phir strict decrease to end. Plateau fail.
 
 ## Follow-up
 

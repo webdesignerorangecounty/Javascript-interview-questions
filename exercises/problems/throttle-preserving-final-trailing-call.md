@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const out=[]; const t = throttleTrailing(x=>out.push(x), 30); t(1); t(2); t(3); await new Promise(r=>setTimeout(r, 70)); return out;
-```
-Expected output:
-
-```text
-[1,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/throttle-preserving-final-trailing-call.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Invoke leading call immediately; while throttled retain latest trailing arguments and replay on next slot.
 
-**Hinglish:** Gate busy par latest args overwrite; timer tick queued call run kar sakta hai and gate next interval extend. Idle par release.
+## Example
+
+```js
+const out=[]; const t = throttleTrailing(x=>out.push(x), 30); t(1); t(2); t(3); await new Promise(r=>setTimeout(r, 70)); return out;
+```
+Expected output:
+
+```text
+[1,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { throttleTrailing };
   ```
 
   Expected: `[5,6]`
+
+**Hinglish:** Gate busy par latest args overwrite; timer tick queued call run kar sakta hai and gate next interval extend. Idle par release.
 
 ## Follow-up
 

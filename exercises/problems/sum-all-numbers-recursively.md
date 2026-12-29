@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-sumNested([1, [2, {a: 3, b: [4, 'x']}]]);
-```
-Expected output:
-
-```text
-10
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-all-numbers-recursively.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Return numeric leaves directly; recursively sum children in arrays and objects, ignoring other primitives.
 
-**Hinglish:** Number leaf sum mein include, arrays/object children recurse; non-numeric value zero contribute.
+## Example
+
+```js
+sumNested([1, [2, {a: 3, b: [4, 'x']}]]);
+```
+Expected output:
+
+```text
+10
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { sumNested };
   ```
 
   Expected: `7`
+
+**Hinglish:** Number leaf sum mein include, arrays/object children recurse; non-numeric value zero contribute.
 
 ## Follow-up
 

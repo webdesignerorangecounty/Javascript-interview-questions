@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-[isValidLuhn('79927398713'), isValidLuhn('79927398714')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/credit-card-luhn-checksum-validator.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Apply Luhn alternating doubling from the right, subtract nine from doubled digits over nine, test sum modulo ten.
 
-**Hinglish:** Rightmost se alternate digits double, >9 toh -9. Sum divisible by 10 checksum passes, actual card validity/payment nahi.
+## Example
+
+```js
+[isValidLuhn('79927398713'), isValidLuhn('79927398714')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isValidLuhn };
   ```
 
   Expected: `true`
+
+**Hinglish:** Rightmost se alternate digits double, >9 toh -9. Sum divisible by 10 checksum passes, actual card validity/payment nahi.
 
 ## Follow-up
 

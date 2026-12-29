@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-compose((x)=>x*3, (x)=>x+1)(4);
-```
-Expected output:
-
-```text
-15
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-right-to-left-compose.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Evaluate the function sequence with reduceRight to compose right-to-left.
 
-**Hinglish:** Last function input pe apply, phir uska output left wale function ko; isi order mein compose execute hota hai.
+## Example
+
+```js
+compose((x)=>x*3, (x)=>x+1)(4);
+```
+Expected output:
+
+```text
+15
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { compose };
   ```
 
   Expected: `7`
+
+**Hinglish:** Last function input pe apply, phir uska output left wale function ko; isi order mein compose execute hota hai.
 
 ## Follow-up
 

@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Do not use external libraries
 
-## Example
-
-```js
-const em = createEmitter(); const out = []; const fn = (v) => out.push(v); em.on('msg', fn); em.emit('msg', 1); em.off('msg', fn); em.emit('msg', 2); return out;
-```
-Expected output:
-
-```text
-[1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-pub-sub-eventemitter.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Map event names to listener sets; snapshot on emit and unregister once-listeners before running.
 
-**Hinglish:** Event ke hisab se callback Set rakho; emit snapshot call karta hai. once callback apne aap remove hota hai.
+## Example
+
+```js
+const em = createEmitter(); const out = []; const fn = (v) => out.push(v); em.on('msg', fn); em.emit('msg', 1); em.off('msg', fn); em.emit('msg', 2); return out;
+```
+Expected output:
+
+```text
+[1]
+```
 
 ## Full sample solution
 
@@ -90,6 +88,8 @@ module.exports = { createEmitter };
   ```
 
   Expected: `true`
+
+**Hinglish:** Event ke hisab se callback Set rakho; emit snapshot call karta hai. once callback apne aap remove hota hai.
 
 ## Follow-up
 

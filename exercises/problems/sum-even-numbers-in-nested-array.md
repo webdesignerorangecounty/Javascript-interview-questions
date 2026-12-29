@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-sumNestedEvens([1,[2,[3,4]],6]);
-```
-Expected output:
-
-```text
-12
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-even-numbers-in-nested-array.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Recursively traverse nested arrays, accumulating only even numeric leaves.
 
-**Hinglish:** Array nested ho toh values recursively process; number divisible by 2 sum mein, others ignore.
+## Example
+
+```js
+sumNestedEvens([1,[2,[3,4]],6]);
+```
+Expected output:
+
+```text
+12
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { sumNestedEvens };
   ```
 
   Expected: `0`
+
+**Hinglish:** Array nested ho toh values recursively process; number divisible by 2 sum mein, others ignore.
 
 ## Follow-up
 

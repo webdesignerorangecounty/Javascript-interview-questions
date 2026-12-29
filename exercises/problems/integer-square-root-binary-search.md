@@ -8,17 +8,6 @@ Compute `Math.floor(sqrt(x))` without calling `Math.sqrt`. Implement `mySqrt(x)`
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[mySqrt(4), mySqrt(8), mySqrt(0)];
-```
-Expected output:
-
-```text
-[2,2,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/integer-square-root-binary-search.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search largest integer whose square is no greater than the input.
 
-**Hinglish:** Mid squared ko n se compare karo. Feasible mid store karke higher search karo; otherwise lower. Integer floor root milega.
+## Example
+
+```js
+[mySqrt(4), mySqrt(8), mySqrt(0)];
+```
+Expected output:
+
+```text
+[2,2,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { mySqrt };
   ```
 
   Expected: `1`
+
+**Hinglish:** Mid squared ko n se compare karo. Feasible mid store karke higher search karo; otherwise lower. Integer floor root milega.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-partition([1,2,3,4], (x)=>x%2===0);
-```
-Expected output:
-
-```text
-[[2,4],[1,3]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/partition-array-by-predicate.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Evaluate each element once and append to pass or fail array in order.
 
-**Hinglish:** Har element ka predicate check karo; true ho toh first bucket mein, false toh second. Dono mein original relative order same rahega.
+## Example
+
+```js
+partition([1,2,3,4], (x)=>x%2===0);
+```
+Expected output:
+
+```text
+[[2,4],[1,3]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { partition };
   ```
 
   Expected: `[[],[5,6]]`
+
+**Hinglish:** Har element ka predicate check karo; true ho toh first bucket mein, false toh second. Dono mein original relative order same rahega.
 
 ## Follow-up
 

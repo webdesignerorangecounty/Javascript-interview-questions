@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-let c=0; return await retryIf(async()=>{c++; if(c===1) throw 'TEMP'; return 'ok';}, e=>e==='TEMP', 2);
-```
-Expected output:
-
-```text
-"ok"
-```
-
 ## Start
 
 1. Open [starter code](../starter/retry-only-when-predicate-allows.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Retry only while failure predicate approves and retry budget remains; otherwise throw.
 
-**Hinglish:** Catch mein shouldRetry(error) aur max attempts check. Dono allowed tab retry, nahi toh original error propagate.
+## Example
+
+```js
+let c=0; return await retryIf(async()=>{c++; if(c===1) throw 'TEMP'; return 'ok';}, e=>e==='TEMP', 2);
+```
+Expected output:
+
+```text
+"ok"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { retryIf };
   ```
 
   Expected: `1`
+
+**Hinglish:** Catch mein shouldRetry(error) aur max attempts check. Dono allowed tab retry, nahi toh original error propagate.
 
 ## Follow-up
 

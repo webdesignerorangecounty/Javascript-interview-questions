@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const f = myBind(function(a,b){ return this.x + a + b; }, {x:10}, 5); return f(3);
-```
-Expected output:
-
-```text
-18
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-practice-implementation-of-mybind.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Return a wrapper applying the original function with fixed receiver and preset arguments.
 
-**Hinglish:** Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
+## Example
+
+```js
+const f = myBind(function(a,b){ return this.x + a + b; }, {x:10}, 5); return f(3);
+```
+Expected output:
+
+```text
+18
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { myBind };
   ```
 
   Expected: `24`
+
+**Hinglish:** Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
 
 ## Follow-up
 

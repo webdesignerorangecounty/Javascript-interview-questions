@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not invoke fn before delay elapses
 - Preserve latest arguments and `this` binding
 
-## Example
-
-```js
-const d = debounce(fn, 100); d('a'); d('b');
-```
-Expected output:
-
-```text
-fn called once with ('b') after 100ms
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-debounce-utility.cjs).
@@ -35,7 +24,16 @@ fn called once with ('b') after 100ms
 
 **English:** Reset the timer on every call; capture the last receiver and arguments and invoke after inactivity.
 
-**Hinglish:** Har call purana timer cancel karti hai. Latest args aur this save karke delay ke baad fn call karo, jaise search typing rukne par.
+## Example
+
+```js
+const d = debounce(fn, 100); d('a'); d('b');
+```
+Expected output:
+
+```text
+fn called once with ('b') after 100ms
+```
 
 ## Full sample solution
 
@@ -79,6 +77,8 @@ module.exports = { debounce };
   ```
 
   Expected: `2`
+
+**Hinglish:** Har call purana timer cancel karti hai. Latest args aur this save karke delay ke baad fn call karo, jaise search typing rukne par.
 
 ## Follow-up
 

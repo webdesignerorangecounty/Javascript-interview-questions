@@ -8,17 +8,6 @@ Return fewest coins required to make `amount`, or `-1` if impossible. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-coinChange([1,2,5], 11);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/coin-change-minimum-coins.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Initialize dp[0]=0, minimize each reachable amount using one extra coin, and return -1 if unreachable.
 
-**Hinglish:** Har amount ke liye dp[amount-coin]+1 compare karo. Infinity remain kare toh exact amount possible nahi.
+## Example
+
+```js
+coinChange([1,2,5], 11);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { coinChange };
   ```
 
   Expected: `0`
+
+**Hinglish:** Har amount ke liye dp[amount-coin]+1 compare karo. Infinity remain kare toh exact amount possible nahi.
 
 ## Follow-up
 

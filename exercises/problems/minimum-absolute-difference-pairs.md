@@ -8,17 +8,6 @@ Find all sorted pairs `[a, b]` sharing the minimum absolute difference. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minimumAbsDifference([4,2,1,3]);
-```
-Expected output:
-
-```text
-[[1,2],[2,3],[3,4]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-absolute-difference-pairs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort values, find minimum adjacent gap and return all adjacent pairs attaining it.
 
-**Hinglish:** Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
+## Example
+
+```js
+minimumAbsDifference([4,2,1,3]);
+```
+Expected output:
+
+```text
+[[1,2],[2,3],[3,4]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minimumAbsDifference };
   ```
 
   Expected: `[[-14,-10],[19,23],[23,27]]`
+
+**Hinglish:** Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
 
 ## Follow-up
 

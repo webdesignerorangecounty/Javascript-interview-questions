@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Input is a Number safe integer; BigInt avoids truncating the bitwise operation to 32 bits.
 
-## Example
-
-```js
-[isPowerOfTwo(1), isPowerOfTwo(16), isPowerOfTwo(3), isPowerOfTwo(0)];
-```
-Expected output:
-
-```text
-[true,true,false,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-power-of-two-o-1.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Convert a positive safe integer to BigInt and test whether clearing the lowest set bit leaves zero.
 
-**Hinglish:** Power-of-two mein exactly ek set bit. BigInt x & (x-1n) zero test 32-bit Number truncation avoid karta hai.
+## Example
+
+```js
+[isPowerOfTwo(1), isPowerOfTwo(16), isPowerOfTwo(3), isPowerOfTwo(0)];
+```
+Expected output:
+
+```text
+[true,true,false,false]
+```
 
 ## Full sample solution
 
@@ -81,6 +79,8 @@ module.exports = { isPowerOfTwo };
   ```
 
   Expected: `[true,false,false,false]`
+
+**Hinglish:** Power-of-two mein exactly ek set bit. BigInt x & (x-1n) zero test 32-bit Number truncation avoid karta hai.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if `n` is an integer power of 3. Implement `isPowerOfThree(n)` and e
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isPowerOfThree(27), isPowerOfThree(0), isPowerOfThree(9)];
-```
-Expected output:
-
-```text
-[true,false,true]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-power-of-three.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Divide positive integer repeatedly by three while divisible; accept final one.
 
-**Hinglish:** n>0 and divisible by 3 toh n/=3 repeat. Remaining 1 power of three, other false.
+## Example
+
+```js
+[isPowerOfThree(27), isPowerOfThree(0), isPowerOfThree(9)];
+```
+Expected output:
+
+```text
+[true,false,true]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isPowerOfThree };
   ```
 
   Expected: `false`
+
+**Hinglish:** n>0 and divisible by 3 toh n/=3 repeat. Remaining 1 power of three, other false.
 
 ## Follow-up
 

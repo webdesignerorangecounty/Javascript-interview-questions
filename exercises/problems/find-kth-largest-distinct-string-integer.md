@@ -8,17 +8,6 @@ Return the maximum observed frequency minus the minimum observed frequency (zero
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxMinFreqDiff([1,1,1,2,2,3]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-kth-largest-distinct-string-integer.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count number frequencies and subtract the minimum observed frequency from the maximum.
 
-**Hinglish:** Map mein frequencies count karo, highest count minus lowest observed count return. Empty array par zero.
+## Example
+
+```js
+maxMinFreqDiff([1,1,1,2,2,3]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxMinFreqDiff };
   ```
 
   Expected: `0`
+
+**Hinglish:** Map mein frequencies count karo, highest count minus lowest observed count return. Empty array par zero.
 
 ## Follow-up
 

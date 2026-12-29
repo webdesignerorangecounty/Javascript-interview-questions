@@ -8,17 +8,6 @@ Determine if binary tree `{ val, left, right }` is a mirror of itself. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-isSymmetric({val:1,left:{val:2,left:{val:3},right:{val:4}},right:{val:2,left:{val:4},right:{val:3}}});
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-symmetric-mirror-tree.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Check two subtrees as mirrors: left-left against right-right and left-right against right-left.
 
-**Hinglish:** Symmetry ke liye roots same value aur opposite sides mirrored; null shapes bhi match.
+## Example
+
+```js
+isSymmetric({val:1,left:{val:2,left:{val:3},right:{val:4}},right:{val:2,left:{val:4},right:{val:3}}});
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isSymmetric };
   ```
 
   Expected: `true`
+
+**Hinglish:** Symmetry ke liye roots same value aur opposite sides mirrored; null shapes bhi match.
 
 ## Follow-up
 

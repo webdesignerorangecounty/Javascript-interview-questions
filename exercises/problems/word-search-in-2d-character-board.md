@@ -8,17 +8,6 @@ Return true if `word` exists sequentially in adjacent horizontal/vertical grid c
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-existWord([['A','B','C','E'],['S','F','C','S'],['A','D','E','E']], 'ABCCED');
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/word-search-in-2d-character-board.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Search board with DFS from candidate first-letter cells, remembering visited cells and backtracking.
 
-**Hinglish:** Word char match par four neighbors recurse without reusing cell. Fail par visited undo; full word matched true.
+## Example
+
+```js
+existWord([['A','B','C','E'],['S','F','C','S'],['A','D','E','E']], 'ABCCED');
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { existWord };
   ```
 
   Expected: `false`
+
+**Hinglish:** Word char match par four neighbors recurse without reusing cell. Fail par visited undo; full word matched true.
 
 ## Follow-up
 

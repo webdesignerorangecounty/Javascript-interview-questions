@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-reverseInPlace([1,2,3,4]);
-```
-Expected output:
-
-```text
-[4,3,2,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/reverse-array-in-place-without-reverse.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Swap symmetric array positions with two pointers until they meet.
 
-**Hinglish:** Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
+## Example
+
+```js
+reverseInPlace([1,2,3,4]);
+```
+Expected output:
+
+```text
+[4,3,2,1]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { reverseInPlace };
   ```
 
   Expected: `[9]`
+
+**Hinglish:** Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
 
 ## Follow-up
 

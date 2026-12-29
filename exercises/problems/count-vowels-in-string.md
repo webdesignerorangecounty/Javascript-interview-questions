@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-countVowels('JavaScript');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-vowels-in-string.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Match case-insensitive English vowel characters and return match count.
 
-**Hinglish:** Regex a,e,i,o,u uppercase-lowercase count karta hai; no matches toh zero.
+## Example
+
+```js
+countVowels('JavaScript');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { countVowels };
   ```
 
   Expected: `5`
+
+**Hinglish:** Regex a,e,i,o,u uppercase-lowercase count karta hai; no matches toh zero.
 
 ## Follow-up
 

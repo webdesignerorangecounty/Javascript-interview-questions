@@ -8,17 +8,6 @@ Maximize single buy-sell stock profit from daily price array. Implement `maxProf
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxProfit([7,1,5,3,6,4]);
-```
-Expected output:
-
-```text
-5
-```
-
 ## Start
 
 1. Open [starter code](../starter/best-time-to-buy-and-sell-stock.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Scan prices once, retaining the lowest prior purchase price and best profit so far.
 
-**Hinglish:** Har din minimum buying price update karo aur current-min ka maximum track karo. Loss hi mile toh profit zero.
+## Example
+
+```js
+maxProfit([7,1,5,3,6,4]);
+```
+Expected output:
+
+```text
+5
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxProfit };
   ```
 
   Expected: `0`
+
+**Hinglish:** Har din minimum buying price update karo aur current-min ka maximum track karo. Loss hi mile toh profit zero.
 
 ## Follow-up
 

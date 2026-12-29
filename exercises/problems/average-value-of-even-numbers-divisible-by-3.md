@@ -8,17 +8,6 @@ Return `Math.floor` average of numbers divisible by 6 (even and divisible by 3),
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[averageEvenDiv3([1,3,6,10,12,15]), averageEvenDiv3([1,2,4,7,10])];
-```
-Expected output:
-
-```text
-[9,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/average-value-of-even-numbers-divisible-by-3.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Filter numbers divisible by both two and three, then compute integer average per contract.
 
-**Hinglish:** n%6===0 condition. Count aur sum se floor average; no valid element zero.
+## Example
+
+```js
+[averageEvenDiv3([1,3,6,10,12,15]), averageEvenDiv3([1,2,4,7,10])];
+```
+Expected output:
+
+```text
+[9,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { averageEvenDiv3 };
   ```
 
   Expected: `0`
+
+**Hinglish:** n%6===0 condition. Count aur sum se floor average; no valid element zero.
 
 ## Follow-up
 

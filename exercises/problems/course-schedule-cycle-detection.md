@@ -8,17 +8,6 @@ Return true if all `numCourses` can be finished given `[course, prereq]` edges. 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-canFinish(2, [[1,0]]);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/course-schedule-cycle-detection.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Topologically process zero-indegree courses and compare processed count with total.
 
-**Hinglish:** Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
+## Example
+
+```js
+canFinish(2, [[1,0]]);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canFinish };
   ```
 
   Expected: `true`
+
+**Hinglish:** Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
 
 ## Follow-up
 

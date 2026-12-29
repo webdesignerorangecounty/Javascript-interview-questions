@@ -7,7 +7,7 @@
 
 **1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
-Every item includes independent **English + Roman-script Hinglish** explanations. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
+Every item includes independent **English + Roman-script Hinglish** explanations, with English first, relevant code/examples next, and Hinglish last. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
 
 ## Learning resources
 
@@ -1281,6 +1281,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Const restricts reassignment of the binding, not mutation of the referenced object. Object.freeze is a separate, shallow protection.
 
+[Runnable example](questions/01-language-fundamentals.md#q007)
+
 **Hinglish:** const sirf binding ko reassign hone se rokta hai; object ke andar ki property badal sakti hai. Freeze alag operation hai aur shallow hota hai.
 
 [↑ Index](#question-index)
@@ -1301,6 +1303,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Let scoped to a loop can create a distinct binding per iteration, so callbacks capture individual values. Var has one shared function-scoped binding.
 
+[Runnable example](questions/01-language-fundamentals.md#q009)
+
 **Hinglish:** Loop ke har iteration mein let ki nayi binding mil sakti hai, isliye closure sahi iteration value padhta hai. var ek hi binding share karta hai.
 
 [↑ Index](#question-index)
@@ -1310,6 +1314,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What is the temporal dead zone?**
 
 **English:** A lexical binding exists once its scope starts but is inaccessible until its declaration initializes it. Access before initialization throws ReferenceError, even with typeof on that binding.
+
+[Runnable example](questions/01-language-fundamentals.md#q010)
 
 **Hinglish:** let aur const block mein declare toh hote hain, lekin initialization se pehle access karoge toh ReferenceError milega. Isi interval ko TDZ kehte hain.
 
@@ -1350,6 +1356,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why can typeof undeclaredName be safe?**
 
 **English:** The operator returns undefined for a reference that cannot be resolved. It still throws for a lexical declaration in its temporal dead zone.
+
+[Runnable example](questions/01-language-fundamentals.md#q014)
 
 **Hinglish:** Undeclared identifier par typeof usually 'undefined' deta hai, lekin lexical binding TDZ mein ho toh ReferenceError aata hai.
 
@@ -1421,6 +1429,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** The argument value is copied, which may refer to the same object. Mutating that object is visible to the caller; reassigning the parameter is not.
 
+[Runnable example](questions/01-language-fundamentals.md#q021)
+
 **Hinglish:** Object ka reference-value copy pass hota hai. Function property badal sakta hai, lekin parameter ko naye object se assign karne par caller ki binding nahi badalti.
 
 [↑ Index](#question-index)
@@ -1430,6 +1440,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does optional chaining short-circuit?**
 
 **English:** A null or undefined base causes the optional access to yield undefined rather than throw. It does not suppress exceptions from existing getters or arbitrary nested expressions.
+
+[Runnable example](questions/01-language-fundamentals.md#q022)
 
 **Hinglish:** ?. chain mein receiver null ya undefined ho toh evaluation short-circuit karke undefined milta hai. False aur zero par chain rukti nahi.
 
@@ -1441,6 +1453,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Use ?? when only null and undefined mean missing. Logical OR also replaces falsy values such as zero, false and an empty string.
 
+[Runnable example](questions/01-language-fundamentals.md#q023)
+
 **Hinglish:** ?? sirf null aur undefined ko fallback karta hai, jabki logical OR zero, false aur empty string ko bhi replace karta hai.
 
 [↑ Index](#question-index)
@@ -1450,6 +1464,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What is the effect of logical AND on nonboolean operands?**
 
 **English:** It returns the first falsy operand, or the final operand if none is falsy. It short-circuits and does not necessarily return a boolean.
+
+[Runnable example](questions/01-language-fundamentals.md#q024)
 
 **Hinglish:** AND pehli falsy value return karta hai, ya agar sab truthy hain toh aakhri operand. Result hamesha boolean nahi hota.
 
@@ -1533,6 +1549,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Object.is treats NaN as equal to NaN and distinguishes +0 from -0. Both compare object identities rather than deep contents.
 
+[Runnable example](questions/02-type-conversion.md#q032)
+
 **Hinglish:** Object.is NaN ko NaN ke equal aur +0 ko -0 se different maanta hai. Normal strict comparison in dono cases mein ulta behavior deta hai.
 
 [↑ Index](#question-index)
@@ -1542,6 +1560,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What equality algorithm does Set use?**
 
 **English:** SameValueZero considers NaN equal to itself and both signed zeros equal. Objects still match by identity, not by structure.
+
+[Runnable example](questions/02-type-conversion.md#q033)
 
 **Hinglish:** Set SameValueZero use karta hai: NaN duplicates aur signed zeros merge hote hain, par alag object references distinct rehte hain.
 
@@ -1573,6 +1593,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Number.isNaN is true only for the actual numeric NaN value. Global isNaN first coerces the argument to number, which can turn nonnumeric strings into NaN.
 
+[Runnable example](questions/02-type-conversion.md#q036)
+
 **Hinglish:** Number.isNaN sirf actual numeric NaN par true deta hai. Global isNaN pehle coercion karta hai, isliye text inputs ke results surprising ho sakte hain.
 
 [↑ Index](#question-index)
@@ -1582,6 +1604,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why is parseInt('42px', 10) not Number('42px')?**
 
 **English:** parseInt consumes a valid prefix for the requested radix; Number requires the whole string to represent a number after whitespace handling.
+
+[Runnable example](questions/02-type-conversion.md#q037)
 
 **Hinglish:** parseInt valid numeric prefix 42 read karta hai. Number ko poori string valid number chahiye, isliye '42px' NaN hai.
 
@@ -1613,6 +1637,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Symbol.toPrimitive can supply a primitive for a requested hint; otherwise valueOf and toString are tried in a hint-dependent order. Returning only objects ultimately throws TypeError.
 
+[Runnable example](questions/02-type-conversion.md#q040)
+
 **Hinglish:** Object primitive banate waqt Symbol.toPrimitive aur hint ke hisab se valueOf/toString use ho sakte hain. Custom method result primitive hona chahiye.
 
 [↑ Index](#question-index)
@@ -1633,6 +1659,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Each object creation creates a separate identity. Compare selected fields or an explicit deep equality algorithm when content comparison is required.
 
+[Runnable example](questions/02-type-conversion.md#q042)
+
 **Hinglish:** Do separately created objects same fields rakh sakte hain, fir bhi identity alag hoti hai. Structural equality ke liye properties compare karni padti hain.
 
 [↑ Index](#question-index)
@@ -1642,6 +1670,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What does loose equality do for null and undefined?**
 
 **English:** They compare equal with ==, but neither equals other primitive values by this special rule. For ordinary application code use explicit conditions or ===.
+
+[Runnable example](questions/02-type-conversion.md#q043)
 
 **Hinglish:** Loose equality null aur undefined ko equal maanta hai, jabki strict equality nahi. Is behavior ko intentional nullish check mein use kar sakte ho.
 
@@ -1682,6 +1712,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What is a wrapper object?**
 
 **English:** Object(3) or new Number(3) makes an object holding a primitive value internally. It is truthy and not strictly equal to 3; prefer primitives for ordinary data.
+
+[Runnable example](questions/02-type-conversion.md#q047)
 
 **Hinglish:** String, number jaise primitive values property access par temporary object-like wrapper behavior dikhate hain. Explicit new Boolean(false) object truthy hota hai.
 
@@ -1735,6 +1767,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** The created function carries a reference to its lexical environment. When invoked elsewhere, it resolves outer bindings according to where it was defined.
 
+[Runnable example](questions/03-functions-closures.md#q052)
+
 **Hinglish:** Closure apne lexical environment ki binding access karta hai, even outer function return ho gaya ho. Counter factory mein private count isi tarah retain hota hai.
 
 [↑ Index](#question-index)
@@ -1774,6 +1808,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What is lexical this in arrows?**
 
 **English:** An arrow resolves this through its surrounding scope. call, apply and bind cannot change that captured this, although bind can prefill arguments.
+
+[Runnable example](questions/03-functions-closures.md#q056)
 
 **Hinglish:** Arrow function apna this create nahi karta; surrounding lexical this capture karta hai. call/bind se arrow ka this change nahi hoga.
 
@@ -1815,6 +1851,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** A new bound function with a stored target, receiver and initial arguments. Constructor calls on suitable bound functions use construction semantics instead of the bound receiver.
 
+[Runnable example](questions/03-functions-closures.md#q060)
+
 **Hinglish:** bind naya wrapper function return karta hai jo receiver aur optional starting arguments remember karta hai. Original function immediately execute nahi hota.
 
 [↑ Index](#question-index)
@@ -1835,6 +1873,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** At each invocation, when that parameter's value is undefined. Evaluation happens left to right, enabling defaults that refer to earlier parameters.
 
+[Runnable example](questions/03-functions-closures.md#q062)
+
 **Hinglish:** Default expressions har call mein evaluate hoti hain jab corresponding argument undefined hai. Isliye default object har invocation mein fresh ho sakta hai.
 
 [↑ Index](#question-index)
@@ -1844,6 +1884,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why can a default parameter not read a body declaration?**
 
 **English:** Parameter initializers execute in a parameter environment that cannot see declarations in the later function body environment.
+
+[Runnable example](questions/03-functions-closures.md#q063)
 
 **Hinglish:** Parameter defaults ka apna evaluation environment function body se pehle hota hai. Body ke local declarations default expression ko visible nahi hote.
 
@@ -1935,6 +1977,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Formal parameters before the first parameter with a default; rest parameters are excluded. It is not proof of how many arguments callers actually supply.
 
+[Runnable example](questions/03-functions-closures.md#q072)
+
 **Hinglish:** Function.length pehle default parameter se pehle tak declared parameters count karta hai; rest parameter count nahi hota.
 
 [↑ Index](#question-index)
@@ -2007,6 +2051,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Object.hasOwn(obj, key) ignores inherited properties and works even for objects without Object.prototype methods.
 
+[Runnable example](questions/04-objects-prototypes.md#q079)
+
 **Hinglish:** Object.hasOwn(obj,key) own property test karta hai, even property value undefined ho. Prototype se inherited key own nahi hai.
 
 [↑ Index](#question-index)
@@ -2016,6 +2062,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does the in operator differ from Object.hasOwn?**
 
 **English:** The in operator finds own or inherited properties. Object.hasOwn reports only keys directly present on the object.
+
+[Runnable example](questions/04-objects-prototypes.md#q080)
 
 **Hinglish:** in operator own aur inherited dono keys check karta hai. Object.hasOwn sirf directly stored property check karta hai.
 
@@ -2047,6 +2095,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** When defining a new property without specifying writable, enumerable and configurable, the flags default to false. Assignment-created properties usually have all three true.
 
+[Runnable example](questions/04-objects-prototypes.md#q083)
+
 **Hinglish:** Nayi Object.defineProperty descriptor mein omitted boolean flags false hote hain. Normal literal properties ke defaults in se alag hote hain.
 
 [↑ Index](#question-index)
@@ -2077,6 +2127,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It operates on the object's own descriptors but does not recursively freeze referenced objects. A nested array or object can remain mutable.
 
+[Runnable example](questions/04-objects-prototypes.md#q086)
+
 **Hinglish:** Freeze direct object properties ko lock karta hai; nested object still mutable ho sakta hai. Deep freeze ko recursive traversal aur cycle handling chahiye.
 
 [↑ Index](#question-index)
@@ -2097,6 +2149,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Own enumerable string and symbol properties are read from sources and assigned to a target. It is shallow and may invoke source getters or target setters.
 
+[Runnable example](questions/04-objects-prototypes.md#q088)
+
 **Hinglish:** Object.assign source ke enumerable own string aur symbol keys read karke target par assign karta hai. Nested objects references hi rehte hain.
 
 [↑ Index](#question-index)
@@ -2106,6 +2160,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does object spread differ from Object.assign?**
 
 **English:** Both copy own enumerable properties shallowly. Spread defines data properties in a new object literal rather than invoking target setters as assign can.
+
+[Runnable example](questions/04-objects-prototypes.md#q089)
 
 **Hinglish:** Object spread fresh own properties create karta hai; assign existing target setter ko invoke kar sakta hai. Dono shallow aur source accessors read karte hain.
 
@@ -2127,6 +2183,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It handles cyclic graph references and many structured built-in types such as Date, Map and typed arrays. Functions and DOM nodes generally are not cloneable; it is not a custom prototype copier.
 
+[Runnable example](questions/04-objects-prototypes.md#q091)
+
 **Hinglish:** structuredClone supported object graphs ke cycles, arrays, Map, Set aur Date preserve kar sakta hai. Functions aur DOM nodes jaise unsupported types clone nahi hote.
 
 [↑ Index](#question-index)
@@ -2136,6 +2194,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What does transferring an ArrayBuffer do?**
 
 **English:** A supported structured clone transfer moves ownership of its memory into the result. The original buffer is detached and should no longer be used.
+
+[Runnable example](questions/04-objects-prototypes.md#q092)
 
 **Hinglish:** Transfer ArrayBuffer ka backing data destination ko move karta hai aur original buffer detached ho jata hai. Old views use karna safe nahi.
 
@@ -2147,6 +2207,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Own enumerable string keys are reported in the specified property order: array-index keys numerically first, other string keys by creation order. Symbols are excluded.
 
+[Runnable example](questions/04-objects-prototypes.md#q093)
+
 **Hinglish:** Object.keys own enumerable string keys deta hai: array-index keys pehle numeric order mein, phir baaki strings insertion order mein.
 
 [↑ Index](#question-index)
@@ -2156,6 +2218,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How can you list own symbol keys?**
 
 **English:** Object.getOwnPropertySymbols returns own symbol keys regardless of enumerability. Reflect.ownKeys combines all own string and symbol keys.
+
+[Runnable example](questions/04-objects-prototypes.md#q094)
 
 **Hinglish:** Object.getOwnPropertySymbols own symbol keys deta hai; Reflect.ownKeys strings aur symbols dono deta hai including non-enumerable.
 
@@ -2269,6 +2333,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Names beginning with # are lexically scoped private elements enforced by language operations. They aren't ordinary string properties and cannot be reached with obj['#x'].
 
+[Runnable example](questions/05-classes-inheritance.md#q105)
+
 **Hinglish:** #private field lexical class declaration se bound hai; outside code ordinary property names ki tarah access nahi kar sakta.
 
 [↑ Index](#question-index)
@@ -2309,6 +2375,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It runs during class evaluation and can initialize static state while accessing private static elements. It cannot use await in an ordinary static block.
 
+[Runnable example](questions/05-classes-inheritance.md#q109)
+
 **Hinglish:** Static initialization block class definition ke waqt run hota hai. Complex static setup aur private static fields ke liye useful hai.
 
 [↑ Index](#question-index)
@@ -2318,6 +2386,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does super.method() choose a method and receiver?**
 
 **English:** It starts lookup at the prototype of the method's home object but invokes the method with the current this. It is not equivalent to simply calling a method on the parent constructor.
+
+[Runnable example](questions/05-classes-inheritance.md#q110)
 
 **Hinglish:** super.method lookup parent prototype se start karta hai, lekin current this receiver remain karta hai. Method ka home object lookup base decide karta hai.
 
@@ -2381,6 +2451,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
 
+[Runnable example](questions/06-arrays-collections.md#q116)
+
 **Hinglish:** slice selected elements ki shallow copy return karta hai; splice original array se remove/insert karke removed elements return karta hai.
 
 [↑ Index](#question-index)
@@ -2410,6 +2482,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why can reduce fail on an empty array?**
 
 **English:** Without an initial accumulator, reduce searches for a present first element and throws if there is none. Pass an appropriate initial value.
+
+[Runnable example](questions/06-arrays-collections.md#q119)
 
 **Hinglish:** Empty array aur missing initial accumulator mein reduce start value nahi dhoondh sakta, so TypeError. Initial value dene se contract clear hota hai.
 
@@ -2441,6 +2515,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Without a comparator, values are compared as string representations. A numeric ascending comparator uses a-b for finite numbers.
 
+[Runnable example](questions/06-arrays-collections.md#q122)
+
 **Hinglish:** Default sort values ko strings ki tarah compare karta hai. Numeric array ke liye (a,b)=>a-b comparator use karo.
 
 [↑ Index](#question-index)
@@ -2461,6 +2537,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Modern ECMAScript requires stable sorting, preserving the relative order of equal comparator results. Sort still mutates the original array.
 
+[Runnable example](questions/06-arrays-collections.md#q124)
+
 **Hinglish:** Stable sort mein comparator zero dene par elements ka previous relative order preserve hota hai. Modern ECMAScript stable sort require karta hai.
 
 [↑ Index](#question-index)
@@ -2470,6 +2548,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What does toSorted change?**
 
 **English:** It returns a sorted copy instead of changing the original array. It is useful for immutable updates and is available in modern engines.
+
+[Runnable example](questions/06-arrays-collections.md#q125)
 
 **Hinglish:** toSorted sorted fresh array return karta hai aur receiver intact rakhta hai. Nested objects references fir bhi shared ho sakte hain.
 
@@ -2491,6 +2571,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** When you want an array with changed positions but need to preserve the original array. It returns the updated copy rather than an array of removed elements.
 
+[Runnable example](questions/06-arrays-collections.md#q127)
+
 **Hinglish:** toSpliced update ka copy result deta hai jab state mutation avoid karna ho. splice original ko edit karta hai.
 
 [↑ Index](#question-index)
@@ -2500,6 +2582,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does array.with help immutable updates?**
 
 **English:** It returns a copy with one indexed position replaced, and supports negative indices. Out-of-range indices throw RangeError.
+
+[Runnable example](questions/06-arrays-collections.md#q128)
 
 **Hinglish:** array.with(index,value) ek position replace karke new array deta hai. Negative index end se count aur invalid index RangeError.
 
@@ -2521,6 +2605,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** SameValueZero, allowing includes(NaN) to find NaN unlike indexOf. It doesn't recursively compare object contents.
 
+[Runnable example](questions/06-arrays-collections.md#q130)
+
 **Hinglish:** includes SameValueZero equality use karta hai. Isliye [NaN].includes(NaN) true aur signed zeros equal hote hain.
 
 [↑ Index](#question-index)
@@ -2530,6 +2616,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why do sparse holes behave differently than undefined elements?**
 
 **English:** A hole lacks an own indexed property. Methods such as map skip many missing elements, while array iteration values can produce undefined for a hole.
+
+[Runnable example](questions/06-arrays-collections.md#q131)
 
 **Hinglish:** Sparse hole actual absent property hai, undefined stored value nahi. map hole skip aur includes usse undefined read kar sakta hai.
 
@@ -2551,6 +2639,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It consumes iterable values into a new array and can apply a mapping function. It also supports array-like objects with length when no iterator is supplied.
 
+[Runnable example](questions/06-arrays-collections.md#q133)
+
 **Hinglish:** Array.from iterable consume karke values ki array banata hai. Optional mapper conversion ke waqt transform kar sakta hai.
 
 [↑ Index](#question-index)
@@ -2561,6 +2651,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Array.of(3) creates [3], whereas new Array(3) creates an array with length three and holes. Of always treats arguments as elements.
 
+[Runnable example](questions/06-arrays-collections.md#q134)
+
 **Hinglish:** Array.of(4) single element 4 banata hai; new Array(4) length 4 with holes banata hai. Number input ambiguity avoid hoti hai.
 
 [↑ Index](#question-index)
@@ -2570,6 +2662,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What does flatMap combine?**
 
 **English:** It maps visited elements and flattens returned arrays one level. It is useful when one input produces zero, one or several result elements.
+
+[Runnable example](questions/06-arrays-collections.md#q135)
 
 **Hinglish:** flatMap ek mapping ke baad one-level flatten karta hai; callback empty array return karke item omit bhi kar sakta hai.
 
@@ -2591,6 +2685,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Construct new Set(values) and spread its iteration result into an array. It preserves initial insertion order and follows SameValueZero equality.
 
+[Runnable example](questions/06-arrays-collections.md#q137)
+
 **Hinglish:** Set primitive duplicates ko equality rules ke hisab se remove karta hai. Spread se unique values insertion order mein wapas array bana lo.
 
 [↑ Index](#question-index)
@@ -2610,6 +2706,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does Map retain insertion history?**
 
 **English:** Iteration follows first insertion order for existing keys. Changing a key's value preserves position; deleting and reinserting moves it to the end.
+
+[Runnable example](questions/06-arrays-collections.md#q139)
 
 **Hinglish:** Map insertion order retain karta hai; existing key update position same rakhta hai, delete aur reinsert end mein append karta hai.
 
@@ -2671,6 +2769,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Object.groupBy groups under property keys in a null-prototype object, coercing keys; Map.groupBy preserves arbitrary key identities in a Map.
 
+[Runnable example](questions/06-arrays-collections.md#q145)
+
 **Hinglish:** Object.groupBy keys property strings/symbols mein convert karta hai; Map.groupBy actual key identity preserve karta hai. Object result null-prototype hota hai.
 
 [↑ Index](#question-index)
@@ -2701,6 +2801,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Reading and writing multi-byte numeric values in an ArrayBuffer with explicit offsets and endianness. Typed arrays use their own element layout.
 
+[Runnable example](questions/06-arrays-collections.md#q148)
+
 **Hinglish:** DataView raw buffer par mixed binary types read/write karta hai; explicit endianness aur byte offsets binary protocol parsing mein useful hain.
 
 [↑ Index](#question-index)
@@ -2710,6 +2812,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why does Uint8Array assignment wrap numbers?**
 
 **English:** Normal unsigned eight-bit conversion maps values modulo 256 after numeric conversion. Uint8ClampedArray instead clamps and rounds into the representable range.
+
+[Runnable example](questions/06-arrays-collections.md#q149)
 
 **Hinglish:** Uint8Array unsigned 8-bit conversion karti hai, so 256 zero aur -1 255 ban sakta hai. Clamped array ka behavior different hai.
 
@@ -2733,6 +2837,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Binary floating-point cannot represent all decimal fractions exactly. The sum and 0.3 round to nearby but different representable numbers.
 
+[Runnable example](questions/07-numbers-bigint-math.md#q151)
+
 **Hinglish:** Number binary floating-point use karta hai, decimal 0.1 aur 0.2 exactly represent nahi hote. Addition mein chhota rounding difference aa sakta hai.
 
 [↑ Index](#question-index)
@@ -2753,6 +2859,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** An integer in the inclusive range between -(2^53-1) and 2^53-1, where Number can represent consecutive integers exactly.
 
+[Runnable example](questions/07-numbers-bigint-math.md#q153)
+
 **Hinglish:** Safe integer Number range -(2^53-1) se +(2^53-1) tak hai, jahan integers ki exact representation distinguish hoti hai.
 
 [↑ Index](#question-index)
@@ -2763,6 +2871,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Some distinct integer values round to the same Number, making exact counting or identifiers unsafe. Consider BigInt or strings instead.
 
+[Runnable example](questions/07-numbers-bigint-math.md#q154)
+
 **Hinglish:** Safe range ke bahar adjacent integer values same Number tak round ho sakti hain. Exact large integer ke liye BigInt use karo.
 
 [↑ Index](#question-index)
@@ -2772,6 +2882,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How can signed zero be detected?**
 
 **English:** Object.is(x, -0) distinguishes it. Division by zero also exposes the sign in Infinity, but Object.is is clearer.
+
+[Runnable example](questions/07-numbers-bigint-math.md#q155)
 
 **Hinglish:** Object.is(value,-0) negative zero detect karta hai, normal === nahi. 1/-0 negative Infinity bhi deta hai.
 
@@ -2792,6 +2904,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What happens when BigInt values are divided?**
 
 **English:** Integer division truncates toward zero. Use Number arithmetic or rational representations if fractional results are required.
+
+[Runnable example](questions/07-numbers-bigint-math.md#q157)
 
 **Hinglish:** BigInt division fractional part truncate karke integer deta hai; 5n/2n ka 2n. Zero divisor RangeError deta hai.
 
@@ -2823,6 +2937,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** JavaScript % is remainder with sign following the dividend. For positive modulus m, ((x % m) + m) % m provides a nonnegative modulo.
 
+[Runnable example](questions/07-numbers-bigint-math.md#q160)
+
 **Hinglish:** JS % remainder ka sign dividend se aata hai. Positive m ke saath ((n % m)+m)%m mathematical nonnegative modulo deta hai.
 
 [↑ Index](#question-index)
@@ -2852,6 +2968,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What does >>> accomplish?**
 
 **English:** Unsigned right shift interprets a Number's 32-bit representation as unsigned and inserts zero bits. BigInt does not define this unsigned shift.
+
+[Runnable example](questions/07-numbers-bigint-math.md#q163)
 
 **Hinglish:** Unsigned right shift Number ko unsigned 32-bit representation mein shift karta hai aur left bits zero fill karta hai. BigInt ke liye >>> nahi.
 
@@ -2883,6 +3001,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It formats an already rounded binary value and returns a string. It does not make earlier floating-point computations exact.
 
+[Runnable example](questions/07-numbers-bigint-math.md#q166)
+
 **Hinglish:** toFixed rounded text return karta hai, underlying binary representation aur earlier arithmetic errors fix nahi karta. Exact units/decimal arithmetic use karo.
 
 [↑ Index](#question-index)
@@ -2905,6 +3025,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Length measures UTF-16 code units. Supplementary code points occupy two units and a displayed grapheme may contain multiple code points.
 
+[Runnable example](questions/08-strings-unicode-regexp.md#q168)
+
 **Hinglish:** length UTF-16 code units count karta hai, visual glyphs nahi. Emoji multiple units aur combining characters multiple code points ho sakte hain.
 
 [↑ Index](#question-index)
@@ -2914,6 +3036,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What does for-of over a string iterate?**
 
 **English:** String iteration yields Unicode code points as strings, not necessarily complete grapheme clusters. Use Intl.Segmenter for user-perceived grapheme segmentation when supported.
+
+[Runnable example](questions/08-strings-unicode-regexp.md#q169)
 
 **Hinglish:** for-of string ke Unicode code points iterate karta hai, har visible grapheme nahi. Grapheme segmentation ke liye Intl.Segmenter useful hai.
 
@@ -2934,6 +3058,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why should an app normalize Unicode when comparing input?**
 
 **English:** Different code point sequences can display equivalent text, such as a letter with a combining mark. String.normalize can canonicalize forms, but choose normalization based on domain and avoid corrupting opaque tokens.
+
+[Runnable example](questions/08-strings-unicode-regexp.md#q171)
 
 **Hinglish:** Visually same accented text different code point sequences mein ho sakta hai. normalize('NFC') comparison consistent bana sakta hai, case folding alag hai.
 
@@ -2985,6 +3111,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It receives match data and returns text for that match, allowing replacement logic rather than substitution string patterns. It can avoid accidental special dollar-token interpretation in user data.
 
+[Runnable example](questions/08-strings-unicode-regexp.md#q176)
+
 **Hinglish:** Replacement function match ke details le kar dynamic replacement string calculate karta hai. Dollar substitution syntax ki jagah actual callback result insert hota hai.
 
 [↑ Index](#question-index)
@@ -2994,6 +3122,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What distinguishes split with limit from slicing the result?**
 
 **English:** Split's limit caps the number of returned pieces during the operation. It does not necessarily preserve the unprocessed remainder as the last piece.
+
+[Runnable example](questions/08-strings-unicode-regexp.md#q177)
 
 **Hinglish:** split limit output pieces ki count cap karta hai aur leftover necessarily preserve nahi. Puri split karke slice ka allocation aur semantics differ kar sakte hain.
 
@@ -3015,6 +3145,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** A global or sticky regex updates lastIndex during matching. Reusing that stateful object without resetting lastIndex can surprise subsequent calls.
 
+[Runnable example](questions/08-strings-unicode-regexp.md#q179)
+
 **Hinglish:** Global ya sticky RegExp test lastIndex update karta hai. Same string repeatedly test karne par matching starting position badalti hai.
 
 [↑ Index](#question-index)
@@ -3024,6 +3156,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What makes the sticky regex flag different from the global flag?**
 
 **English:** Sticky matching must start exactly at lastIndex. Global matching can scan forward to a later match; both track lastIndex.
+
+[Runnable example](questions/08-strings-unicode-regexp.md#q180)
 
 **Hinglish:** Sticky y flag exactly lastIndex position se match demand karta hai. Global g flag wahan se aage bhi valid match dhoondh sakta hai.
 
@@ -3085,6 +3219,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Match results include start and end offsets for captured groups. They support highlighting and parsing without separately searching captured text.
 
+[Runnable example](questions/08-strings-unicode-regexp.md#q186)
+
 **Hinglish:** d flag match/capture ke start aur end offsets indices result mein provide karta hai, useful highlighting aur parsing without manually offset calculation.
 
 [↑ Index](#question-index)
@@ -3094,6 +3230,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How can you tell whether a string contains unpaired surrogates?**
 
 **English:** Modern String.prototype.isWellFormed checks for lone surrogate code units; toWellFormed replaces such units with the replacement character.
+
+[Runnable example](questions/08-strings-unicode-regexp.md#q187)
 
 **Hinglish:** isWellFormed unpaired UTF-16 surrogates detect karne mein help karta hai; toWellFormed invalid units ko replacement character deta hai.
 
@@ -3137,6 +3275,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** No. The executor runs synchronously during construction. Registered then handlers run asynchronously as promise reaction jobs.
 
+[Runnable example](questions/09-promises-async.md#q191)
+
 **Hinglish:** Promise constructor executor synchronously run karta hai. then reactions later microtask mein run hoti hain; creation automatically work defer nahi karti.
 
 [↑ Index](#question-index)
@@ -3146,6 +3286,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why does then always return a new promise?**
 
 **English:** Its callback result determines a separate downstream promise, allowing independent continuations. A thrown exception rejects that returned promise.
+
+[Runnable example](questions/09-promises-async.md#q192)
 
 **Hinglish:** then ka resulting promise callback result adopt karta hai, thrown exception ko rejection banata hai. Isliye chaining mein har step naya promise hai.
 
@@ -3157,6 +3299,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Catch is effectively then(undefined, onRejected) for the promise it follows. It handles upstream rejection, not errors thrown by an unrelated branch.
 
+[Runnable example](questions/09-promises-async.md#q193)
+
 **Hinglish:** catch rejection handler hai; preceding chain ki rejection ya thrown error handle karta hai. Handler return value se chain recover bhi ho sakti hai.
 
 [↑ Index](#question-index)
@@ -3166,6 +3310,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does finally influence settlement?**
 
 **English:** A normally completing cleanup preserves the original settlement. Throwing or returning a rejected promise from finally replaces the downstream rejection with the cleanup failure.
+
+[Runnable example](questions/09-promises-async.md#q194)
 
 **Hinglish:** finally cleanup run karta hai regardless settlement. Normal completion original state pass through, throw/reject original outcome replace kar sakta hai.
 
@@ -3187,6 +3333,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** On success it returns fulfillment values in input iteration order, regardless of completion order. A rejection produces a rejection of the aggregate without canceling remaining operations.
 
+[Runnable example](questions/09-promises-async.md#q196)
+
 **Hinglish:** Promise.all input order mein values return karta hai, finishing order mein nahi. Kisi input ki rejection overall result reject karti hai.
 
 [↑ Index](#question-index)
@@ -3196,6 +3344,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **When is Promise.allSettled the better choice?**
 
 **English:** When every outcome must be reported even if some operations fail. It returns per-input status records with value or reason after all settle.
+
+[Runnable example](questions/09-promises-async.md#q197)
 
 **Hinglish:** allSettled use karo jab har task ka success/failure status chahiye, even kuch fail ho jaaye. Result records input order mein aate hain.
 
@@ -3207,6 +3357,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** The first settled input determines fulfillment or rejection; racing an empty iterable remains pending. It does not cancel the losing operations.
 
+[Runnable example](questions/09-promises-async.md#q198)
+
 **Hinglish:** race first settle hone wale input ka value ya rejection leta hai. Empty iterable pending forever; remaining tasks cancel nahi hote.
 
 [↑ Index](#question-index)
@@ -3217,6 +3369,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It fulfills on the first fulfillment. When every input rejects, including an empty iterable, it rejects with an AggregateError.
 
+[Runnable example](questions/09-promises-async.md#q199)
+
 **Hinglish:** any first fulfilled promise leta hai. Sirf sab reject hone par AggregateError milta hai jisme errors input order mein hain.
 
 [↑ Index](#question-index)
@@ -3226,6 +3380,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What is Promise.withResolvers useful for?**
 
 **English:** It exposes a promise together with its resolve and reject functions without manually capturing them in an executor. Keep ownership clear to avoid unresolved work.
+
+[Runnable example](questions/09-promises-async.md#q200)
 
 **Hinglish:** withResolvers ek object mein promise, resolve aur reject provide karta hai. External event ko future promise settlement se link karna simpler hota hai.
 
@@ -3247,6 +3403,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** A promise that fulfills with the returned value or rejects with an uncaught exception. Returning an existing promise adopts its settlement rather than returning the same identity.
 
+[Runnable example](questions/09-promises-async.md#q202)
+
 **Hinglish:** Async function always promise return karti hai, even normal return value ho. Thrown error rejected promise ban jata hai.
 
 [↑ Index](#question-index)
@@ -3266,6 +3424,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How should errors be handled across await calls?**
 
 **English:** Wrap the await in try/catch if handling locally, and rethrow when callers should know about failure. Returning a promise without await inside try may skip local rejection handling.
+
+[Runnable example](questions/09-promises-async.md#q204)
 
 **Hinglish:** Related awaited operations ko try/catch mein wrap karo aur expected failure handle karo. Catch mein meaningful recovery ya rethrow choose karo.
 
@@ -3389,6 +3549,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** They are microtasks processed at a microtask checkpoint after the current synchronous work, before moving to a later ordinary task.
 
+[Runnable example](questions/10-event-loop-concurrency.md#q216)
+
 **Hinglish:** Promise reactions microtasks mein queue hoti hain; current JS stack complete hone par checkpoint mein normally run, next task se pehle.
 
 [↑ Index](#question-index)
@@ -3418,6 +3580,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Does setTimeout guarantee exact execution time?**
 
 **English:** It establishes a delay after which the callback becomes eligible, not an exact deadline. Busy code, throttling and host policies can postpone execution.
+
+[Runnable example](questions/10-event-loop-concurrency.md#q219)
 
 **Hinglish:** setTimeout delay minimum scheduling threshold hai, exact clock guarantee nahi. Busy stack, throttling aur host policies callback delay kar sakti hain.
 
@@ -3743,6 +3907,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** An object with value and done, where done is converted to boolean. A done:true result represents completion; callers do not usually consume its value during for-of.
 
+[Runnable example](questions/12-iterators-generators.md#q251)
+
 **Hinglish:** next() object deta hai jisme value aur done boolean hota hai. done true exhaustion indicate karta hai; terminal value alag ho sakta hai.
 
 [↑ Index](#question-index)
@@ -3763,6 +3929,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** A next(value) call supplies the value observed as the result of the current yield expression. The first next's input has no suspended yield to receive it.
 
+[Runnable example](questions/12-iterators-generators.md#q253)
+
 **Hinglish:** Suspended yield expression ka result next(value) se supply kar sakte ho. First next ka argument generally ignored hota hai because no yield yet.
 
 [↑ Index](#question-index)
@@ -3772,6 +3940,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How does yield* delegation differ from yielding an iterator itself?**
 
 **English:** Yield* forwards iteration operations to a delegate and yields its successive values. Ordinary yield returns the iterator object as a single yielded value.
+
+[Runnable example](questions/12-iterators-generators.md#q254)
 
 **Hinglish:** yield* delegated iterator ki values forward karta hai, while yield iterator object ko single value ki tarah emit karta hai.
 
@@ -3793,6 +3963,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Several consuming operations call an iterator's return method when ending early, allowing resource cleanup. Implement return for custom iterators owning resources.
 
+[Runnable example](questions/12-iterators-generators.md#q256)
+
 **Hinglish:** for-of early break ya certain errors par iterator.return() invoke karke cleanup attempt karta hai. Resource-based iterator ko return implement karna useful hai.
 
 [↑ Index](#question-index)
@@ -3812,6 +3984,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How do iterator helpers differ from array methods?**
 
 **English:** Modern Iterator.prototype helpers operate lazily over iterators rather than eagerly creating arrays. Check runtime support and avoid expecting a consumed iterator to restart.
+
+[Runnable example](questions/12-iterators-generators.md#q258)
 
 **Hinglish:** Iterator helpers lazy transformations combine karte hain; arrays generally eager result arrays allocate karte hain. Terminal consume operation par values evaluate hoti hain.
 
@@ -3853,6 +4027,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It can consume both asynchronous and synchronous iterables, adapting sync iteration to asynchronous consumption and awaiting produced values.
 
+[Runnable example](questions/12-iterators-generators.md#q262)
+
 **Hinglish:** for-await-of sync iterable ko async iterator-compatible wrapper se consume kar sakta hai, promise-valued entries await hoti hain.
 
 [↑ Index](#question-index)
@@ -3875,6 +4051,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** A time value representing milliseconds relative to the Unix epoch, or an invalid value. Local display methods interpret the value using host time-zone rules.
 
+[Runnable example](questions/13-date-intl-json.md#q264)
+
 **Hinglish:** Date internally UTC epoch se milliseconds timestamp number store karta hai, timezone label nahi. Local getters runtime timezone apply karte hain.
 
 [↑ Index](#question-index)
@@ -3895,6 +4073,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** They extract year using local and UTC time respectively. The same instant may fall in different calendar years in different zones.
 
+[Runnable example](questions/13-date-intl-json.md#q266)
+
 **Hinglish:** getFullYear local timezone ka year return karta hai; getUTCFullYear UTC interpretation. Midnight boundary ke aas-paas results differ ho sakte hain.
 
 [↑ Index](#question-index)
@@ -3914,6 +4094,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **How do you detect an invalid Date?**
 
 **English:** Test Number.isNaN(date.getTime()) after verifying it is an appropriate Date. Invalid date formatting methods may throw or return special strings.
+
+[Runnable example](questions/13-date-intl-json.md#q268)
 
 **Hinglish:** Invalid Date object bhi object hai, so instance check enough nahi. Number.isNaN(date.getTime()) use karke invalid timestamp detect karo.
 
@@ -3985,6 +4167,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Undefined properties in objects are omitted and undefined array entries become null under ordinary serialization. A top-level undefined yields undefined rather than a JSON string.
 
+[Runnable example](questions/13-date-intl-json.md#q275)
+
 **Hinglish:** Object mein undefined property omit hoti hai; array mein undefined null ban jata hai; standalone undefined ka stringify undefined return kar sakta hai.
 
 [↑ Index](#question-index)
@@ -3995,6 +4179,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It lets the serializer transform or omit values as the traversal proceeds. Use it deliberately for supported data representations and never assume it makes all object graphs safe.
 
+[Runnable example](questions/13-date-intl-json.md#q276)
+
 **Hinglish:** Replacer stringify ke dauran key/value transform ya omit karne deta hai. Root key empty string hoti hai; output valid JSON representable values hona chahiye.
 
 [↑ Index](#question-index)
@@ -4004,6 +4190,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What is a JSON.parse reviver?**
 
 **English:** It transforms parsed values in a bottom-up traversal. Returning undefined deletes the property or possibly the top-level result.
+
+[Runnable example](questions/13-date-intl-json.md#q277)
 
 **Hinglish:** Reviver parsed JSON values ko bottom-up transform karta hai. undefined return property delete kar sakta hai; use schema-based restoration mein carefully karo.
 
@@ -4024,6 +4212,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What happens to cyclic object graphs in JSON.stringify?**
 
 **English:** Ordinary serialization throws for cycles. Use domain-specific references or structured cloning for compatible in-memory graphs, not ad hoc cycle stripping without documenting the information loss.
+
+[Runnable example](questions/13-date-intl-json.md#q279)
 
 **Hinglish:** JSON.stringify cyclic reference graph par TypeError throw karta hai, kyunki JSON tree representation mein reference cycles express nahi hote.
 
@@ -4339,6 +4529,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** Usually not merely because of HTTP status. Inspect response.ok or status; fetch rejects for failures such as network errors or an abort.
 
+[Runnable example](questions/15-network-browser-storage.md#q310)
+
 **Hinglish:** 404/500 HTTP response par fetch usually fulfill karta hai, reject nahi. response.ok/status inspect karo; network/cancellation errors reject kar sakte hain.
 
 [↑ Index](#question-index)
@@ -4348,6 +4540,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why can't a Response body simply be parsed twice?**
 
 **English:** The body stream is consumed by reading unless cloned or buffered before subsequent reads. Plan a single decoding path to avoid wasted memory.
+
+[Runnable example](questions/15-network-browser-storage.md#q311)
 
 **Hinglish:** Response body stream once consume ho jaati hai. Dobara json/text parse karne par already used error; clone before reading ya parsed value reuse karo.
 
@@ -4369,6 +4563,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** It provides query parameter construction and encoding with repeated-key support. Use append/getAll for multiple values rather than assuming keys are unique.
 
+[Runnable example](questions/15-network-browser-storage.md#q313)
+
 **Hinglish:** URLSearchParams query parameter names/values encode aur parse karta hai, repeated keys support karta hai. Manual string concatenation se escaping bugs kam hote hain.
 
 [↑ Index](#question-index)
@@ -4378,6 +4574,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **What does URL constructor resolve?**
 
 **English:** It parses an absolute URL or resolves a relative reference against an explicit base. Validation of protocols and destination is still required.
+
+[Runnable example](questions/15-network-browser-storage.md#q314)
 
 **Hinglish:** new URL(relative, base) host URL resolution rules se absolute URL banata hai; invalid input throw ho sakta hai. Trusted origin policy separately verify karo.
 
@@ -4568,6 +4766,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 **Why do streaming byte chunks need TextDecoder streaming mode?**
 
 **English:** A multibyte character can be split across chunks. Decode with stream:true between chunks and flush at completion to avoid corruption.
+
+[Runnable example](questions/15-network-browser-storage.md#q333)
 
 **Hinglish:** Multibyte code point chunk boundary par split ho sakta hai. TextDecoder streaming mode incomplete bytes retain karta hai aur final flush complete decoding karta hai.
 
@@ -5479,6 +5679,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **English:** When wrapping a lower-level error, cause preserves the underlying value while providing additional context. Avoid leaking internal details to unauthorized clients.
 
+[Runnable example](questions/20-modern-ecmascript.md#q423)
+
 **Hinglish:** Error cause wrapped low-level error retain karta hai, high-level context ke saath debugging improving. Public response mein sensitive error details mat expose karo.
 
 [↑ Index](#question-index)
@@ -5741,6 +5943,8 @@ English and Hinglish explanations are expanded for direct navigation. Code-traci
 
 **Default only for undefined**
 
+**English:** The default is applied only to undefined, not all falsy or null values.
+
 ```js
 const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 ```
@@ -5751,8 +5955,6 @@ const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 [7,null,0]
 ```
 
-**English:** The default is applied only to undefined, not all falsy or null values.
-
 **Hinglish:** choose() ko undefined milne par default 7 use hota hai; null aur 0 explicitly pass hue hain, isliye waise hi remain hote hain.
 
 [↑ Index](#question-index)
@@ -5760,6 +5962,8 @@ const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 ### O002
 
 **Sparse array membership**
+
+**English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
 
 ```js
 const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
@@ -5771,8 +5975,6 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 [false,false,true,-1]
 ```
 
-**English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
-
 **Hinglish:** Index 0 absent hai, isliye hasOwn aur in false. includes hole ko undefined samajhta hai, indexOf hole skip karke -1 deta hai.
 
 [↑ Index](#question-index)
@@ -5780,6 +5982,8 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 ### O003
 
 **Array reference replacement**
+
+**English:** Spread copies the containing array, not nested objects.
 
 ```js
 const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
@@ -5791,8 +5995,6 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 [8,1,2]
 ```
 
-**English:** Spread copies the containing array, not nested objects.
-
 **Hinglish:** Spread array container ka copy banata hai but nested object share hai; b[0].n change se a mein 8, push sirf b ki length badhata hai.
 
 [↑ Index](#question-index)
@@ -5800,6 +6002,8 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 ### O004
 
 **Numeric string sorting**
+
+**English:** Default sort compares the string representations lexicographically.
 
 ```js
 return [22,3,12,1].sort();
@@ -5811,8 +6015,6 @@ return [22,3,12,1].sort();
 [1,12,22,3]
 ```
 
-**English:** Default sort compares the string representations lexicographically.
-
 **Hinglish:** Default sort numbers ko text jaise order karta hai; '1', '12', '22', '3' ka lexical order numeric ascending nahi.
 
 [↑ Index](#question-index)
@@ -5820,6 +6022,8 @@ return [22,3,12,1].sort();
 ### O005
 
 **Stable order under equal comparison**
+
+**English:** Modern stable sort preserves relative order for equal comparator keys.
 
 ```js
 const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
@@ -5831,8 +6035,6 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 ["b","a","c"]
 ```
 
-**English:** Modern stable sort preserves relative order for equal comparator keys.
-
 **Hinglish:** Key 1 wala b pehle aata hai, key 2 wale a aur c pehle se relative order mein rehte hain: stable sort ka result b,a,c.
 
 [↑ Index](#question-index)
@@ -5840,6 +6042,8 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 ### O006
 
 **Sort copy mutation check**
+
+**English:** ToSorted sorts a copy; the receiver remains unchanged.
 
 ```js
 const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
@@ -5851,8 +6055,6 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 [[4,1,3],[1,3,4]]
 ```
 
-**English:** ToSorted sorts a copy; the receiver remains unchanged.
-
 **Hinglish:** toSorted new sorted copy [1,3,4] banata hai; a apni original order [4,1,3] retain karta hai.
 
 [↑ Index](#question-index)
@@ -5860,6 +6062,8 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 ### O007
 
 **Remove versus copied splice**
+
+**English:** ToSpliced returns the updated array instead of mutating the input.
 
 ```js
 const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
@@ -5871,8 +6075,6 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 [["a","b","c"],["a","x","y","c"]]
 ```
 
-**English:** ToSpliced returns the updated array instead of mutating the input.
-
 **Hinglish:** toSpliced b se index 1 ka element hata ke x,y insert karta hai; a unchanged rehta hai. Result copied array mein a,x,y,c.
 
 [↑ Index](#question-index)
@@ -5880,6 +6082,8 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 ### O008
 
 **Negative with index**
+
+**English:** A negative index counts from the end; with returns a fresh copy.
 
 ```js
 const a=[7,8,9]; return [a.with(-2,5),a];
@@ -5891,8 +6095,6 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 [[7,5,9],[7,8,9]]
 ```
 
-**English:** A negative index counts from the end; with returns a fresh copy.
-
 **Hinglish:** Index -2 yani second-last element 8 ki jagah 5. with fresh array return karta hai; original [7,8,9] same.
 
 [↑ Index](#question-index)
@@ -5900,6 +6102,8 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 ### O009
 
 **Array flattening depth**
+
+**English:** Depth 2 removes at most two layers of nested arrays.
 
 ```js
 return [1,[2,[3,[4]]]].flat(2);
@@ -5911,8 +6115,6 @@ return [1,[2,[3,[4]]]].flat(2);
 [1,2,3,[4]]
 ```
 
-**English:** Depth 2 removes at most two layers of nested arrays.
-
 **Hinglish:** flat(2) sirf do nesting levels remove karta hai; sabse andar [4] abhi array rehta hai.
 
 [↑ Index](#question-index)
@@ -5920,6 +6122,8 @@ return [1,[2,[3,[4]]]].flat(2);
 ### O010
 
 **FlatMap with missing items**
+
+**English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
 
 ```js
 return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
@@ -5931,8 +6135,6 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 [3,30]
 ```
 
-**English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
-
 **Hinglish:** 2 aur 4 even hain toh empty arrays emit aur flatten ho jaati hain. Odd 3 se [3,30] output milta hai.
 
 [↑ Index](#question-index)
@@ -5940,6 +6142,8 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 ### O011
 
 **Reduce initial accumulator**
+
+**English:** The initial accumulator participates before the first element.
 
 ```js
 return [2,3,5].reduce((acc,n)=>acc+n,10);
@@ -5951,8 +6155,6 @@ return [2,3,5].reduce((acc,n)=>acc+n,10);
 20
 ```
 
-**English:** The initial accumulator participates before the first element.
-
 **Hinglish:** Accumulator shuruaat mein 10 hai, phir 2+3+5 add hoke 20. Initial value sum ka part hai.
 
 [↑ Index](#question-index)
@@ -5960,6 +6162,8 @@ return [2,3,5].reduce((acc,n)=>acc+n,10);
 ### O012
 
 **Reduce sparse array without initial**
+
+**English:** Reduce chooses the first present element as its accumulator, then skips holes.
 
 ```js
 return [,5,,2].reduce((a,b)=>a-b);
@@ -5971,8 +6175,6 @@ return [,5,,2].reduce((a,b)=>a-b);
 3
 ```
 
-**English:** Reduce chooses the first present element as its accumulator, then skips holes.
-
 **Hinglish:** Pehla present value 5 accumulator hai, holes skip ho jaate hain, last 2 subtract karke 3.
 
 [↑ Index](#question-index)
@@ -5980,6 +6182,8 @@ return [,5,,2].reduce((a,b)=>a-b);
 ### O013
 
 **Array.from map callback**
+
+**English:** Array.from reads the array-like length and invokes the mapper for successive indices.
 
 ```js
 return Array.from({length:4},(_,i)=>2*i+1);
@@ -5991,8 +6195,6 @@ return Array.from({length:4},(_,i)=>2*i+1);
 [1,3,5,7]
 ```
 
-**English:** Array.from reads the array-like length and invokes the mapper for successive indices.
-
 **Hinglish:** Array.from length 4 se indices 0,1,2,3 banata hai; 2*i+1 se odd sequence 1,3,5,7.
 
 [↑ Index](#question-index)
@@ -6000,6 +6202,8 @@ return Array.from({length:4},(_,i)=>2*i+1);
 ### O014
 
 **Array constructor versus of**
+
+**English:** A single numeric Array constructor argument establishes length, not an element.
 
 ```js
 return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
@@ -6011,8 +6215,6 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 [4,1,false]
 ```
 
-**English:** A single numeric Array constructor argument establishes length, not an element.
-
 **Hinglish:** new Array(4) chaar holes banata hai, Array.of(4) actual single element. Pehle array ka index 0 own property nahi.
 
 [↑ Index](#question-index)
@@ -6020,6 +6222,8 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 ### O015
 
 **Map's NaN key equality**
+
+**English:** Map matches both NaN values using SameValueZero.
 
 ```js
 const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m.get(NaN)];
@@ -6031,8 +6235,6 @@ const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m
 [1,"updated"]
 ```
 
-**English:** Map matches both NaN values using SameValueZero.
-
 **Hinglish:** Number('x') NaN hai; Map SameValueZero se existing NaN key update karta hai. Ek hi entry updated value rakhti hai.
 
 [↑ Index](#question-index)
@@ -6040,6 +6242,8 @@ const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m
 ### O016
 
 **Set objects and primitive identities**
+
+**English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
 
 ```js
 const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
@@ -6051,8 +6255,6 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 [2,2]
 ```
 
-**English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
-
 **Hinglish:** a aur b alag objects hain, a repeat ignore; signed zeros ek value aur NaN ek value, dono sets size 2.
 
 [↑ Index](#question-index)
@@ -6060,6 +6262,8 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 ### O017
 
 **Map reinsertion order**
+
+**English:** Replacement preserves position, while deletion followed by insertion appends a key.
 
 ```js
 const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
@@ -6071,8 +6275,6 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 [["q",2],["p",4]]
 ```
 
-**English:** Replacement preserves position, while deletion followed by insertion appends a key.
-
 **Hinglish:** Existing p update se order same, delete/reinsert par p last mein aata hai. Ab q=2 then p=4.
 
 [↑ Index](#question-index)
@@ -6080,6 +6282,8 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 ### O018
 
 **GroupBy key coercion**
+
+**English:** Object.groupBy stores coerced keys in a null-prototype object.
 
 ```js
 const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
@@ -6091,8 +6295,6 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 [true,[2],[1,3]]
 ```
 
-**English:** Object.groupBy stores coerced keys in a null-prototype object.
-
 **Hinglish:** Object.groupBy parity keys 0,1 property strings bante hain, result null-prototype; even [2], odd [1,3].
 
 [↑ Index](#question-index)
@@ -6100,6 +6302,8 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 ### O019
 
 **Map.groupBy identity**
+
+**English:** Map.groupBy uses original key identities, not string coercion.
 
 ```js
 const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m.size,m.get(keyA),m.get(keyB)];
@@ -6111,8 +6315,6 @@ const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m
 [2,[1,3],[2]]
 ```
 
-**English:** Map.groupBy uses original key identities, not string coercion.
-
 **Hinglish:** Map.groupBy keyA aur keyB actual object identities use karta hai. Odd [1,3] keyA par, even [2] keyB par.
 
 [↑ Index](#question-index)
@@ -6120,6 +6322,8 @@ const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m
 ### O020
 
 **Set operations without mutation**
+
+**English:** These operations create new sets and do not mutate the input.
 
 ```js
 const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.difference(b)],[...a]];
@@ -6131,8 +6335,6 @@ const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.
 [[2],[1,3],[1,2,3]]
 ```
 
-**English:** These operations create new sets and do not mutate the input.
-
 **Hinglish:** Intersection common 2, difference 1,3; dono methods new sets dete hain so a unchanged [1,2,3].
 
 [↑ Index](#question-index)
@@ -6140,6 +6342,8 @@ const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.
 ### O021
 
 **Object integer-like key ordering**
+
+**English:** Index-like property names precede other string keys and are numerically ordered.
 
 ```js
 const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
@@ -6151,8 +6355,6 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 ["2","10","z","a"]
 ```
 
-**English:** Index-like property names precede other string keys and are numerically ordered.
-
 **Hinglish:** Integer-like keys numeric order 2,10 pehle, phir z,a insertion order mein.
 
 [↑ Index](#question-index)
@@ -6160,6 +6362,8 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 ### O022
 
 **Own keys versus inherited keys**
+
+**English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
 
 ```js
 const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
@@ -6171,8 +6375,6 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 [["y"],true,false]
 ```
 
-**English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
-
 **Hinglish:** y own enumerable key hai, x prototype se inherited hai; in true aur hasOwn false.
 
 [↑ Index](#question-index)
@@ -6180,6 +6382,8 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 ### O023
 
 **Object property descriptor flags**
+
+**English:** New descriptor flags omitted in defineProperty default to false.
 
 ```js
 const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
@@ -6191,8 +6395,6 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 [[],false]
 ```
 
-**English:** New descriptor flags omitted in defineProperty default to false.
-
 **Hinglish:** defineProperty omitted flags false karta hai, n non-enumerable aur non-writable; keys empty.
 
 [↑ Index](#question-index)
@@ -6200,6 +6402,8 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 ### O024
 
 **Symbol property enumeration**
+
+**English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
 
 ```js
 const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
@@ -6211,8 +6415,6 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 [["a"],2,1]
 ```
 
-**English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
-
 **Hinglish:** Object.keys symbol ignore karke sirf a deta hai; Reflect.ownKeys dono aur getOwnPropertySymbols ek symbol.
 
 [↑ Index](#question-index)
@@ -6220,6 +6422,8 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 ### O025
 
 **Assign invokes a setter**
+
+**English:** Assignment semantics can invoke the target's setter.
 
 ```js
 let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
@@ -6231,8 +6435,6 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 [6]
 ```
 
-**English:** Assignment semantics can invoke the target's setter.
-
 **Hinglish:** Object.assign target ke n setter se assignment karta hai; setter seen mein 6 push karta hai.
 
 [↑ Index](#question-index)
@@ -6240,6 +6442,8 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 ### O026
 
 **Spread converts getter to data property**
+
+**English:** Spread reads the getter once, then creates an ordinary data property.
 
 ```js
 let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
@@ -6251,8 +6455,6 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 [1,1,1]
 ```
 
-**English:** Spread reads the getter once, then creates an ordinary data property.
-
 **Hinglish:** Spread getter ek baar read karke plain data property banata hai. Dono reads 1 aur count bhi 1.
 
 [↑ Index](#question-index)
@@ -6260,6 +6462,8 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 ### O027
 
 **Freeze shallow mutation**
+
+**English:** Freeze prevents changing outer own properties, not referenced objects.
 
 ```js
 const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
@@ -6271,8 +6475,6 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 [true,9]
 ```
 
-**English:** Freeze prevents changing outer own properties, not referenced objects.
-
 **Hinglish:** Outer object frozen hai, nested x object frozen nahi; 9 update ho jata hai.
 
 [↑ Index](#question-index)
@@ -6280,6 +6482,8 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 ### O028
 
 **Structured graph clone**
+
+**English:** Structured clone preserves graph cycles in the copied result.
 
 ```js
 const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
@@ -6291,8 +6495,6 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 [true,true,1]
 ```
 
-**English:** Structured clone preserves graph cycles in the copied result.
-
 **Hinglish:** Clone naya object hai, but self cycle naye clone ko point karti hai; x ka 1 preserve hai.
 
 [↑ Index](#question-index)
@@ -6300,6 +6502,8 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 ### O029
 
 **Private fields inherited methods**
+
+**English:** The derived instance includes private elements initialized by the base constructor.
 
 ```js
 class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
@@ -6311,8 +6515,6 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 7
 ```
 
-**English:** The derived instance includes private elements initialized by the base constructor.
-
 **Hinglish:** B construction A ka private slot initialize karta hai; inherited get correctly this.#x se 7 deta hai.
 
 [↑ Index](#question-index)
@@ -6320,6 +6522,8 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 ### O030
 
 **Static field initialization count**
+
+**English:** Static field evaluation runs once, instance field evaluation runs per construction.
 
 ```js
 let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
@@ -6331,8 +6535,6 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 [1,2,3]
 ```
 
-**English:** Static field evaluation runs once, instance field evaluation runs per construction.
-
 **Hinglish:** Static total class create par 1; first instance value 2 aur second value 3. Counter har instance initialization par increment.
 
 [↑ Index](#question-index)
@@ -6340,6 +6542,8 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 ### O031
 
 **Subclass method receiver**
+
+**English:** Super chooses the base method but uses the derived receiver.
 
 ```js
 class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
@@ -6351,8 +6555,6 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 "B!"
 ```
 
-**English:** Super chooses the base method but uses the derived receiver.
-
 **Hinglish:** super.show parent method select karta hai but this B instance hai. label B aur suffix !, result B!.
 
 [↑ Index](#question-index)
@@ -6360,6 +6562,8 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 ### O032
 
 **Constructor return overrides instance**
+
+**English:** Ordinary constructor explicit object returns can replace the constructed instance.
 
 ```js
 function A(){this.n=1;return {n:2}} return new A().n;
@@ -6371,8 +6575,6 @@ function A(){this.n=1;return {n:2}} return new A().n;
 2
 ```
 
-**English:** Ordinary constructor explicit object returns can replace the constructed instance.
-
 **Hinglish:** Constructor this.n=1 assign karta hai, but explicit returned object {n:2} actual result replace karta hai.
 
 [↑ Index](#question-index)
@@ -6380,6 +6582,8 @@ function A(){this.n=1;return {n:2}} return new A().n;
 ### O033
 
 **Bound constructor ignores bound receiver**
+
+**English:** Construction uses a newly created receiver; bound leading arguments still apply.
 
 ```js
 function User(name){this.name=name} const other={}; const Bound=User.bind(other,'Asha'); const u=new Bound(); return [u.name,other.name===undefined,u instanceof User];
@@ -6391,8 +6595,6 @@ function User(name){this.name=name} const other={}; const Bound=User.bind(other,
 ["Asha",true,true]
 ```
 
-**English:** Construction uses a newly created receiver; bound leading arguments still apply.
-
 **Hinglish:** new Bound bound receiver other ko ignore karta hai; name Asha bound argument se milta hai, new instance User ka hai.
 
 [↑ Index](#question-index)
@@ -6400,6 +6602,8 @@ function User(name){this.name=name} const other={}; const Bound=User.bind(other,
 ### O034
 
 **Closure per factory**
+
+**English:** Each factory invocation establishes a separate captured environment.
 
 ```js
 function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),b(),a()];
@@ -6411,8 +6615,6 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 [1,2,1,3]
 ```
 
-**English:** Each factory invocation establishes a separate captured environment.
-
 **Hinglish:** a aur b separate closure counters hain: a 1,2; b first 1; a again 3.
 
 [↑ Index](#question-index)
@@ -6420,6 +6622,8 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 ### O035
 
 **Shared outer binding**
+
+**English:** Closures read the binding's current value, not its original snapshot.
 
 ```js
 let score=1; const get=()=>score; score=9; return get();
@@ -6431,8 +6635,6 @@ let score=1; const get=()=>score; score=9; return get();
 9
 ```
 
-**English:** Closures read the binding's current value, not its original snapshot.
-
 **Hinglish:** Closure score binding ko live read karta hai, initial snapshot 1 nahi; assignment ke baad 9 return.
 
 [↑ Index](#question-index)
@@ -6440,6 +6642,8 @@ let score=1; const get=()=>score; score=9; return get();
 ### O036
 
 **Loop lexical bindings**
+
+**English:** Var shares a function binding while let provides per-iteration bindings.
 
 ```js
 const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
@@ -6451,8 +6655,6 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 [[3,3,3],[0,1,2]]
 ```
 
-**English:** Var shares a function binding while let provides per-iteration bindings.
-
 **Hinglish:** var callbacks ek i binding share karte hain jo loop end par 3. let callbacks har j binding se 0,1,2.
 
 [↑ Index](#question-index)
@@ -6460,6 +6662,8 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 ### O037
 
 **Named function expression recursion**
+
+**English:** The inner function name is available recursively but not as an outer binding.
 
 ```js
 const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),typeof recur];
@@ -6471,8 +6675,6 @@ const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),t
 [8,"undefined"]
 ```
 
-**English:** The inner function name is available recursively but not as an outer binding.
-
 **Hinglish:** Inner recur name recursion mein visible hai; fib(6)=8. Outer scope mein recur undeclared hai, typeof undefined.
 
 [↑ Index](#question-index)
@@ -6480,6 +6682,8 @@ const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),t
 ### O038
 
 **Bound arguments precedence**
+
+**English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
 
 ```js
 function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f.bind({base:99},3); return [f(4),g()];
@@ -6491,8 +6695,6 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 [16,15]
 ```
 
-**English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
-
 **Hinglish:** f initial base 10 aur a=2 retain karta hai; f(4)=16. g additional b=3 bind karta hai, new receiver ignored; 15.
 
 [↑ Index](#question-index)
@@ -6500,6 +6702,8 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 ### O039
 
 **Arrow call receiver ignored**
+
+**English:** The arrow captures the surrounding method call receiver.
 
 ```js
 const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({n:9});
@@ -6511,8 +6715,6 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 4
 ```
 
-**English:** The arrow captures the surrounding method call receiver.
-
 **Hinglish:** Arrow this original obj.make call se capture karta hai. fn.call({n:9}) receiver change nahi karta, output 4.
 
 [↑ Index](#question-index)
@@ -6520,6 +6722,8 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 ### O040
 
 **Rest parameter length**
+
+**English:** Function.length stops before the first default parameter and excludes rest parameters.
 
 ```js
 function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
@@ -6531,8 +6735,6 @@ function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 [1,1,2,[3,4]]
 ```
 
-**English:** Function.length stops before the first default parameter and excludes rest parameters.
-
 **Hinglish:** Function.length first default se pehle sirf a count karta hai. b default 2, rest [3,4].
 
 [↑ Index](#question-index)
@@ -6540,6 +6742,8 @@ function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 ### O041
 
 **Default parameter environment**
+
+**English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
 
 ```js
 const x=4; function f(a=x){let x=8;return a} return f();
@@ -6551,8 +6755,6 @@ const x=4; function f(a=x){let x=8;return a} return f();
 4
 ```
 
-**English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
-
 **Hinglish:** Default a=x evaluate hone par body ka let x=8 visible nahi; outer x=4 use hota hai.
 
 [↑ Index](#question-index)
@@ -6560,6 +6762,8 @@ const x=4; function f(a=x){let x=8;return a} return f();
 ### O042
 
 **Destructuring lazy default**
+
+**English:** Null is retained; only the missing y triggers the default expression.
 
 ```js
 let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
@@ -6571,8 +6775,6 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 [null,1,1]
 ```
 
-**English:** Null is retained; only the missing y triggers the default expression.
-
 **Hinglish:** x null explicitly available hai, default skip. y absent hai toh hits ek baar increment, y=1.
 
 [↑ Index](#question-index)
@@ -6580,6 +6782,8 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 ### O043
 
 **Object rest drops specified keys**
+
+**English:** Object rest collects remaining own enumerable properties.
 
 ```js
 const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
@@ -6591,8 +6795,6 @@ const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
 [1,{"b":2,"c":3}]
 ```
 
-**English:** Object rest collects remaining own enumerable properties.
-
 **Hinglish:** Destructuring a separate 1 leta hai aur rest remaining enumerable {b:2,c:3} collect karta hai.
 
 [↑ Index](#question-index)
@@ -6600,6 +6802,8 @@ const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
 ### O044
 
 **Rest and spread iteration**
+
+**English:** Set removes the duplicate and spread passes the iterable values as arguments.
 
 ```js
 function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4,5]));
@@ -6611,8 +6815,6 @@ function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4
 11
 ```
 
-**English:** Set removes the duplicate and spread passes the iterable values as arguments.
-
 **Hinglish:** Set duplicate 2 remove karta hai. Spread 2,4,5 arguments banata hai aur reduce total 11.
 
 [↑ Index](#question-index)
@@ -6620,6 +6822,8 @@ function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4
 ### O045
 
 **Nullish assignment lazy evaluation**
+
+**English:** Only b is nullish, so the right operand is evaluated once.
 
 ```js
 let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
@@ -6631,8 +6835,6 @@ let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
 [0,1,1]
 ```
 
-**English:** Only b is nullish, so the right operand is evaluated once.
-
 **Hinglish:** a=0 nullish nahi, increment skip. b=null ke liye ++n evaluate hokar b=1, n=1.
 
 [↑ Index](#question-index)
@@ -6640,6 +6842,8 @@ let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
 ### O046
 
 **Short-circuit with truthy data**
+
+**English:** Logical operators can return their operands instead of a boolean.
 
 ```js
 return [0||8,0??8,'ok'&&6,false&&6];
@@ -6651,8 +6855,6 @@ return [0||8,0??8,'ok'&&6,false&&6];
 [8,0,6,false]
 ```
 
-**English:** Logical operators can return their operands instead of a boolean.
-
 **Hinglish:** OR 0 ko falsy maan kar 8; ?? 0 preserve. 'ok' truthy toh AND 6, false par false hi.
 
 [↑ Index](#question-index)
@@ -6660,6 +6862,8 @@ return [0||8,0??8,'ok'&&6,false&&6];
 ### O047
 
 **Optional chaining side effects**
+
+**English:** The optional access short-circuits without evaluating its computed key.
 
 ```js
 let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
@@ -6671,8 +6875,6 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 [true,0]
 ```
 
-**English:** The optional access short-circuits without evaluating its computed key.
-
 **Hinglish:** o null hone se computed key ++n evaluate nahi hota. v undefined aur n=0.
 
 [↑ Index](#question-index)
@@ -6680,6 +6882,8 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 ### O048
 
 **Object string coercion hint**
+
+**English:** Addition requests default primitive conversion; String requests the string hint.
 
 ```js
 const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}}; return [obj+2,String(obj),seen];
@@ -6691,8 +6895,6 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 [5,"3",["default","string"]]
 ```
 
-**English:** Addition requests default primitive conversion; String requests the string hint.
-
 **Hinglish:** Addition default hint se primitive 3 lekar 5, String string hint se '3'. seen dono hints capture karta hai.
 
 [↑ Index](#question-index)
@@ -6700,6 +6902,8 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 ### O049
 
 **Loose equality empty string**
+
+**English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
 
 ```js
 return [''==0,''===0,null==undefined,null==0];
@@ -6711,8 +6915,6 @@ return [''==0,''===0,null==undefined,null==0];
 [true,false,true,false]
 ```
 
-**English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
-
 **Hinglish:** Loose equality empty string ko 0 bana deti hai; strict coercion nahi. null==undefined special true, null==0 false.
 
 [↑ Index](#question-index)
@@ -6720,6 +6922,8 @@ return [''==0,''===0,null==undefined,null==0];
 ### O050
 
 **Object.is signed zero**
+
+**English:** Object.is differs from strict equality for NaN and signed zero.
 
 ```js
 return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
@@ -6731,8 +6935,6 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 [true,false,true,false]
 ```
 
-**English:** Object.is differs from strict equality for NaN and signed zero.
-
 **Hinglish:** Strict equality signed zeros same aur NaN unequal; Object.is exact opposite in dono corner cases.
 
 [↑ Index](#question-index)
@@ -6740,6 +6942,8 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 ### O051
 
 **Boolean object truthiness**
+
+**English:** The wrapper object is truthy even when its held primitive is false.
 
 ```js
 const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
@@ -6751,8 +6955,6 @@ const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 [true,false,false]
 ```
 
-**English:** The wrapper object is truthy even when its held primitive is false.
-
 **Hinglish:** new Boolean(false) object truthy hai. valueOf false primitive deta hai, object itself false primitive ke strict equal nahi.
 
 [↑ Index](#question-index)
@@ -6760,6 +6962,8 @@ const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 ### O052
 
 **Safe integer boundary**
+
+**English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
 
 ```js
 const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
@@ -6771,8 +6975,6 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 [true,true,false]
 ```
 
-**English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
-
 **Hinglish:** Safe limit ke baad n+1 aur n+2 same representable Number ho sakte hain; n safe, n+1 unsafe.
 
 [↑ Index](#question-index)
@@ -6780,6 +6982,8 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 ### O053
 
 **BigInt quotient and remainder**
+
+**English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
 
 ```js
 return [String(-11n/4n),String(-11n%4n)];
@@ -6791,8 +6995,6 @@ return [String(-11n/4n),String(-11n%4n)];
 ["-2","-3"]
 ```
 
-**English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
-
 **Hinglish:** -11n/4n truncate toward zero se -2n, remainder -3n. String conversion n suffix hata kar text output deta hai.
 
 [↑ Index](#question-index)
@@ -6800,6 +7002,8 @@ return [String(-11n/4n),String(-11n%4n)];
 ### O054
 
 **Number conversion selection**
+
+**English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
 
 ```js
 return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
@@ -6811,8 +7015,6 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 [0,16,true,5]
 ```
 
-**English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
-
 **Hinglish:** Number spaces ko 0; parseInt 16px prefix 16; Number invalid whole syntax NaN; binary 101 =5.
 
 [↑ Index](#question-index)
@@ -6820,6 +7022,8 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 ### O055
 
 **Signed modulo correction**
+
+**English:** Remainder may be negative; the second expression normalizes it for positive m.
 
 ```js
 const n=-13,m=5; return [n%m,((n%m)+m)%m];
@@ -6831,8 +7035,6 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 [-3,2]
 ```
 
-**English:** Remainder may be negative; the second expression normalizes it for positive m.
-
 **Hinglish:** -13 remainder 5 se -3. Positive modulo correction ((-3+5)%5) se 2.
 
 [↑ Index](#question-index)
@@ -6840,6 +7042,8 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 ### O056
 
 **Unsigned shift**
+
+**English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
 
 ```js
 return [-2>>1,-2>>>1];
@@ -6851,8 +7055,6 @@ return [-2>>1,-2>>>1];
 [-1,2147483647]
 ```
 
-**English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
-
 **Hinglish:** Signed right shift negative sign extend karta hai -1; unsigned zero-fill se 2147483647 ka positive 32-bit result.
 
 [↑ Index](#question-index)
@@ -6860,6 +7062,8 @@ return [-2>>1,-2>>>1];
 ### O057
 
 **Floating rounding formatting**
+
+**English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
 
 ```js
 return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
@@ -6871,8 +7075,6 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 [false,"0.30"]
 ```
 
-**English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
-
 **Hinglish:** 0.1+0.2 binary rounded Number 0.3 ke strictly equal nahi. toFixed(2) sirf text '0.30' format karta hai.
 
 [↑ Index](#question-index)
@@ -6880,6 +7082,8 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 ### O058
 
 **UTF-16 versus code points**
+
+**English:** The emoji spans two UTF-16 code units but one Unicode code point.
 
 ```js
 const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
@@ -6891,8 +7095,6 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 [3,2,128512]
 ```
 
-**English:** The emoji spans two UTF-16 code units but one Unicode code point.
-
 **Hinglish:** 'A' ek UTF-16 unit aur emoji do units; length 3, spread do code points, emoji 128512.
 
 [↑ Index](#question-index)
@@ -6900,6 +7102,8 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 ### O059
 
 **Canonical Unicode forms**
+
+**English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
 
 ```js
 const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
@@ -6911,8 +7115,6 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 [false,true]
 ```
 
-**English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
-
 **Hinglish:** Combining e+accent aur precomposed é binary strings different. NFC normalization equivalent canonical form banati hai.
 
 [↑ Index](#question-index)
@@ -6920,6 +7122,8 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 ### O060
 
 **Well-formed string repair**
+
+**English:** A lone surrogate is ill-formed and replaced by U+FFFD.
 
 ```js
 const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
@@ -6931,8 +7135,6 @@ const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 [false,"�x"]
 ```
 
-**English:** A lone surrogate is ill-formed and replaced by U+FFFD.
-
 **Hinglish:** Lone high surrogate valid pair mein nahi, isWellFormed false. toWellFormed replacement character plus x deta hai.
 
 [↑ Index](#question-index)
@@ -6940,6 +7142,8 @@ const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 ### O061
 
 **Global regex state**
+
+**English:** The next search begins at lastIndex; a failed global match resets it.
 
 ```js
 const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
@@ -6951,8 +7155,6 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 [true,1,false,0]
 ```
 
-**English:** The next search begins at lastIndex; a failed global match resets it.
-
 **Hinglish:** Global regex pehla a match karke lastIndex=1, next search fail aur reset 0.
 
 [↑ Index](#question-index)
@@ -6960,6 +7162,8 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 ### O062
 
 **Sticky regex position**
+
+**English:** Sticky matching cannot scan ahead of lastIndex.
 
 ```js
 const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
@@ -6971,8 +7175,6 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 [false,true]
 ```
 
-**English:** Sticky matching cannot scan ahead of lastIndex.
-
 **Hinglish:** Sticky match exactly index 1 par b ko x se match nahi kar sakta; index 2 par x match true.
 
 [↑ Index](#question-index)
@@ -6980,6 +7182,8 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 ### O063
 
 **Regex match indices**
+
+**English:** The d flag exposes start and exclusive end offsets for captures.
 
 ```js
 const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
@@ -6991,8 +7195,6 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 [5,8]
 ```
 
-**English:** The d flag exposes start and exclusive end offsets for captures.
-
 **Hinglish:** 'iced tea' mein tea index 5 se shuru, exclusive end 8. d flag named group offset directly deta hai.
 
 [↑ Index](#question-index)
@@ -7000,6 +7202,8 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 ### O064
 
 **String replacement callback**
+
+**English:** Each matched digit is converted and independently replaced by the callback.
 
 ```js
 return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
@@ -7011,8 +7215,6 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 "x3 y10"
 ```
 
-**English:** Each matched digit is converted and independently replaced by the callback.
-
 **Hinglish:** Digit 2 ko callback 3 aur 9 ko 10 banata hai; replacements independently, resulting x3 y10.
 
 [↑ Index](#question-index)
@@ -7020,6 +7222,8 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 ### O065
 
 **String split limit**
+
+**English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
 
 ```js
 return 'a:b:c:d'.split(':',2);
@@ -7031,8 +7235,6 @@ return 'a:b:c:d'.split(':',2);
 ["a","b"]
 ```
 
-**English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
-
 **Hinglish:** split limit 2 sirf first do pieces a,b deta hai; c:d remainder retained nahi.
 
 [↑ Index](#question-index)
@@ -7040,6 +7242,8 @@ return 'a:b:c:d'.split(':',2);
 ### O066
 
 **Intl grapheme clusters**
+
+**English:** Grapheme segmentation retains the combining mark with its base letter.
 
 ```js
 const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment('e\u0301🙂')].map(p=>p.segment);
@@ -7051,8 +7255,6 @@ const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment
 ["é","🙂"]
 ```
 
-**English:** Grapheme segmentation retains the combining mark with its base letter.
-
 **Hinglish:** Segmenter e aur combining accent ko ek grapheme, smile emoji ko doosra grapheme rakhta hai.
 
 [↑ Index](#question-index)
@@ -7060,6 +7262,8 @@ const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment
 ### O067
 
 **JSON omission and array nulls**
+
+**English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
 
 ```js
 return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5])];
@@ -7071,8 +7275,6 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 ["{\"b\":null,\"c\":5}","[null,null,5]"]
 ```
 
-**English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
-
 **Hinglish:** Object undefined key a omit, NaN b null. Array mein undefined position null aur NaN bhi null.
 
 [↑ Index](#question-index)
@@ -7080,6 +7282,8 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 ### O068
 
 **JSON replacer omit key**
+
+**English:** The replacer returns undefined to omit an object property.
 
 ```js
 return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?undefined:v);
@@ -7091,8 +7295,6 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 "{\"id\":7,\"active\":true}"
 ```
 
-**English:** The replacer returns undefined to omit an object property.
-
 **Hinglish:** Replacer token key par undefined return karta hai, property omit; id aur active preserved.
 
 [↑ Index](#question-index)
@@ -7100,6 +7302,8 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 ### O069
 
 **JSON reviver removes field**
+
+**English:** An undefined reviver return removes that property from the reconstructed object.
 
 ```js
 return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
@@ -7111,8 +7315,6 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 {"y":4}
 ```
 
-**English:** An undefined reviver return removes that property from the reconstructed object.
-
 **Hinglish:** Reviver x par undefined return karne se x delete hota hai; y=4 remain.
 
 [↑ Index](#question-index)
@@ -7120,6 +7322,8 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 ### O070
 
 **JSON date conversion**
+
+**English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
 
 ```js
 const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.parse(JSON.stringify(x))];
@@ -7131,8 +7335,6 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 ["\"2027-01-01T00:00:00.000Z\"","string"]
 ```
 
-**English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
-
 **Hinglish:** Date.toJSON ISO UTC string deta hai. JSON.parse usko plain string banata hai, automatically Date constructor nahi.
 
 [↑ Index](#question-index)
@@ -7140,6 +7342,8 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 ### O071
 
 **UTC calendar rollover**
+
+**English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
 
 ```js
 const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()];
@@ -7151,8 +7355,6 @@ const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getU
 [2027,0,1]
 ```
 
-**English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
-
 **Hinglish:** -02:00 offset wala 23:30 UTC mein next day 01:30 hai, so year 2027, month zero-based 0, day 1.
 
 [↑ Index](#question-index)
@@ -7160,6 +7362,8 @@ const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getU
 ### O072
 
 **Invalid Date detection**
+
+**English:** An invalid date has a NaN time value.
 
 ```js
 return Number.isNaN(new Date('not-a-date').getTime());
@@ -7171,8 +7375,6 @@ return Number.isNaN(new Date('not-a-date').getTime());
 true
 ```
 
-**English:** An invalid date has a NaN time value.
-
 **Hinglish:** Invalid date ka getTime NaN hota hai, Number.isNaN true.
 
 [↑ Index](#question-index)
@@ -7180,6 +7382,8 @@ true
 ### O073
 
 **Typed array wrap and clamp**
+
+**English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
 
 ```js
 return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
@@ -7191,8 +7395,6 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 [[4,255,2],[255,0,3]]
 ```
 
-**English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
-
 **Hinglish:** Uint8 260 ko modulo 256 se 4, -1 ko 255, 2.9 truncate 2. Clamped array boundaries 255,0 aur round 3.
 
 [↑ Index](#question-index)
@@ -7200,6 +7402,8 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 ### O074
 
 **DataView endian reading**
+
+**English:** Little-endian reading reverses the byte significance for this two-byte value.
 
 ```js
 const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
@@ -7211,8 +7415,6 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 [4660,13330]
 ```
 
-**English:** Little-endian reading reverses the byte significance for this two-byte value.
-
 **Hinglish:** Bytes 0x12,0x34 hain. Big endian mein 0x1234=4660; little endian reverse byte significance se 0x3412=13330.
 
 [↑ Index](#question-index)
@@ -7220,6 +7422,8 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 ### O075
 
 **Typed array view shares buffer**
+
+**English:** Subarray creates another view over the same backing buffer.
 
 ```js
 const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
@@ -7231,8 +7435,6 @@ const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
 [4,9,6]
 ```
 
-**English:** Subarray creates another view over the same backing buffer.
-
 **Hinglish:** subarray same buffer share karta hai; b[0] original a[1] ko 9 banata hai.
 
 [↑ Index](#question-index)
@@ -7240,6 +7442,8 @@ const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
 ### O076
 
 **Typed array slice copies**
+
+**English:** Slice allocates new storage instead of preserving sharing.
 
 ```js
 const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
@@ -7251,8 +7455,6 @@ const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
 [4,5,6]
 ```
 
-**English:** Slice allocates new storage instead of preserving sharing.
-
 **Hinglish:** slice new copied buffer deta hai, b[0] update a ke [4,5,6] ko affect nahi.
 
 [↑ Index](#question-index)
@@ -7260,6 +7462,8 @@ const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
 ### O077
 
 **ArrayBuffer transfer detaches**
+
+**English:** Transfer moves the buffer's backing memory and detaches the original.
 
 ```js
 const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
@@ -7271,8 +7475,6 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 [0,4]
 ```
 
-**English:** Transfer moves the buffer's backing memory and detaches the original.
-
 **Hinglish:** Transfer source buffer detach karta hai, byteLength 0; destination bytes length 4.
 
 [↑ Index](#question-index)
@@ -7280,6 +7482,8 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 ### O078
 
 **Generator receive value**
+
+**English:** First next starts evaluation; the second supplies the suspended yield's result.
 
 ```js
 function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
@@ -7291,8 +7495,6 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 [{"value":2,"done":false},{"value":15,"done":true}]
 ```
 
-**English:** First next starts evaluation; the second supplies the suspended yield's result.
-
 **Hinglish:** First next(100) generator start karke yield 2; 100 ignored. Next(5) suspended yield ko 5 deta hai, return 15 done true.
 
 [↑ Index](#question-index)
@@ -7300,6 +7502,8 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 ### O079
 
 **Iterator close via break**
+
+**English:** For-of early exit closes a generator, allowing its finally cleanup.
 
 ```js
 let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(const n of g()){break}return closed;
@@ -7311,8 +7515,6 @@ let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(cons
 true
 ```
 
-**English:** For-of early exit closes a generator, allowing its finally cleanup.
-
 **Hinglish:** for-of break generator close invoke karta hai, finally closed=true run kar deta hai.
 
 [↑ Index](#question-index)
@@ -7320,6 +7522,8 @@ true
 ### O080
 
 **Generator delegation result**
+
+**English:** Yield* yields delegate values and evaluates to its completion value.
 
 ```js
 function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [...b()];
@@ -7331,8 +7535,6 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 [1,9]
 ```
 
-**English:** Yield* yields delegate values and evaluates to its completion value.
-
 **Hinglish:** yield* a se 1 outer yield hota hai; inner return 9 expression result n ban kar outer generator 9 bhi yield karta hai.
 
 [↑ Index](#question-index)
@@ -7340,6 +7542,8 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 ### O081
 
 **Iterator laziness**
+
+**English:** Iterator helpers apply mapping on demand as next advances the pipeline.
 
 ```js
 let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const before=visits,v=it.next().value;return [before,v,visits];
@@ -7351,8 +7555,6 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 [0,2,1]
 ```
 
-**English:** Iterator helpers apply mapping on demand as next advances the pipeline.
-
 **Hinglish:** Map helper lazy hai; next se pehle visits=0. Pehla next 1*2=2 aur visits=1.
 
 [↑ Index](#question-index)
@@ -7360,6 +7562,8 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 ### O082
 
 **Async iterator sequence**
+
+**English:** Async iteration awaits the produced values in sequence.
 
 ```js
 async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(const n of g())out.push(n);return out;
@@ -7371,8 +7575,6 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 [2,3]
 ```
 
-**English:** Async iteration awaits the produced values in sequence.
-
 **Hinglish:** Async generator 2 aur resolved 3 yield karta hai, for-await dono awaited values sequence mein collect karta hai.
 
 [↑ Index](#question-index)
@@ -7380,6 +7582,8 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 ### O083
 
 **Promise executor scheduling**
+
+**English:** The executor runs synchronously and then handlers are jobs queued after the current body.
 
 ```js
 const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
@@ -7391,8 +7595,6 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 ["executor","sync",7]
 ```
 
-**English:** The executor runs synchronously and then handlers are jobs queued after the current body.
-
 **Hinglish:** Executor sync push hota hai, phir sync; then reaction stack ke baad 7 push karti hai.
 
 [↑ Index](#question-index)
@@ -7400,6 +7602,8 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 ### O084
 
 **Promise continuation return**
+
+**English:** A callback return determines the next promise's fulfillment value.
 
 ```js
 return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
@@ -7411,8 +7615,6 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 14
 ```
 
-**English:** A callback return determines the next promise's fulfillment value.
-
 **Hinglish:** Resolved 3 pehla then 7 produce, next double 14. Return value downstream promise fulfillment banta hai.
 
 [↑ Index](#question-index)
@@ -7420,6 +7622,8 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 ### O085
 
 **Recovering from rejected promise**
+
+**English:** The catch returns a fulfillment value, so the following then runs.
 
 ```js
 return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
@@ -7431,8 +7635,6 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 8
 ```
 
-**English:** The catch returns a fulfillment value, so the following then runs.
-
 **Hinglish:** Reject 'missing' catch mein string length 7 ban jata hai, subsequent then +1 se 8.
 
 [↑ Index](#question-index)
@@ -7440,6 +7642,8 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 ### O086
 
 **Finally preserving result**
+
+**English:** Normal finally completion preserves the original fulfillment value.
 
 ```js
 return await Promise.resolve(4).finally(()=>99);
@@ -7451,8 +7655,6 @@ return await Promise.resolve(4).finally(()=>99);
 4
 ```
 
-**English:** Normal finally completion preserves the original fulfillment value.
-
 **Hinglish:** Finally callback 99 return karta hai but normal cleanup original fulfillment 4 preserve karta hai.
 
 [↑ Index](#question-index)
@@ -7460,6 +7662,8 @@ return await Promise.resolve(4).finally(()=>99);
 ### O087
 
 **Finally changing failure**
+
+**English:** A thrown cleanup error rejects the downstream promise.
 
 ```js
 return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e.message);
@@ -7471,8 +7675,6 @@ return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e
 "cleanup"
 ```
 
-**English:** A thrown cleanup error rejects the downstream promise.
-
 **Hinglish:** Finally throw cleanup downstream rejection bana deta hai; catch message 'cleanup' return karta hai.
 
 [↑ Index](#question-index)
@@ -7480,6 +7682,8 @@ return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e
 ### O088
 
 **All result input order**
+
+**English:** All preserves input order even when one promise finishes later.
 
 ```js
 const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
@@ -7491,8 +7695,6 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 ["slow","fast",7]
 ```
 
-**English:** All preserves input order even when one promise finishes later.
-
 **Hinglish:** Slow promise baad mein complete ho, result input positions mein slow,fast,7 hi aate hain.
 
 [↑ Index](#question-index)
@@ -7500,6 +7702,8 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 ### O089
 
 **AllSettled records**
+
+**English:** Each settled result describes its individual outcome.
 
 ```js
 return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
@@ -7511,8 +7715,6 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 [{"status":"fulfilled","value":2},{"status":"rejected","reason":"bad"}]
 ```
 
-**English:** Each settled result describes its individual outcome.
-
 **Hinglish:** allSettled failure ko reject nahi karta; fulfilled value 2 aur rejected reason bad records deta hai.
 
 [↑ Index](#question-index)
@@ -7520,6 +7722,8 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 ### O090
 
 **Any tolerates early rejection**
+
+**English:** Rejection does not decide Promise.any if another input fulfills.
 
 ```js
 return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
@@ -7531,8 +7735,6 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 "yes"
 ```
 
-**English:** Rejection does not decide Promise.any if another input fulfills.
-
 **Hinglish:** Any pehli rejection no ignore karta hai, kyunki yes fulfill hota hai. Result yes.
 
 [↑ Index](#question-index)
@@ -7540,6 +7742,8 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 ### O091
 
 **Any empty aggregate**
+
+**English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
 
 ```js
 return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.length]);
@@ -7551,8 +7755,6 @@ return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.leng
 [true,0]
 ```
 
-**English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
-
 **Hinglish:** Empty any mein koi fulfill nahi kar sakta; AggregateError reject hota hai jiske errors empty.
 
 [↑ Index](#question-index)
@@ -7560,6 +7762,8 @@ return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.leng
 ### O092
 
 **Race's empty pending status**
+
+**English:** Without inputs, no settlement can win.
 
 ```js
 const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
@@ -7571,8 +7775,6 @@ const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>set
 false
 ```
 
-**English:** Without inputs, no settlement can win.
-
 **Hinglish:** Empty race mein settle karne wala input nahi, microtask checkpoint ke baad settled flag false.
 
 [↑ Index](#question-index)
@@ -7580,6 +7782,8 @@ false
 ### O093
 
 **External resolver once only**
+
+**English:** Only the first settlement attempt fixes the outcome.
 
 ```js
 const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
@@ -7591,8 +7795,6 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 4
 ```
 
-**English:** Only the first settlement attempt fixes the outcome.
-
 **Hinglish:** Resolver pehli resolve(4) se fixed; later reject aur resolve attempts ignored, output 4.
 
 [↑ Index](#question-index)
@@ -7600,6 +7802,8 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 ### O094
 
 **Async returning promise identity**
+
+**English:** Async functions return their own promise adopting the result.
 
 ```js
 const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
@@ -7611,8 +7815,6 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 [false,3]
 ```
 
-**English:** Async functions return their own promise adopting the result.
-
 **Hinglish:** Async function apna promise q create karti hai, p ki settlement adopt karti hai, q===p false while await=3.
 
 [↑ Index](#question-index)
@@ -7620,6 +7822,8 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 ### O095
 
 **Await in try catches rejection**
+
+**English:** Await converts rejection into a throw inside the surrounding try block.
 
 ```js
 async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
@@ -7631,8 +7835,6 @@ async function f(){try{return await Promise.reject('fail')}catch(e){return 'caug
 "caught fail"
 ```
 
-**English:** Await converts rejection into a throw inside the surrounding try block.
-
 **Hinglish:** return await rejection ko local try ke andar throw jaisa karta hai; catch 'caught fail' return.
 
 [↑ Index](#question-index)
@@ -7640,6 +7842,8 @@ async function f(){try{return await Promise.reject('fail')}catch(e){return 'caug
 ### O096
 
 **No await bypasses local catch**
+
+**English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
 
 ```js
 async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}return await f().catch(x=>x);
@@ -7651,8 +7855,6 @@ async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}r
 "fail"
 ```
 
-**English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
-
 **Hinglish:** Direct return rejected promise local try se exit ke baad adoption karta hai; local catch nahi, outer catch 'fail'.
 
 [↑ Index](#question-index)
@@ -7660,6 +7862,8 @@ async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}r
 ### O097
 
 **Microtask queued during reaction**
+
+**English:** A new microtask joins the tail after already queued jobs.
 
 ```js
 const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push('nested'))});queueMicrotask(()=>a.push('second'));await new Promise(r=>setTimeout(r,0));return a;
@@ -7671,8 +7875,6 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 ["first","second","nested"]
 ```
 
-**English:** A new microtask joins the tail after already queued jobs.
-
 **Hinglish:** First reaction pehle nested microtask queue karti hai, lekin second already queued hai; order first,second,nested.
 
 [↑ Index](#question-index)
@@ -7680,6 +7882,8 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 ### O098
 
 **Timer versus microtask**
+
+**English:** Current synchronous work finishes, then pending microtasks run before later timers.
 
 ```js
 const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'));a.push('sync');await new Promise(r=>setTimeout(r,10));return a;
@@ -7691,8 +7895,6 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 ["sync","micro","timer"]
 ```
 
-**English:** Current synchronous work finishes, then pending microtasks run before later timers.
-
 **Hinglish:** Synchronous push pehle, microtask checkpoint next aur timer task last: sync,micro,timer.
 
 [↑ Index](#question-index)
@@ -7700,6 +7902,8 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 ### O099
 
 **Abort reason state**
+
+**English:** Aborting fixes the signal's reason and dispatches the abort event once.
 
 ```js
 const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>hits++);c.abort('done');c.abort('again');return [c.signal.aborted,c.signal.reason,hits];
@@ -7711,8 +7915,6 @@ const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>h
 [true,"done",1]
 ```
 
-**English:** Aborting fixes the signal's reason and dispatches the abort event once.
-
 **Hinglish:** abort first reason done set karke event ek baar fire; subsequent abort('again') ignored.
 
 [↑ Index](#question-index)
@@ -7720,6 +7922,8 @@ const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>h
 ### O100
 
 **URL relative resolution**
+
+**English:** The relative reference resolves against the base URL's path.
 
 ```js
 return new URL('../x','https://example.com/a/b/').href;
@@ -7731,8 +7935,6 @@ return new URL('../x','https://example.com/a/b/').href;
 "https://example.com/a/x"
 ```
 
-**English:** The relative reference resolves against the base URL's path.
-
 **Hinglish:** Base /a/b/ se ../ parent /a/ tak, x append; resulting absolute https://example.com/a/x.
 
 [↑ Index](#question-index)
@@ -7740,6 +7942,8 @@ return new URL('../x','https://example.com/a/b/').href;
 ### O101
 
 **Repeated query values**
+
+**English:** Get selects the first value; getAll returns every occurrence.
 
 ```js
 const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
@@ -7751,8 +7955,6 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 ["js",["js","web","api"]]
 ```
 
-**English:** Get selects the first value; getAll returns every occurrence.
-
 **Hinglish:** URLSearchParams get pehla js deta hai; append api ke baad getAll original js,web aur api return karta hai.
 
 [↑ Index](#question-index)
@@ -7760,6 +7962,8 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 ### O102
 
 **URLSearchParams space encoding**
+
+**English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
 
 ```js
 const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
@@ -7771,8 +7975,6 @@ const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
 "q=a+b%2Bc"
 ```
 
-**English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
-
 **Hinglish:** Form encoding space ko + aur literal plus ko %2B banata hai; q=a+b%2Bc.
 
 [↑ Index](#question-index)
@@ -7780,6 +7982,8 @@ const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
 ### O103
 
 **Response status handling**
+
+**English:** Response status is independent of successfully reading its body.
 
 ```js
 const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
@@ -7791,8 +7995,6 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 [false,404,"missing"]
 ```
 
-**English:** Response status is independent of successfully reading its body.
-
 **Hinglish:** 404 status se ok false, but Response body read valid hai. Text missing milta hai.
 
 [↑ Index](#question-index)
@@ -7800,6 +8002,8 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 ### O104
 
 **Response body consumed**
+
+**English:** The stream is consumed after the first read; a second direct read fails.
 
 ```js
 const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
@@ -7811,8 +8015,6 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 ["ok",true,true]
 ```
 
-**English:** The stream is consumed after the first read; a second direct read fails.
-
 **Hinglish:** First text body consume karti hai, bodyUsed true. Second text read rejects, catch second=true.
 
 [↑ Index](#question-index)
@@ -7820,6 +8022,8 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 ### O105
 
 **TextDecoder split UTF-8**
+
+**English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
 
 ```js
 const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
@@ -7831,8 +8035,6 @@ const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.d
 ["","é"]
 ```
 
-**English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
-
 **Hinglish:** Pehla byte incomplete UTF-8 sequence hai, streaming decode empty string deta hai; next byte complete é banata hai.
 
 [↑ Index](#question-index)
@@ -7840,6 +8042,8 @@ const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.d
 ### O106
 
 **Error cause chain**
+
+**English:** Cause retains the original error while the outer error adds context.
 
 ```js
 const root=new Error('disk');const err=new Error('save failed',{cause:root});return [err.message,err.cause.message];
@@ -7851,8 +8055,6 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 ["save failed","disk"]
 ```
 
-**English:** Cause retains the original error while the outer error adds context.
-
 **Hinglish:** Outer error message save failed aur cause inner disk error retain karta hai. Context aur source failure dono available.
 
 [↑ Index](#question-index)
@@ -7860,6 +8062,8 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 ### O107
 
 **Optional catch binding**
+
+**English:** A catch binding isn't required when the error value is not used; finally still runs.
 
 ```js
 let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
@@ -7871,8 +8075,6 @@ let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
 true
 ```
 
-**English:** A catch binding isn't required when the error value is not used; finally still runs.
-
 **Hinglish:** catch error binding optional hai; thrown 7 discard, done true; finally true maintain karta hai.
 
 [↑ Index](#question-index)
@@ -7880,6 +8082,8 @@ true
 ### O108
 
 **Try return overridden by finally**
+
+**English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
 
 ```js
 function f(){try{return 1}finally{return 2}}return f();
@@ -7891,8 +8095,6 @@ function f(){try{return 1}finally{return 2}}return f();
 2
 ```
 
-**English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
-
 **Hinglish:** Finally ka explicit return 2 earlier try return 1 override karta hai, result 2.
 
 [↑ Index](#question-index)
@@ -7900,6 +8102,8 @@ function f(){try{return 1}finally{return 2}}return f();
 ### O109
 
 **Reflect.set readonly failure**
+
+**English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
 
 ```js
 const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect.set(o,'x',9),o.x];
@@ -7911,8 +8115,6 @@ const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect
 [false,1]
 ```
 
-**English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
-
 **Hinglish:** Readonly x assign Reflect.set false return karta hai; value 1 unchanged without assignment syntax throw.
 
 [↑ Index](#question-index)
@@ -7920,6 +8122,8 @@ const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect
 ### O110
 
 **Proxy receiver preservation**
+
+**English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
 
 ```js
 const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,k,r){if(k==='x')return 5;return Reflect.get(t,k,r)}});return [p.total,target.total];
@@ -7931,8 +8135,6 @@ const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,
 [15,6]
 ```
 
-**English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
-
 **Hinglish:** Reflect.get getter ka receiver proxy rakhta hai, this.x trap 5 deta hai; proxy total 15, target 6.
 
 [↑ Index](#question-index)
@@ -7940,6 +8142,8 @@ const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,
 ### O111
 
 **Revocable proxy state**
+
+**English:** After revocation, the proxy no longer delegates operations and access throws.
 
 ```js
 const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;try{proxy.x;b=false}catch{b=true}return [a,b];
@@ -7951,8 +8155,6 @@ const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;tr
 [1,true]
 ```
 
-**English:** After revocation, the proxy no longer delegates operations and access throws.
-
 **Hinglish:** Revocation se pehle proxy.x 1; revoke ke baad lookup TypeError, caught flag true.
 
 [↑ Index](#question-index)
@@ -7960,6 +8162,8 @@ const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;tr
 ### O112
 
 **Symbol registry identity**
+
+**English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
 
 ```js
 return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFor(Symbol.for('x'))];
@@ -7971,8 +8175,6 @@ return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFo
 [false,true,"x"]
 ```
 
-**English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
-
 **Hinglish:** Symbol('x') calls different identities; Symbol.for registry same symbol; keyFor se x.
 
 [↑ Index](#question-index)
@@ -7980,6 +8182,8 @@ return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFo
 ### O113
 
 **Symbol.iterator custom object**
+
+**English:** Spread invokes the iterable's iterator protocol.
 
 ```js
 const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
@@ -7991,8 +8195,6 @@ const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
 [4,9]
 ```
 
-**English:** Spread invokes the iterable's iterator protocol.
-
 **Hinglish:** Spread custom Symbol.iterator generator se 4,9 consume karta hai, ordinary object properties iterate nahi.
 
 [↑ Index](#question-index)
@@ -8000,6 +8202,8 @@ const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
 ### O114
 
 **Symbol.hasInstance custom semantics**
+
+**English:** A custom hasInstance method controls the instanceof result.
 
 ```js
 class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}return [4 instanceof Even,3 instanceof Even];
@@ -8011,8 +8215,6 @@ class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}r
 [true,false]
 ```
 
-**English:** A custom hasInstance method controls the instanceof result.
-
 **Hinglish:** Custom hasInstance even numbers accept karta hai. 4 true aur 3 false, actual constructed instance hona required nahi.
 
 [↑ Index](#question-index)
@@ -8020,6 +8222,8 @@ class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}r
 ### O115
 
 **WeakMap object identity**
+
+**English:** Different empty objects are different WeakMap keys.
 
 ```js
 const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)];
@@ -8031,8 +8235,6 @@ const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)]
 [true,false,6]
 ```
 
-**English:** Different empty objects are different WeakMap keys.
-
 **Hinglish:** WeakMap key a identity se found, structurally equal-looking b different object; get(a)=6.
 
 [↑ Index](#question-index)
@@ -8040,6 +8242,8 @@ const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)]
 ### O116
 
 **Destructuring swap**
+
+**English:** The right-side array is evaluated before destructuring assignments.
 
 ```js
 let a=2,b=5;[a,b]=[b,a];return [a,b];
@@ -8051,8 +8255,6 @@ let a=2,b=5;[a,b]=[b,a];return [a,b];
 [5,2]
 ```
 
-**English:** The right-side array is evaluated before destructuring assignments.
-
 **Hinglish:** Right array [5,2] pehle evaluate hota hai, then assignments simultaneous-style swap karte hain.
 
 [↑ Index](#question-index)
@@ -8060,6 +8262,8 @@ let a=2,b=5;[a,b]=[b,a];return [a,b];
 ### O117
 
 **Computed property with missing key**
+
+**English:** Computed keys use evaluated values; missing binding gets a default.
 
 ```js
 const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,rest.score];
@@ -8071,8 +8275,6 @@ const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,
 [1,8]
 ```
 
-**English:** Computed keys use evaluated values; missing binding gets a default.
-
 **Hinglish:** Computed key score value 8 store karta hai. Missing default 1; rest mein score 8 retained.
 
 [↑ Index](#question-index)
@@ -8080,6 +8282,8 @@ const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,
 ### O118
 
 **NaN sorting comparator pitfall**
+
+**English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
 
 ```js
 const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
@@ -8091,8 +8295,6 @@ const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
 [false,true,false]
 ```
 
-**English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
-
 **Hinglish:** 'x' Number conversion NaN hai; sort comparator se pehle detect karo. NaN flags false,true,false.
 
 [↑ Index](#question-index)
@@ -8100,6 +8302,8 @@ const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
 ### O119
 
 **Delete object versus prototype**
+
+**English:** Deleting the own property reveals the inherited value.
 
 ```js
 const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
@@ -8111,8 +8315,6 @@ const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
 [4,false]
 ```
 
-**English:** Deleting the own property reveals the inherited value.
-
 **Hinglish:** Own x=7 delete karne par prototype x=4 visible ho jata hai; own property false.
 
 [↑ Index](#question-index)
@@ -8120,6 +8322,8 @@ const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
 ### O120
 
 **Freeze failure in strict code**
+
+**English:** Strict code throws on writing the nonwritable frozen property.
 
 ```js
 const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2})()}catch{threw=true}return [o.x,threw];
@@ -8131,8 +8335,6 @@ const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2}
 [1,true]
 ```
 
-**English:** Strict code throws on writing the nonwritable frozen property.
-
 **Hinglish:** Frozen x strict assignment throw karta hai; x=1 intact aur threw=true.
 
 [↑ Index](#question-index)
@@ -8140,6 +8342,8 @@ const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2}
 ### O121
 
 **Map callback parseInt radix trap**
+
+**English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
 
 ```js
 return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)?'NaN':n});
@@ -8151,8 +8355,6 @@ return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)
 [10,"NaN",2]
 ```
 
-**English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
-
 **Hinglish:** map index as radix 0,1,2 pass hota hai; '10' decimal 10, invalid base 1 NaN, binary 2.
 
 [↑ Index](#question-index)
@@ -8160,6 +8362,8 @@ return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)
 ### O122
 
 **Function declaration duplicate in body**
+
+**English:** Same-scope function declarations at function-body level can resolve to the later declaration.
 
 ```js
 function scope(){function f(){return 1} function f(){return 2}return f()}return scope();
@@ -8171,8 +8375,6 @@ function scope(){function f(){return 1} function f(){return 2}return f()}return 
 2
 ```
 
-**English:** Same-scope function declarations at function-body level can resolve to the later declaration.
-
 **Hinglish:** Same function body mein second declaration f return 2 effective binding hai, scope()=2.
 
 [↑ Index](#question-index)
@@ -8180,6 +8382,8 @@ function scope(){function f(){return 1} function f(){return 2}return f()}return 
 ### O123
 
 **TDZ under typeof**
+
+**English:** Typeof does not bypass a lexical binding's uninitialized state.
 
 ```js
 let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
@@ -8191,8 +8395,6 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 "ReferenceError"
 ```
 
-**English:** Typeof does not bypass a lexical binding's uninitialized state.
-
 **Hinglish:** n lexical binding TDZ mein hai, typeof bhi ReferenceError, caught error name wahi.
 
 [↑ Index](#question-index)
@@ -8200,6 +8402,8 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 ### O124
 
 **JSON circular throw**
+
+**English:** Ordinary JSON serialization cannot represent a cycle and throws.
 
 ```js
 const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return n;
@@ -8211,8 +8415,6 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 "TypeError"
 ```
 
-**English:** Ordinary JSON serialization cannot represent a cycle and throws.
-
 **Hinglish:** obj.self cycle JSON tree mein represent nahi ho sakti; stringify TypeError throw.
 
 [↑ Index](#question-index)
@@ -8220,6 +8422,8 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 ### O125
 
 **Number.isInteger precision caveat**
+
+**English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
 
 ```js
 return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(9007199254740992)];
@@ -8230,8 +8434,6 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 ```json
 [true,false]
 ```
-
-**English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
 
 **Hinglish:** 5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.
 
@@ -8245,9 +8447,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Reset the timer on every call; capture the last receiver and arguments and invoke after inactivity.
 
-**Hinglish:** Har call purana timer cancel karti hai. Latest args aur this save karke delay ke baad fn call karo, jaise search typing rukne par.
-
 [Full problem, code & test cases](exercises/problems/implement-debounce-utility.md)
+
+**Hinglish:** Har call purana timer cancel karti hai. Latest args aur this save karke delay ke baad fn call karo, jaise search typing rukne par.
 
 [↑ Index](#question-index)
 
@@ -8257,9 +8459,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Store previous values and indices in a Map; find target minus current value before inserting it.
 
-**Hinglish:** Har number ke liye target-current Map mein dhoondho. Pehle mila index aur current index answer hain, same element reuse nahi.
-
 [Full problem, code & test cases](exercises/problems/two-sum-indices.md)
+
+**Hinglish:** Har number ke liye target-current Map mein dhoondho. Pehle mila index aur current index answer hain, same element reuse nahi.
 
 [↑ Index](#question-index)
 
@@ -8269,9 +8471,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Run the first call, set a throttle flag, and reopen the gate after the interval.
 
-**Hinglish:** Pehli call immediately chalao, flag laga do. Timer khatam hone tak calls ignore karo; ye leading-only throttle hai.
-
 [Full problem, code & test cases](exercises/problems/implement-throttle-utility.md)
+
+**Hinglish:** Pehli call immediately chalao, flag laga do. Timer khatam hone tak calls ignore karo; ye leading-only throttle hai.
 
 [↑ Index](#question-index)
 
@@ -8281,9 +8483,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track best subarray ending here as max(current, previous plus current); track global maximum.
 
-**Hinglish:** Har index par decide karo naya subarray shuru ya existing continue. Sabse bada running sum answer hai, negative-only input bhi handle.
-
 [Full problem, code & test cases](exercises/problems/maximum-subarray-kadane-s.md)
+
+**Hinglish:** Har index par decide karo naya subarray shuru ya existing continue. Sabse bada running sum answer hai, negative-only input bhi handle.
 
 [↑ Index](#question-index)
 
@@ -8293,9 +8495,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively expand nested arrays until the requested depth is exhausted; preserve other elements.
 
-**Hinglish:** Array item nested ho toh depth decrement karke recursively flatten karo; depth zero par remaining nesting preserve.
-
 [Full problem, code & test cases](exercises/problems/flatten-deeply-nested-array.md)
+
+**Hinglish:** Array item nested ho toh depth decrement karke recursively flatten karo; depth zero par remaining nesting preserve.
 
 [↑ Index](#question-index)
 
@@ -8305,9 +8507,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Push opening brackets; pop and match the expected opening for each closer, then ensure stack empty.
 
-**Hinglish:** Opening brackets stack mein push; closing bracket top se match hona chahiye. Aakhir mein stack empty ho toh balanced.
-
 [Full problem, code & test cases](exercises/problems/valid-parentheses.md)
+
+**Hinglish:** Opening brackets stack mein push; closing bracket top se match hona chahiye. Aakhir mein stack empty ho toh balanced.
 
 [↑ Index](#question-index)
 
@@ -8317,9 +8519,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Resolve each input, write its result at original index, count completions, and reject on failure.
 
-**Hinglish:** Completion order alag ho sakti hai; index ke hisab se result rakho. Sab resolve par array return, ek reject par overall reject.
-
 [Full problem, code & test cases](exercises/problems/implement-promise-all-practice-implementation-of.md)
+
+**Hinglish:** Completion order alag ho sakti hai; index ke hisab se result rakho. Sab resolve par array return, ek reject par overall reject.
 
 [↑ Index](#question-index)
 
@@ -8329,9 +8531,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scan prices once, retaining the lowest prior purchase price and best profit so far.
 
-**Hinglish:** Har din minimum buying price update karo aur current-min ka maximum track karo. Loss hi mile toh profit zero.
-
 [Full problem, code & test cases](exercises/problems/best-time-to-buy-and-sell-stock.md)
+
+**Hinglish:** Har din minimum buying price update karo aur current-min ka maximum track karo. Loss hi mile toh profit zero.
 
 [↑ Index](#question-index)
 
@@ -8341,9 +8543,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use WeakMap to preserve cycles/shared references; recreate arrays, Dates and plain object properties.
 
-**Hinglish:** Nested objects recurse se copy karo; WeakMap pehle se cloned reference reuse karti hai, cycle infinite recursion nahi banegi.
-
 [Full problem, code & test cases](exercises/problems/implement-deep-clone-object.md)
+
+**Hinglish:** Nested objects recurse se copy karo; WeakMap pehle se cloned reference reuse karti hai, cycle infinite recursion nahi banegi.
 
 [↑ Index](#question-index)
 
@@ -8353,9 +8555,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare unique Set size with original length.
 
-**Hinglish:** Set duplicates hata deta hai. Agar size length se kam hai toh repeated element mila.
-
 [Full problem, code & test cases](exercises/problems/contains-duplicate-element.md)
+
+**Hinglish:** Set duplicates hata deta hai. Agar size length se kam hai toh repeated element mila.
 
 [↑ Index](#question-index)
 
@@ -8365,9 +8567,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Accumulate arguments through successive calls until the function's declared arity is met.
 
-**Hinglish:** Har partial call arguments jodti hai. Jab fn.length jitne args ho jayein toh original function invoke karo.
-
 [Full problem, code & test cases](exercises/problems/implement-infinite-fixed-currying.md)
+
+**Hinglish:** Har partial call arguments jodti hai. Jab fn.length jitne args ho jayein toh original function invoke karo.
 
 [↑ Index](#question-index)
 
@@ -8377,9 +8579,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Write prefix products then multiply by suffix products, avoiding division.
 
-**Hinglish:** Har index par left ka product store aur right se suffix multiply. Zero values ke liye bhi division ki zarurat nahi.
-
 [Full problem, code & test cases](exercises/problems/product-of-array-except-self.md)
+
+**Hinglish:** Har index par left ka product store aur right se suffix multiply. Zero values ke liye bhi division ki zarurat nahi.
 
 [↑ Index](#question-index)
 
@@ -8389,9 +8591,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Serialize arguments into a Map key and cache computed results for supported input contracts.
 
-**Hinglish:** Arguments ka JSON key banao, pehle computed result reuse karo. Nonserializable args aur differing receivers ke limitations samjho.
-
 [Full problem, code & test cases](exercises/problems/implement-function-memoization.md)
+
+**Hinglish:** Arguments ka JSON key banao, pehle computed result reuse karo. Nonserializable args aur differing receivers ke limitations samjho.
 
 [↑ Index](#question-index)
 
@@ -8401,9 +8603,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compact nonzero elements forward in their original order; fill the remaining positions with zero.
 
-**Hinglish:** Write pointer se nonzero values aage copy karo, baaki positions zero. Original array mutate hota hai.
-
 [Full problem, code & test cases](exercises/problems/move-zeroes-to-end-in-place.md)
+
+**Hinglish:** Write pointer se nonzero values aage copy karo, baaki positions zero. Original array mutate hota hai.
 
 [↑ Index](#question-index)
 
@@ -8413,9 +8615,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Close over a called flag and saved result; invoke the wrapped function only initially.
 
-**Hinglish:** Closure flag first call mark karta hai aur result cache hota hai. Baad ke calls original function dobara execute nahi karte.
-
 [Full problem, code & test cases](exercises/problems/implement-once-wrapper.md)
+
+**Hinglish:** Closure flag first call mark karta hai aur result cache hota hai. Baad ke calls original function dobara execute nahi karte.
 
 [↑ Index](#question-index)
 
@@ -8425,9 +8627,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use a sliding window and last-seen indices to move its start past repeated characters.
 
-**Hinglish:** Duplicate character mile toh left pointer last occurrence ke aage. Har valid window ki length ka maximum track karo.
-
 [Full problem, code & test cases](exercises/problems/longest-substring-without-repeating-characters.md)
+
+**Hinglish:** Duplicate character mile toh left pointer last occurrence ke aage. Har valid window ki length ka maximum track karo.
 
 [↑ Index](#question-index)
 
@@ -8437,9 +8639,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Map event names to listener sets; snapshot on emit and unregister once-listeners before running.
 
-**Hinglish:** Event ke hisab se callback Set rakho; emit snapshot call karta hai. once callback apne aap remove hota hai.
-
 [Full problem, code & test cases](exercises/problems/implement-pub-sub-eventemitter.md)
+
+**Hinglish:** Event ke hisab se callback Set rakho; emit snapshot call karta hai. once callback apne aap remove hota hai.
 
 [↑ Index](#question-index)
 
@@ -8449,9 +8651,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Evaluate the two-endpoint area, then move the smaller height inward because it limits capacity.
 
-**Hinglish:** Left-right height ka minimum times width area hai. Chhoti height wala pointer move karke maximum search karo.
-
 [Full problem, code & test cases](exercises/problems/container-with-most-water.md)
+
+**Hinglish:** Left-right height ka minimum times width area hai. Chhoti height wala pointer move karke maximum search karo.
 
 [↑ Index](#question-index)
 
@@ -8461,9 +8663,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use Map insertion order for recency; refresh accessed entries and remove the oldest on overflow.
 
-**Hinglish:** get/put existing key delete-reinsert karke recent banata hai; capacity cross ho toh first Map key evict.
-
 [Full problem, code & test cases](exercises/problems/implement-lru-cache-o-1.md)
+
+**Hinglish:** get/put existing key delete-reinsert karke recent banata hai; capacity cross ho toh first Map key evict.
 
 [↑ Index](#question-index)
 
@@ -8473,9 +8675,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Advance the smaller boundary while tracking maximum walls on either side and accumulating trapped depth.
 
-**Hinglish:** Left/right boundary max track karo; chhoti side par max-height difference water hai, pointer aage badhao.
-
 [Full problem, code & test cases](exercises/problems/trapping-rain-water.md)
+
+**Hinglish:** Left/right boundary max track karo; chhoti side par max-height difference water hai, pointer aage badhao.
 
 [↑ Index](#question-index)
 
@@ -8485,9 +8687,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Derive a key for each item and append to a bucket in a null-prototype dictionary.
 
-**Hinglish:** Property ya callback se group key nikalo, corresponding array mein item push. Null prototype special keys safely store karta hai.
-
 [Full problem, code & test cases](exercises/problems/implement-groupby-utility.md)
+
+**Hinglish:** Property ya callback se group key nikalo, corresponding array mein item push. Null prototype special keys safely store karta hai.
 
 [↑ Index](#question-index)
 
@@ -8497,9 +8699,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort by interval start; merge into the last result if overlapping, otherwise append.
 
-**Hinglish:** Start time sort karo. Current start last end tak hai toh end maximum se extend, nahi toh naya interval.
-
 [Full problem, code & test cases](exercises/problems/merge-overlapping-intervals.md)
+
+**Hinglish:** Start time sort karo. Current start last end tak hai toh end maximum se extend, nahi toh naya interval.
 
 [↑ Index](#question-index)
 
@@ -8509,9 +8711,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Advance by a positive chunk size and slice each consecutive segment.
 
-**Hinglish:** Index size-size badhao aur slice lo. Last chunk chhota ho sakta hai, nonpositive size par empty output.
-
 [Full problem, code & test cases](exercises/problems/chunk-array-into-sizes.md)
+
+**Hinglish:** Index size-size badhao aur slice lo. Last chunk chhota ho sakta hai, nonpositive size par empty output.
 
 [↑ Index](#question-index)
 
@@ -8521,9 +8723,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort, fix one element, and scan remaining pair with two pointers while skipping duplicates.
 
-**Hinglish:** Ek number fix, left/right se zero sum search. Sorted duplicate values skip karo taaki unique triplets milen.
-
 [Full problem, code & test cases](exercises/problems/three-sum-unique-triplets.md)
+
+**Hinglish:** Ek number fix, left/right se zero sum search. Sorted duplicate values skip karo taaki unique triplets milen.
 
 [↑ Index](#question-index)
 
@@ -8533,9 +8735,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Reduce through supplied functions from left to right.
 
-**Hinglish:** Input first function ko, output second ko. reduce accumulator chain se next transform milta hai.
-
 [Full problem, code & test cases](exercises/problems/implement-left-to-right-pipe.md)
+
+**Hinglish:** Input first function ko, output second ko. reduce accumulator chain se next transform milta hai.
 
 [↑ Index](#question-index)
 
@@ -8545,9 +8747,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute the number of ways using the previous one-step and two-step totals.
 
-**Hinglish:** n tak last move 1 ya 2 step ho sakta hai, so previous two counts add karo. Rolling variables enough.
-
 [Full problem, code & test cases](exercises/problems/climbing-stairs-ways.md)
+
+**Hinglish:** n tak last move 1 ya 2 step ho sakta hai, so previous two counts add karo. Rolling variables enough.
 
 [↑ Index](#question-index)
 
@@ -8557,9 +8759,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Evaluate the function sequence with reduceRight to compose right-to-left.
 
-**Hinglish:** Last function input pe apply, phir uska output left wale function ko; isi order mein compose execute hota hai.
-
 [Full problem, code & test cases](exercises/problems/implement-right-to-left-compose.md)
+
+**Hinglish:** Last function input pe apply, phir uska output left wale function ko; isi order mein compose execute hota hai.
 
 [↑ Index](#question-index)
 
@@ -8569,9 +8771,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Initialize dp[0]=0, minimize each reachable amount using one extra coin, and return -1 if unreachable.
 
-**Hinglish:** Har amount ke liye dp[amount-coin]+1 compare karo. Infinity remain kare toh exact amount possible nahi.
-
 [Full problem, code & test cases](exercises/problems/coin-change-minimum-coins.md)
+
+**Hinglish:** Har amount ke liye dp[amount-coin]+1 compare karo. Infinity remain kare toh exact amount possible nahi.
 
 [↑ Index](#question-index)
 
@@ -8581,9 +8783,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare types, own keys and recursively paired values; track object pairs for cycles and alias relationships.
 
-**Hinglish:** Nested objects ki keys/values compare; WeakMaps repeated pair aur cycle match karte hain. Array holes/length aur Date timestamp alag check.
-
 [Full problem, code & test cases](exercises/problems/deep-equal-comparison.md)
+
+**Hinglish:** Nested objects ki keys/values compare; WeakMaps repeated pair aur cycle match karte hain. Array holes/length aur Date timestamp alag check.
 
 [↑ Index](#question-index)
 
@@ -8593,9 +8795,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain maximum loot with and without the previous house; never pick adjacent houses.
 
-**Hinglish:** Har house par skip ka total vs current+two-back ka total maximum lo. Adjacent house select nahi hoga.
-
 [Full problem, code & test cases](exercises/problems/house-robber-maximum-loot.md)
+
+**Hinglish:** Har house par skip ka total vs current+two-back ka total maximum lo. Adjacent house select nahi hoga.
 
 [↑ Index](#question-index)
 
@@ -8605,9 +8807,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Traverse nested plain records, joining parent and child key with dots; keep leaves as values.
 
-**Hinglish:** Object andar object ho toh dot path extend karte jao. Primitive ya array leaf ko path key par store karo.
-
 [Full problem, code & test cases](exercises/problems/flatten-object-to-dot-keys.md)
+
+**Hinglish:** Object andar object ho toh dot path extend karte jao. Primitive ya array leaf ko path key par store karo.
 
 [↑ Index](#question-index)
 
@@ -8617,9 +8819,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use modified binary search: one half remains sorted, so decide whether target lies in that half.
 
-**Hinglish:** Rotated array mein at least ek half sorted hai; target range check se wrong half discard, result index ya -1.
-
 [Full problem, code & test cases](exercises/problems/search-in-rotated-sorted-array.md)
+
+**Hinglish:** Rotated array mein at least ek half sorted hai; target range check se wrong half discard, result index ya -1.
 
 [↑ Index](#question-index)
 
@@ -8629,9 +8831,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare midpoint with right endpoint to locate the rotation minimum.
 
-**Hinglish:** Mid value right se bada toh minimum right half mein; otherwise mid include left half. Final index minimum.
-
 [Full problem, code & test cases](exercises/problems/find-minimum-in-rotated-sorted-array.md)
+
+**Hinglish:** Mid value right se bada toh minimum right half mein; otherwise mid include left half. Final index minimum.
 
 [↑ Index](#question-index)
 
@@ -8641,9 +8843,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Keep unresolved day indices in a decreasing stack; a warmer day resolves prior indices.
 
-**Hinglish:** Temperature higher aaye toh stack ke cooler days pop aur current-day difference answer mein store. Unresolved days zero.
-
 [Full problem, code & test cases](exercises/problems/daily-temperatures-wait-days.md)
+
+**Hinglish:** Temperature higher aaye toh stack ke cooler days pop aur current-day difference answer mein store. Unresolved days zero.
 
 [↑ Index](#question-index)
 
@@ -8653,9 +8855,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Copy only requested own keys into a new object.
 
-**Hinglish:** Keys list iterate karke hasOwn true wali property copy karo. Missing/inherited keys skip.
-
 [Full problem, code & test cases](exercises/problems/implement-pick-object-utility.md)
+
+**Hinglish:** Keys list iterate karke hasOwn true wali property copy karo. Missing/inherited keys skip.
 
 [↑ Index](#question-index)
 
@@ -8665,9 +8867,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort letters of each word to form a canonical signature, then group by signature.
 
-**Hinglish:** Anagram ke letters sort hone par same key milti hai; Map mein same key ke words collect karo.
-
 [Full problem, code & test cases](exercises/problems/group-anagrams-together.md)
+
+**Hinglish:** Anagram ke letters sort hone par same key milti hai; Map mein same key ke words collect karo.
 
 [↑ Index](#question-index)
 
@@ -8677,9 +8879,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Make a Set of omitted keys and copy all remaining own enumerable entries.
 
-**Hinglish:** Remove list Set mein rakho, Object.entries se usme nahi aane wali properties new object mein copy.
-
 [Full problem, code & test cases](exercises/problems/implement-omit-object-utility.md)
+
+**Hinglish:** Remove list Set mein rakho, Object.entries se usme nahi aane wali properties new object mein copy.
 
 [↑ Index](#question-index)
 
@@ -8689,9 +8891,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count each number, sort frequency entries descending, and take the first k keys.
 
-**Hinglish:** Map frequencies count karke highest counts sort karo. First k numbers answer, equal frequency ka tie order contract par.
-
 [Full problem, code & test cases](exercises/problems/top-k-frequent-elements.md)
+
+**Hinglish:** Map frequencies count karke highest counts sort karo. First k numbers answer, equal frequency ka tie order contract par.
 
 [↑ Index](#question-index)
 
@@ -8701,9 +8903,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build membership Set for second array, then emit each common first-array item once.
 
-**Hinglish:** Second array Set se membership check karo. Seen Set duplicate common values skip karta hai, first-array order preserve.
-
 [Full problem, code & test cases](exercises/problems/array-intersection-unique.md)
+
+**Hinglish:** Second array Set se membership check karo. Seen Set duplicate common values skip karta hai, first-array order preserve.
 
 [↑ Index](#question-index)
 
@@ -8713,9 +8915,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Accumulate prefix sums; each previously seen sum-k contributes a target-sum subarray.
 
-**Hinglish:** Current prefix minus k agar pehle mila tha toh uske baad ka subarray sum k hai. Map count se sab matches add.
-
 [Full problem, code & test cases](exercises/problems/subarray-sum-equals-k-count.md)
+
+**Hinglish:** Current prefix minus k agar pehle mila tha toh uske baad ka subarray sum k hai. Map count se sab matches add.
 
 [↑ Index](#question-index)
 
@@ -8725,9 +8927,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Filter the first array against a membership Set of the second.
 
-**Hinglish:** B ka Set banao aur A mein jo B mein nahi unhe retain karo; A ke remaining duplicates preserve.
-
 [Full problem, code & test cases](exercises/problems/array-difference.md)
+
+**Hinglish:** B ka Set banao aur A mein jo B mein nahi unhe retain karo; A ke remaining duplicates preserve.
 
 [↑ Index](#question-index)
 
@@ -8737,9 +8939,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Shrink the initial word's prefix until every subsequent word starts with it.
 
-**Hinglish:** First string prefix maan kar next words test karo; mismatch par last character hatao until common.
-
 [Full problem, code & test cases](exercises/problems/longest-common-prefix.md)
+
+**Hinglish:** First string prefix maan kar next words test karo; mismatch par last character hatao until common.
 
 [↑ Index](#question-index)
 
@@ -8749,9 +8951,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Derive a deduplication key for each value; retain the first occurrence of each key.
 
-**Hinglish:** Callback/property se unique key banao. Seen Set mein absent key ki first item output mein push.
-
 [Full problem, code & test cases](exercises/problems/unique-array-elements-by-key.md)
+
+**Hinglish:** Callback/property se unique key banao. Seen Set mein absent key ki first item output mein push.
 
 [↑ Index](#question-index)
 
@@ -8761,9 +8963,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute sum of integers 0 through n, subtract every input, and return the difference.
 
-**Hinglish:** Expected n*(n+1)/2 se array ka actual sum subtract karne par missing number milta hai.
-
 [Full problem, code & test cases](exercises/problems/find-missing-number-in-0-n.md)
+
+**Hinglish:** Expected n*(n+1)/2 se array ka actual sum subtract karne par missing number milta hai.
 
 [↑ Index](#question-index)
 
@@ -8773,9 +8975,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Snapshot initial length and map only present indices into a fresh sparse array.
 
-**Hinglish:** arr length pehle save karo, holes skip aur corresponding output indices preserve. Callback result same position par.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-array-map-function.md)
+
+**Hinglish:** arr length pehle save karo, holes skip aur corresponding output indices preserve. Callback result same position par.
 
 [↑ Index](#question-index)
 
@@ -8785,9 +8987,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** XOR all integers; equal pairs cancel and remaining value survives.
 
-**Hinglish:** a XOR a =0 aur a XOR 0=a, isliye pair values cancel hoke unique 32-bit number bachta hai.
-
 [Full problem, code & test cases](exercises/problems/find-single-unique-element-xor.md)
+
+**Hinglish:** a XOR a =0 aur a XOR 0=a, isliye pair values cancel hoke unique 32-bit number bachta hai.
 
 [↑ Index](#question-index)
 
@@ -8797,9 +8999,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Visit present indices, capture original value before callback, and append accepted items.
 
-**Hinglish:** Array hole skip, value callback se pehle save. Predicate true ho toh wahi captured value result mein push.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-array-filter-function.md)
+
+**Hinglish:** Array hole skip, value callback se pehle save. Predicate true ho toh wahi captured value result mein push.
 
 [↑ Index](#question-index)
 
@@ -8809,9 +9011,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use Boyer-Moore cancellation to retain a majority candidate under the guaranteed-majority contract.
 
-**Hinglish:** Different value par count decrement, zero count par naya candidate. Guaranteed majority cancellation ke baad candidate hi bachta hai.
-
 [Full problem, code & test cases](exercises/problems/majority-element-n-2-times.md)
+
+**Hinglish:** Different value par count decrement, zero count par naya candidate. Guaranteed majority cancellation ke baad candidate hi bachta hai.
 
 [↑ Index](#question-index)
 
@@ -8821,9 +9023,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use explicit initial accumulator or first present element, then invoke callback over remaining present indices.
 
-**Hinglish:** Initial argument ho toh use lo; nahi toh first existing slot. Empty without initial error; holes skip karke accumulator update.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-array-reduce-function.md)
+
+**Hinglish:** Initial argument ho toh use lo; nahi toh first existing slot. Empty without initial error; holes skip karke accumulator update.
 
 [↑ Index](#question-index)
 
@@ -8833,9 +9035,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Keep a write pointer for distinct values in sorted array and return the new logical length.
 
-**Hinglish:** Sorted adjacent duplicates skip karo; unique value write index par overwrite aur final write count return.
-
 [Full problem, code & test cases](exercises/problems/remove-duplicates-from-sorted-array-length.md)
+
+**Hinglish:** Sorted adjacent duplicates skip karo; unique value write index par overwrite aur final write count return.
 
 [↑ Index](#question-index)
 
@@ -8845,9 +9047,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use two pointers on sorted input, adjusting based on sum; convert zero-based indices to one-based.
 
-**Hinglish:** Sum chhota toh left badhao, bada toh right ghatao. Match par indices mein 1 add karke return.
-
 [Full problem, code & test cases](exercises/problems/two-sum-ii-1-indexed-sorted-array.md)
+
+**Hinglish:** Sum chhota toh left badhao, bada toh right ghatao. Match par indices mein 1 add karke return.
 
 [↑ Index](#question-index)
 
@@ -8857,9 +9059,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Filter nullish values and URL-encode each key/value pair before joining with separators.
 
-**Hinglish:** Null/undefined ignore, key aur value encodeURIComponent se encode karke name=value format mein & se join.
-
 [Full problem, code & test cases](exercises/problems/build-url-query-string.md)
+
+**Hinglish:** Null/undefined ignore, key aur value encodeURIComponent se encode karke name=value format mein & se join.
 
 [↑ Index](#question-index)
 
@@ -8869,9 +9071,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare absolute values at both ends and fill largest squared values from the end.
 
-**Hinglish:** Negative side ka square bada ho sakta hai. Dono absolute compare, bigger square last unused position mein.
-
 [Full problem, code & test cases](exercises/problems/squares-of-a-sorted-array.md)
+
+**Hinglish:** Negative side ka square bada ho sakta hai. Dono absolute compare, bigger square last unused position mein.
 
 [↑ Index](#question-index)
 
@@ -8881,9 +9083,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Insert underscores between lowercase/digit and uppercase transitions, then lowercase.
 
-**Hinglish:** Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
-
 [Full problem, code & test cases](exercises/problems/convert-camelcase-to-snake-case.md)
+
+**Hinglish:** Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
 
 [↑ Index](#question-index)
 
@@ -8893,9 +9095,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Push operands; for operators pop right then left, perform arithmetic, truncating integer division.
 
-**Hinglish:** Numbers stack mein push. Operator mile toh b phir a pop, a op b push. Division zero ki taraf truncate.
-
 [Full problem, code & test cases](exercises/problems/evaluate-reverse-polish-notation.md)
+
+**Hinglish:** Numbers stack mein push. Operator mile toh b phir a pop, a op b push. Division zero ki taraf truncate.
 
 [↑ Index](#question-index)
 
@@ -8905,9 +9107,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Replace underscore followed by a lowercase letter/digit with its uppercase form.
 
-**Hinglish:** Regex underscore-next character match karta hai; underscore remove aur character uppercase, snake_case -> snakeCase.
-
 [Full problem, code & test cases](exercises/problems/convert-snake-case-to-camelcase.md)
+
+**Hinglish:** Regex underscore-next character match karta hai; underscore remove aur character uppercase, snake_case -> snakeCase.
 
 [↑ Index](#question-index)
 
@@ -8917,9 +9119,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain farthest reachable index; fail if a position exceeds it.
 
-**Hinglish:** Har reachable i se i+nums[i] max update karo. i reach se aage hua toh gap cross nahi kar sakte.
-
 [Full problem, code & test cases](exercises/problems/jump-game-reachability.md)
+
+**Hinglish:** Har reachable i se i+nums[i] max update karo. i reach se aage hua toh gap cross nahi kar sakte.
 
 [↑ Index](#question-index)
 
@@ -8929,9 +9131,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use Boolean truthiness as the filter predicate.
 
-**Hinglish:** Boolean false wale 0, false, null, undefined, NaN aur empty string remove; baaki values preserve.
-
 [Full problem, code & test cases](exercises/problems/compact-array-strip-falsy.md)
+
+**Hinglish:** Boolean false wale 0, false, null, undefined, NaN aur empty string remove; baaki values preserve.
 
 [↑ Index](#question-index)
 
@@ -8941,9 +9143,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Traverse matrix boundaries clockwise and shrink top/right/bottom/left until they cross.
 
-**Hinglish:** Top row, right column, bottom reverse, left reverse visit karo; boundaries update se duplicate traversal avoid.
-
 [Full problem, code & test cases](exercises/problems/spiral-matrix-traversal.md)
+
+**Hinglish:** Top row, right column, bottom reverse, left reverse visit karo; boundaries update se duplicate traversal avoid.
 
 [↑ Index](#question-index)
 
@@ -8953,9 +9155,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Pair aligned positions until the longer input ends, filling missing/nullish entries with null.
 
-**Hinglish:** Dono arrays max length tak index-wise pair; missing ya undefined/null ke liye null placeholder.
-
 [Full problem, code & test cases](exercises/problems/implement-array-zip.md)
+
+**Hinglish:** Dono arrays max length tak index-wise pair; missing ya undefined/null ke liye null placeholder.
 
 [↑ Index](#question-index)
 
@@ -8965,9 +9167,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Transpose square matrix across diagonal, then reverse each row for clockwise rotation.
 
-**Hinglish:** m[i][j] aur m[j][i] swap transpose; har row reverse se 90-degree clockwise rotation in-place.
-
 [Full problem, code & test cases](exercises/problems/rotate-square-matrix-90-clockwise.md)
+
+**Hinglish:** m[i][j] aur m[j][i] swap transpose; har row reverse se 90-degree clockwise rotation in-place.
 
 [↑ Index](#question-index)
 
@@ -8977,9 +9179,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Evaluate each element once and append to pass or fail array in order.
 
-**Hinglish:** Har element ka predicate check karo; true ho toh first bucket mein, false toh second. Dono mein original relative order same rahega.
-
 [Full problem, code & test cases](exercises/problems/partition-array-by-predicate.md)
+
+**Hinglish:** Har element ka predicate check karo; true ho toh first bucket mein, false toh second. Dono mein original relative order same rahega.
 
 [↑ Index](#question-index)
 
@@ -8989,9 +9191,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Collect zero rows/columns before editing; then zero cells whose row or column is marked.
 
-**Hinglish:** Pehle original zeros ki rows/cols Set mein store. Second pass marked row/col zero karo; new zeros propagation issue avoid.
-
 [Full problem, code & test cases](exercises/problems/set-matrix-zeroes-in-place.md)
+
+**Hinglish:** Pehle original zeros ki rows/cols Set mein store. Second pass marked row/col zero karo; new zeros propagation issue avoid.
 
 [↑ Index](#question-index)
 
@@ -9001,9 +9203,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Clamp from below with max and above with min.
 
-**Hinglish:** Math.max(n,min) lower bound ensure, Math.min(...,max) upper bound cap karta hai.
-
 [Full problem, code & test cases](exercises/problems/clamp-number-within-bounds.md)
+
+**Hinglish:** Math.max(n,min) lower bound ensure, Math.min(...,max) upper bound cap karta hai.
 
 [↑ Index](#question-index)
 
@@ -9013,9 +9215,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scan the grid; each unseen land cell starts DFS that marks its connected four-neighbor island.
 
-**Hinglish:** Grid copy par '1' mile toh count++, DFS four directions se connected land '0' mark. Ek island ek count.
-
 [Full problem, code & test cases](exercises/problems/count-number-of-islands-grid-dfs.md)
+
+**Hinglish:** Grid copy par '1' mile toh count++, DFS four directions se connected land '0' mark. Ek island ek count.
 
 [↑ Index](#question-index)
 
@@ -9025,9 +9227,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Derive the group key per item and increment its frequency in a prototype-less record.
 
-**Hinglish:** Property/callback se key nikaal kar count +1. Null prototype constructor jaise names ko normal keys rakhta hai.
-
 [Full problem, code & test cases](exercises/problems/count-occurrences-countby.md)
+
+**Hinglish:** Property/callback se key nikaal kar count +1. Null prototype constructor jaise names ko normal keys rakhta hai.
 
 [↑ Index](#question-index)
 
@@ -9037,9 +9239,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Put values in a Set; explore runs only from numbers without a predecessor.
 
-**Hinglish:** Jiska n-1 absent hai wahi sequence start hai. n+1 consecutive check until missing; longest length track.
-
 [Full problem, code & test cases](exercises/problems/longest-consecutive-sequence.md)
+
+**Hinglish:** Jiska n-1 absent hai wahi sequence start hai. n+1 consecutive check until missing; longest length track.
 
 [↑ Index](#question-index)
 
@@ -9049,9 +9251,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Swap enumerable object values and keys in a new record, with later collisions overwriting.
 
-**Hinglish:** Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
-
 [Full problem, code & test cases](exercises/problems/invert-object-keys-and-values.md)
+
+**Hinglish:** Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
 
 [↑ Index](#question-index)
 
@@ -9061,9 +9263,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Map Roman symbols to values; subtract a symbol when its successor is larger, otherwise add.
 
-**Hinglish:** IV mein I smaller before V hai toh -1+5; general scan next value bada ho toh subtract, otherwise add.
-
 [Full problem, code & test cases](exercises/problems/convert-roman-numeral-to-integer.md)
+
+**Hinglish:** IV mein I smaller before V hai toh -1+5; general scan next value bada ho toh subtract, otherwise add.
 
 [↑ Index](#question-index)
 
@@ -9073,9 +9275,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Apply the mapper to each own enumerable value while retaining its key.
 
-**Hinglish:** Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
-
 [Full problem, code & test cases](exercises/problems/map-over-object-values.md)
+
+**Hinglish:** Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
 
 [↑ Index](#question-index)
 
@@ -9085,9 +9287,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Greedily emit descending Roman denominations including subtractive pairs.
 
-**Hinglish:** Largest possible Roman unit repeatedly append aur remainder subtract; 900 CM jaise special pairs list mein included.
-
 [Full problem, code & test cases](exercises/problems/convert-integer-to-roman-numeral.md)
+
+**Hinglish:** Largest possible Roman unit repeatedly append aur remainder subtract; 900 CM jaise special pairs list mein included.
 
 [↑ Index](#question-index)
 
@@ -9097,9 +9299,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute a new key for each entry from its value and key, keeping the original value.
 
-**Hinglish:** Callback key map karta hai, value unchanged. Key conflict par later assignment overwrite kar sakta hai.
-
 [Full problem, code & test cases](exercises/problems/transform-object-keys.md)
+
+**Hinglish:** Callback key map karta hai, value unchanged. Key conflict par later assignment overwrite kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -9109,9 +9311,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort a copy descending and select index k-1.
 
-**Hinglish:** Original mutate na ho isliye copy sort descending, k-th item zero-based k-1 par milta hai.
-
 [Full problem, code & test cases](exercises/problems/find-kth-largest-element.md)
+
+**Hinglish:** Original mutate na ho isliye copy sort descending, k-th item zero-based k-1 par milta hai.
 
 [↑ Index](#question-index)
 
@@ -9121,9 +9323,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Replace HTML-sensitive characters with their corresponding entity references for text-oriented escaping.
 
-**Hinglish:** & < > quotes ko entities mein convert karo taaki text markup jaise interpret na ho; every sink ke liye generic security solution nahi.
-
 [Full problem, code & test cases](exercises/problems/escape-html-special-characters.md)
+
+**Hinglish:** & < > quotes ko entities mein convert karo taaki text markup jaise interpret na ho; every sink ke liye generic security solution nahi.
 
 [↑ Index](#question-index)
 
@@ -9133,9 +9335,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search lower bound and return the first index whose value is at least target.
 
-**Hinglish:** Sorted array mein left/right narrow karke pehla >=target index locate, missing target ka insertion point bhi wahi.
-
 [Full problem, code & test cases](exercises/problems/binary-search-insert-position.md)
+
+**Hinglish:** Sorted array mein left/right narrow karke pehla >=target index locate, missing target ka insertion point bhi wahi.
 
 [↑ Index](#question-index)
 
@@ -9145,9 +9347,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scale a finite nonnegative byte count by powers of 1024 and format it with a bounded unit.
 
-**Hinglish:** 1024 se repeatedly divide jab tak suitable unit na aaye; B integer aur larger unit decimal precision, invalid value error.
-
 [Full problem, code & test cases](exercises/problems/format-bytes-to-human-size.md)
+
+**Hinglish:** 1024 se repeatedly divide jab tak suitable unit na aaye; B integer aur larger unit decimal precision, invalid value error.
 
 [↑ Index](#question-index)
 
@@ -9157,9 +9359,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare midpoint to next element and move toward the uphill side until pointers meet.
 
-**Hinglish:** m aur m+1 compare, upward slope toh right, downward toh left include mid. Final peak index milta hai.
-
 [Full problem, code & test cases](exercises/problems/find-peak-element-index.md)
+
+**Hinglish:** m aur m+1 compare, upward slope toh right, downward toh left include mid. Final peak index milta hai.
 
 [↑ Index](#question-index)
 
@@ -9169,9 +9371,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split local part and domain, preserve selected edge characters, replace remaining local characters with asterisks.
 
-**Hinglish:** Email username ke edges visible aur beech stars; domain retained. Ye display masking hai, anonymization guarantee nahi.
-
 [Full problem, code & test cases](exercises/problems/mask-email-privacy-utility.md)
+
+**Hinglish:** Email username ke edges visible aur beech stars; domain retained. Ye display masking hai, anonymization guarantee nahi.
 
 [↑ Index](#question-index)
 
@@ -9181,9 +9383,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Expand around every odd and even center; retain the longest valid slice.
 
-**Hinglish:** Har index se odd center aur adjacent pair even center expand karo while chars equal. Max length/start track karke substring return.
-
 [Full problem, code & test cases](exercises/problems/longest-palindromic-substring.md)
+
+**Hinglish:** Har index se odd center aur adjacent pair even center expand karo while chars equal. Max length/start track karke substring return.
 
 [↑ Index](#question-index)
 
@@ -9193,9 +9395,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Parse numeric core and prerelease identifiers; compare precedence using integer-safe comparison, ignore build metadata.
 
-**Hinglish:** Version ke main numbers BigInt se compare, prerelease release se lower aur numeric identifiers lexicographic nahi numeric. Build metadata precedence affect nahi.
-
 [Full problem, code & test cases](exercises/problems/compare-semantic-versions.md)
+
+**Hinglish:** Version ke main numbers BigInt se compare, prerelease release se lower aur numeric identifiers lexicographic nahi numeric. Build metadata precedence affect nahi.
 
 [↑ Index](#question-index)
 
@@ -9205,9 +9407,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Mark dp[i] true if a prior reachable prefix ends before a dictionary word spanning to i.
 
-**Hinglish:** String prefix segmentation DP: agar dp[j] true aur s[j:i] dictionary word hai toh dp[i] true. End reachable answer.
-
 [Full problem, code & test cases](exercises/problems/word-break-dictionary-segmentation.md)
+
+**Hinglish:** String prefix segmentation DP: agar dp[j] true aur s[j:i] dictionary word hai toh dp[i] true. End reachable answer.
 
 [↑ Index](#question-index)
 
@@ -9217,9 +9419,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Expand 3-digit shorthand, parse hex, and extract red, green, blue bytes with shifts/masks.
 
-**Hinglish:** #abc ko aabbcc bana kar integer parse; right shift aur 255 mask se teen channel values.
-
 [Full problem, code & test cases](exercises/problems/parse-hex-color-to-rgb.md)
+
+**Hinglish:** #abc ko aabbcc bana kar integer parse; right shift aur 255 mask se teen channel values.
 
 [↑ Index](#question-index)
 
@@ -9229,9 +9431,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use one row of DP initialized to one; each cell adds paths from above and left.
 
-**Hinglish:** Top/left boundaries one path. dp[c] purana upper count aur dp[c-1] current left count add karke total.
-
 [Full problem, code & test cases](exercises/problems/unique-paths-in-m-n-grid.md)
+
+**Hinglish:** Top/left boundaries one path. dp[c] purana upper count aur dp[c-1] current left count add karke total.
 
 [↑ Index](#question-index)
 
@@ -9241,9 +9443,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Clamp integral channels to 0-255 and emit two hexadecimal digits per channel.
 
-**Hinglish:** RGB values valid range mein clamp, hex string ko length 2 pad aur '#' ke baad concatenate.
-
 [Full problem, code & test cases](exercises/problems/convert-rgb-to-hex-color.md)
+
+**Hinglish:** RGB values valid range mein clamp, hex string ko length 2 pad aur '#' ke baad concatenate.
 
 [↑ Index](#question-index)
 
@@ -9253,9 +9455,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Accumulate the smallest path total from top or left in a one-dimensional rolling row.
 
-**Hinglish:** First row aur column ka cumulative sum banao. Har next cell mein weight+min(up,left) store karo; aakhri dp lowest path cost hai.
-
 [Full problem, code & test cases](exercises/problems/minimum-path-sum-in-grid.md)
+
+**Hinglish:** First row aur column ka cumulative sum banao. Har next cell mein weight+min(up,left) store karo; aakhri dp lowest path cost hai.
 
 [↑ Index](#question-index)
 
@@ -9265,9 +9467,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Calculate page count, clamp page, slice requested segment and report metadata.
 
-**Hinglish:** Array length/pageSize ceiling se total pages; requested page 1..total bound. Offset se items slice aur page stats.
-
 [Full problem, code & test cases](exercises/problems/implement-array-paginator.md)
+
+**Hinglish:** Array length/pageSize ceiling se total pages; requested page 1..total bound. Offset se items slice aur page stats.
 
 [↑ Index](#question-index)
 
@@ -9277,9 +9479,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute insertion, deletion, and replacement choices with rolling rows of edit-distance DP.
 
-**Hinglish:** Matching char par diagonal value unchanged; mismatch par 1+min(delete,insert,replace). Last cell minimum edits.
-
 [Full problem, code & test cases](exercises/problems/edit-distance-levenshtein.md)
+
+**Hinglish:** Matching char par diagonal value unchanged; mismatch par 1+min(delete,insert,replace). Last cell minimum edits.
 
 [↑ Index](#question-index)
 
@@ -9289,9 +9491,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Treat primitive/null as one leaf; recursively total children of each nested container.
 
-**Hinglish:** Object/array values recursively visit karo. Non-object ya null ek leaf, empty container no leaves.
-
 [Full problem, code & test cases](exercises/problems/count-leaf-values-in-nested-object.md)
+
+**Hinglish:** Object/array values recursively visit karo. Non-object ya null ek leaf, empty container no leaves.
 
 [↑ Index](#question-index)
 
@@ -9301,9 +9503,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Backtrack with opening and closing counts, allowing closes only when an unmatched opening exists.
 
-**Hinglish:** Open n tak add; close tab possible jab close<open. Length 2n complete par valid string collect.
-
 [Full problem, code & test cases](exercises/problems/generate-valid-parentheses-combinations.md)
+
+**Hinglish:** Open n tak add; close tab possible jab close<open. Length 2n complete par valid string collect.
 
 [↑ Index](#question-index)
 
@@ -9313,9 +9515,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Union both key sets and report the next value for each strict inequality.
 
-**Hinglish:** Previous aur new object keys combine; differing values ka new value diff mein store, deleted key undefined ho sakta hai.
-
 [Full problem, code & test cases](exercises/problems/diff-changed-keys-between-objects.md)
+
+**Hinglish:** Previous aur new object keys combine; differing values ka new value diff mein store, deleted key undefined ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -9325,9 +9527,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Start with empty subset and duplicate existing subsets plus each new element.
 
-**Hinglish:** Har element ke liye previous subsets ka snapshot lo, each mein element add karke nayi subset list append.
-
 [Full problem, code & test cases](exercises/problems/all-subsets-power-set.md)
+
+**Hinglish:** Har element ke liye previous subsets ka snapshot lo, each mein element add karke nayi subset list append.
 
 [↑ Index](#question-index)
 
@@ -9337,9 +9539,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Await task functions one by one, storing results in invocation order.
 
-**Hinglish:** for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
-
 [Full problem, code & test cases](exercises/problems/run-async-tasks-sequentially.md)
+
+**Hinglish:** for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
 
 [↑ Index](#question-index)
 
@@ -9349,9 +9551,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Backtrack over unused indices, snapshotting complete arrangements and undoing choices.
 
-**Hinglish:** Har recursion level unused index choose, push, recurse, pop, mark unused. Full length par permutation copy.
-
 [Full problem, code & test cases](exercises/problems/all-permutations-of-distinct-array.md)
+
+**Hinglish:** Har recursion level unused index choose, push, recurse, pop, mark unused. Full length par permutation copy.
 
 [↑ Index](#question-index)
 
@@ -9361,9 +9563,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Attach resolve/reject handlers to every normalized promise; first settlement wins.
 
-**Hinglish:** Har promise ko Promise.resolve se normalize aur same resolver attach. First settle output decide; losers continue.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-promise-race.md)
+
+**Hinglish:** Har promise ko Promise.resolve se normalize aur same resolver attach. First settle output decide; losers continue.
 
 [↑ Index](#question-index)
 
@@ -9373,9 +9575,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Backtrack from the current candidate index, allowing reuse while remaining target stays nonnegative.
 
-**Hinglish:** Current candidate subtract karke same index reuse possible. Remaining zero par combination save, negative par stop.
-
 [Full problem, code & test cases](exercises/problems/combination-sum-reuse-allowed.md)
+
+**Hinglish:** Current candidate subtract karke same index reuse possible. Remaining zero par combination save, negative par stop.
 
 [↑ Index](#question-index)
 
@@ -9385,9 +9587,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Resolve on first fulfillment; retain rejection reasons by input index and reject when all fail.
 
-**Hinglish:** Fulfillment immediately success; rejected errors index mein store aur failures count. Sab fail par AggregateError.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-promise-any.md)
+
+**Hinglish:** Fulfillment immediately success; rejected errors index mein store aur failures count. Sab fail par AggregateError.
 
 [↑ Index](#question-index)
 
@@ -9397,9 +9599,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track minimum and maximum products ending at each index because negative multiplication can swap them.
 
-**Hinglish:** Negative value min ko max bana sakti hai. Current, current*prevMax, current*prevMin compare aur global maximum.
-
 [Full problem, code & test cases](exercises/problems/maximum-product-subarray.md)
+
+**Hinglish:** Negative value min ko max bana sakti hai. Current, current*prevMax, current*prevMin compare aur global maximum.
 
 [↑ Index](#question-index)
 
@@ -9409,9 +9611,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Convert each result into a fulfilled/rejected record, then aggregate the records in order.
 
-**Hinglish:** Har input ke success/error ko status object bana ke Promise.all combine karta hai, individual rejection outer failure nahi.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-promise-allsettled.md)
+
+**Hinglish:** Har input ke success/error ko status object bana ke Promise.all combine karta hai, individual rejection outer failure nahi.
 
 [↑ Index](#question-index)
 
@@ -9421,9 +9623,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Solve two linear robber ranges, excluding the first or last house, then take maximum.
 
-**Hinglish:** Circular first aur last adjacent hain, dono together nahi. Two DP passes first exclude aur last exclude.
-
 [Full problem, code & test cases](exercises/problems/house-robber-ii-circular-street.md)
+
+**Hinglish:** Circular first aur last adjacent hain, dono together nahi. Two DP passes first exclude aur last exclude.
 
 [↑ Index](#question-index)
 
@@ -9433,9 +9635,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Race the source promise against a timer rejection; the winner controls the wrapper result.
 
-**Hinglish:** Timer elapsed par timeout reject, source pehle settle toh uska result. Race underlying operation ko automatically cancel nahi karta.
-
 [Full problem, code & test cases](exercises/problems/wrap-promise-with-timeout.md)
+
+**Hinglish:** Timer elapsed par timeout reject, source pehle settle toh uska result. Race underlying operation ko automatically cancel nahi karta.
 
 [↑ Index](#question-index)
 
@@ -9445,9 +9647,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use binary search over minimum tails for each subsequence length, replacing or extending tails.
 
-**Hinglish:** tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
-
 [Full problem, code & test cases](exercises/problems/longest-increasing-subsequence-o-n-log-n.md)
+
+**Hinglish:** tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
 
 [↑ Index](#question-index)
 
@@ -9457,9 +9659,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Attempt the operation initially and up to the configured retry count, throwing the last failure.
 
-**Hinglish:** fn await karo, throw par retry count ke andar dobara. Success immediately return; exhausted par last error.
-
 [Full problem, code & test cases](exercises/problems/retry-async-operation-n-times.md)
+
+**Hinglish:** fn await karo, throw par retry count ke andar dobara. Success immediately return; exhausted par last error.
 
 [↑ Index](#question-index)
 
@@ -9469,9 +9671,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search eating speed; calculate total hours with ceiling division at each candidate.
 
-**Hinglish:** Speed m par har pile ceil(pile/m) hour. Sum <=h feasible, smaller speed search; otherwise speed badhao.
-
 [Full problem, code & test cases](exercises/problems/koko-eating-bananas-binary-search-answer.md)
+
+**Hinglish:** Speed m par har pile ceil(pile/m) hour. Sum <=h feasible, smaller speed search; otherwise speed badhao.
 
 [↑ Index](#question-index)
 
@@ -9481,9 +9683,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Start a bounded number of workers sharing a next-task index; store each result at its original position.
 
-**Hinglish:** Concurrency positive integer validate; workers next index claim karte hain. Completion alag ho sakti hai, result position stable.
-
 [Full problem, code & test cases](exercises/problems/concurrent-async-pool-limit.md)
+
+**Hinglish:** Concurrency positive integer validate; workers next index claim karte hain. Completion alag ho sakti hai, result position stable.
 
 [↑ Index](#question-index)
 
@@ -9493,9 +9695,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search ship capacity; greedily pack ordered weights and count required days.
 
-**Hinglish:** Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
-
 [Full problem, code & test cases](exercises/problems/minimum-ship-capacity-within-d-days.md)
+
+**Hinglish:** Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
 
 [↑ Index](#question-index)
 
@@ -9505,9 +9707,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain a deque of indices with decreasing values; expire old indices and report front maximum.
 
-**Hinglish:** Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
-
 [Full problem, code & test cases](exercises/problems/sliding-window-maximum.md)
+
+**Hinglish:** Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
 
 [↑ Index](#question-index)
 
@@ -9517,9 +9719,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Return numeric leaves directly; recursively sum children in arrays and objects, ignoring other primitives.
 
-**Hinglish:** Number leaf sum mein include, arrays/object children recurse; non-numeric value zero contribute.
-
 [Full problem, code & test cases](exercises/problems/sum-all-numbers-recursively.md)
+
+**Hinglish:** Number leaf sum mein include, arrays/object children recurse; non-numeric value zero contribute.
 
 [↑ Index](#question-index)
 
@@ -9529,9 +9731,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain increasing heights stack; when a shorter bar arrives, pop and calculate maximal width.
 
-**Hinglish:** Shorter bar par higher bars pop karo; current aur new stack top ke gap se width. End sentinel all remaining pop.
-
 [Full problem, code & test cases](exercises/problems/largest-rectangle-in-histogram.md)
+
+**Hinglish:** Shorter bar par higher bars pop karo; current aur new stack top ke gap se width. End sentinel all remaining pop.
 
 [↑ Index](#question-index)
 
@@ -9541,9 +9743,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Copy intervals ending before new one; merge overlapping intervals and append remaining ones.
 
-**Hinglish:** New interval se pehle disjoint copy, overlap start/end expand, phir merged aur later intervals append.
-
 [Full problem, code & test cases](exercises/problems/insert-and-merge-new-interval.md)
+
+**Hinglish:** New interval se pehle disjoint copy, overlap start/end expand, phir merged aur later intervals append.
 
 [↑ Index](#question-index)
 
@@ -9553,9 +9755,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Return a wrapper applying the original function with fixed receiver and preset arguments.
 
-**Hinglish:** Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
-
 [Full problem, code & test cases](exercises/problems/implement-practice-implementation-of-mybind.md)
+
+**Hinglish:** Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
 
 [↑ Index](#question-index)
 
@@ -9565,9 +9767,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Choose intervals by earliest end; count those overlapping the current selected end.
 
-**Hinglish:** End time sort se maximum nonoverlapping intervals keep karte hain. Start<last end ho toh remove count++.
-
 [Full problem, code & test cases](exercises/problems/minimum-intervals-to-erase.md)
+
+**Hinglish:** End time sort se maximum nonoverlapping intervals keep karte hain. Start<last end ho toh remove count++.
 
 [↑ Index](#question-index)
 
@@ -9577,9 +9779,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort meetings by start and check each adjacent pair for overlapping end/start times.
 
-**Hinglish:** Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
-
 [Full problem, code & test cases](exercises/problems/can-attend-all-meetings.md)
+
+**Hinglish:** Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
 
 [↑ Index](#question-index)
 
@@ -9589,9 +9791,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort a copied array using the specified property as comparator key.
 
-**Hinglish:** Copy sort mein a[key],b[key] compare karke -1,0,1 return. Original sequence untouched.
-
 [Full problem, code & test cases](exercises/problems/sort-objects-by-property.md)
+
+**Hinglish:** Copy sort mein a[key],b[key] compare karke -1,0,1 return. Original sequence untouched.
 
 [↑ Index](#question-index)
 
@@ -9601,9 +9803,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort start/end times separately; reuse an ended room or allocate another when starts overlap.
 
-**Hinglish:** Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
-
 [Full problem, code & test cases](exercises/problems/minimum-meeting-rooms-required.md)
+
+**Hinglish:** Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
 
 [↑ Index](#question-index)
 
@@ -9613,9 +9815,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split into words, uppercase initial letter, lowercase remainder, then rejoin.
 
-**Hinglish:** Whitespace normalize karke har word ka first capital aur baaki small, space se join.
-
 [Full problem, code & test cases](exercises/problems/capitalize-first-letter-of-each-word.md)
+
+**Hinglish:** Whitespace normalize karke har word ka first capital aur baaki small, space se join.
 
 [↑ Index](#question-index)
 
@@ -9625,9 +9827,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Multi-source BFS from all rotten cells; each layer consumes one minute and infects fresh neighbors.
 
-**Hinglish:** Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
-
 [Full problem, code & test cases](exercises/problems/rotting-oranges-minimum-minutes.md)
+
+**Hinglish:** Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
 
 [↑ Index](#question-index)
 
@@ -9637,9 +9839,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Return original short text or the specified leading characters followed by ellipsis.
 
-**Hinglish:** Length maxLen cross kare toh first maxLen characters + '...'; total returned length maxLen+3 ho sakti hai.
-
 [Full problem, code & test cases](exercises/problems/truncate-text-with-ellipsis.md)
+
+**Hinglish:** Length maxLen cross kare toh first maxLen characters + '...'; total returned length maxLen+3 ho sakti hai.
 
 [↑ Index](#question-index)
 
@@ -9649,9 +9851,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Topologically process zero-indegree courses and compare processed count with total.
 
-**Hinglish:** Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
-
 [Full problem, code & test cases](exercises/problems/course-schedule-cycle-detection.md)
+
+**Hinglish:** Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
 
 [↑ Index](#question-index)
 
@@ -9661,9 +9863,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Match case-insensitive English vowel characters and return match count.
 
-**Hinglish:** Regex a,e,i,o,u uppercase-lowercase count karta hai; no matches toh zero.
-
 [Full problem, code & test cases](exercises/problems/count-vowels-in-string.md)
+
+**Hinglish:** Regex a,e,i,o,u uppercase-lowercase count karta hai; no matches toh zero.
 
 [↑ Index](#question-index)
 
@@ -9673,9 +9875,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** BFS from begin word through one-letter dictionary mutations; remove enqueued words to avoid revisits.
 
-**Hinglish:** Har word ke ek character ko a-z replace karo, dictionary valid neighbor queue. Level count shortest transformation.
-
 [Full problem, code & test cases](exercises/problems/word-ladder-shortest-transformation.md)
+
+**Hinglish:** Har word ke ek character ko a-z replace karo, dictionary valid neighbor queue. Level count shortest transformation.
 
 [↑ Index](#question-index)
 
@@ -9685,9 +9887,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Trim, split on whitespace, reverse word order, and join with a single space.
 
-**Hinglish:** Words mein split aur array reverse; letters ka order same, extra spaces normalize hote hain.
-
 [Full problem, code & test cases](exercises/problems/reverse-words-in-sentence.md)
+
+**Hinglish:** Words mein split aur array reverse; letters ka order same, extra spaces normalize hote hain.
 
 [↑ Index](#question-index)
 
@@ -9697,9 +9899,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Treat array values as next pointers and use Floyd cycle detection to find the duplicate entry.
 
-**Hinglish:** Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
-
 [Full problem, code & test cases](exercises/problems/find-duplicate-number-o-1-space.md)
+
+**Hinglish:** Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
 
 [↑ Index](#question-index)
 
@@ -9709,9 +9911,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count character frequencies, then scan original order for first character with count one.
 
-**Hinglish:** Pehle Map frequency banao, second scan original order mein count===1 first character return; none par null.
-
 [Full problem, code & test cases](exercises/problems/find-first-non-repeating-character.md)
+
+**Hinglish:** Pehle Map frequency banao, second scan original order mein count===1 first character return; none par null.
 
 [↑ Index](#question-index)
 
@@ -9721,9 +9923,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use three pointers to partition 0s to front, 2s to back, and scan 1s.
 
-**Hinglish:** Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
-
 [Full problem, code & test cases](exercises/problems/sort-colors-dutch-national-flag.md)
+
+**Hinglish:** Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
 
 [↑ Index](#question-index)
 
@@ -9733,9 +9935,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Slice the string into consecutive size-length pieces, including a shorter final piece.
 
-**Hinglish:** Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
-
 [Full problem, code & test cases](exercises/problems/split-string-into-equal-chunks.md)
+
+**Hinglish:** Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
 
 [↑ Index](#question-index)
 
@@ -9745,9 +9947,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Find rightmost increasing pivot, swap with next larger suffix element, then reverse suffix.
 
-**Hinglish:** Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
-
 [Full problem, code & test cases](exercises/problems/next-lexicographical-permutation.md)
+
+**Hinglish:** Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
 
 [↑ Index](#question-index)
 
@@ -9757,9 +9959,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Try JSON.parse and return false if syntax parsing throws.
 
-**Hinglish:** Valid JSON syntax parse success true; invalid JSON catch false. Application data schema separately validate karo.
-
 [Full problem, code & test cases](exercises/problems/safe-json-validator.md)
+
+**Hinglish:** Valid JSON syntax parse success true; invalid JSON catch false. Application data schema separately validate karo.
 
 [↑ Index](#question-index)
 
@@ -9769,9 +9971,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Place each positive n-range value at index value-1, then scan for the first mismatched position.
 
-**Hinglish:** In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
-
 [Full problem, code & test cases](exercises/problems/first-missing-positive-integer.md)
+
+**Hinglish:** In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
 
 [↑ Index](#question-index)
 
@@ -9781,9 +9983,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use a regex for optional minus and digits; convert each match to a Number.
 
-**Hinglish:** Text mein signed integer substrings regex se find karo, Number map return. Decimal/exponent parsing is simplified contract se alag.
-
 [Full problem, code & test cases](exercises/problems/extract-all-numbers-from-string.md)
+
+**Hinglish:** Text mein signed integer substrings regex se find karo, Number map return. Decimal/exponent parsing is simplified contract se alag.
 
 [↑ Index](#question-index)
 
@@ -9793,9 +9995,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use required character frequencies and a shrinking window; save shortest window satisfying all counts.
 
-**Hinglish:** Right expand jab tak t ke counts covered, left shrink karke minimal length track; missing char badhe toh expand again.
-
 [Full problem, code & test cases](exercises/problems/minimum-window-substring.md)
+
+**Hinglish:** Right expand jab tak t ke counts covered, left shrink karke minimal length track; missing char badhe toh expand again.
 
 [↑ Index](#question-index)
 
@@ -9805,9 +10007,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Lowercase, trim and collapse non-ASCII-alphanumeric runs into hyphens, then remove edge hyphens.
 
-**Hinglish:** Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
-
 [Full problem, code & test cases](exercises/problems/convert-title-to-url-slug.md)
+
+**Hinglish:** Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
 
 [↑ Index](#question-index)
 
@@ -9817,9 +10019,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain window counts and maximum frequency; shrink when window size minus major count exceeds k.
 
-**Hinglish:** Longest same-letter window ke liye replacements=windowLength-maxFreq. Budget k exceed ho toh left move.
-
 [Full problem, code & test cases](exercises/problems/longest-repeating-character-replacement.md)
+
+**Hinglish:** Longest same-letter window ke liye replacements=windowLength-maxFreq. Budget k exceed ho toh left move.
 
 [↑ Index](#question-index)
 
@@ -9829,9 +10031,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Flatten the input arrays by one level into a Set, then return unique values in encounter order.
 
-**Hinglish:** All arrays concat-like flatten karke Set banate hain; duplicates remove aur encounter order se result.
-
 [Full problem, code & test cases](exercises/problems/union-of-multiple-arrays.md)
+
+**Hinglish:** All arrays concat-like flatten karke Set banate hain; duplicates remove aur encounter order se result.
 
 [↑ Index](#question-index)
 
@@ -9841,9 +10043,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count valid one-digit and two-digit decodings using two rolling DP states.
 
-**Hinglish:** Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
-
 [Full problem, code & test cases](exercises/problems/decode-ways-string-counter.md)
+
+**Hinglish:** Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
 
 [↑ Index](#question-index)
 
@@ -9853,9 +10055,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build a Set of values to remove and filter all matching occurrences.
 
-**Hinglish:** Drop values Set mein, arr filter se matching values ke saare occurrences hatao, baaki order preserve.
-
 [Full problem, code & test cases](exercises/problems/remove-specified-values-from-array.md)
+
+**Hinglish:** Drop values Set mein, arr filter se matching values ke saare occurrences hatao, baaki order preserve.
 
 [↑ Index](#question-index)
 
@@ -9865,9 +10067,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** If total is even, incrementally build reachable subset sums up to half the total.
 
-**Hinglish:** Total odd toh impossible; Set of reachable sums mein current number add karke target half check.
-
 [Full problem, code & test cases](exercises/problems/partition-equal-subset-sum.md)
+
+**Hinglish:** Total odd toh impossible; Set of reachable sums mein current number add karke target half check.
 
 [↑ Index](#question-index)
 
@@ -9877,9 +10079,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Return empty for nonpositive n, otherwise use slice with negative offset.
 
-**Hinglish:** Last n elements slice(-n) se milte hain; n<=0 explicitly empty, input untouched.
-
 [Full problem, code & test cases](exercises/problems/take-last-n-elements-safely.md)
+
+**Hinglish:** Last n elements slice(-n) se milte hain; n<=0 explicitly empty, input untouched.
 
 [↑ Index](#question-index)
 
@@ -9889,9 +10091,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search partition of the shorter array until left-side maxima do not exceed right-side minima.
 
-**Hinglish:** Shorter sorted array partition search aur combined half size se second partition. Odd max-left, even average boundary values.
-
 [Full problem, code & test cases](exercises/problems/median-of-two-sorted-arrays.md)
+
+**Hinglish:** Shorter sorted array partition search aur combined half size se second partition. Odd max-left, even average boundary values.
 
 [↑ Index](#question-index)
 
@@ -9901,9 +10103,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Slice from max(0,n) onward, preserving original array.
 
-**Hinglish:** Positive n first values drop; negative n ko zero clamp karke no drop. New slice result.
-
 [Full problem, code & test cases](exercises/problems/drop-first-n-elements.md)
+
+**Hinglish:** Positive n first values drop; negative n ko zero clamp karke no drop. New slice result.
 
 [↑ Index](#question-index)
 
@@ -9913,9 +10115,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search the conceptual flattened matrix using index-to-row/column conversion.
 
-**Hinglish:** Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
-
 [Full problem, code & test cases](exercises/problems/search-sorted-2d-matrix.md)
+
+**Hinglish:** Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
 
 [↑ Index](#question-index)
 
@@ -9925,9 +10127,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Expand array-valued elements exactly once, leaving deeper arrays nested.
 
-**Hinglish:** Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
-
 [Full problem, code & test cases](exercises/problems/flatten-array-exactly-one-level.md)
+
+**Hinglish:** Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
 
 [↑ Index](#question-index)
 
@@ -9937,9 +10139,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Flatten matrix, numeric-sort all entries, and return index k-1.
 
-**Hinglish:** Matrix values flat aur sort ascending; k-th smallest position k-1. Simpler solution memory/sort cost leta hai.
-
 [Full problem, code & test cases](exercises/problems/kth-smallest-element-in-sorted-matrix.md)
+
+**Hinglish:** Matrix values flat aur sort ascending; k-th smallest position k-1. Simpler solution memory/sort cost leta hai.
 
 [↑ Index](#question-index)
 
@@ -9949,9 +10151,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sum values and divide by length; empty input follows zero contract.
 
-**Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
-
 [Full problem, code & test cases](exercises/problems/compute-numeric-average.md)
+
+**Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
 
 [↑ Index](#question-index)
 
@@ -9961,9 +10163,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively return one plus larger depth of left/right subtree, null depth zero.
 
-**Hinglish:** Leaf node ki depth 1 aur null ki 0 hai. Har parent par deeper child ki depth+1 se root ka maximum depth milta hai.
-
 [Full problem, code & test cases](exercises/problems/maximum-depth-of-binary-tree.md)
+
+**Hinglish:** Leaf node ki depth 1 aur null ki 0 hai. Har parent par deeper child ki depth+1 se root ka maximum depth milta hai.
 
 [↑ Index](#question-index)
 
@@ -9973,9 +10175,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort values; choose center for odd length or mean of two centers for even.
 
-**Hinglish:** Sorted copy ke odd center directly, even middle pair average; empty contract null.
-
 [Full problem, code & test cases](exercises/problems/find-array-median.md)
+
+**Hinglish:** Sorted copy ke odd center directly, even middle pair average; empty contract null.
 
 [↑ Index](#question-index)
 
@@ -9985,9 +10187,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively construct a new tree swapping left and right branches.
 
-**Hinglish:** Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
-
 [Full problem, code & test cases](exercises/problems/invert-binary-tree.md)
+
+**Hinglish:** Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
 
 [↑ Index](#question-index)
 
@@ -9997,9 +10199,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Advance by step toward exclusive end, supporting descending ranges and rejecting zero step with empty output.
 
-**Hinglish:** Positive step i<end, negative i>end tak values push. End included nahi, zero step empty.
-
 [Full problem, code & test cases](exercises/problems/create-numeric-range-array.md)
+
+**Hinglish:** Positive step i<end, negative i>end tak values push. End included nahi, zero step empty.
 
 [↑ Index](#question-index)
 
@@ -10009,9 +10211,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use BFS queue, consuming one level's node count before appending its child nodes.
 
-**Hinglish:** Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
-
 [Full problem, code & test cases](exercises/problems/binary-tree-level-order-traversal-bfs.md)
+
+**Hinglish:** Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
 
 [↑ Index](#question-index)
 
@@ -10021,9 +10223,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Add property or callback values across items, using the exercise's missing-property fallback.
 
-**Hinglish:** Object key ya callback se numeric measure nikalo aur reduce total. Missing property zero behavior defined hai.
-
 [Full problem, code & test cases](exercises/problems/sum-array-objects-by-key.md)
+
+**Hinglish:** Object key ya callback se numeric measure nikalo aur reduce total. Missing property zero behavior defined hai.
 
 [↑ Index](#question-index)
 
@@ -10033,9 +10235,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Carry valid lower/upper bounds down the tree; each node must be strictly inside its inherited range.
 
-**Hinglish:** BST sirf parent compare nahi; ancestors ki min/max range maintain. Left upper=node val, right lower=node val.
-
 [Full problem, code & test cases](exercises/problems/validate-binary-search-tree.md)
+
+**Hinglish:** BST sirf parent compare nahi; ancestors ki min/max range maintain. Left upper=node val, right lower=node val.
 
 [↑ Index](#question-index)
 
@@ -10045,9 +10247,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Walk down the BST while both targets lie on the same side; otherwise current node splits their paths.
 
-**Hinglish:** Dono target values root se chhoti toh left, dono badi toh right. Split ya root match par common ancestor.
-
 [Full problem, code & test cases](exercises/problems/lowest-common-ancestor-of-bst.md)
+
+**Hinglish:** Dono target values root se chhoti toh left, dono badi toh right. Split ya root match par common ancestor.
 
 [↑ Index](#question-index)
 
@@ -10057,9 +10259,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute subtree heights and maximize left-height plus right-height across every node.
 
-**Hinglish:** Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
-
 [Full problem, code & test cases](exercises/problems/diameter-of-binary-tree.md)
+
+**Hinglish:** Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
 
 [↑ Index](#question-index)
 
@@ -10069,9 +10271,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build a null-prototype lookup using derived keys, with later duplicates replacing earlier entries.
 
-**Hinglish:** Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
-
 [Full problem, code & test cases](exercises/problems/index-object-array-by-key.md)
+
+**Hinglish:** Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
 
 [↑ Index](#question-index)
 
@@ -10081,9 +10283,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare paired nodes recursively, requiring identical structure and values.
 
-**Hinglish:** Dono null true, ek null false; val aur left-left/right-right recursively equal check.
-
 [Full problem, code & test cases](exercises/problems/same-binary-tree-check.md)
+
+**Hinglish:** Dono null true, ek null false; val aur left-left/right-right recursively equal check.
 
 [↑ Index](#question-index)
 
@@ -10093,9 +10295,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Convert [key,value] pairs to properties in an object, with duplicate keys overwritten.
 
-**Hinglish:** Pairs destructure k,v aur object mein assign; duplicate key ka last value final.
-
 [Full problem, code & test cases](exercises/problems/convert-key-value-pairs-to-object.md)
+
+**Hinglish:** Pairs destructure k,v aur object mein assign; duplicate key ka last value final.
 
 [↑ Index](#question-index)
 
@@ -10105,9 +10307,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Reverse each link while retaining the next node, then return the new head.
 
-**Hinglish:** Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
-
 [Full problem, code & test cases](exercises/problems/reverse-linked-list-nodes.md)
+
+**Hinglish:** Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
 
 [↑ Index](#question-index)
 
@@ -10117,9 +10319,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use the contract-specific length/size/key count for containers and nullish values as empty.
 
-**Hinglish:** Nullish true; array/string length, Map/Set size aur object keys count zero check karo. Numbers/boolean empty nahi.
-
 [Full problem, code & test cases](exercises/problems/check-whether-value-is-empty.md)
+
+**Hinglish:** Nullish true; array/string length, Map/Set size aur object keys count zero check karo. Numbers/boolean empty nahi.
 
 [↑ Index](#question-index)
 
@@ -10129,9 +10331,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Merge ordered linked-list nodes through a tail pointer, appending the remaining tail after one ends.
 
-**Hinglish:** Dono heads compare aur smaller node link karo. Ek list exhaust par doosri remainder attach.
-
 [Full problem, code & test cases](exercises/problems/merge-two-sorted-linked-lists.md)
+
+**Hinglish:** Dono heads compare aur smaller node link karo. Ek list exhaust par doosri remainder attach.
 
 [↑ Index](#question-index)
 
@@ -10141,9 +10343,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Copy only own entries whose values are neither null nor undefined.
 
-**Hinglish:** Nullish property skip; false, 0 aur empty string preserve because meaningful values hain.
-
 [Full problem, code & test cases](exercises/problems/strip-null-and-undefined-from-object.md)
+
+**Hinglish:** Nullish property skip; false, 0 aur empty string preserve because meaningful values hain.
 
 [↑ Index](#question-index)
 
@@ -10153,9 +10355,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Advance slow pointer once and fast pointer twice until fast reaches end.
 
-**Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
-
 [Full problem, code & test cases](exercises/problems/find-middle-of-linked-list.md)
+
+**Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
 
 [↑ Index](#question-index)
 
@@ -10165,9 +10367,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively freeze each object and nested enumerable child under the acyclic plain-tree contract.
 
-**Hinglish:** Outer freeze alone shallow hai; children recurse karke freeze karo. Cycles is simplified implementation mein supported nahi.
-
 [Full problem, code & test cases](exercises/problems/recursively-freeze-object-tree.md)
+
+**Hinglish:** Outer freeze alone shallow hai; children recurse karke freeze karo. Cycles is simplified implementation mein supported nahi.
 
 [↑ Index](#question-index)
 
@@ -10177,9 +10379,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Expand around all potential odd and even centers, counting each matching palindrome.
 
-**Hinglish:** Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
-
 [Full problem, code & test cases](exercises/problems/count-palindromic-substrings.md)
+
+**Hinglish:** Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
 
 [↑ Index](#question-index)
 
@@ -10189,9 +10391,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use two indices to choose smaller next element from sorted arrays and append remaining values.
 
-**Hinglish:** Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
-
 [Full problem, code & test cases](exercises/problems/merge-two-sorted-arrays.md)
+
+**Hinglish:** Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
 
 [↑ Index](#question-index)
 
@@ -10201,9 +10403,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Reuse dp[i>>1] and add the least significant bit (i & 1) to obtain the popcount for i.
 
-**Hinglish:** i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
-
 [Full problem, code & test cases](exercises/problems/counting-bits-0-n-popcount.md)
+
+**Hinglish:** i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
 
 [↑ Index](#question-index)
 
@@ -10213,9 +10415,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search sorted values, narrowing left or right until target is found or bounds cross.
 
-**Hinglish:** Mid compare, smaller target left aur bigger right. Match index, no match -1.
-
 [Full problem, code & test cases](exercises/problems/binary-search-index-finder.md)
+
+**Hinglish:** Mid compare, smaller target left aur bigger right. Match index, no match -1.
 
 [↑ Index](#question-index)
 
@@ -10225,9 +10427,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Multiply successive integers from 2 to n with accumulator starting at one.
 
-**Hinglish:** 1 se accumulator, 2..n multiply. 0! aur 1! unit value 1.
-
 [Full problem, code & test cases](exercises/problems/iterative-factorial-calculator.md)
+
+**Hinglish:** 1 se accumulator, 2..n multiply. 0! aur 1! unit value 1.
 
 [↑ Index](#question-index)
 
@@ -10237,9 +10439,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Repeatedly sum squares of digits and detect repeated intermediate values to rule out cycles.
 
-**Hinglish:** Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
-
 [Full problem, code & test cases](exercises/problems/happy-number-cycle-detection.md)
+
+**Hinglish:** Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
 
 [↑ Index](#question-index)
 
@@ -10249,9 +10451,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Check candidate divisibility only up to its square root after rejecting numbers below two.
 
-**Hinglish:** n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
-
 [Full problem, code & test cases](exercises/problems/prime-number-checker.md)
+
+**Hinglish:** n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
 
 [↑ Index](#question-index)
 
@@ -10261,9 +10463,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Carry one from the last digit toward the front; prepend one if all digits overflow.
 
-**Hinglish:** Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
-
 [Full problem, code & test cases](exercises/problems/plus-one-to-big-integer-array.md)
+
+**Hinglish:** Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
 
 [↑ Index](#question-index)
 
@@ -10273,9 +10475,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Apply Euclid's algorithm, replacing the pair with divisor and remainder until remainder is zero.
 
-**Hinglish:** GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
-
 [Full problem, code & test cases](exercises/problems/greatest-common-divisor-gcd.md)
+
+**Hinglish:** GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
 
 [↑ Index](#question-index)
 
@@ -10285,9 +10487,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Convert a positive safe integer to BigInt and test whether clearing the lowest set bit leaves zero.
 
-**Hinglish:** Power-of-two mein exactly ek set bit. BigInt x & (x-1n) zero test 32-bit Number truncation avoid karta hai.
-
 [Full problem, code & test cases](exercises/problems/check-power-of-two-o-1.md)
+
+**Hinglish:** Power-of-two mein exactly ek set bit. BigInt x & (x-1n) zero test 32-bit Number truncation avoid karta hai.
 
 [↑ Index](#question-index)
 
@@ -10297,9 +10499,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use absolute product divided by greatest common divisor, respecting zero input.
 
-**Hinglish:** LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
-
 [Full problem, code & test cases](exercises/problems/least-common-multiple-lcm.md)
+
+**Hinglish:** LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
 
 [↑ Index](#question-index)
 
@@ -10309,9 +10511,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Fill square cells in clockwise boundary order while incrementing the next number.
 
-**Hinglish:** 1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
-
 [Full problem, code & test cases](exercises/problems/generate-n-n-spiral-matrix.md)
+
+**Hinglish:** 1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
 
 [↑ Index](#question-index)
 
@@ -10321,9 +10523,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Convert Celsius to Fahrenheit using c*9/5+32, rounded to two decimal places.
 
-**Hinglish:** Celsius ko 9/5 se multiply aur 32 add karo. Result ko two decimal round karke Number return.
-
 [Full problem, code & test cases](exercises/problems/temperature-scale-converter.md)
+
+**Hinglish:** Celsius ko 9/5 se multiply aur 32 add karo. Result ko two decimal round karke Number return.
 
 [↑ Index](#question-index)
 
@@ -10333,9 +10535,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use prefix DP; matching letters extend diagonal LCS, otherwise take max of excluding either last character.
 
-**Hinglish:** Characters match par 1+diagonal, mismatch par max(top,left). DP final cell longest common subsequence length.
-
 [Full problem, code & test cases](exercises/problems/longest-common-subsequence-lcs.md)
+
+**Hinglish:** Characters match par 1+diagonal, mismatch par max(top,left). DP final cell longest common subsequence length.
 
 [↑ Index](#question-index)
 
@@ -10345,9 +10547,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count consecutive runs of the same character and append character plus run length.
 
-**Hinglish:** String scan mein same char streak increment; next different aaye toh previous char/count emit. Runs only, global frequency nahi.
-
 [Full problem, code & test cases](exercises/problems/run-length-string-encoding.md)
+
+**Hinglish:** String scan mein same char streak increment; next different aaye toh previous char/count emit. Runs only, global frequency nahi.
 
 [↑ Index](#question-index)
 
@@ -10357,9 +10559,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track total net gas and current suffix tank; reset candidate after deficit, return start if total nonnegative.
 
-**Hinglish:** Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
-
 [Full problem, code & test cases](exercises/problems/gas-station-circular-tour.md)
+
+**Hinglish:** Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
 
 [↑ Index](#question-index)
 
@@ -10369,9 +10571,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Match letter-plus-decimal-count runs with a regex and repeat each matched letter by its count.
 
-**Hinglish:** Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
-
 [Full problem, code & test cases](exercises/problems/run-length-string-decoding.md)
+
+**Hinglish:** Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
 
 [↑ Index](#question-index)
 
@@ -10381,9 +10583,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Greedily track reachable frontier per jump; return -1 when unable to extend it.
 
-**Hinglish:** Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
-
 [Full problem, code & test cases](exercises/problems/minimum-jumps-to-reach-end.md)
+
+**Hinglish:** Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
 
 [↑ Index](#question-index)
 
@@ -10393,9 +10595,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain left sum while deriving right sum from total minus current and left; return matching index.
 
-**Hinglish:** Total sum calculate, har i par right=total-left-current. Equal left/right par pivot return.
-
 [Full problem, code & test cases](exercises/problems/find-pivot-equilibrium-index.md)
+
+**Hinglish:** Total sum calculate, har i par right=total-left-current. Equal left/right par pivot return.
 
 [↑ Index](#question-index)
 
@@ -10405,9 +10607,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Invoke mapper per index and expand array results by one level; append scalar results directly.
 
-**Hinglish:** Callback output array ho toh spread push, scalar normal push. Ye simplified dense-array implementation hai, sparse native fidelity claim nahi.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-array-flatmap.md)
+
+**Hinglish:** Callback output array ho toh spread push, scalar normal push. Ye simplified dense-array implementation hai, sparse native fidelity claim nahi.
 
 [↑ Index](#question-index)
 
@@ -10417,9 +10619,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain rolling sum of k consecutive elements and maximize sum/k.
 
-**Hinglish:** First k ka sum; next window mein entering add aur leaving subtract. Maximum sum divided by k answer.
-
 [Full problem, code & test cases](exercises/problems/maximum-average-subarray-of-length-k.md)
+
+**Hinglish:** First k ka sum; next window mein entering add aur leaving subtract. Maximum sum divided by k answer.
 
 [↑ Index](#question-index)
 
@@ -10429,9 +10631,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Snapshot length, skip absent indices, and terminate on first false predicate result.
 
-**Hinglish:** Har present element test karo; predicate false mila toh immediately false. Empty ya only holes hain toh true.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-array-every.md)
+
+**Hinglish:** Har present element test karo; predicate false mila toh immediately false. Empty ya only holes hain toh true.
 
 [↑ Index](#question-index)
 
@@ -10441,9 +10643,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Snapshot length, skip holes, and return true as soon as an element satisfies predicate.
 
-**Hinglish:** Present elements mein koi predicate true toh return true; empty ya all false par false.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-array-some.md)
+
+**Hinglish:** Present elements mein koi predicate true toh return true; empty ya all false par false.
 
 [↑ Index](#question-index)
 
@@ -10453,9 +10655,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use a stack; only positive previous asteroid and negative current asteroid can collide, cancel smaller magnitudes.
 
-**Hinglish:** Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
-
 [Full problem, code & test cases](exercises/problems/asteroid-collision-simulation.md)
+
+**Hinglish:** Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
 
 [↑ Index](#question-index)
 
@@ -10465,9 +10667,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scan initial length and return the index of the first predicate success, or -1.
 
-**Hinglish:** Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-array-findindex.md)
+
+**Hinglish:** Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
 
 [↑ Index](#question-index)
 
@@ -10477,9 +10679,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Map each relevant number to its next greater value using a monotonic stack over reference array.
 
-**Hinglish:** Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
-
 [Full problem, code & test cases](exercises/problems/next-greater-element-in-subset.md)
+
+**Hinglish:** Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
 
 [↑ Index](#question-index)
 
@@ -10489,9 +10691,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Collect pairs of each own enumerable string key and its value.
 
-**Hinglish:** Object.keys se enumerable own keys, har key ke value ko [key,value] array mein add.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-object-entries.md)
+
+**Hinglish:** Object.keys se enumerable own keys, har key ke value ko [key,value] array mein add.
 
 [↑ Index](#question-index)
 
@@ -10501,9 +10703,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain nested count/string stack and expand bracketed segment on closing bracket.
 
-**Hinglish:** Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
-
 [Full problem, code & test cases](exercises/problems/decode-3-a2-c-nested-string.md)
+
+**Hinglish:** Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
 
 [↑ Index](#question-index)
 
@@ -10513,9 +10715,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Iterate entry objects and create own enumerable data properties using defineProperty, including special keys.
 
-**Hinglish:** Pairs se key/value read aur defineProperty se write; '__proto__' setter invoke kiye bina normal own key create.
-
 [Full problem, code & test cases](exercises/problems/practice-implementation-of-object-fromentries.md)
+
+**Hinglish:** Pairs se key/value read aur defineProperty se write; '__proto__' setter invoke kiye bina normal own key create.
 
 [↑ Index](#question-index)
 
@@ -10525,9 +10727,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain character maps in both directions to ensure a one-to-one mapping between strings.
 
-**Hinglish:** s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
-
 [Full problem, code & test cases](exercises/problems/check-isomorphic-strings.md)
+
+**Hinglish:** s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
 
 [↑ Index](#question-index)
 
@@ -10537,9 +10739,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Return a wrapper that calls a supplied predicate and negates its truthiness.
 
-**Hinglish:** Higher-order negate callback ke args forward karta hai aur predicate result ka boolean opposite return.
-
 [Full problem, code & test cases](exercises/problems/negate-higher-order-predicate.md)
+
+**Hinglish:** Higher-order negate callback ke args forward karta hai aur predicate result ka boolean opposite return.
 
 [↑ Index](#question-index)
 
@@ -10549,9 +10751,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split words and map pattern symbols to words bijectively, rejecting conflicts in either direction.
 
-**Hinglish:** Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
-
 [Full problem, code & test cases](exercises/problems/word-pattern-bijection-match.md)
+
+**Hinglish:** Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
 
 [↑ Index](#question-index)
 
@@ -10561,9 +10763,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Capture initial arguments and return a wrapper appending the later arguments when called.
 
-**Hinglish:** Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
-
 [Full problem, code & test cases](exercises/problems/implement-partial-function-application.md)
+
+**Hinglish:** Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
 
 [↑ Index](#question-index)
 
@@ -10573,9 +10775,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Normalize rotation count and reverse entire array and the two segments to rotate right.
 
-**Hinglish:** k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
-
 [Full problem, code & test cases](exercises/problems/rotate-array-right-k-steps-o-1-space.md)
+
+**Hinglish:** k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
 
 [↑ Index](#question-index)
 
@@ -10585,9 +10787,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Invoke a callback n times with successive indices and collect its return values.
 
-**Hinglish:** Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
-
 [Full problem, code & test cases](exercises/problems/repeat-callback-n-times.md)
+
+**Hinglish:** Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
 
 [↑ Index](#question-index)
 
@@ -10597,9 +10799,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute maximum and minimum linear subarray sums; wrapping candidate is total minus minimum, handling all-negative input.
 
-**Hinglish:** Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
-
 [Full problem, code & test cases](exercises/problems/maximum-sum-circular-subarray.md)
+
+**Hinglish:** Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
 
 [↑ Index](#question-index)
 
@@ -10609,9 +10811,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Pair keys with values by index, substituting null for missing or nullish values.
 
-**Hinglish:** Keys list iterate karo aur corresponding vals[i] assign karo. Missing/nullish value ki jagah null; duplicate key par last wins.
-
 [Full problem, code & test cases](exercises/problems/combine-keys-and-values-arrays.md)
+
+**Hinglish:** Keys list iterate karo aur corresponding vals[i] assign karo. Missing/nullish value ki jagah null; duplicate key par last wins.
 
 [↑ Index](#question-index)
 
@@ -10621,9 +10823,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count characters in one string and consume counts while scanning the other; lengths must match.
 
-**Hinglish:** Frequency count characters add, second string subtract. Extra/missing char par anagram false.
-
 [Full problem, code & test cases](exercises/problems/valid-anagram-o-n-frequency.md)
+
+**Hinglish:** Frequency count characters add, second string subtract. Extra/missing char par anagram false.
 
 [↑ Index](#question-index)
 
@@ -10633,9 +10835,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Find target's first and last positions using two binary-search boundary scans.
 
-**Hinglish:** Lower/upper bound search se first >=target aur last <=target. Target absent [-1,-1].
-
 [Full problem, code & test cases](exercises/problems/find-first-and-last-position-in-sorted-array.md)
+
+**Hinglish:** Lower/upper bound search se first >=target aur last <=target. Target absent [-1,-1].
 
 [↑ Index](#question-index)
 
@@ -10645,9 +10847,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search largest integer whose square is no greater than the input.
 
-**Hinglish:** Mid squared ko n se compare karo. Feasible mid store karke higher search karo; otherwise lower. Integer floor root milega.
-
 [Full problem, code & test cases](exercises/problems/integer-square-root-binary-search.md)
+
+**Hinglish:** Mid squared ko n se compare karo. Feasible mid store karke higher search karo; otherwise lower. Integer floor root milega.
 
 [↑ Index](#question-index)
 
@@ -10657,9 +10859,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use some over prefixes with startsWith, testing whether any candidate matches the beginning.
 
-**Hinglish:** Prefixes list mein at least ek str.startsWith(prefix) true ho toh success; empty list false.
-
 [Full problem, code & test cases](exercises/problems/check-prefix-match-against-array.md)
+
+**Hinglish:** Prefixes list mein at least ek str.startsWith(prefix) true ho toh success; empty list false.
 
 [↑ Index](#question-index)
 
@@ -10669,9 +10871,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search positive integer candidates, comparing their square with n until equal or exhausted.
 
-**Hinglish:** Mid ka square compare karo; chhota toh higher candidate, bada toh lower. Exact match true, otherwise false.
-
 [Full problem, code & test cases](exercises/problems/valid-perfect-square-check.md)
+
+**Hinglish:** Mid ka square compare karo; chhota toh higher candidate, bada toh lower. Exact match true, otherwise false.
 
 [↑ Index](#question-index)
 
@@ -10681,9 +10883,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Match alphanumeric word tokens and retain the first strictly longest one.
 
-**Hinglish:** Regex letters/digits wale words nikalti hai, reduce mein strict longer word hi replace karta hai. Tie pe pehla word.
-
 [Full problem, code & test cases](exercises/problems/find-longest-word-in-sentence.md)
+
+**Hinglish:** Regex letters/digits wale words nikalti hai, reduce mein strict longer word hi replace karta hai. Tie pe pehla word.
 
 [↑ Index](#question-index)
 
@@ -10693,9 +10895,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Reverse signed integer digits, reapply sign and reject results outside the 32-bit signed range.
 
-**Hinglish:** Absolute digits reverse aur sign restore; -2^31..2^31-1 ke outside result 0 contract.
-
 [Full problem, code & test cases](exercises/problems/reverse-32-bit-signed-integer.md)
+
+**Hinglish:** Absolute digits reverse aur sign restore; -2^31..2^31-1 ke outside result 0 contract.
 
 [↑ Index](#question-index)
 
@@ -10705,9 +10907,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Lowercase text, tokenize alphanumeric words, and count occurrences by word.
 
-**Hinglish:** Text lowercase aur regex words extract; frequency dictionary each word +1. Punctuation separate hota hai.
-
 [Full problem, code & test cases](exercises/problems/word-frequency-map.md)
+
+**Hinglish:** Text lowercase aur regex words extract; frequency dictionary each word +1. Punctuation separate hota hai.
 
 [↑ Index](#question-index)
 
@@ -10717,9 +10919,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Start with the two base Fibonacci values and roll the pair n times.
 
-**Hinglish:** Previous a,b se next a+b; pair update se O(1) variables mein nth Fibonacci.
-
 [Full problem, code & test cases](exercises/problems/fibonacci-number-o-1-space.md)
+
+**Hinglish:** Previous a,b se next a+b; pair update se O(1) variables mein nth Fibonacci.
 
 [↑ Index](#question-index)
 
@@ -10729,9 +10931,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Normalize to lowercase alphanumeric characters and compare from both ends.
 
-**Hinglish:** Punctuation/spaces hatao aur case normalize karo. Left/right se chars match till center; dono match hon toh palindrome.
-
 [Full problem, code & test cases](exercises/problems/alphanumeric-palindrome-check.md)
+
+**Hinglish:** Punctuation/spaces hatao aur case normalize karo. Left/right se chars match till center; dono match hon toh palindrome.
 
 [↑ Index](#question-index)
 
@@ -10741,9 +10943,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track previous three Tribonacci values and replace them with next total.
 
-**Hinglish:** T(n)=T(n-1)+T(n-2)+T(n-3); fixed three variables se nth result.
-
 [Full problem, code & test cases](exercises/problems/n-th-tribonacci-number.md)
+
+**Hinglish:** T(n)=T(n-1)+T(n-2)+T(n-3); fixed three variables se nth result.
 
 [↑ Index](#question-index)
 
@@ -10753,9 +10955,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For each stair endpoint, choose the cheaper arrival from previous one or two paid stairs.
 
-**Hinglish:** DP mein cost to reach step previous two path costs plus respective step fee ka min. Top tak min cost.
-
 [Full problem, code & test cases](exercises/problems/min-cost-climbing-stairs.md)
+
+**Hinglish:** DP mein cost to reach step previous two path costs plus respective step fee ka min. Top tak min cost.
 
 [↑ Index](#question-index)
 
@@ -10765,9 +10967,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Walk arrays and records recursively, omitting undefined record properties while retaining other values.
 
-**Hinglish:** Undefined object fields drop, nested object/array recursively transform. Array positions remove karne ki claim nahi.
-
 [Full problem, code & test cases](exercises/problems/recursively-remove-undefined-keys.md)
+
+**Hinglish:** Undefined object fields drop, nested object/array recursively transform. Array positions remove karne ki claim nahi.
 
 [↑ Index](#question-index)
 
@@ -10777,9 +10979,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count reachable signed sums by extending each prior sum with both +n and -n.
 
-**Hinglish:** DP Map sum->ways. Har number se plus aur minus new sums, same sum ke ways accumulate; target count.
-
 [Full problem, code & test cases](exercises/problems/target-sum-with-signs.md)
+
+**Hinglish:** DP Map sum->ways. Har number se plus aur minus new sums, same sum ke ways accumulate; target count.
 
 [↑ Index](#question-index)
 
@@ -10789,9 +10991,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Wrap setTimeout in a promise resolving after the given delay.
 
-**Hinglish:** Promise executor timer set karta hai; await sleep se current async function pause, thread block nahi.
-
 [Full problem, code & test cases](exercises/problems/implement-promise-sleep-helper.md)
+
+**Hinglish:** Promise executor timer set karta hai; await sleep se current async function pause, thread block nahi.
 
 [↑ Index](#question-index)
 
@@ -10801,9 +11003,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Search board with DFS from candidate first-letter cells, remembering visited cells and backtracking.
 
-**Hinglish:** Word char match par four neighbors recurse without reusing cell. Fail par visited undo; full word matched true.
-
 [Full problem, code & test cases](exercises/problems/word-search-in-2d-character-board.md)
+
+**Hinglish:** Word char match par four neighbors recurse without reusing cell. Fail par visited undo; full word matched true.
 
 [↑ Index](#question-index)
 
@@ -10813,9 +11015,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Cache in-flight promises keyed by serialized arguments and remove rejected entries for retry.
 
-**Hinglish:** Concurrent same args same promise share karte hain; failure par cache delete so future retry possible.
-
 [Full problem, code & test cases](exercises/problems/memoize-concurrent-async-promises.md)
+
+**Hinglish:** Concurrent same args same promise share karte hain; failure par cache delete so future retry possible.
 
 [↑ Index](#question-index)
 
@@ -10825,9 +11027,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build each Pascal row from adjacent values in the previous row, keeping edge ones.
 
-**Hinglish:** First/last 1; interior previous row ke do adjacent terms sum. Requested rows collect.
-
 [Full problem, code & test cases](exercises/problems/generate-pascal-s-triangle-rows.md)
+
+**Hinglish:** First/last 1; interior previous row ke do adjacent terms sum. Requested rows collect.
 
 [↑ Index](#question-index)
 
@@ -10837,9 +11039,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Pass resolved output from each asynchronous step into the next using await.
 
-**Hinglish:** Async pipe har fn(current) ko sequentially await karta hai. Previous step ka resolved result agle step ka input banta hai.
-
 [Full problem, code & test cases](exercises/problems/async-left-to-right-pipe.md)
+
+**Hinglish:** Async pipe har fn(current) ko sequentially await karta hai. Previous step ka resolved result agle step ka input banta hai.
 
 [↑ Index](#question-index)
 
@@ -10849,9 +11051,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use values in 1..n as indices; negate their indexed markers, reporting a value when its marker is already negative.
 
-**Hinglish:** Absolute value se index=value-1 nikalo. Marker pehle negative ho toh repeated value, warna negate karo. Input in-place mutate hota hai.
-
 [Full problem, code & test cases](exercises/problems/find-all-numbers-appearing-twice.md)
+
+**Hinglish:** Absolute value se index=value-1 nikalo. Marker pehle negative ho toh repeated value, warna negate karo. Input in-place mutate hota hai.
 
 [↑ Index](#question-index)
 
@@ -10861,9 +11063,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split items into fixed-size groups, await parallel results within each group, and append in order.
 
-**Hinglish:** Batch slice par Promise.all simultaneous mapping; next batch tab start jab current complete, output original order.
-
 [Full problem, code & test cases](exercises/problems/process-items-in-async-batches.md)
+
+**Hinglish:** Batch slice par Promise.all simultaneous mapping; next batch tab start jab current complete, output original order.
 
 [↑ Index](#question-index)
 
@@ -10873,9 +11075,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Identify expected numbers in 1..n not present in input using membership or marked positions.
 
-**Hinglish:** Input presence track karo; 1 se n tak absent values output list. Duplicate visits missing count alter nahi.
-
 [Full problem, code & test cases](exercises/problems/find-all-missing-numbers-in-1-n.md)
+
+**Hinglish:** Input presence track karo; 1 se n tak absent values output list. Duplicate visits missing count alter nahi.
 
 [↑ Index](#question-index)
 
@@ -10885,9 +11087,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Insert characters along nested trie nodes and mark word ends; prefix queries stop after traversed prefix.
 
-**Hinglish:** Har char child node, complete word terminal marker. Prefix exists means traversal success, exact word ke liye marker.
-
 [Full problem, code & test cases](exercises/problems/implement-prefix-trie-store.md)
+
+**Hinglish:** Har char child node, complete word terminal marker. Prefix exists means traversal success, exact word ke liye marker.
 
 [↑ Index](#question-index)
 
@@ -10897,9 +11099,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use a fixed k-length rolling window to maintain maximum sum.
 
-**Hinglish:** First k sum, next value add aur outgoing subtract; har window ka largest sum compare.
-
 [Full problem, code & test cases](exercises/problems/max-sum-of-subarray-size-k.md)
+
+**Hinglish:** First k sum, next value add aur outgoing subtract; har window ka largest sum compare.
 
 [↑ Index](#question-index)
 
@@ -10909,9 +11111,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Expand positive-number window until sum reaches target, then shrink to minimize length.
 
-**Hinglish:** Right add; sum >=target par left remove karte hue shortest length save. No valid window contract 0.
-
 [Full problem, code & test cases](exercises/problems/minimum-size-subarray-with-sum-target.md)
+
+**Hinglish:** Right add; sum >=target par left remove karte hue shortest length save. No valid window contract 0.
 
 [↑ Index](#question-index)
 
@@ -10921,9 +11123,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain recent timestamps per ID; discard expired ones and reject calls at the limit.
 
-**Hinglish:** Har key ke timestamps window se purane filter; count limit reach toh false, allowed par current time store.
-
 [Full problem, code & test cases](exercises/problems/sliding-window-rate-limiter.md)
+
+**Hinglish:** Har key ke timestamps window se purane filter; count limit reach toh false, allowed par current time store.
 
 [↑ Index](#question-index)
 
@@ -10933,9 +11135,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Keep a sliding window with counts of at most two value types, removing from left on third type.
 
-**Hinglish:** Fruit types frequency Map; third unique aaye toh left shrink until only two. Largest valid length.
-
 [Full problem, code & test cases](exercises/problems/fruit-into-baskets-at-most-2-types.md)
+
+**Hinglish:** Fruit types frequency Map; third unique aaye toh left shrink until only two. Largest valid length.
 
 [↑ Index](#question-index)
 
@@ -10945,9 +11147,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Depth-first visit each dependency before its task using visited and visiting sets; throw on a back edge.
 
-**Hinglish:** DFS mein dependency pehle resolve karo. visiting Set mein current node dobara mila toh cycle error; visited task repeat mat karo.
-
 [Full problem, code & test cases](exercises/problems/resolve-task-dependency-order.md)
+
+**Hinglish:** DFS mein dependency pehle resolve karo. visiting Set mein current node dobara mila toh cycle error; visited task repeat mat karo.
 
 [↑ Index](#question-index)
 
@@ -10957,9 +11159,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count zeroes in a moving window, shrink whenever more than k zeroes require flipping.
 
-**Hinglish:** Ones streak with up to k zero flips: right expand, zeros>k par left remove, max valid window.
-
 [Full problem, code & test cases](exercises/problems/max-consecutive-ones-iii-flip-k-zeros.md)
+
+**Hinglish:** Ones streak with up to k zero flips: right expand, zeros>k par left remove, max valid window.
 
 [↑ Index](#question-index)
 
@@ -10969,9 +11171,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compose middleware through recursive dispatch with a guarded next callback.
 
-**Hinglish:** Middleware ctx aur next accept karta hai; await next se downstream run, repeated next same dispatch index error.
-
 [Full problem, code & test cases](exercises/problems/express-style-async-middleware-runner.md)
+
+**Hinglish:** Middleware ctx aur next accept karta hai; await next se downstream run, repeated next same dispatch index error.
 
 [↑ Index](#question-index)
 
@@ -10981,9 +11183,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Advance subsequence pointer only when a matching character is encountered in the larger string.
 
-**Hinglish:** Main string scan, desired next char match toh pointer++. All target chars order mein mile toh true.
-
 [Full problem, code & test cases](exercises/problems/check-subsequence-order.md)
+
+**Hinglish:** Main string scan, desired next char match toh pointer++. All target chars order mein mile toh true.
 
 [↑ Index](#question-index)
 
@@ -10993,9 +11195,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Store current state and lookup an allowed next-state transition for each event.
 
-**Hinglish:** Machine initial state closure mein, event send par config[state].on[event] valid ho toh update; unknown event state same.
-
 [Full problem, code & test cases](exercises/problems/finite-state-machine-runner.md)
+
+**Hinglish:** Machine initial state closure mein, event send par config[state].on[event] valid ho toh update; unknown event state same.
 
 [↑ Index](#question-index)
 
@@ -11005,9 +11207,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scan inward and at first mismatch test whether skipping either offending character leaves a palindrome.
 
-**Hinglish:** Two pointers match. Ek mismatch par left+1 ya right-1 substring palindrome check; at most one deletion.
-
 [Full problem, code & test cases](exercises/problems/valid-palindrome-after-at-most-1-deletion.md)
+
+**Hinglish:** Two pointers match. Ek mismatch par left+1 ya right-1 substring palindrome check; at most one deletion.
 
 [↑ Index](#question-index)
 
@@ -11017,9 +11219,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Register factories in a Map and lazily cache their resolved instances.
 
-**Hinglish:** resolve key missing instance par registered factory run, result cache. Missing registration error; singleton-style simplified container.
-
 [Full problem, code & test cases](exercises/problems/mini-dependency-injection-container.md)
+
+**Hinglish:** resolve key missing instance par registered factory run, result cache. Missing registration error; singleton-style simplified container.
 
 [↑ Index](#question-index)
 
@@ -11029,9 +11231,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Process each string using a stack where backspace removes previous surviving character, then compare results.
 
-**Hinglish:** '#' aate hi stack pop; normal char push. End strings compare toh same edited text check.
-
 [Full problem, code & test cases](exercises/problems/backspace-string-compare.md)
+
+**Hinglish:** '#' aate hi stack pop; normal char push. End strings compare toh same edited text check.
 
 [↑ Index](#question-index)
 
@@ -11041,9 +11243,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split path and pattern into segments; static segments must match and colon segments capture params.
 
-**Hinglish:** Segments ki count same chahiye; :id se parameter value capture karo. Static segment mismatch ho toh null, otherwise params object.
-
 [Full problem, code & test cases](exercises/problems/dynamic-url-path-param-matcher.md)
+
+**Hinglish:** Segments ki count same chahiye; :id se parameter value capture karo. Static segment mismatch ho toh null, otherwise params object.
 
 [↑ Index](#question-index)
 
@@ -11053,9 +11255,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use a stack of path components, ignoring dot/empty and popping for dot-dot.
 
-**Hinglish:** Unix path split '/'; '.' ignore, '..' previous directory pop, others push. Root slash se rebuild normalized path.
-
 [Full problem, code & test cases](exercises/problems/simplify-unix-file-path.md)
+
+**Hinglish:** Unix path split '/'; '.' ignore, '..' previous directory pop, others push. Root slash se rebuild normalized path.
 
 [↑ Index](#question-index)
 
@@ -11065,9 +11267,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Simulate pushes and pop matching desired sequence items as soon as stack top agrees.
 
-**Hinglish:** Each pushed value stack par, while top equals next popped value pop. Entire sequence processed toh valid.
-
 [Full problem, code & test cases](exercises/problems/validate-stack-push-pop-sequences.md)
+
+**Hinglish:** Each pushed value stack par, while top equals next popped value pop. Entire sequence processed toh valid.
 
 [↑ Index](#question-index)
 
@@ -11077,9 +11279,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Enumerate each consecutive k-element slice; reject window sizes outside the array bounds.
 
-**Hinglish:** i=0..length-k tak k-length slices push. k<=0 ya k>length par [].
-
 [Full problem, code & test cases](exercises/problems/sliding-window-subarrays.md)
+
+**Hinglish:** i=0..length-k tak k-length slices push. k<=0 ya k>length par [].
 
 [↑ Index](#question-index)
 
@@ -11089,9 +11291,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track five- and ten-dollar bills; make change for each payment greedily with available denominations.
 
-**Hinglish:** Queue payment order maintain. 10 ke liye 5 return; 20 par 10+5 prefer else 3 five; unavailable false.
-
 [Full problem, code & test cases](exercises/problems/lemonade-change-exact-tender.md)
+
+**Hinglish:** Queue payment order maintain. 10 ke liye 5 return; 20 par 10+5 prefer else 3 five; unavailable false.
 
 [↑ Index](#question-index)
 
@@ -11101,9 +11303,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Add binary digits from right to left with carry, building reversed result then correcting order.
 
-**Hinglish:** Last bits plus carry sum, sum%2 output bit aur floor(sum/2) carry. Dono strings aur carry finish tak.
-
 [Full problem, code & test cases](exercises/problems/add-two-binary-strings.md)
+
+**Hinglish:** Last bits plus carry sum, sum%2 output bit aur floor(sum/2) carry. Dono strings aur carry finish tak.
 
 [↑ Index](#question-index)
 
@@ -11113,9 +11315,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort appetites and cookies ascending; match the smallest satisfying cookie to each child.
 
-**Hinglish:** Smallest acceptable cookie se child satisfy karo; too-small cookies skip. Har satisfied child ka count badhao, greedy maximum milega.
-
 [Full problem, code & test cases](exercises/problems/assign-cookies-maximize-content-children.md)
+
+**Hinglish:** Smallest acceptable cookie se child satisfy karo; too-small cookies skip. Har satisfied child ka count badhao, greedy maximum milega.
 
 [↑ Index](#question-index)
 
@@ -11125,9 +11327,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Remove leading and trailing whitespace with anchored regex replacements.
 
-**Hinglish:** Regex start/end whitespace remove; beech ke spaces preserved. String conversion se input contract.
-
 [Full problem, code & test cases](exercises/problems/implement-practice-implementation-of-trimstring.md)
+
+**Hinglish:** Regex start/end whitespace remove; beech ke spaces preserved. String conversion se input contract.
 
 [↑ Index](#question-index)
 
@@ -11137,9 +11339,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scan flowerbed, planting only if current and adjacent positions free; count possible placements.
 
-**Hinglish:** Empty spot aur neighbors 0/out-of-bound hon toh plant mark. Immediate adjacent future placement prevented.
-
 [Full problem, code & test cases](exercises/problems/can-place-n-non-adjacent-flowers.md)
+
+**Hinglish:** Empty spot aur neighbors 0/out-of-bound hon toh plant mark. Immediate adjacent future placement prevented.
 
 [↑ Index](#question-index)
 
@@ -11149,9 +11351,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Repeat-string implementation concatenates the original text count times.
 
-**Hinglish:** Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
-
 [Full problem, code & test cases](exercises/problems/implement-string-repeat-practice-implementation-of.md)
+
+**Hinglish:** Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
 
 [↑ Index](#question-index)
 
@@ -11161,9 +11363,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort cars by decreasing starting position and compare arrival times to the fleet in front.
 
-**Hinglish:** Target ke nearest se scan; current arrival time front fleet se late ho toh new fleet, else catch existing.
-
 [Full problem, code & test cases](exercises/problems/car-fleet-arrival-groups.md)
+
+**Hinglish:** Target ke nearest se scan; current arrival time front fleet se late ho toh new fleet, else catch existing.
 
 [↑ Index](#question-index)
 
@@ -11173,9 +11375,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build enough repeated fill text, slice exact required prefix, prepend to original string.
 
-**Hinglish:** TargetLen-currentLen pad length; fill repeat until sufficient aur exact prefix slice. Nonempty fill contract.
-
 [Full problem, code & test cases](exercises/problems/implement-string-padstart-practice-implementation-of.md)
+
+**Hinglish:** TargetLen-currentLen pad length; fill repeat until sufficient aur exact prefix slice. Nonempty fill contract.
 
 [↑ Index](#question-index)
 
@@ -11185,9 +11387,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build columns as rows by reading matrix[row][column] for every coordinate.
 
-**Hinglish:** Transpose mein positions swap: new row corresponding original column. Rectangular dimension reverse ho jati hai.
-
 [Full problem, code & test cases](exercises/problems/transpose-2d-matrix.md)
+
+**Hinglish:** Transpose mein positions swap: new row corresponding original column. Rectangular dimension reverse ho jati hai.
 
 [↑ Index](#question-index)
 
@@ -11197,9 +11399,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Swap symmetric array positions with two pointers until they meet.
 
-**Hinglish:** Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
-
 [Full problem, code & test cases](exercises/problems/reverse-array-in-place-without-reverse.md)
+
+**Hinglish:** Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
 
 [↑ Index](#question-index)
 
@@ -11209,9 +11411,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sum both diagonal index positions while ensuring odd center contributes only once.
 
-**Hinglish:** Primary [i][i], secondary [i][n-1-i]. Same center index ho toh once add.
-
 [Full problem, code & test cases](exercises/problems/matrix-diagonal-sum.md)
+
+**Hinglish:** Primary [i][i], secondary [i][n-1-i]. Same center index ho toh once add.
 
 [↑ Index](#question-index)
 
@@ -11221,9 +11423,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively traverse nested arrays, accumulating only even numeric leaves.
 
-**Hinglish:** Array nested ho toh values recursively process; number divisible by 2 sum mein, others ignore.
-
 [Full problem, code & test cases](exercises/problems/sum-even-numbers-in-nested-array.md)
+
+**Hinglish:** Array nested ho toh values recursively process; number divisible by 2 sum mein, others ignore.
 
 [↑ Index](#question-index)
 
@@ -11233,9 +11435,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Flood-fill connected cells of the original color using traversal, marking them new color.
 
-**Hinglish:** Starting color save karo; matching four-neighbor cells nayi color se recolor. Old aur new same hon toh repeat traversal avoid.
-
 [Full problem, code & test cases](exercises/problems/flood-fill-2d-pixel-grid.md)
+
+**Hinglish:** Starting color save karo; matching four-neighbor cells nayi color se recolor. Old aur new same hon toh repeat traversal avoid.
 
 [↑ Index](#question-index)
 
@@ -11245,9 +11447,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count array values strictly matching the target.
 
-**Hinglish:** Every occurrence scan karke value===target par counter increment; nonmatches ignore.
-
 [Full problem, code & test cases](exercises/problems/count-target-value-occurrences.md)
+
+**Hinglish:** Every occurrence scan karke value===target par counter increment; nonmatches ignore.
 
 [↑ Index](#question-index)
 
@@ -11257,9 +11459,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Traverse each unseen land component, count its cells and retain maximum area.
 
-**Hinglish:** Four-neighbor connected 1s ko visit mark karo aur size count. Har island ka largest count area answer hai.
-
 [Full problem, code & test cases](exercises/problems/max-area-of-island.md)
+
+**Hinglish:** Four-neighbor connected 1s ko visit mark karo aur size count. Har island ka largest count area answer hai.
 
 [↑ Index](#question-index)
 
@@ -11269,9 +11471,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build a new shallow object with the supplied prefix prepended to each own enumerable string key.
 
-**Hinglish:** Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
-
 [Full problem, code & test cases](exercises/problems/prefix-all-keys-in-object.md)
+
+**Hinglish:** Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
 
 [↑ Index](#question-index)
 
@@ -11281,9 +11483,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Walk the binary tree, adding a leaf value only when it is reached as a left child.
 
-**Hinglish:** Left child leaf check (no child). Root/rightness ke leaves add nahi, remaining subtrees traverse.
-
 [Full problem, code & test cases](exercises/problems/sum-of-left-leaves-in-binary-tree.md)
+
+**Hinglish:** Left child leaf check (no child). Root/rightness ke leaves add nahi, remaining subtrees traverse.
 
 [↑ Index](#question-index)
 
@@ -11293,9 +11495,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use an entry predicate to copy matching object properties into a new record.
 
-**Hinglish:** Callback key/value decide kare retain ya skip. Matching properties output mein same values.
-
 [Full problem, code & test cases](exercises/problems/filter-object-keys-by-predicate.md)
+
+**Hinglish:** Callback key/value decide kare retain ya skip. Matching properties output mein same values.
 
 [↑ Index](#question-index)
 
@@ -11305,9 +11507,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Check two subtrees as mirrors: left-left against right-right and left-right against right-left.
 
-**Hinglish:** Symmetry ke liye roots same value aur opposite sides mirrored; null shapes bhi match.
-
 [Full problem, code & test cases](exercises/problems/check-symmetric-mirror-tree.md)
+
+**Hinglish:** Symmetry ke liye roots same value aur opposite sides mirrored; null shapes bhi match.
 
 [↑ Index](#question-index)
 
@@ -11317,9 +11519,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count keys of plain records recursively; return zero for arrays and primitive values under this contract.
 
-**Hinglish:** Object keys count mein 1 add per entry aur record-valued child recurse. Arrays aur primitives ko skip karta hai.
-
 [Full problem, code & test cases](exercises/problems/count-total-keys-across-nested-objects.md)
+
+**Hinglish:** Object keys count mein 1 add per entry aur record-valued child recurse. Arrays aur primitives ko skip karta hai.
 
 [↑ Index](#question-index)
 
@@ -11329,9 +11531,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Subtract node value from remaining target and accept only at a leaf with zero remainder.
 
-**Hinglish:** Root-to-leaf path mein node values target se subtract; leaf par balance zero toh true. Intermediate zero enough nahi.
-
 [Full problem, code & test cases](exercises/problems/root-to-leaf-path-sum-equals-target.md)
+
+**Hinglish:** Root-to-leaf path mein node values target se subtract; leaf par balance zero toh true. Intermediate zero enough nahi.
 
 [↑ Index](#question-index)
 
@@ -11341,9 +11543,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Retry after a fixed timer delay until attempts are exhausted; propagate final rejection.
 
-**Hinglish:** fn fail ho toh configured delay await, phir next try. Ye fixed delay implementation hai, exponential backoff nahi.
-
 [Full problem, code & test cases](exercises/problems/async-retry-with-delay-backoff.md)
+
+**Hinglish:** fn fail ho toh configured delay await, phir next try. Ye fixed delay implementation hai, exponential backoff nahi.
 
 [↑ Index](#question-index)
 
@@ -11353,9 +11555,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Inorder traverse BST in ascending order and identify kth visited node.
 
-**Hinglish:** Left-root-right BST sorted values deta hai. k-th visit par required smallest element.
-
 [Full problem, code & test cases](exercises/problems/kth-smallest-value-in-bst.md)
+
+**Hinglish:** Left-root-right BST sorted values deta hai. k-th visit par required smallest element.
 
 [↑ Index](#question-index)
 
@@ -11365,9 +11567,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Map tasks to promises and collect with Promise.all, retaining input order.
 
-**Hinglish:** Async callback operations parallel start, Promise.all result input indices maintain karta hai, not completion order.
-
 [Full problem, code & test cases](exercises/problems/async-map-with-order-preservation.md)
+
+**Hinglish:** Async callback operations parallel start, Promise.all result input indices maintain karta hai, not completion order.
 
 [↑ Index](#question-index)
 
@@ -11377,9 +11579,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute height while detecting any subtree height difference beyond one.
 
-**Hinglish:** Recursive left/right heights compare karo. Difference ek se bada ho toh subtree unbalanced hai, failure parent tak propagate karo.
-
 [Full problem, code & test cases](exercises/problems/check-height-balanced-binary-tree.md)
+
+**Hinglish:** Recursive left/right heights compare karo. Difference ek se bada ho toh subtree unbalanced hai, failure parent tak propagate karo.
 
 [↑ Index](#question-index)
 
@@ -11389,9 +11591,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Debounce asynchronous invocations and settle all waiters for the burst with the latest call result.
 
-**Hinglish:** Each call promise waiter register aur timer reset. Latest args se fn run, burst ke all promises same value/error receive.
-
 [Full problem, code & test cases](exercises/problems/debounce-async-function-returning-promise.md)
+
+**Hinglish:** Each call promise waiter register aur timer reset. Latest args se fn run, burst ke all promises same value/error receive.
 
 [↑ Index](#question-index)
 
@@ -11401,9 +11603,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Dynamic programming tracks matching suffix lengths for pairs of positions, retaining the maximum contiguous match.
 
-**Hinglish:** A[i]===B[j] toh diagonal previous length+1, else zero. Maximum contiguous repeated subarray length.
-
 [Full problem, code & test cases](exercises/problems/maximum-length-of-repeated-subarray.md)
+
+**Hinglish:** A[i]===B[j] toh diagonal previous length+1, else zero. Maximum contiguous repeated subarray length.
 
 [↑ Index](#question-index)
 
@@ -11413,9 +11615,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Start an interval that accumulates tick numbers and clears itself at the requested limit.
 
-**Hinglish:** Timer har tick number push karta hai, count limit reach par clearInterval aur promise resolve result list.
-
 [Full problem, code & test cases](exercises/problems/implement-stoppable-counter-timer.md)
+
+**Hinglish:** Timer har tick number push karta hai, count limit reach par clearInterval aur promise resolve result list.
 
 [↑ Index](#question-index)
 
@@ -11425,9 +11627,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Aggregate points by value, then apply nonadjacent-value dynamic programming to choose maximum earnings.
 
-**Hinglish:** Same values total points combine; value n pick se n-1,n+1 conflict, house robber jaisa select/skip.
-
 [Full problem, code & test cases](exercises/problems/delete-and-earn-points.md)
+
+**Hinglish:** Same values total points combine; value n pick se n-1,n+1 conflict, house robber jaisa select/skip.
 
 [↑ Index](#question-index)
 
@@ -11437,9 +11639,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Memoize initializer result separately per key; future calls for that key return stored value.
 
-**Hinglish:** Map key missing par fn(key,rest) execute, stored result later reuse. Different keys independent initialize.
-
 [Full problem, code & test cases](exercises/problems/run-initializer-once-per-key.md)
+
+**Hinglish:** Map key missing par fn(key,rest) execute, stored result later reuse. Different keys independent initialize.
 
 [↑ Index](#question-index)
 
@@ -11449,9 +11651,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use dp[i] as minimum square count and minimize over subtracting each square not exceeding i.
 
-**Hinglish:** Perfect squares 1,4,9... candidate subtract; dp[i-square]+1 ka minimum. Base dp[0]=0.
-
 [Full problem, code & test cases](exercises/problems/minimum-perfect-squares-summing-to-n.md)
+
+**Hinglish:** Perfect squares 1,4,9... candidate subtract; dp[i-square]+1 ka minimum. Base dp[0]=0.
 
 [↑ Index](#question-index)
 
@@ -11461,9 +11663,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Store subscriptions and invoke exact or trailing-wildcard prefix matches when emitting events.
 
-**Hinglish:** Event name exact match ya prefix ending '*' ho toh callback deliver. Simple prefix matching, arbitrary glob support nahi.
-
 [Full problem, code & test cases](exercises/problems/eventbus-supporting-namespace-prefix.md)
+
+**Hinglish:** Event name exact match ya prefix ending '*' ho toh callback deliver. Simple prefix matching, arbitrary glob support nahi.
 
 [↑ Index](#question-index)
 
@@ -11473,9 +11675,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain listener sets per event and return a closure removing the subscriber.
 
-**Hinglish:** Subscription Set mein callback add; returned unsubscribe callback delete karta hai. Publish registered listeners ko notification.
-
 [Full problem, code & test cases](exercises/problems/pubsub-with-unsubscribe-function.md)
+
+**Hinglish:** Subscription Set mein callback add; returned unsubscribe callback delete karta hai. Publish registered listeners ko notification.
 
 [↑ Index](#question-index)
 
@@ -11485,9 +11687,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count number frequencies and subtract the minimum observed frequency from the maximum.
 
-**Hinglish:** Map mein frequencies count karo, highest count minus lowest observed count return. Empty array par zero.
-
 [Full problem, code & test cases](exercises/problems/find-kth-largest-distinct-string-integer.md)
+
+**Hinglish:** Map mein frequencies count karo, highest count minus lowest observed count return. Empty array par zero.
 
 [↑ Index](#question-index)
 
@@ -11497,9 +11699,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** If present remove matching items; otherwise append value to a new array.
 
-**Hinglish:** Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
-
 [Full problem, code & test cases](exercises/problems/toggle-item-presence-in-array.md)
+
+**Hinglish:** Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
 
 [↑ Index](#question-index)
 
@@ -11509,9 +11711,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count incoming and outgoing trust edges; find a person trusted by all others who trusts nobody.
 
-**Hinglish:** Judge indegree n-1 aur outdegree 0 hona chahiye. Aisa candidate mile toh label, nahi toh -1.
-
 [Full problem, code & test cases](exercises/problems/find-the-town-judge-graph-in-out-degree.md)
+
+**Hinglish:** Judge indegree n-1 aur outdegree 0 hona chahiye. Aisa candidate mile toh label, nahi toh -1.
 
 [↑ Index](#question-index)
 
@@ -11521,9 +11723,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Copy array, remove element at source index, insert it at target index with splice.
 
-**Hinglish:** Original copy karo, from index se item extract, to index par insert. Remaining values relative order retain.
-
 [Full problem, code & test cases](exercises/problems/move-array-element-from-index-to-index.md)
+
+**Hinglish:** Original copy karo, from index se item extract, to index par insert. Remaining values relative order retain.
 
 [↑ Index](#question-index)
 
@@ -11533,9 +11735,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Inspect the shared endpoint in first two edges of a valid star graph.
 
-**Hinglish:** Star graph ki har edge center share karti hai; first two edges ka common vertex center.
-
 [Full problem, code & test cases](exercises/problems/find-center-of-star-graph.md)
+
+**Hinglish:** Star graph ki har edge center share karti hai; first two edges ka common vertex center.
 
 [↑ Index](#question-index)
 
@@ -11545,9 +11747,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Accumulate adjacent equal values into consecutive groups, starting a new bucket when value changes.
 
-**Hinglish:** Current group ke last value se compare, equal toh same group; different toh new group. Global grouping nahi.
-
 [Full problem, code & test cases](exercises/problems/group-consecutive-equal-items.md)
+
+**Hinglish:** Current group ke last value se compare, equal toh same group; different toh new group. Global grouping nahi.
 
 [↑ Index](#question-index)
 
@@ -11557,9 +11759,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build undirected adjacency and perform graph traversal from source to destination.
 
-**Hinglish:** Dono directions edges store, visited nodes mark karke BFS/DFS. Destination reachable true.
-
 [Full problem, code & test cases](exercises/problems/check-if-path-exists-in-undirected-graph.md)
+
+**Hinglish:** Dono directions edges store, visited nodes mark karke BFS/DFS. Destination reachable true.
 
 [↑ Index](#question-index)
 
@@ -11569,9 +11771,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Traverse each unseen node in adjacency matrix; increment component count at each starting point.
 
-**Hinglish:** Unvisited city par traversal connected cities mark, one new province count. Repeat all nodes until visited.
-
 [Full problem, code & test cases](exercises/problems/count-connected-components-provinces.md)
+
+**Hinglish:** Unvisited city par traversal connected cities mark, one new province count. Repeat all nodes until visited.
 
 [↑ Index](#question-index)
 
@@ -11581,9 +11783,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** BFS through open grid cells with permitted eight-direction neighbors to find shortest path length.
 
-**Hinglish:** Open start aur end validate karo, phir BFS level-wise eight neighbors visit. Destination pehli baar mile toh shortest path; impossible par -1.
-
 [Full problem, code & test cases](exercises/problems/shortest-path-in-binary-matrix.md)
+
+**Hinglish:** Open start aur end validate karo, phir BFS level-wise eight neighbors visit. Destination pehli baar mile toh shortest path; impossible par -1.
 
 [↑ Index](#question-index)
 
@@ -11593,9 +11795,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search the rising and falling sides to locate mountain peak.
 
-**Hinglish:** Mid value next se smaller toh uphill -> right. Else downhill -> left incl mid. Meet at maximum.
-
 [Full problem, code & test cases](exercises/problems/peak-index-in-a-mountain-array.md)
+
+**Hinglish:** Mid value next se smaller toh uphill -> right. Else downhill -> left incl mid. Meet at maximum.
 
 [↑ Index](#question-index)
 
@@ -11605,9 +11807,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Trim and split name; use first two letters of single word or first and last initials.
 
-**Hinglish:** Single name first 2 uppercase; multi-word first word aur last word ka initial uppercase, empty returns ''.
-
 [Full problem, code & test cases](exercises/problems/generate-two-letter-avatar-initials.md)
+
+**Hinglish:** Single name first 2 uppercase; multi-word first word aur last word ka initial uppercase, empty returns ''.
 
 [↑ Index](#question-index)
 
@@ -11617,9 +11819,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search sorted paired values where pairs shift after singleton.
 
-**Hinglish:** Mid even index ko pair boundary banao; matching pair toh singleton right, nahi toh left incl mid.
-
 [Full problem, code & test cases](exercises/problems/single-element-in-a-sorted-array.md)
+
+**Hinglish:** Mid even index ko pair boundary banao; matching pair toh singleton right, nahi toh left incl mid.
 
 [↑ Index](#question-index)
 
@@ -11629,9 +11831,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use Indian English number grouping and prepend rupee symbol.
 
-**Hinglish:** Intl.NumberFormat('en-IN') lakhs/crores grouping apply, '₹' prepend. Ye display formatter, currency conversion nahi.
-
 [Full problem, code & test cases](exercises/problems/format-number-in-indian-rupee-grouping.md)
+
+**Hinglish:** Intl.NumberFormat('en-IN') lakhs/crores grouping apply, '₹' prepend. Ye display formatter, currency conversion nahi.
 
 [↑ Index](#question-index)
 
@@ -11641,9 +11843,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Determine the largest k with triangular coin count k(k+1)/2 not exceeding available coins.
 
-**Hinglish:** Row lengths 1..k ka sum triangular number. Coins enough hone wale maximum complete rows calculate.
-
 [Full problem, code & test cases](exercises/problems/arranging-coins-complete-staircase-rows.md)
+
+**Hinglish:** Row lengths 1..k ka sum triangular number. Coins enough hone wale maximum complete rows calculate.
 
 [↑ Index](#question-index)
 
@@ -11653,9 +11855,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively visit nested records and arrays, gathering each property value with the target key.
 
-**Hinglish:** Object entries mein target key equality par value collect, child objects/arrays recurse. Multiple matches output.
-
 [Full problem, code & test cases](exercises/problems/collect-all-values-for-a-deep-key.md)
+
+**Hinglish:** Object entries mein target key equality par value collect, child objects/arrays recurse. Multiple matches output.
 
 [↑ Index](#question-index)
 
@@ -11665,9 +11867,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use membership tracking to find two distinct positions whose values are double/half of each other.
 
-**Hinglish:** Current x ke liye prior 2*x ya x/2 check, then current add. Two zeroes special valid pair.
-
 [Full problem, code & test cases](exercises/problems/check-if-n-and-its-double-exist.md)
+
+**Hinglish:** Current x ke liye prior 2*x ya x/2 check, then current add. Two zeroes special valid pair.
 
 [↑ Index](#question-index)
 
@@ -11677,9 +11879,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort a copied numeric array with descending comparator.
 
-**Hinglish:** b-a comparator se high-to-low numerical order; copy use karke source untouched.
-
 [Full problem, code & test cases](exercises/problems/sort-numeric-array-descending-safely.md)
+
+**Hinglish:** b-a comparator se high-to-low numerical order; copy use karke source untouched.
 
 [↑ Index](#question-index)
 
@@ -11689,9 +11891,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count frequencies of one array and consume a count for every match from the other.
 
-**Hinglish:** Duplicate common values min frequency tak retain. Match par count decrement, zero par skip.
-
 [Full problem, code & test cases](exercises/problems/array-intersection-with-frequencies.md)
+
+**Hinglish:** Duplicate common values min frequency tak retain. Match par count decrement, zero par skip.
 
 [↑ Index](#question-index)
 
@@ -11701,9 +11903,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Deduplicate numbers, sort descending and return the requested distinct rank.
 
-**Hinglish:** Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
-
 [Full problem, code & test cases](exercises/problems/find-nth-largest-unique-number.md)
+
+**Hinglish:** Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
 
 [↑ Index](#question-index)
 
@@ -11713,9 +11915,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count available characters and decrement when constructing the requested note; fail on insufficient supply.
 
-**Hinglish:** Magazine letters ki frequency count karo, note ke each letter par available count decrease. Missing count zero ho toh false.
-
 [Full problem, code & test cases](exercises/problems/ransom-note-letter-budget.md)
+
+**Hinglish:** Magazine letters ki frequency count karo, note ke each letter par available count decrease. Missing count zero ho toh false.
 
 [↑ Index](#question-index)
 
@@ -11725,9 +11927,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use the arithmetic digital-root identity 1+((n-1)%9) for positive integers, with zero handled separately.
 
-**Hinglish:** Digits repeated sum ka equivalent remainder-9 formula hai. n=0 par 0; positive n ke liye 1+((n-1)%9).
-
 [Full problem, code & test cases](exercises/problems/digital-root-repeated-digit-sum.md)
+
+**Hinglish:** Digits repeated sum ka equivalent remainder-9 formula hai. n=0 par 0; positive n ke liye 1+((n-1)%9).
 
 [↑ Index](#question-index)
 
@@ -11737,9 +11939,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build Set of jewel symbols and count each matching stone occurrence.
 
-**Hinglish:** Jewel types ko Set mein rakho, stones scan karo. Har matching stone par count increment, duplicate occurrences included hain.
-
 [Full problem, code & test cases](exercises/problems/count-jewels-inside-stones.md)
+
+**Hinglish:** Jewel types ko Set mein rakho, stones scan karo. Har matching stone par count increment, duplicate occurrences included hain.
 
 [↑ Index](#question-index)
 
@@ -11749,9 +11951,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Exponentiation by squaring halves exponent and multiplies selected powers; invert for negative exponent.
 
-**Hinglish:** Power binary decomposition se repeatedly square base; odd exponent par product multiply. Negative power reciprocal.
-
 [Full problem, code & test cases](exercises/problems/fast-integer-power-x-n.md)
+
+**Hinglish:** Power binary decomposition se repeatedly square base; odd exponent par product multiply. Negative power reciprocal.
 
 [↑ Index](#question-index)
 
@@ -11761,9 +11963,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Generate integers 1 through n, preferring divisibility by both 3 and 5, then individual rules.
 
-**Hinglish:** 15 ke multiples FizzBuzz, 3 ke Fizz, 5 ke Buzz; warna numeric string. Combined check pehle karna zaroori hai.
-
 [Full problem, code & test cases](exercises/problems/classic-fizzbuzz-sequence.md)
+
+**Hinglish:** 15 ke multiples FizzBuzz, 3 ke Fizz, 5 ke Buzz; warna numeric string. Combined check pehle karna zaroori hai.
 
 [↑ Index](#question-index)
 
@@ -11773,9 +11975,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use sieve marking multiples of primes below n, then count unmarked candidates.
 
-**Hinglish:** 2 se prime candidates, each prime multiples composite mark. n strictly exclude, remaining count primes.
-
 [Full problem, code & test cases](exercises/problems/count-primes-strictly-less-than-n.md)
+
+**Hinglish:** 2 se prime candidates, each prime multiples composite mark. n strictly exclude, remaining count primes.
 
 [↑ Index](#question-index)
 
@@ -11785,9 +11987,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use stack to cancel adjacent equal characters, including new adjacency formed after removals.
 
-**Hinglish:** Current char top equal ho toh pop pair; otherwise push. End stack join after all cascading removals.
-
 [Full problem, code & test cases](exercises/problems/remove-all-adjacent-duplicate-chars.md)
+
+**Hinglish:** Current char top equal ho toh pop pair; otherwise push. End stack join after all cascading removals.
 
 [↑ Index](#question-index)
 
@@ -11797,9 +11999,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Repeatedly divide positive number by 2,3,5 until no such factor remains; check for one.
 
-**Hinglish:** Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
-
 [Full problem, code & test cases](exercises/problems/check-ugly-number-only-factors-2-3-5.md)
+
+**Hinglish:** Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
 
 [↑ Index](#question-index)
 
@@ -11809,9 +12011,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Find successive separator positions with indexOf and slice segments, handling empty separator separately.
 
-**Hinglish:** Regex ke bina separator search, previous index se match tak substring push. Match missing par remainder; empty separator spread.
-
 [Full problem, code & test cases](exercises/problems/implement-split-utility-without-regex.md)
+
+**Hinglish:** Regex ke bina separator search, previous index se match tak substring push. Match missing par remainder; empty separator spread.
 
 [↑ Index](#question-index)
 
@@ -11821,9 +12023,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Divide positive integer repeatedly by three while divisible; accept final one.
 
-**Hinglish:** n>0 and divisible by 3 toh n/=3 repeat. Remaining 1 power of three, other false.
-
 [Full problem, code & test cases](exercises/problems/check-power-of-three.md)
+
+**Hinglish:** n>0 and divisible by 3 toh n/=3 repeat. Remaining 1 power of three, other false.
 
 [↑ Index](#question-index)
 
@@ -11833,9 +12035,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Create all ID-indexed nodes first, then attach children to parents and collect root objects.
 
-**Hinglish:** Pehle har id ke liye node aur empty children banao; parentId se child attach karo. Null parentId root list mein jata hai.
-
 [Full problem, code & test cases](exercises/problems/convert-flat-array-with-parentid-to-tree.md)
+
+**Hinglish:** Pehle har id ke liye node aur empty children banao; parentId se child attach karo. Null parentId root list mein jata hai.
 
 [↑ Index](#question-index)
 
@@ -11845,9 +12047,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Inspect every distinct index pair i<j and count absolute differences equal to k.
 
-**Hinglish:** Nested loop har pair once visit karta hai; abs(nums[i]-nums[j])===k par count++. Quadratic sample solution.
-
 [Full problem, code & test cases](exercises/problems/count-pairs-with-difference-k.md)
+
+**Hinglish:** Nested loop har pair once visit karta hai; abs(nums[i]-nums[j])===k par count++. Quadratic sample solution.
 
 [↑ Index](#question-index)
 
@@ -11857,9 +12059,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively visit each node before its children and append its value in preorder.
 
-**Hinglish:** Parent pehle output, phir children recursive order. Tree flatten se traversal sequence milti hai.
-
 [Full problem, code & test cases](exercises/problems/flatten-tree-into-preorder-array.md)
+
+**Hinglish:** Parent pehle output, phir children recursive order. Tree flatten se traversal sequence milti hai.
 
 [↑ Index](#question-index)
 
@@ -11869,9 +12071,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track whether adjacent elements remain nondecreasing or nonincreasing; accept either.
 
-**Hinglish:** Increasing aur decreasing flags rakho; adjacent relation opposite ho toh flag false. Equal values dono directions allow.
-
 [Full problem, code & test cases](exercises/problems/check-monotonic-array.md)
+
+**Hinglish:** Increasing aur decreasing flags rakho; adjacent relation opposite ho toh flag false. Equal values dono directions allow.
 
 [↑ Index](#question-index)
 
@@ -11881,9 +12083,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count integer frequencies, and select the largest value equal to its own count.
 
-**Hinglish:** Frequency Map mein n ka count n ho toh lucky; largest such number track, no match -1.
-
 [Full problem, code & test cases](exercises/problems/find-largest-lucky-integer-in-array.md)
+
+**Hinglish:** Frequency Map mein n ka count n ho toh lucky; largest such number track, no match -1.
 
 [↑ Index](#question-index)
 
@@ -11893,9 +12095,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Close over the current counter; return and decrement until zero, then remain zero.
 
-**Hinglish:** Factory n capture karti hai; each call current number return aur decrement. Zero reach ke baad zero hi.
-
 [Full problem, code & test cases](exercises/problems/closures-countdown-stepper.md)
+
+**Hinglish:** Factory n capture karti hai; each call current number return aur decrement. Zero reach ke baad zero hi.
 
 [↑ Index](#question-index)
 
@@ -11905,9 +12107,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort box types by units per box descending and greedily fill remaining truck capacity.
 
-**Hinglish:** Per-box units highest first choose karo, remaining capacity tak boxes load. Greedy total units maximize karta hai.
-
 [Full problem, code & test cases](exercises/problems/maximum-units-on-a-truck-greedy.md)
+
+**Hinglish:** Per-box units highest first choose karo, remaining capacity tak boxes load. Greedy total units maximize karta hai.
 
 [↑ Index](#question-index)
 
@@ -11917,9 +12119,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Capture a private incrementing counter and return prefix plus incremented number per call.
 
-**Hinglish:** Closure mein n private state; next call ++n se prefix_1, prefix_2, etc. Separate factory independent.
-
 [Full problem, code & test cases](exercises/problems/scoped-auto-incrementing-id-maker.md)
+
+**Hinglish:** Closure mein n private state; next call ++n se prefix_1, prefix_2, etc. Separate factory independent.
 
 [↑ Index](#question-index)
 
@@ -11929,9 +12131,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sum Chebyshev distance max(abs(dx),abs(dy)) for each consecutive point.
 
-**Hinglish:** Diagonal movement x/y simultaneously cover karta hai, time max(dx,dy). Har adjacent points ka total add.
-
 [Full problem, code & test cases](exercises/problems/minimum-time-visiting-all-2d-points.md)
+
+**Hinglish:** Diagonal movement x/y simultaneously cover karta hai, time max(dx,dy). Har adjacent points ka total add.
 
 [↑ Index](#question-index)
 
@@ -11941,9 +12143,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Test current value first, then recursively search nested values until a predicate match appears.
 
-**Hinglish:** DFS mein current object pred satisfy toh return; otherwise children search. No match null (null sentinel contract).
-
 [Full problem, code & test cases](exercises/problems/search-nested-objects-for-predicate-match.md)
+
+**Hinglish:** DFS mein current object pred satisfy toh return; otherwise children search. No match null (null sentinel contract).
 
 [↑ Index](#question-index)
 
@@ -11953,9 +12155,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain running total and append it for every encountered element.
 
-**Hinglish:** Har number accumulator mein add aur current sum output; i-th result first i+1 numbers ka prefix total.
-
 [Full problem, code & test cases](exercises/problems/running-prefix-sum-of-1d-array.md)
+
+**Hinglish:** Har number accumulator mein add aur current sum output; i-th result first i+1 numbers ka prefix total.
 
 [↑ Index](#question-index)
 
@@ -11965,9 +12167,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Convert milliseconds to whole seconds, split minutes and seconds, and zero-pad both fields.
 
-**Hinglish:** ms/1000 floor, totalSeconds/60 floor minutes aur %60 seconds. Dono 2-digit minimum padding.
-
 [Full problem, code & test cases](exercises/problems/format-milliseconds-to-mm-ss.md)
+
+**Hinglish:** ms/1000 floor, totalSeconds/60 floor minutes aur %60 seconds. Dono 2-digit minimum padding.
 
 [↑ Index](#question-index)
 
@@ -11977,9 +12179,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Find highest initial candy count and compare every child's candies plus extra against it.
 
-**Hinglish:** Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
-
 [Full problem, code & test cases](exercises/problems/kids-with-greatest-number-of-candies.md)
+
+**Hinglish:** Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
 
 [↑ Index](#question-index)
 
@@ -11989,9 +12191,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Return unique values that occur in one input but not the other.
 
-**Hinglish:** A aur B ke Set differences concatenate; dono mein common items exclude, unique result order stable by implementation.
-
 [Full problem, code & test cases](exercises/problems/symmetric-difference-between-arrays.md)
+
+**Hinglish:** A aur B ke Set differences concatenate; dono mein common items exclude, unique result order stable by implementation.
 
 [↑ Index](#question-index)
 
@@ -12001,9 +12203,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Interleave corresponding elements of first and second halves.
 
-**Hinglish:** i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
-
 [Full problem, code & test cases](exercises/problems/shuffle-array-x1-xn-y1-yn-interleaved.md)
+
+**Hinglish:** i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
 
 [↑ Index](#question-index)
 
@@ -12013,9 +12215,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Map each own top-level boolean property to its negation; copy other values unchanged.
 
-**Hinglish:** Config entries iterate; typeof boolean ho toh !v. Baaki values same, deep traversal is implementation mein nahi.
-
 [Full problem, code & test cases](exercises/problems/toggle-all-booleans-in-config-object.md)
+
+**Hinglish:** Config entries iterate; typeof boolean ho toh !v. Baaki values same, deep traversal is implementation mein nahi.
 
 [↑ Index](#question-index)
 
@@ -12025,9 +12227,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sum each customer's account row and keep highest row total.
 
-**Hinglish:** 2D accounts mein each row wealth sum, maximum compare. Input row components total one customer.
-
 [Full problem, code & test cases](exercises/problems/richest-customer-wealth-in-2d-matrix.md)
+
+**Hinglish:** 2D accounts mein each row wealth sum, maximum compare. Input row components total one customer.
 
 [↑ Index](#question-index)
 
@@ -12037,9 +12239,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count equal-value index pairs, either directly or from frequency contributions.
 
-**Hinglish:** Same value ke prior occurrences jitne naye equal pairs current index se bante hain. Count unordered i<j pairs.
-
 [Full problem, code & test cases](exercises/problems/number-of-identical-good-pairs.md)
+
+**Hinglish:** Same value ke prior occurrences jitne naye equal pairs current index se bante hain. Count unordered i<j pairs.
 
 [↑ Index](#question-index)
 
@@ -12049,9 +12251,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split cookie pairs on semicolons and first equals, decode valid encoded values and preserve malformed encoding.
 
-**Hinglish:** Cookie key/value segments trim; decodeURIComponent try, invalid percent text retain. Null-prototype dictionary; auth parser nahi.
-
 [Full problem, code & test cases](exercises/problems/parse-http-cookie-string-into-object.md)
+
+**Hinglish:** Cookie key/value segments trim; decodeURIComponent try, invalid percent text retain. Null-prototype dictionary; auth parser nahi.
 
 [↑ Index](#question-index)
 
@@ -12061,9 +12263,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Collect lowercase English alphabet characters and test whether all 26 occur.
 
-**Hinglish:** Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
-
 [Full problem, code & test cases](exercises/problems/check-if-sentence-is-pangram.md)
+
+**Hinglish:** Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
 
 [↑ Index](#question-index)
 
@@ -12073,9 +12275,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use two pointers to swap only alphabetic characters while keeping other positions fixed.
 
-**Hinglish:** Left/right non-letter skip; letters swap. Digits/punctuation original indices par unchanged.
-
 [Full problem, code & test cases](exercises/problems/reverse-only-alphabetical-letters.md)
+
+**Hinglish:** Left/right non-letter skip; letters swap. Digits/punctuation original indices par unchanged.
 
 [↑ Index](#question-index)
 
@@ -12085,9 +12287,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Buffer incoming items, emit a saved batch on reaching capacity, and flush any remainder.
 
-**Hinglish:** Push buffer mein add; size limit par flushed list mein chunk save aur reset. flush leftover partial batch bhi collect.
-
 [Full problem, code & test cases](exercises/problems/in-memory-batch-buffer-with-flush.md)
+
+**Hinglish:** Push buffer mein add; size limit par flushed list mein chunk save aur reset. flush leftover partial batch bhi collect.
 
 [↑ Index](#question-index)
 
@@ -12097,9 +12299,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Require equal lengths and check if goal occurs as substring inside s+s.
 
-**Hinglish:** Rotation cut-and-join ko doubled string mein substring represent kar sakte hain. Length same required.
-
 [Full problem, code & test cases](exercises/problems/check-string-rotation-match.md)
+
+**Hinglish:** Rotation cut-and-join ko doubled string mein substring represent kar sakte hain. Length same required.
 
 [↑ Index](#question-index)
 
@@ -12109,9 +12311,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Keep parallel value and running-minimum stacks so min reads last running minimum.
 
-**Hinglish:** Push value aur min(previousMin,v) store; pop dono. min current stack ka smallest O(1).
-
 [Full problem, code & test cases](exercises/problems/implement-o-1-minstack-helper.md)
+
+**Hinglish:** Push value aur min(previousMin,v) store; pop dono. min current stack ka smallest O(1).
 
 [↑ Index](#question-index)
 
@@ -12121,9 +12323,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Validate capitalization as all uppercase, all lowercase, or only first letter uppercase.
 
-**Hinglish:** Word ke teen valid patterns check; mixed uppercase in middle invalid.
-
 [Full problem, code & test cases](exercises/problems/detect-capital-usage-validity.md)
+
+**Hinglish:** Word ke teen valid patterns check; mixed uppercase in middle invalid.
 
 [↑ Index](#question-index)
 
@@ -12133,9 +12335,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count integers in inclusive interval whose remainder parity is odd, via boundary-aware arithmetic.
 
-**Hinglish:** Odd values har second integer par hote hain. Low/high bounds include karke odd count calculate.
-
 [Full problem, code & test cases](exercises/problems/count-odd-numbers-in-interval-range.md)
+
+**Hinglish:** Odd values har second integer par hote hain. Low/high bounds include karke odd count calculate.
 
 [↑ Index](#question-index)
 
@@ -12145,9 +12347,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Keep items in arrival order, evict oldest when full, and return copied contents.
 
-**Hinglish:** Capacity par shift oldest, new item push. items() snapshot copy deta hai; actual circular indices implementation nahi.
-
 [Full problem, code & test cases](exercises/problems/fixed-size-circular-ring-buffer.md)
+
+**Hinglish:** Capacity par shift oldest, new item push. items() snapshot copy deta hai; actual circular indices implementation nahi.
 
 [↑ Index](#question-index)
 
@@ -12157,9 +12359,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Interpret uppercase column letters as base-26 digits A=1 through Z=26.
 
-**Hinglish:** Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
-
 [Full problem, code & test cases](exercises/problems/excel-sheet-column-title-to-number.md)
+
+**Hinglish:** Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
 
 [↑ Index](#question-index)
 
@@ -12169,9 +12371,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Construct chainable map/filter wrappers over arrays; subscribe iterates final values.
 
-**Hinglish:** map/filter transformed array se new wrapper return; subscribe final values callback ko deliver. Simplified eager Observable, async stream nahi.
-
 [Full problem, code & test cases](exercises/problems/mini-reactive-observable-stream.md)
+
+**Hinglish:** map/filter transformed array se new wrapper return; subscribe final values callback ko deliver. Simplified eager Observable, async stream nahi.
 
 [↑ Index](#question-index)
 
@@ -12181,9 +12383,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** XOR two bounded integers, then count set bits representing differing positions.
 
-**Hinglish:** Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
-
 [Full problem, code & test cases](exercises/problems/hamming-distance-between-two-integers.md)
+
+**Hinglish:** Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
 
 [↑ Index](#question-index)
 
@@ -12193,9 +12395,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split or match delimiters and convert following character to uppercase for camel case.
 
-**Hinglish:** Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
-
 [Full problem, code & test cases](exercises/problems/kebab-space-string-to-camelcase.md)
+
+**Hinglish:** Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
 
 [↑ Index](#question-index)
 
@@ -12205,9 +12407,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Group evens and odds so evens appear first, retaining appropriate group-order contract.
 
-**Hinglish:** Parity check n%2===0. Evens first, odds afterward; sorting by value required nahi.
-
 [Full problem, code & test cases](exercises/problems/sort-array-by-even-odd-parity.md)
+
+**Hinglish:** Parity check n%2===0. Evens first, odds afterward; sorting by value required nahi.
 
 [↑ Index](#question-index)
 
@@ -12217,9 +12419,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Insert separators at camel transitions and spaces, lowercase, and normalize into kebab case.
 
-**Hinglish:** Camel boundary aur whitespace ko hyphens mein convert, lower-case se URL-style words.
-
 [Full problem, code & test cases](exercises/problems/convert-camelcase-space-to-kebab-case.md)
+
+**Hinglish:** Camel boundary aur whitespace ko hyphens mein convert, lower-case se URL-style words.
 
 [↑ Index](#question-index)
 
@@ -12229,9 +12431,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort a copy and count positions whose original values differ from sorted arrangement.
 
-**Hinglish:** Expected sorted copy; i par original !== sorted toh mismatch count. Source order intact.
-
 [Full problem, code & test cases](exercises/problems/count-indices-differing-from-sorted-order.md)
+
+**Hinglish:** Expected sorted copy; i par original !== sorted toh mismatch count. Source order intact.
 
 [↑ Index](#question-index)
 
@@ -12241,9 +12443,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Identify two largest elements and compute product after subtracting one from each under positive-value contract.
 
-**Hinglish:** Largest two values choose karke (max1-1)*(max2-1) calculate; sorted or scan approach.
-
 [Full problem, code & test cases](exercises/problems/maximum-product-of-two-elements.md)
+
+**Hinglish:** Largest two values choose karke (max1-1)*(max2-1) calculate; sorted or scan approach.
 
 [↑ Index](#question-index)
 
@@ -12253,9 +12455,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Strip non-digits and accepted prefix, then test ten digits beginning 6–9; format validation only.
 
-**Hinglish:** Phone text normalize karke 91/0 prefix eligible case remove. Ten-digit pattern check; actual ownership/delivery verification nahi.
-
 [Full problem, code & test cases](exercises/problems/validate-10-digit-indian-mobile-number.md)
+
+**Hinglish:** Phone text normalize karke 91/0 prefix eligible case remove. Ten-digit pattern check; actual ownership/delivery verification nahi.
 
 [↑ Index](#question-index)
 
@@ -12265,9 +12467,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Accumulate altitude gains from zero and track maximum altitude reached.
 
-**Hinglish:** Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
-
 [Full problem, code & test cases](exercises/problems/find-highest-altitude-prefix-max.md)
+
+**Hinglish:** Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
 
 [↑ Index](#question-index)
 
@@ -12277,9 +12479,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Search substring from current cursor; after match advance by substring length to prevent overlap.
 
-**Hinglish:** indexOf match position; count++ aur cursor match+sub.length. Empty substring explicitly zero.
-
 [Full problem, code & test cases](exercises/problems/count-non-overlapping-substrings.md)
+
+**Hinglish:** indexOf match position; count++ aur cursor match+sub.length. Empty substring explicitly zero.
 
 [↑ Index](#question-index)
 
@@ -12289,9 +12491,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For index i, (i+1)*(n-i) subarrays contain it; ceil(half) of those have odd length, so multiply by the contribution.
 
-**Hinglish:** Har element kitne subarrays mein present hai count=(i+1)*(n-i). Odd length contribution ceil(count/2)*value, sab add karo.
-
 [Full problem, code & test cases](exercises/problems/sum-of-all-odd-length-subarrays.md)
+
+**Hinglish:** Har element kitne subarrays mein present hai count=(i+1)*(n-i). Odd length contribution ceil(count/2)*value, sab add karo.
 
 [↑ Index](#question-index)
 
@@ -12301,9 +12503,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Normalize endpoints and use arithmetic-series formula for inclusive integer range.
 
-**Hinglish:** lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
-
 [Full problem, code & test cases](exercises/problems/sum-all-numbers-between-a-and-b.md)
+
+**Hinglish:** lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
 
 [↑ Index](#question-index)
 
@@ -12313,9 +12515,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Ensure each next value is at least previous+1; add required increments and track adjusted value.
 
-**Hinglish:** Strict increasing means current>previous. Nahi toh current ko prev+1 tak badhao, difference operations count.
-
 [Full problem, code & test cases](exercises/problems/minimum-operations-to-make-array-strictly-increasing.md)
+
+**Hinglish:** Strict increasing means current>previous. Nahi toh current ko prev+1 tak badhao, difference operations count.
 
 [↑ Index](#question-index)
 
@@ -12325,9 +12527,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Combine values across arrays, remove duplicates and numeric-sort ascending.
 
-**Hinglish:** Arrays flatten karke Set mein unique values lo aur a-b sort karo. Source arrays unchanged, output sorted hai.
-
 [Full problem, code & test cases](exercises/problems/merge-multiple-arrays-sorted-unique.md)
+
+**Hinglish:** Arrays flatten karke Set mein unique values lo aur a-b sort karo. Source arrays unchanged, output sorted hai.
 
 [↑ Index](#question-index)
 
@@ -12337,9 +12539,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Increase depth on opening parenthesis, decrease on closing, retain deepest count.
 
-**Hinglish:** Opening bracket '(' par depth+1, ')' par depth-1. Maximum depth track karo; valid syntax assumption separately defined hai.
-
 [Full problem, code & test cases](exercises/problems/maximum-nesting-depth-of-parentheses.md)
+
+**Hinglish:** Opening bracket '(' par depth+1, ')' par depth-1. Maximum depth track karo; valid syntax assumption separately defined hai.
 
 [↑ Index](#question-index)
 
@@ -12349,9 +12551,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Await every property value through parallel entries and rebuild object from resolved pairs.
 
-**Hinglish:** Object.entries map async [key,await value], Promise.all complete par fromEntries. Key-value association preserved.
-
 [Full problem, code & test cases](exercises/problems/resolve-object-values-async.md)
+
+**Hinglish:** Object.entries map async [key,await value], Promise.all complete par fromEntries. Key-value association preserved.
 
 [↑ Index](#question-index)
 
@@ -12361,9 +12563,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Resolve the selected field according to the exercise's rule key and count matching values.
 
-**Hinglish:** Each item ka requested property compare ruleValue se; exactly match par count++. Other properties don't affect.
-
 [Full problem, code & test cases](exercises/problems/count-items-matching-filter-rule.md)
+
+**Hinglish:** Each item ka requested property compare ruleValue se; exactly match par count++. Other properties don't affect.
 
 [↑ Index](#question-index)
 
@@ -12373,9 +12575,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Join the array segments into strings and compare the concatenated values.
 
-**Hinglish:** Segment boundaries matter nahi: ['ab','c'] aur ['a','bc'] dono 'abc', equality true.
-
 [Full problem, code & test cases](exercises/problems/check-if-two-string-arrays-equal.md)
+
+**Hinglish:** Segment boundaries matter nahi: ['ab','c'] aur ['a','bc'] dono 'abc', equality true.
 
 [↑ Index](#question-index)
 
@@ -12385,9 +12587,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively copy JSON-like arrays/objects and substitute matching leaf values.
 
-**Hinglish:** Target primitive match par replacement, arrays/records recurse. Original tree mutate nahi, unmatched values remain.
-
 [Full problem, code & test cases](exercises/problems/replace-target-value-deeply-in-json-tree.md)
+
+**Hinglish:** Target primitive match par replacement, arrays/records recurse. Original tree mutate nahi, unmatched values remain.
 
 [↑ Index](#question-index)
 
@@ -12397,9 +12599,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split sentence into words and take first k, joining as one space-separated string.
 
-**Hinglish:** Words split, slice(0,k) aur join. Sentence suffix discard; character-length truncation different hai.
-
 [Full problem, code & test cases](exercises/problems/truncate-sentence-to-k-words.md)
+
+**Hinglish:** Words split, slice(0,k) aur join. Sentence suffix discard; character-length truncation different hai.
 
 [↑ Index](#question-index)
 
@@ -12409,9 +12611,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Capture current value and return an iterator-like record per call until exclusive end.
 
-**Hinglish:** Closure cur start se increment step. cur>=end par done true/value null, otherwise current emit. Positive step assumed.
-
 [Full problem, code & test cases](exercises/problems/implement-pull-based-next-stepper.md)
+
+**Hinglish:** Closure cur start se increment step. cur>=end par done true/value null, otherwise current emit. Positive step assumed.
 
 [↑ Index](#question-index)
 
@@ -12421,9 +12623,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort tokens by their final single-digit position, strip each trailing digit, then join in sorted order.
 
-**Hinglish:** Each word ka last digit index compare karke sort; suffix hatao aur join. Single-digit positions ka contract hai.
-
 [Full problem, code & test cases](exercises/problems/reconstruct-shuffled-indexed-sentence.md)
+
+**Hinglish:** Each word ka last digit index compare karke sort; suffix hatao aur join. Single-digit positions ka contract hai.
 
 [↑ Index](#question-index)
 
@@ -12433,9 +12635,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Walk nested records building dot-separated prefixes; treat arrays and primitive values as terminal leaves.
 
-**Hinglish:** Each property path parent.key bana kar recurse. Leaf ya array reached toh path output, empty record no leaf.
-
 [Full problem, code & test cases](exercises/problems/list-all-leaf-key-paths.md)
+
+**Hinglish:** Each property path parent.key bana kar recurse. Leaf ya array reached toh path output, empty record no leaf.
 
 [↑ Index](#question-index)
 
@@ -12445,9 +12647,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Copy even-position letters and replace each following digit with previous letter shifted by that digit.
 
-**Hinglish:** 'a1' mein a retain, digit 1 ko a+1=b se replace. Character code arithmetic pair-based contract.
-
 [Full problem, code & test cases](exercises/problems/replace-digits-with-shifted-characters.md)
+
+**Hinglish:** 'a1' mein a retain, digit 1 ko a+1=b se replace. Character code arithmetic pair-based contract.
 
 [↑ Index](#question-index)
 
@@ -12457,9 +12659,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Save latest arguments with debounce timeout; flush cancels pending timer and invokes immediately.
 
-**Hinglish:** Calls timer reset aur args save. flush pending ho toh clear timeout, latest fn ek baar immediately run.
-
 [Full problem, code & test cases](exercises/problems/debounce-with-manual-flush-method.md)
+
+**Hinglish:** Calls timer reset aur args save. flush pending ho toh clear timeout, latest fn ek baar immediately run.
 
 [↑ Index](#question-index)
 
@@ -12469,9 +12671,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use a stack to cancel adjacent same-letter pairs with opposite case, then join survivors.
 
-**Hinglish:** Top aur current same lowercase but different original case ho toh pop; cascading pairs bhi remove.
-
 [Full problem, code & test cases](exercises/problems/remove-adjacent-opposite-case-pairs.md)
+
+**Hinglish:** Top aur current same lowercase but different original case ho toh pop; cascading pairs bhi remove.
 
 [↑ Index](#question-index)
 
@@ -12481,9 +12683,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Retry only while failure predicate approves and retry budget remains; otherwise throw.
 
-**Hinglish:** Catch mein shouldRetry(error) aur max attempts check. Dono allowed tab retry, nahi toh original error propagate.
-
 [Full problem, code & test cases](exercises/problems/retry-only-when-predicate-allows.md)
+
+**Hinglish:** Catch mein shouldRetry(error) aur max attempts check. Dono allowed tab retry, nahi toh original error propagate.
 
 [↑ Index](#question-index)
 
@@ -12493,9 +12695,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build Set of allowed characters and count words whose every character belongs to it.
 
-**Hinglish:** Each word ke har letter allowed Set mein hona chahiye. Ek disallowed letter word reject.
-
 [Full problem, code & test cases](exercises/problems/count-strings-using-allowed-alphabet.md)
+
+**Hinglish:** Each word ke har letter allowed Set mein hona chahiye. Ek disallowed letter word reject.
 
 [↑ Index](#question-index)
 
@@ -12505,9 +12707,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Invoke leading call immediately; while throttled retain latest trailing arguments and replay on next slot.
 
-**Hinglish:** Gate busy par latest args overwrite; timer tick queued call run kar sakta hai and gate next interval extend. Idle par release.
-
 [Full problem, code & test cases](exercises/problems/throttle-preserving-final-trailing-call.md)
+
+**Hinglish:** Gate busy par latest args overwrite; timer tick queued call run kar sakta hai and gate next interval extend. Idle par release.
 
 [↑ Index](#question-index)
 
@@ -12517,9 +12719,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Collect cities with outgoing paths, then find destination that never appears as a source.
 
-**Hinglish:** All source cities Set banao, destination list mein absent source city terminal destination hai.
-
 [Full problem, code & test cases](exercises/problems/find-final-destination-city.md)
+
+**Hinglish:** All source cities Set banao, destination list mein absent source city terminal destination hai.
 
 [↑ Index](#question-index)
 
@@ -12529,9 +12731,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count text letters and calculate minimum available quotient for required balloon character counts.
 
-**Hinglish:** b,a,n single; l,o double required. Frequencies se min(b,a,n,floor(l/2),floor(o/2)) word count.
-
 [Full problem, code & test cases](exercises/problems/max-balloon-instances-from-text.md)
+
+**Hinglish:** b,a,n single; l,o double required. Frequencies se min(b,a,n,floor(l/2),floor(o/2)) word count.
 
 [↑ Index](#question-index)
 
@@ -12541,9 +12743,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Apply Luhn alternating doubling from the right, subtract nine from doubled digits over nine, test sum modulo ten.
 
-**Hinglish:** Rightmost se alternate digits double, >9 toh -9. Sum divisible by 10 checksum passes, actual card validity/payment nahi.
-
 [Full problem, code & test cases](exercises/problems/credit-card-luhn-checksum-validator.md)
+
+**Hinglish:** Rightmost se alternate digits double, >9 toh -9. Sum divisible by 10 checksum passes, actual card validity/payment nahi.
 
 [↑ Index](#question-index)
 
@@ -12553,9 +12755,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute cross product of vectors between three points; nonzero implies noncollinearity.
 
-**Hinglish:** Cross product (x2-x1)*(y3-y1)-(y2-y1)*(x3-x1) zero ho toh straight line. Nonzero par three points collinear nahi.
-
 [Full problem, code & test cases](exercises/problems/check-three-points-are-non-collinear.md)
+
+**Hinglish:** Cross product (x2-x1)*(y3-y1)-(y2-y1)*(x3-x1) zero ho toh straight line. Nonzero par three points collinear nahi.
 
 [↑ Index](#question-index)
 
@@ -12565,9 +12767,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Extract digits and calculate their product minus sum.
 
-**Hinglish:** Number decimal digits loop, product multiply each digit aur sum add. Output product-sum.
-
 [Full problem, code & test cases](exercises/problems/subtract-sum-from-product-of-digits.md)
+
+**Hinglish:** Number decimal digits loop, product multiply each digit aur sum add. Output product-sum.
 
 [↑ Index](#question-index)
 
@@ -12577,9 +12779,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Inspect positions of set bits and retain largest distance between consecutive ones.
 
-**Hinglish:** Binary representation scan; previous 1 index remember, next 1 par gap calculate. Largest adjacent set-bit distance.
-
 [Full problem, code & test cases](exercises/problems/maximum-distance-between-adjacent-1-bits.md)
+
+**Hinglish:** Binary representation scan; previous 1 index remember, next 1 par gap calculate. Largest adjacent set-bit distance.
 
 [↑ Index](#question-index)
 
@@ -12589,9 +12791,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Parse comma-separated fields with a quoted-state flag, treating doubled quotes as escapes.
 
-**Hinglish:** Quoted segment mein comma literal; doubled quote single quote character. Closing quote/invalid syntax verify, trailing empty field retain.
-
 [Full problem, code & test cases](exercises/problems/parse-single-csv-row-respecting-quotes.md)
+
+**Hinglish:** Quoted segment mein comma literal; doubled quote single quote character. Closing quote/invalid syntax verify, trailing empty field retain.
 
 [↑ Index](#question-index)
 
@@ -12601,9 +12803,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maximize distinct candy types subject to half-total share, using Set cardinality.
 
-**Hinglish:** Unique candy types count aur maximum n/2 candies allowed; smaller value max variety.
-
 [Full problem, code & test cases](exercises/problems/distribute-candies-max-variety.md)
+
+**Hinglish:** Unique candy types count aur maximum n/2 candies allowed; smaller value max variety.
 
 [↑ Index](#question-index)
 
@@ -12613,9 +12815,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split text into lines, ignore blank/comments, parse first equals into key and value.
 
-**Hinglish:** Line trim; '#' comment skip. First '=' se key aur remaining value split, whitespace trim. Trusted simple config parser.
-
 [Full problem, code & test cases](exercises/problems/parse-key-value-config-string.md)
+
+**Hinglish:** Line trim; '#' comment skip. First '=' se key aur remaining value split, whitespace trim. Trusted simple config parser.
 
 [↑ Index](#question-index)
 
@@ -12625,9 +12827,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count frequencies and maximize combined count for value v and v+1 when both exist.
 
-**Hinglish:** Harmonious subsequence max-min exactly 1. Frequency Map mein adjacent values ke counts sum ka maximum.
-
 [Full problem, code & test cases](exercises/problems/longest-harmonious-subsequence.md)
+
+**Hinglish:** Harmonious subsequence max-min exactly 1. Frequency Map mein adjacent values ke counts sum ka maximum.
 
 [↑ Index](#question-index)
 
@@ -12637,9 +12839,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Require four decimal parts, reject leading zeros except zero, and validate 0–255 range.
 
-**Hinglish:** IPv4 dot split exactly 4; digit syntax no extra leading zeros, each <=255. Network ownership validation nahi.
-
 [Full problem, code & test cases](exercises/problems/validate-ipv4-address-format.md)
+
+**Hinglish:** IPv4 dot split exactly 4; digit syntax no extra leading zeros, each <=255. Network ownership validation nahi.
 
 [↑ Index](#question-index)
 
@@ -12649,9 +12851,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track first/last positions and occurrence count per value; choose smallest span among max-frequency values.
 
-**Hinglish:** Degree highest frequency. Same degree wale each value ke first-last span min select, shortest subarray ka length.
-
 [Full problem, code & test cases](exercises/problems/shortest-subarray-matching-array-degree.md)
+
+**Hinglish:** Degree highest frequency. Same degree wale each value ke first-last span min select, shortest subarray ka length.
 
 [↑ Index](#question-index)
 
@@ -12661,9 +12863,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Match leading hash with exactly three or six hexadecimal characters under the specified color format.
 
-**Hinglish:** Hash ke baad exactly 3 ya 6 hex digits regex se verify karo. CSS named colors aur alpha variants is contract mein nahi.
-
 [Full problem, code & test cases](exercises/problems/validate-3-or-6-digit-hex-color-code.md)
+
+**Hinglish:** Hash ke baad exactly 3 ya 6 hex digits regex se verify karo. CSS named colors aur alpha variants is contract mein nahi.
 
 [↑ Index](#question-index)
 
@@ -12673,9 +12875,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort array and sum smaller value of each adjacent pair to maximize total pair minima.
 
-**Hinglish:** Ascending sort ke positions 0,2,4,... pair min. Adjacent pairing greedy maximum min sum.
-
 [Full problem, code & test cases](exercises/problems/array-partition-maximizing-pair-minimums.md)
+
+**Hinglish:** Ascending sort ke positions 0,2,4,... pair min. Adjacent pairing greedy maximum min sum.
 
 [↑ Index](#question-index)
 
@@ -12685,9 +12887,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scale counts at thousand/million thresholds and round to one decimal, otherwise output original number text.
 
-**Hinglish:** 1000 se upar K aur million se upar M unit choose karo. One decimal tak rounded display hai, exact raw count nahi.
-
 [Full problem, code & test cases](exercises/problems/compact-count-formatter-1-2k-3-4m.md)
+
+**Hinglish:** 1000 se upar K aur million se upar M unit choose karo. One decimal tak rounded display hai, exact raw count nahi.
 
 [↑ Index](#question-index)
 
@@ -12697,9 +12899,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Simulate score operations: numeric push, plus last two sum, double last, cancel last; sum stack.
 
-**Hinglish:** Baseball record history stack use karo. C pop, D top double, '+' last two add, final valid scores sum.
-
 [Full problem, code & test cases](exercises/problems/baseball-game-score-stack.md)
+
+**Hinglish:** Baseball record history stack use karo. C pop, D top double, '+' last two add, final valid scores sum.
 
 [↑ Index](#question-index)
 
@@ -12709,9 +12911,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track folder depth, parent navigation reducing depth but never below root, stay ignored.
 
-**Hinglish:** ../ par depth reduce but zero se neeche nahi, ./ same, child par increase. Root tak required operations current depth hai.
-
 [Full problem, code & test cases](exercises/problems/crawler-log-folder-depth.md)
+
+**Hinglish:** ../ par depth reduce but zero se neeche nahi, ./ same, child par increase. Root tak required operations current depth hai.
 
 [↑ Index](#question-index)
 
@@ -12721,9 +12923,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For each valid split between characters, maximize left zero count plus right one count.
 
-**Hinglish:** Split both nonempty. Left move par zero count add, right se removed one subtract, best score.
-
 [Full problem, code & test cases](exercises/problems/max-score-splitting-binary-string.md)
+
+**Hinglish:** Split both nonempty. Left move par zero count add, right se removed one subtract, best score.
 
 [↑ Index](#question-index)
 
@@ -12733,9 +12935,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare with alternating 0101 and 1010 patterns and take smaller mismatch count.
 
-**Hinglish:** Binary string ko 0101 aur 1010 patterns se compare karo. Har mismatch ek flip; dono counts ka minimum answer.
-
 [Full problem, code & test cases](exercises/problems/min-flips-for-alternating-binary-string.md)
+
+**Hinglish:** Binary string ko 0101 aur 1010 patterns se compare karo. Har mismatch ek flip; dono counts ka minimum answer.
 
 [↑ Index](#question-index)
 
@@ -12745,9 +12947,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count selected-range words whose first and last letter both belong to lowercase vowel set.
 
-**Hinglish:** Indices l..r inclusive, w[0] aur last char vowels hon toh count++. Middle letters irrelevant.
-
 [Full problem, code & test cases](exercises/problems/count-vowel-strings-in-range.md)
+
+**Hinglish:** Indices l..r inclusive, w[0] aur last char vowels hon toh count++. Middle letters irrelevant.
 
 [↑ Index](#question-index)
 
@@ -12757,9 +12959,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain array-backed min heap using bubble-up on push and sift-down on pop.
 
-**Hinglish:** New item end aur parent se swap until heap valid. Pop root minimum, last root par move aur smaller child se sift.
-
 [Full problem, code & test cases](exercises/problems/implement-array-backed-min-priority-queue.md)
+
+**Hinglish:** New item end aur parent se swap until heap valid. Pop root minimum, last root par move aur smaller child se sift.
 
 [↑ Index](#question-index)
 
@@ -12769,9 +12971,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count frequencies, then sum values occurring exactly once.
 
-**Hinglish:** Frequency Map banao, count===1 wale numbers add; duplicate group total omit.
-
 [Full problem, code & test cases](exercises/problems/sum-of-unique-elements.md)
+
+**Hinglish:** Frequency Map banao, count===1 wale numbers add; duplicate group total omit.
 
 [↑ Index](#question-index)
 
@@ -12781,9 +12983,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Append call records and drop oldest when capacity exceeded; return a copy of recent history.
 
-**Hinglish:** Bounded history array mein log add, length>cap toh shift. recent() copy, older records discarded.
-
 [Full problem, code & test cases](exercises/problems/implement-bounded-call-history-ring.md)
+
+**Hinglish:** Bounded history array mein log add, length>cap toh shift. recent() copy, older records discarded.
 
 [↑ Index](#question-index)
 
@@ -12793,9 +12995,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sum original array values and total of their decimal digits, then return absolute difference.
 
-**Hinglish:** Element sum alag; each number ke digits add karke digit sum. Dono difference absolute.
-
 [Full problem, code & test cases](exercises/problems/element-sum-minus-digit-sum.md)
+
+**Hinglish:** Element sum alag; each number ke digits add karke digit sum. Dono difference absolute.
 
 [↑ Index](#question-index)
 
@@ -12805,9 +13007,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain prefix total and derive suffix total, storing absolute left/right sum difference per index.
 
-**Hinglish:** Total sum available; right=total-left-current. abs(left-right) output aur left update.
-
 [Full problem, code & test cases](exercises/problems/left-and-right-sum-differences.md)
+
+**Hinglish:** Total sum available; right=total-left-current. abs(left-right) output aur left update.
 
 [↑ Index](#question-index)
 
@@ -12817,9 +13019,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For each original key and its tag list, append that key to the tag's output group.
 
-**Hinglish:** Reverse mapping: category->tags list ko tag->categories list mein convert. Shared tag multiple keys collect.
-
 [Full problem, code & test cases](exercises/problems/invert-object-mapping-key-array-of-tags.md)
+
+**Hinglish:** Reverse mapping: category->tags list ko tag->categories list mein convert. Shared tag multiple keys collect.
 
 [↑ Index](#question-index)
 
@@ -12829,9 +13031,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Find two smallest prices; buy if their sum fits money, otherwise retain all money.
 
-**Hinglish:** Cheapest two chocolates choose, total<=money toh remaining money-total; warna full amount return.
-
 [Full problem, code & test cases](exercises/problems/buy-two-chocolates-leaving-non-negative-money.md)
+
+**Hinglish:** Cheapest two chocolates choose, total<=money toh remaining money-total; warna full amount return.
 
 [↑ Index](#question-index)
 
@@ -12841,9 +13043,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count soldiers per row and sort row indices by count then original index.
 
-**Hinglish:** Rows ki 1s count, weakness ascending and tie smaller row index. First k indices output.
-
 [Full problem, code & test cases](exercises/problems/k-weakest-rows-in-binary-matrix.md)
+
+**Hinglish:** Rows ki 1s count, weakness ascending and tie smaller row index. First k indices output.
 
 [↑ Index](#question-index)
 
@@ -12853,9 +13055,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Map every value to bucket lower bound floor(value/size)*size and increment count.
 
-**Hinglish:** Bucket boundaries fixed size; negative numbers floor correctly lower range. Every count bucket key mein.
-
 [Full problem, code & test cases](exercises/problems/build-numeric-frequency-histogram-by-bucket-size.md)
+
+**Hinglish:** Bucket boundaries fixed size; negative numbers floor correctly lower range. Every count bucket key mein.
 
 [↑ Index](#question-index)
 
@@ -12865,9 +13067,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scan from upper-right corner of a nonincreasing matrix; a negative cell means all cells below in that column are negative.
 
-**Hinglish:** Top-right se scan. Negative mila toh neeche remaining rows ka count add aur left move; nonnegative par down move.
-
 [Full problem, code & test cases](exercises/problems/count-negative-numbers-in-sorted-matrix.md)
+
+**Hinglish:** Top-right se scan. Negative mila toh neeche remaining rows ka count add aur left move; nonnegative par down move.
 
 [↑ Index](#question-index)
 
@@ -12877,9 +13079,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute weighted value sum divided by total weight, returning zero for zero total weight and two-decimal rounding.
 
-**Hinglish:** Sum(v*w)/sum(w) se weighted measure calculate karo. Total weight zero ho toh zero; otherwise 2 decimal rounding.
-
 [Full problem, code & test cases](exercises/problems/compute-weighted-average-value.md)
+
+**Hinglish:** Sum(v*w)/sum(w) se weighted measure calculate karo. Total weight zero ho toh zero; otherwise 2 decimal rounding.
 
 [↑ Index](#question-index)
 
@@ -12889,9 +13091,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare each nonfirst-row/nonfirst-column element to its upper-left diagonal neighbor.
 
-**Hinglish:** Toeplitz mein down-right diagonals same value hote hain. m[r][c] !== m[r-1][c-1] toh false.
-
 [Full problem, code & test cases](exercises/problems/check-toeplitz-diagonal-matrix.md)
+
+**Hinglish:** Toeplitz mein down-right diagonals same value hote hain. m[r][c] !== m[r-1][c-1] toh false.
 
 [↑ Index](#question-index)
 
@@ -12901,9 +13103,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Calculate each row minimum and each column maximum; return values satisfying both in the defined distinct-value domain.
 
-**Hinglish:** Row mins nikalo aur column maxima check. Dono sets common value lucky number (distinct input assumption).
-
 [Full problem, code & test cases](exercises/problems/lucky-numbers-in-matrix-min-row-max-col.md)
+
+**Hinglish:** Row mins nikalo aur column maxima check. Dono sets common value lucky number (distinct input assumption).
 
 [↑ Index](#question-index)
 
@@ -12913,9 +13115,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain rolling sum of last k numbers and report rounded average for each complete window.
 
-**Hinglish:** Right element add aur index>=k par outgoing subtract; full k window sum/k ko two decimal round.
-
 [Full problem, code & test cases](exercises/problems/sliding-window-average-array.md)
+
+**Hinglish:** Right element add aur index>=k par outgoing subtract; full k window sum/k ko two decimal round.
 
 [↑ Index](#question-index)
 
@@ -12925,9 +13127,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count four boundary edges per land cell minus shared interior edges.
 
-**Hinglish:** Har land cell chaar edges deta hai; neighboring land ke shared edges remove karo. Water ya boundary wali sides perimeter mein.
-
 [Full problem, code & test cases](exercises/problems/compute-island-perimeter-in-grid.md)
+
+**Hinglish:** Har land cell chaar edges deta hai; neighboring land ke shared edges remove karo. Water ya boundary wali sides perimeter mein.
 
 [↑ Index](#question-index)
 
@@ -12937,9 +13139,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Check total element counts match, then map flattened elements into target row/column dimensions; otherwise return original.
 
-**Hinglish:** Old rows*cols equals required dimensions ho toh flatten and chunk; mismatch original matrix return.
-
 [Full problem, code & test cases](exercises/problems/reshape-matrix-dimensions-safely.md)
+
+**Hinglish:** Old rows*cols equals required dimensions ho toh flatten and chunk; mismatch original matrix return.
 
 [↑ Index](#question-index)
 
@@ -12949,9 +13151,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Split each sentence into words and retain maximum count.
 
-**Hinglish:** Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
-
 [Full problem, code & test cases](exercises/problems/maximum-words-found-in-sentences.md)
+
+**Hinglish:** Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
 
 [↑ Index](#question-index)
 
@@ -12961,9 +13163,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Replace '()' with o and '(al)' with al, leaving G tokens untouched.
 
-**Hinglish:** Goal command encoded forms fixed replacements se decode: G same, ()->o, (al)->al.
-
 [Full problem, code & test cases](exercises/problems/goal-parser-interpretation.md)
+
+**Hinglish:** Goal command encoded forms fixed replacements se decode: G same, ()->o, (al)->al.
 
 [↑ Index](#question-index)
 
@@ -12973,9 +13175,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Replace every dot in IPv4 text with bracketed dot.
 
-**Hinglish:** String '.' ko '[.]' replace; ye defanged display hai, address validity validate nahi.
-
 [Full problem, code & test cases](exercises/problems/defang-ipv4-address-safely.md)
+
+**Hinglish:** String '.' ko '[.]' replace; ye defanged display hai, address validity validate nahi.
 
 [↑ Index](#question-index)
 
@@ -12985,9 +13187,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For strings consisting only of a and b, reject any adjacent ba transition.
 
-**Hinglish:** Agar 'ba' substring hai toh b ke baad a aaya, order invalid. Sirf a/b input mein ba absent means all a before b.
-
 [Full problem, code & test cases](exercises/problems/check-all-a-appear-before-b.md)
+
+**Hinglish:** Agar 'ba' substring hai toh b ke baad a aaya, order invalid. Sirf a/b input mein ba absent means all a before b.
 
 [↑ Index](#question-index)
 
@@ -12997,9 +13199,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort a copy, then use two pointers: when smallest plus largest is below target, all intermediate pairs with smallest also qualify.
 
-**Hinglish:** Sorted endpoints ka sum<target ho toh left ke saath right-left pairs valid, count add aur left++; otherwise right--.
-
 [Full problem, code & test cases](exercises/problems/count-pairs-whose-sum-less-than-target.md)
+
+**Hinglish:** Sorted endpoints ka sum<target ho toh left ke saath right-left pairs valid, count add aur left++; otherwise right--.
 
 [↑ Index](#question-index)
 
@@ -13009,9 +13211,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Alternate available characters from both strings and append any remaining tail.
 
-**Hinglish:** i se first char, second char push; shorter exhausted hone par longer remainder continue.
-
 [Full problem, code & test cases](exercises/problems/merge-strings-alternately.md)
+
+**Hinglish:** i se first char, second char push; shorter exhausted hone par longer remainder continue.
 
 [↑ Index](#question-index)
 
@@ -13021,9 +13223,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Swap vowels at left/right positions while skipping consonants and preserving their indices.
 
-**Hinglish:** Left/right vowel positions find karo aur swap. Non-vowels skip hote hain, so consonants apni positions par remain.
-
 [Full problem, code & test cases](exercises/problems/reverse-only-vowels-of-a-string.md)
+
+**Hinglish:** Left/right vowel positions find karo aur swap. Non-vowels skip hote hain, so consonants apni positions par remain.
 
 [↑ Index](#question-index)
 
@@ -13033,9 +13235,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Merge adjacent equal values by doubling the first and zeroing the second, then move nonzeros forward.
 
-**Hinglish:** Left-to-right equal neighbors par x*=2 and next=0; phir all zeros end mein compact stable nonzero order.
-
 [Full problem, code & test cases](exercises/problems/apply-operations-to-array-merge-shift-zeroes.md)
+
+**Hinglish:** Left-to-right equal neighbors par x*=2 and next=0; phir all zeros end mein compact stable nonzero order.
 
 [↑ Index](#question-index)
 
@@ -13045,9 +13247,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Scan words in order and return the first that equals its reversed text.
 
-**Hinglish:** Har word palindrome check; pehla matching return. None ho toh empty string.
-
 [Full problem, code & test cases](exercises/problems/find-first-palindromic-string-in-array.md)
+
+**Hinglish:** Har word palindrome check; pehla matching return. None ho toh empty string.
 
 [↑ Index](#question-index)
 
@@ -13057,9 +13259,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort scores and minimize s[i+k-1]-s[i] over every k-sized sorted window.
 
-**Hinglish:** Sorted array ke k consecutive scores lo aur highest-lowest gap calculate karo. Sab windows mein minimum difference answer.
-
 [Full problem, code & test cases](exercises/problems/min-difference-between-highest-and-lowest-of-k-scores.md)
+
+**Hinglish:** Sorted array ke k consecutive scores lo aur highest-lowest gap calculate karo. Sab windows mein minimum difference answer.
 
 [↑ Index](#question-index)
 
@@ -13069,9 +13271,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track previous occurrence indices or maintain recent-window membership, accepting repeats within k positions.
 
-**Hinglish:** Same value ki last index se current distance <=k toh true; older repeats enough nahi.
-
 [Full problem, code & test cases](exercises/problems/contains-duplicate-within-distance-k.md)
+
+**Hinglish:** Same value ki last index se current distance <=k toh true; older repeats enough nahi.
 
 [↑ Index](#question-index)
 
@@ -13081,9 +13283,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Binary-search using arr[i]-(i+1) as the number of missing integers before that index; return lower bound plus k.
 
-**Hinglish:** Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
-
 [Full problem, code & test cases](exercises/problems/kth-missing-positive-integer.md)
+
+**Hinglish:** Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
 
 [↑ Index](#question-index)
 
@@ -13093,9 +13295,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort input and test candidate x from one to length against the number of values at least x.
 
-**Hinglish:** Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
-
 [Full problem, code & test cases](exercises/problems/special-array-with-x-elements-x.md)
+
+**Hinglish:** Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
 
 [↑ Index](#question-index)
 
@@ -13105,9 +13307,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For each value in first array, ensure all second-array distances exceed d, then count successes.
 
-**Hinglish:** Every x in A ke liye abs(x-y)>d for all B. Ek close y milte hi x exclude.
-
 [Full problem, code & test cases](exercises/problems/find-distance-value-between-two-arrays.md)
+
+**Hinglish:** Every x in A ke liye abs(x-y)>d for all B. Ek close y milte hi x exclude.
 
 [↑ Index](#question-index)
 
@@ -13117,9 +13319,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count odd/even positions and choose smaller group to move at unit cost.
 
-**Hinglish:** Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
-
 [Full problem, code & test cases](exercises/problems/min-cost-move-chips-same-position.md)
+
+**Hinglish:** Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
 
 [↑ Index](#question-index)
 
@@ -13129,9 +13331,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Replace first occurrence of digit 6 with 9 to maximize the resulting number.
 
-**Hinglish:** Most significant 6 ko 9 karne se largest increase milta hai; none ho toh same number.
-
 [Full problem, code & test cases](exercises/problems/maximum-69-number-flip-one-digit.md)
+
+**Hinglish:** Most significant 6 ko 9 karne se largest increase milta hai; none ho toh same number.
 
 [↑ Index](#question-index)
 
@@ -13141,9 +13343,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track L/R balance, increment split count whenever it resets to zero.
 
-**Hinglish:** L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
-
 [Full problem, code & test cases](exercises/problems/split-balanced-l-r-strings.md)
+
+**Hinglish:** L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
 
 [↑ Index](#question-index)
 
@@ -13153,9 +13355,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Consume smallest available value for I and largest for D; append the remaining number.
 
-**Hinglish:** Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
-
 [Full problem, code & test cases](exercises/problems/reconstruct-permutation-from-i-d-pattern.md)
+
+**Hinglish:** Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
 
 [↑ Index](#question-index)
 
@@ -13165,9 +13367,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Select k largest indexed values, then sort selected indices to restore original subsequence order.
 
-**Hinglish:** Value sort descending se top k choose, indices sort ascending. Subsequence order preserved, sum maximum.
-
 [Full problem, code & test cases](exercises/problems/find-subsequence-of-length-k-with-largest-sum.md)
+
+**Hinglish:** Value sort descending se top k choose, indices sort ascending. Subsequence order preserved, sum maximum.
 
 [↑ Index](#question-index)
 
@@ -13177,9 +13379,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count each integer's set bits and sort by count, breaking ties numerically.
 
-**Hinglish:** Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
-
 [Full problem, code & test cases](exercises/problems/sort-integers-by-number-of-1-bits.md)
+
+**Hinglish:** Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
 
 [↑ Index](#question-index)
 
@@ -13189,9 +13391,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use reference ordering for specified values and numeric ascending order for all remaining values.
 
-**Hinglish:** Second array rank Map; first array values known ranks par sort. Unlisted elements ascending last.
-
 [Full problem, code & test cases](exercises/problems/relative-sort-array-by-reference-order.md)
+
+**Hinglish:** Second array rank Map; first array values known ranks par sort. Unlisted elements ascending last.
 
 [↑ Index](#question-index)
 
@@ -13201,9 +13403,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort values, find minimum adjacent gap and return all adjacent pairs attaining it.
 
-**Hinglish:** Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
-
 [Full problem, code & test cases](exercises/problems/minimum-absolute-difference-pairs.md)
+
+**Hinglish:** Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
 
 [↑ Index](#question-index)
 
@@ -13213,9 +13415,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort and compare product of largest pair with product of smallest pair.
 
-**Hinglish:** Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
-
 [Full problem, code & test cases](exercises/problems/max-product-difference-between-two-pairs.md)
+
+**Hinglish:** Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
 
 [↑ Index](#question-index)
 
@@ -13225,9 +13427,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Filter numbers divisible by both two and three, then compute integer average per contract.
 
-**Hinglish:** n%6===0 condition. Count aur sum se floor average; no valid element zero.
-
 [Full problem, code & test cases](exercises/problems/average-value-of-even-numbers-divisible-by-3.md)
+
+**Hinglish:** n%6===0 condition. Count aur sum se floor average; no valid element zero.
 
 [↑ Index](#question-index)
 
@@ -13237,9 +13439,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build frequency counts for each word and retain minimum frequency of each character across all words.
 
-**Hinglish:** Har letter ka min count all words mein common occurrences decide. min times char append.
-
 [Full problem, code & test cases](exercises/problems/find-common-characters-across-all-words.md)
+
+**Hinglish:** Har letter ka min count all words mein common occurrences decide. min times char append.
 
 [↑ Index](#question-index)
 
@@ -13249,9 +13451,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Tokenize and normalize paragraph, exclude banned words and choose most frequent allowed word.
 
-**Hinglish:** Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
-
 [Full problem, code & test cases](exercises/problems/most-common-non-banned-word.md)
+
+**Hinglish:** Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
 
 [↑ Index](#question-index)
 
@@ -13261,9 +13463,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Check each normalized word against keyboard row membership and include only single-row words.
 
-**Hinglish:** QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
-
 [Full problem, code & test cases](exercises/problems/keyboard-row-single-row-words.md)
+
+**Hinglish:** QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
 
 [↑ Index](#question-index)
 
@@ -13273,9 +13475,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Reverse characters within each word and keep the original word sequence.
 
-**Hinglish:** Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
-
 [Full problem, code & test cases](exercises/problems/reverse-each-word-in-sentence-preserving-order.md)
+
+**Hinglish:** Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
 
 [↑ Index](#question-index)
 
@@ -13285,9 +13487,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Identify maximum and check whether it is at least twice every other element; return its index or -1.
 
-**Hinglish:** Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
-
 [Full problem, code & test cases](exercises/problems/dominant-index-twice-every-other.md)
+
+**Hinglish:** Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
 
 [↑ Index](#question-index)
 
@@ -13297,9 +13499,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Deduplicate and sort values descending; return third rank if present, otherwise maximum.
 
-**Hinglish:** Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
-
 [Full problem, code & test cases](exercises/problems/third-distinct-maximum-number.md)
+
+**Hinglish:** Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
 
 [↑ Index](#question-index)
 
@@ -13309,9 +13511,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count current consecutive ones, reset on zero and retain maximum streak.
 
-**Hinglish:** 1 par running count++, non-one par reset, largest count returned.
-
 [Full problem, code & test cases](exercises/problems/max-consecutive-ones-streak.md)
+
+**Hinglish:** 1 par running count++, non-one par reset, largest count returned.
 
 [↑ Index](#question-index)
 
@@ -13321,9 +13523,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Group runs of adjacent integers and express singleton or start-to-end strings.
 
-**Hinglish:** Sorted unique ints mein current previous+1 ho toh range continue. Gap par range format 'a->b' ya single number.
-
 [Full problem, code & test cases](exercises/problems/summary-ranges-of-sorted-unique-ints.md)
+
+**Hinglish:** Sorted unique ints mein current previous+1 ho toh range continue. Gap par range format 'a->b' ya single number.
 
 [↑ Index](#question-index)
 
@@ -13333,9 +13535,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Perform first and last binary searches for equal target, then calculate last-first+1.
 
-**Hinglish:** First occurrence left search, last right search; both boundaries se count. Absent target zero.
-
 [Full problem, code & test cases](exercises/problems/binary-search-count-target-occurrences.md)
+
+**Hinglish:** First occurrence left search, last right search; both boundaries se count. Absent target zero.
 
 [↑ Index](#question-index)
 
@@ -13345,9 +13547,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For n>3 repeatedly extract factor 3 until the remainder is 2, 3 or 4, then multiply; handle small n by n-1.
 
-**Hinglish:** Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
-
 [Full problem, code & test cases](exercises/problems/integer-break-maximum-product.md)
+
+**Hinglish:** Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
 
 [↑ Index](#question-index)
 
@@ -13357,9 +13559,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use signed 32-bit XOR sign bit under the exercise's integer domain.
 
-**Hinglish:** a XOR b nonnegative means sign bits same. Ye 32-bit signed convention hai, arbitrary large Numbers/fraction sign test nahi.
-
 [Full problem, code & test cases](exercises/problems/check-if-two-numbers-have-same-sign.md)
+
+**Hinglish:** a XOR b nonnegative means sign bits same. Ye 32-bit signed convention hai, arbitrary large Numbers/fraction sign test nahi.
 
 [↑ Index](#question-index)
 
@@ -13369,9 +13571,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Require a strictly ascending prefix followed by strictly descending suffix with an interior peak.
 
-**Hinglish:** Pehle increase until peak; peak endpoints valid nahi. Phir strict decrease to end. Plateau fail.
-
 [Full problem, code & test cases](exercises/problems/check-strict-mountain-array.md)
+
+**Hinglish:** Pehle increase until peak; peak endpoints valid nahi. Phir strict decrease to end. Plateau fail.
 
 [↑ Index](#question-index)
 
@@ -13381,9 +13583,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Represent each row and column as an ordered sequence and count equal row-column pairs.
 
-**Hinglish:** Rows sequence keys count karo, har column sequence matching row frequency add. Order equality required.
-
 [Full problem, code & test cases](exercises/problems/equal-row-and-column-pairs.md)
+
+**Hinglish:** Rows sequence keys count karo, har column sequence matching row frequency add. Order equality required.
 
 [↑ Index](#question-index)
 
@@ -13393,9 +13595,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recover original sequence by XORing previous recovered value with next encoded element.
 
-**Hinglish:** Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
-
 [Full problem, code & test cases](exercises/problems/decode-xored-array.md)
+
+**Hinglish:** Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
 
 [↑ Index](#question-index)
 
@@ -13405,9 +13607,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Apply XOR across n values generated by start+2*i.
 
-**Hinglish:** Sequence arithmetic formula se each value, running XOR acc starting zero. n items process.
-
 [Full problem, code & test cases](exercises/problems/xor-operation-in-arithmetic-array.md)
+
+**Hinglish:** Sequence arithmetic formula se each value, running XOR acc starting zero. n items process.
 
 [↑ Index](#question-index)
 
@@ -13417,9 +13619,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Find distinct increasing sequence values x, x+diff, x+2*diff using membership checks.
 
-**Hinglish:** Set mein x plus diff aur double diff present ho toh valid arithmetic triplet count.
-
 [Full problem, code & test cases](exercises/problems/number-of-arithmetic-triplets.md)
+
+**Hinglish:** Set mein x plus diff aur double diff present ho toh valid arithmetic triplet count.
 
 [↑ Index](#question-index)
 
@@ -13429,9 +13631,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Deduplicate each input, count array membership per value, and keep numbers present in at least two arrays.
 
-**Hinglish:** Har array ke within duplicates ignore; cross-array membership count>=2 value output.
-
 [Full problem, code & test cases](exercises/problems/numbers-present-in-at-least-two-arrays.md)
+
+**Hinglish:** Har array ke within duplicates ignore; cross-array membership count>=2 value output.
 
 [↑ Index](#question-index)
 
@@ -13441,9 +13643,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count character occurrences and verify all nonzero frequency values are equal.
 
-**Hinglish:** Map counts values compare against first frequency. Different count ho toh false, otherwise equal-frequency condition.
-
 [Full problem, code & test cases](exercises/problems/check-all-characters-have-equal-frequency.md)
+
+**Hinglish:** Map counts values compare against first frequency. Different count ho toh false, otherwise equal-frequency condition.
 
 [↑ Index](#question-index)
 
@@ -13453,9 +13655,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute digit sum for each number in inclusive interval, group balls by that sum and track maximum bucket size.
 
-**Hinglish:** Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
-
 [Full problem, code & test cases](exercises/problems/find-box-with-maximum-count.md)
+
+**Hinglish:** Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
 
 [↑ Index](#question-index)
 
@@ -13465,9 +13667,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** For each point sharing x or y with target, minimize Manhattan distance, preserving earliest tie index.
 
-**Hinglish:** Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
-
 [Full problem, code & test cases](exercises/problems/find-nearest-valid-point-sharing-x-or-y.md)
+
+**Hinglish:** Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
 
 [↑ Index](#question-index)
 
@@ -13477,9 +13679,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track sign through negatives and return zero immediately if any zero occurs.
 
-**Hinglish:** Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
-
 [Full problem, code & test cases](exercises/problems/sign-of-the-product-of-an-array.md)
+
+**Hinglish:** Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
 
 [↑ Index](#question-index)
 
@@ -13489,9 +13691,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Exclude minimum and maximum salary from sum, then divide by remaining count.
 
-**Hinglish:** Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
-
 [Full problem, code & test cases](exercises/problems/average-salary-excluding-min-and-max.md)
+
+**Hinglish:** Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
 
 [↑ Index](#question-index)
 
@@ -13501,9 +13703,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort values and check if all adjacent differences equal the first difference.
 
-**Hinglish:** Ascending sort possible progression order; consecutive gap same ho toh true.
-
 [Full problem, code & test cases](exercises/problems/can-form-arithmetic-progression.md)
+
+**Hinglish:** Ascending sort possible progression order; consecutive gap same ho toh true.
 
 [↑ Index](#question-index)
 
@@ -13513,9 +13715,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Collect values by row-minus-column diagonal, sort and write them back in traversal order.
 
-**Hinglish:** Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
-
 [Full problem, code & test cases](exercises/problems/sort-matrix-diagonally.md)
+
+**Hinglish:** Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
 
 [↑ Index](#question-index)
 
@@ -13525,9 +13727,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort ice-cream costs ascending and buy greedily until next exceeds remaining coins.
 
-**Hinglish:** Cheapest first purchase maximum count allow. Coins subtract per item, insufficient par stop.
-
 [Full problem, code & test cases](exercises/problems/maximum-ice-cream-bars-with-coins.md)
+
+**Hinglish:** Cheapest first purchase maximum count allow. Coins subtract per item, insufficient par stop.
 
 [↑ Index](#question-index)
 
@@ -13537,9 +13739,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Count frequencies, choose values by descending frequency until at least half of array positions removed.
 
-**Hinglish:** Highest frequencies ke numbers pehle remove karo, taaki fewer distinct values se half array remove ho. Cumulative removed threshold track.
-
 [Full problem, code & test cases](exercises/problems/reduce-array-size-to-the-half.md)
+
+**Hinglish:** Highest frequencies ke numbers pehle remove karo, taaki fewer distinct values se half array remove ho. Cumulative removed threshold track.
 
 [↑ Index](#question-index)
 
@@ -13549,9 +13751,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Record final occurrence of every character; expand current partition boundary to cover them all.
 
-**Hinglish:** Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
-
 [Full problem, code & test cases](exercises/problems/partition-string-into-disjoint-label-chunks.md)
+
+**Hinglish:** Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
 
 [↑ Index](#question-index)
 
@@ -13561,9 +13763,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort weights; pair lightest with heaviest if they fit, otherwise seat heaviest alone.
 
-**Hinglish:** Heaviest boat required; lightest allowed ho toh pair and consume both. Every iteration one boat count.
-
 [Full problem, code & test cases](exercises/problems/boats-to-save-people-weight-limit.md)
+
+**Hinglish:** Heaviest boat required; lightest allowed ho toh pair and consume both. Every iteration one boat count.
 
 [↑ Index](#question-index)
 
@@ -13573,9 +13775,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain increasing digit stack, removing larger previous digits while deletion budget remains; trim leading zeros.
 
-**Hinglish:** Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
-
 [Full problem, code & test cases](exercises/problems/remove-k-digits-to-minimize-number.md)
+
+**Hinglish:** Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
 
 [↑ Index](#question-index)
 
@@ -13585,9 +13787,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Evaluate matched parenthesis score where empty pair scores one and nesting doubles inner score.
 
-**Hinglish:** () ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
-
 [Full problem, code & test cases](exercises/problems/score-of-balanced-parentheses.md)
+
+**Hinglish:** () ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
 
 [↑ Index](#question-index)
 
@@ -13597,9 +13799,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Track unmatched open parentheses and extra closing ones; their sum gives required insertions.
 
-**Hinglish:** ')' ke liye open available ho toh decrement, otherwise missing open count. End unmatched opens + missing opens.
-
 [Full problem, code & test cases](exercises/problems/minimum-additions-to-make-parentheses-valid.md)
+
+**Hinglish:** ')' ke liye open available ho toh decrement, otherwise missing open count. End unmatched opens + missing opens.
 
 [↑ Index](#question-index)
 
@@ -13609,9 +13811,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Push characters and remove suffix abc whenever formed; accept empty residual stack.
 
-**Hinglish:** Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
-
 [Full problem, code & test cases](exercises/problems/check-string-valid-by-inserting-abc.md)
+
+**Hinglish:** Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
 
 [↑ Index](#question-index)
 
@@ -13621,9 +13823,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Trim whitespace, read optional sign and contiguous digits, then clamp result to signed 32-bit bounds.
 
-**Hinglish:** Atoi mein leading spaces skip, optional sign read, digits non-digit tak parse karo. Signed 32-bit bounds ke outside clamp.
-
 [Full problem, code & test cases](exercises/problems/string-to-integer-myatoi.md)
+
+**Hinglish:** Atoi mein leading spaces skip, optional sign read, digits non-digit tak parse karo. Signed 32-bit bounds ke outside clamp.
 
 [↑ Index](#question-index)
 
@@ -13633,9 +13835,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Multiply individual digit pairs into positional result array and propagate carries, removing leading zeros.
 
-**Hinglish:** Long multiplication har digit pair contribution positions i+j ke aas-paas add. Carry normalize aur zero formatting.
-
 [Full problem, code & test cases](exercises/problems/multiply-two-non-negative-numeric-strings.md)
+
+**Hinglish:** Long multiplication har digit pair contribution positions i+j ke aas-paas add. Carry normalize aur zero formatting.
 
 [↑ Index](#question-index)
 
@@ -13645,9 +13847,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort side lengths descending and find first triple satisfying triangle inequality; return its perimeter.
 
-**Hinglish:** Largest sides se try karo; smaller two sum > largest ho toh valid triangle. First valid descending triple ka sum maximum perimeter.
-
 [Full problem, code & test cases](exercises/problems/largest-perimeter-triangle.md)
+
+**Hinglish:** Largest sides se try karo; smaller two sum > largest ho toh valid triangle. First valid descending triple ka sum maximum perimeter.
 
 [↑ Index](#question-index)
 
@@ -13657,9 +13859,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use frequency or membership counts to count unique pairs with absolute difference k; handle k=0 duplicates separately.
 
-**Hinglish:** k>0 par x+k exists toh unique pair, k=0 par frequency>=2. Negative k invalid under contract.
-
 [Full problem, code & test cases](exercises/problems/k-diff-unique-pairs-in-array.md)
+
+**Hinglish:** k>0 par x+k exists toh unique pair, k=0 par frequency>=2. Negative k invalid under contract.
 
 [↑ Index](#question-index)
 
@@ -13669,9 +13871,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain normalized prefix remainders; equal remainders indicate subarray sum divisible by k.
 
-**Hinglish:** Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
-
 [Full problem, code & test cases](exercises/problems/subarray-sums-divisible-by-k.md)
+
+**Hinglish:** Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
 
 [↑ Index](#question-index)
 
@@ -13681,9 +13883,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Treat zero as minus one and one as plus one; equal prefix sums imply balanced subarray, track earliest index.
 
-**Hinglish:** Zeros/ones count balance prefix; same balance repeat toh interval equal counts. First occurrence se longest gap.
-
 [Full problem, code & test cases](exercises/problems/max-length-equal-0s-and-1s-subarray.md)
+
+**Hinglish:** Zeros/ones count balance prefix; same balance repeat toh interval equal counts. First occurrence se longest gap.
 
 [↑ Index](#question-index)
 
@@ -13693,9 +13895,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Maintain a fixed-length character frequency window matching the pattern counts; return matching starts.
 
-**Hinglish:** Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
-
 [Full problem, code & test cases](exercises/problems/find-all-anagram-start-indices-in-string.md)
+
+**Hinglish:** Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
 
 [↑ Index](#question-index)
 
@@ -13705,9 +13907,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Slide pattern-length window over text and check whether any window's character counts match target.
 
-**Hinglish:** Permutation contiguous substring ke letter counts same hote hain. Fixed-size window match milte hi true.
-
 [Full problem, code & test cases](exercises/problems/permutation-in-string-sliding-window.md)
+
+**Hinglish:** Permutation contiguous substring ke letter counts same hote hain. Fixed-size window match milte hi true.
 
 [↑ Index](#question-index)
 
@@ -13717,9 +13919,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compare cross products relative to first segment for all remaining points, avoiding division by slope.
 
-**Hinglish:** Vertical line bhi handle: dx*dy2===dy*dx2. Koi point relation mismatch toh not straight.
-
 [Full problem, code & test cases](exercises/problems/check-straight-line-through-coordinates.md)
+
+**Hinglish:** Vertical line bhi handle: dx*dy2===dy*dx2. Koi point relation mismatch toh not straight.
 
 [↑ Index](#question-index)
 
@@ -13729,9 +13931,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Find strictly rising then strictly falling contiguous segments and retain longest mountain with both sides.
 
-**Hinglish:** Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
-
 [Full problem, code & test cases](exercises/problems/longest-mountain-subarray-length.md)
+
+**Hinglish:** Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
 
 [↑ Index](#question-index)
 
@@ -13741,9 +13943,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Sort each row and sum the maximum across rows at every corresponding removal round.
 
-**Hinglish:** Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
-
 [Full problem, code & test cases](exercises/problems/maximum-nesting-number-grid-row-max.md)
+
+**Hinglish:** Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
 
 [↑ Index](#question-index)
 
@@ -13753,9 +13955,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Run DP from bottom row upward, adding each cell to smaller of its two child path totals.
 
-**Hinglish:** Triangle bottom row base lo, upper parent value + min(child1,child2) se update karo. Top cell lowest path sum hai.
-
 [Full problem, code & test cases](exercises/problems/triangle-minimum-path-sum.md)
+
+**Hinglish:** Triangle bottom row base lo, upper parent value + min(child1,child2) se update karo. Top cell lowest path sum hai.
 
 [↑ Index](#question-index)
 
@@ -13765,9 +13967,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Compute grid path counts from top/left, resetting blocked cells to zero.
 
-**Hinglish:** Blocked grid cell par dp zero karo. Free cell ke liye above+left counts add, last cell total paths.
-
 [Full problem, code & test cases](exercises/problems/unique-paths-ii-with-obstacles.md)
+
+**Hinglish:** Blocked grid cell par dp zero karo. Free cell ke liye above+left counts add, last cell total paths.
 
 [↑ Index](#question-index)
 
@@ -13777,9 +13979,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Generate ugly numbers in increasing order using pointers for previously generated values times 2, 3 and 5.
 
-**Hinglish:** Next min(2*a,3*b,5*c) generate karo; equal minimum dene wale pointers advance to avoid duplicates. nth sequence value answer.
-
 [Full problem, code & test cases](exercises/problems/find-nth-ugly-number-factors-2-3-5.md)
+
+**Hinglish:** Next min(2*a,3*b,5*c) generate karo; equal minimum dene wale pointers advance to avoid duplicates. nth sequence value answer.
 
 [↑ Index](#question-index)
 
@@ -13789,9 +13991,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** DP tracks largest square ending at each 1 cell using minimum of top, left and diagonal plus one.
 
-**Hinglish:** 1 cell par min(upper,left,diagonal)+1 side length, zero resets. Max side squared area.
-
 [Full problem, code & test cases](exercises/problems/maximal-square-of-1s-area-in-binary-matrix.md)
+
+**Hinglish:** 1 cell par min(upper,left,diagonal)+1 side length, zero resets. Max side squared area.
 
 [↑ Index](#question-index)
 
@@ -13801,9 +14003,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Use interval DP: matching endpoints extend inside palindrome, otherwise drop one endpoint optimally.
 
-**Hinglish:** s[l]===s[r] then 2+inner LPS; mismatch max LPS(l+1,r),LPS(l,r-1). Longest subsequence contiguous nahi.
-
 [Full problem, code & test cases](exercises/problems/longest-palindromic-subsequence-length.md)
+
+**Hinglish:** s[l]===s[r] then 2+inner LPS; mismatch max LPS(l+1,r),LPS(l,r-1). Longest subsequence contiguous nahi.
 
 [↑ Index](#question-index)
 
@@ -13813,9 +14015,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Backtrack by choosing each keypad letter for each digit, collecting completed combinations.
 
-**Hinglish:** Digit->letters mapping. Har position available char choose, next recurse; all digits processed par string save.
-
 [Full problem, code & test cases](exercises/problems/letter-combinations-of-a-phone-number.md)
+
+**Hinglish:** Digit->letters mapping. Har position available char choose, next recurse; all digits processed par string save.
 
 [↑ Index](#question-index)
 
@@ -13825,9 +14027,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Initialize one way for amount zero, loop coins outside amounts to count combinations without ordering duplicates.
 
-**Hinglish:** dp[0]=1. Har coin outer loop mein process karo aur amount ascending update. Combination counting mein order duplicates avoid hote hain.
-
 [Full problem, code & test cases](exercises/problems/coin-change-ii-number-of-combinations.md)
+
+**Hinglish:** dp[0]=1. Har coin outer loop mein process karo aur amount ascending update. Combination counting mein order duplicates avoid hote hain.
 
 [↑ Index](#question-index)
 
@@ -13837,9 +14039,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Build graph adjacency and traverse from each unvisited vertex to count connected components.
 
-**Hinglish:** Undirected edges dono sides; unvisited vertex par DFS/BFS and count++. Isolated nodes bhi component.
-
 [Full problem, code & test cases](exercises/problems/count-connected-components-in-undirected-graph.md)
+
+**Hinglish:** Undirected edges dono sides; unvisited vertex par DFS/BFS and count++. Isolated nodes bhi component.
 
 [↑ Index](#question-index)
 
@@ -13849,9 +14051,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Two-color each connected component; reject an edge joining vertices assigned identical colors.
 
-**Hinglish:** Graph ko 0/1 colors alternately assign karo. Already colored neighbor same color ho toh odd-cycle conflict, bipartite nahi.
-
 [Full problem, code & test cases](exercises/problems/check-if-undirected-graph-is-bipartite.md)
+
+**Hinglish:** Graph ko 0/1 colors alternately assign karo. Already colored neighbor same color ho toh odd-cycle conflict, bipartite nahi.
 
 [↑ Index](#question-index)
 
@@ -13861,9 +14063,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Recursively add current node value and both child subtree sums.
 
-**Hinglish:** Null node contributes 0; root val + left sum + right sum se total tree values.
-
 [Full problem, code & test cases](exercises/problems/sum-all-node-values-in-binary-tree.md)
+
+**Hinglish:** Null node contributes 0; root val + left sum + right sum se total tree values.
 
 [↑ Index](#question-index)
 
@@ -13873,9 +14075,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 
 **English:** Traverse tree level by level and record the final node value of each breadth-first layer.
 
-**Hinglish:** BFS mein har level ka size pehle save karo; us level ke last visited node ki value right-side view mein add.
-
 [Full problem, code & test cases](exercises/problems/binary-tree-right-side-view.md)
+
+**Hinglish:** BFS mein har level ka size pehle save karo; us level ke last visited node ki value right-side view mein add.
 
 [↑ Index](#question-index)
 

@@ -8,17 +8,6 @@ Maximize `(a*b) - (c*d)` selecting 4 distinct indices from `nums`. Implement `ma
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxProductDifference([5,6,2,7,4]);
-```
-Expected output:
-
-```text
-34
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-product-difference-between-two-pairs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort and compare product of largest pair with product of smallest pair.
 
-**Hinglish:** Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
+## Example
+
+```js
+maxProductDifference([5,6,2,7,4]);
+```
+Expected output:
+
+```text
+34
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxProductDifference };
   ```
 
   Expected: `10`
+
+**Hinglish:** Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ For each index `i`, compute `|leftSum[i] - rightSum[i]|`. Implement `leftRightDi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-leftRightDifference([10,4,8,3]);
-```
-Expected output:
-
-```text
-[15,1,11,22]
-```
-
 ## Start
 
 1. Open [starter code](../starter/left-and-right-sum-differences.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain prefix total and derive suffix total, storing absolute left/right sum difference per index.
 
-**Hinglish:** Total sum available; right=total-left-current. abs(left-right) output aur left update.
+## Example
+
+```js
+leftRightDifference([10,4,8,3]);
+```
+Expected output:
+
+```text
+[15,1,11,22]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { leftRightDifference };
   ```
 
   Expected: `[2,1]`
+
+**Hinglish:** Total sum available; right=total-left-current. abs(left-right) output aur left update.
 
 ## Follow-up
 

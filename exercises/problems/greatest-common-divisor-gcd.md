@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-gcd(48, 18);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/greatest-common-divisor-gcd.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Apply Euclid's algorithm, replacing the pair with divisor and remainder until remainder is zero.
 
-**Hinglish:** GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
+## Example
+
+```js
+gcd(48, 18);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { gcd };
   ```
 
   Expected: `5`
+
+**Hinglish:** GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
 
 ## Follow-up
 

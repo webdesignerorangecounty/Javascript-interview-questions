@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-cleanObject({a:1, b:null, c:undefined, d:0, e:''});
-```
-Expected output:
-
-```text
-{"a":1,"d":0,"e":""}
-```
-
 ## Start
 
 1. Open [starter code](../starter/strip-null-and-undefined-from-object.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Copy only own entries whose values are neither null nor undefined.
 
-**Hinglish:** Nullish property skip; false, 0 aur empty string preserve because meaningful values hain.
+## Example
+
+```js
+cleanObject({a:1, b:null, c:undefined, d:0, e:''});
+```
+Expected output:
+
+```text
+{"a":1,"d":0,"e":""}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { cleanObject };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Nullish property skip; false, 0 aur empty string preserve because meaningful values hain.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const s = createMinStack(); s.push(5); s.push(2); s.push(8); const a = s.min(); s.pop(); s.pop(); return [a, s.min()];
-```
-Expected output:
-
-```text
-[2,5]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-o-1-minstack-helper.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Keep parallel value and running-minimum stacks so min reads last running minimum.
 
-**Hinglish:** Push value aur min(previousMin,v) store; pop dono. min current stack ka smallest O(1).
+## Example
+
+```js
+const s = createMinStack(); s.push(5); s.push(2); s.push(8); const a = s.min(); s.pop(); s.pop(); return [a, s.min()];
+```
+Expected output:
+
+```text
+[2,5]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createMinStack };
   ```
 
   Expected: `1`
+
+**Hinglish:** Push value aur min(previousMin,v) store; pop dono. min current stack ka smallest O(1).
 
 ## Follow-up
 

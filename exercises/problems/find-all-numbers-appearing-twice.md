@@ -8,17 +8,6 @@ Given values in `[1..n]`, return integers that appear twice. Implement `findDupl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findDuplicates([4,3,2,7,8,2,3,1]);
-```
-Expected output:
-
-```text
-[2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-all-numbers-appearing-twice.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use values in 1..n as indices; negate their indexed markers, reporting a value when its marker is already negative.
 
-**Hinglish:** Absolute value se index=value-1 nikalo. Marker pehle negative ho toh repeated value, warna negate karo. Input in-place mutate hota hai.
+## Example
+
+```js
+findDuplicates([4,3,2,7,8,2,3,1]);
+```
+Expected output:
+
+```text
+[2,3]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findDuplicates };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Absolute value se index=value-1 nikalo. Marker pehle negative ho toh repeated value, warna negate karo. Input in-place mutate hota hai.
 
 ## Follow-up
 

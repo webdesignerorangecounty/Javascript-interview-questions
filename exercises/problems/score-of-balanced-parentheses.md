@@ -8,17 +8,6 @@
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[scoreOfParentheses('()'), scoreOfParentheses('(())'), scoreOfParentheses('(()(()))')];
-```
-Expected output:
-
-```text
-[1,2,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/score-of-balanced-parentheses.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Evaluate matched parenthesis score where empty pair scores one and nesting doubles inner score.
 
-**Hinglish:** () ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
+## Example
+
+```js
+[scoreOfParentheses('()'), scoreOfParentheses('(())'), scoreOfParentheses('(()(()))')];
+```
+Expected output:
+
+```text
+[1,2,6]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { scoreOfParentheses };
   ```
 
   Expected: `4`
+
+**Hinglish:** () ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
 
 ## Follow-up
 

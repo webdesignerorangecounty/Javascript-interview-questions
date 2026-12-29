@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-filterObject({a:10, b:2, c:30}, v=>v>=10);
-```
-Expected output:
-
-```text
-{"a":10,"c":30}
-```
-
 ## Start
 
 1. Open [starter code](../starter/filter-object-keys-by-predicate.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use an entry predicate to copy matching object properties into a new record.
 
-**Hinglish:** Callback key/value decide kare retain ya skip. Matching properties output mein same values.
+## Example
+
+```js
+filterObject({a:10, b:2, c:30}, v=>v>=10);
+```
+Expected output:
+
+```text
+{"a":10,"c":30}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { filterObject };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Callback key/value decide kare retain ya skip. Matching properties output mein same values.
 
 ## Follow-up
 

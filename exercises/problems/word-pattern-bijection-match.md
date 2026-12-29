@@ -8,17 +8,6 @@ Verify bijection between pattern letters and space-separated words. Implement `w
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[wordPattern('abba','dog cat cat dog'), wordPattern('abba','dog cat cat fish')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/word-pattern-bijection-match.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Split words and map pattern symbols to words bijectively, rejecting conflicts in either direction.
 
-**Hinglish:** Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
+## Example
+
+```js
+[wordPattern('abba','dog cat cat dog'), wordPattern('abba','dog cat cat fish')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { wordPattern };
   ```
 
   Expected: `true`
+
+**Hinglish:** Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
 
 ## Follow-up
 

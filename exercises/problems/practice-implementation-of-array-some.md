@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Ordinary arrays; empty slots are skipped.
 
-## Example
-
-```js
-[mySome([1,3,4], x=>x%2===0), mySome([1,3], x=>x%2===0)];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-array-some.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Snapshot length, skip holes, and return true as soon as an element satisfies predicate.
 
-**Hinglish:** Present elements mein koi predicate true toh return true; empty ya all false par false.
+## Example
+
+```js
+[mySome([1,3,4], x=>x%2===0), mySome([1,3], x=>x%2===0)];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -84,6 +82,8 @@ module.exports = { mySome };
   ```
 
   Expected: `[false,0]`
+
+**Hinglish:** Present elements mein koi predicate true toh return true; empty ya all false par false.
 
 ## Follow-up
 

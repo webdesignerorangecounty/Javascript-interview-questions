@@ -8,17 +8,6 @@ Find the `k`th smallest value in BST `{ val, left, right }` using inorder traver
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-kthSmallestBST({val:3,left:{val:1,right:{val:2}},right:{val:4}}, 1);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/kth-smallest-value-in-bst.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Inorder traverse BST in ascending order and identify kth visited node.
 
-**Hinglish:** Left-root-right BST sorted values deta hai. k-th visit par required smallest element.
+## Example
+
+```js
+kthSmallestBST({val:3,left:{val:1,right:{val:2}},right:{val:4}}, 1);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { kthSmallestBST };
   ```
 
   Expected: `1`
+
+**Hinglish:** Left-root-right BST sorted values deta hai. k-th visit par required smallest element.
 
 ## Follow-up
 

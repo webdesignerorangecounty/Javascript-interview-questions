@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-invertFlags({dark:true, beta:false, name:'md'});
-```
-Expected output:
-
-```text
-{"dark":false,"beta":true,"name":"md"}
-```
-
 ## Start
 
 1. Open [starter code](../starter/toggle-all-booleans-in-config-object.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Map each own top-level boolean property to its negation; copy other values unchanged.
 
-**Hinglish:** Config entries iterate; typeof boolean ho toh !v. Baaki values same, deep traversal is implementation mein nahi.
+## Example
+
+```js
+invertFlags({dark:true, beta:false, name:'md'});
+```
+Expected output:
+
+```text
+{"dark":false,"beta":true,"name":"md"}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { invertFlags };
   ```
 
   Expected: `{"a":false}`
+
+**Hinglish:** Config entries iterate; typeof boolean ho toh !v. Baaki values same, deep traversal is implementation mein nahi.
 
 ## Follow-up
 

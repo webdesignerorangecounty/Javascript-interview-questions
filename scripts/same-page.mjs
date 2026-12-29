@@ -35,6 +35,8 @@ export function verify(readme,groups){
   if(answers.split('[↑ Index](#question-index)').length!==rows.length+2)throw new Error('Missing back-to-index link');
   for(const r of rows){
     if(!answers.includes(`### ${r.id.toUpperCase()}\n\n**${r.question}**\n\n${r.body.trim()}`))throw new Error('Incomplete answer '+r.id);
+    const english=r.body.indexOf('**English:**'), hinglish=r.body.indexOf('**Hinglish:**');
+    if(english!==0||hinglish<=english||r.body.slice(hinglish).includes('```')||r.body.slice(hinglish).includes('](exercises/problems/')||r.body.slice(hinglish).includes('](questions/'))throw new Error('Answer order '+r.id);
   }
   for(const link of answers.matchAll(/\]\((exercises\/problems\/[^)\s]+\.md)\)/g)){
     if(!existsSync(fileURLToPath(new URL('../'+link[1],import.meta.url))))throw new Error('Missing coding exercise:'+link[1]);

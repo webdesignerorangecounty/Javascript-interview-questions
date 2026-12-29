@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-escapeHtml('<script>"hi"</script>');
-```
-Expected output:
-
-```text
-"&lt;script&gt;&quot;hi&quot;&lt;/script&gt;"
-```
-
 ## Start
 
 1. Open [starter code](../starter/escape-html-special-characters.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Replace HTML-sensitive characters with their corresponding entity references for text-oriented escaping.
 
-**Hinglish:** & < > quotes ko entities mein convert karo taaki text markup jaise interpret na ho; every sink ke liye generic security solution nahi.
+## Example
+
+```js
+escapeHtml('<script>"hi"</script>');
+```
+Expected output:
+
+```text
+"&lt;script&gt;&quot;hi&quot;&lt;/script&gt;"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { escapeHtml };
   ```
 
   Expected: `"a &amp; &#39;b&#39;"`
+
+**Hinglish:** & < > quotes ko entities mein convert karo taaki text markup jaise interpret na ho; every sink ke liye generic security solution nahi.
 
 ## Follow-up
 

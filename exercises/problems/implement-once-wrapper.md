@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Do not use external libraries
 
-## Example
-
-```js
-let n = 0; const init = once((x) => { n++; return x * 2; }); return [init(5), init(99), n];
-```
-Expected output:
-
-```text
-[10,10,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-once-wrapper.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Close over a called flag and saved result; invoke the wrapped function only initially.
 
-**Hinglish:** Closure flag first call mark karta hai aur result cache hota hai. Baad ke calls original function dobara execute nahi karte.
+## Example
+
+```js
+let n = 0; const init = once((x) => { n++; return x * 2; }); return [init(5), init(99), n];
+```
+Expected output:
+
+```text
+[10,10,1]
+```
 
 ## Full sample solution
 
@@ -78,6 +76,8 @@ module.exports = { once };
   ```
 
   Expected: `1`
+
+**Hinglish:** Closure flag first call mark karta hai aur result cache hota hai. Baad ke calls original function dobara execute nahi karte.
 
 ## Follow-up
 

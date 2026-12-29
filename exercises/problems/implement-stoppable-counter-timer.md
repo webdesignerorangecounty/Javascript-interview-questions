@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-startTick(3, 10);
-```
-Expected output:
-
-```text
-[1,2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-stoppable-counter-timer.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Start an interval that accumulates tick numbers and clears itself at the requested limit.
 
-**Hinglish:** Timer har tick number push karta hai, count limit reach par clearInterval aur promise resolve result list.
+## Example
+
+```js
+startTick(3, 10);
+```
+Expected output:
+
+```text
+[1,2,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { startTick };
   ```
 
   Expected: `[1,2]`
+
+**Hinglish:** Timer har tick number push karta hai, count limit reach par clearInterval aur promise resolve result list.
 
 ## Follow-up
 

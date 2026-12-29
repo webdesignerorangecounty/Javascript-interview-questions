@@ -8,17 +8,6 @@ Return true if tree has a root-to-leaf path summing to `target`. Implement `hasP
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-hasPathSum({val:5,left:{val:4,left:{val:11,left:{val:7},right:{val:2}}},right:{val:8}}, 22);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/root-to-leaf-path-sum-equals-target.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Subtract node value from remaining target and accept only at a leaf with zero remainder.
 
-**Hinglish:** Root-to-leaf path mein node values target se subtract; leaf par balance zero toh true. Intermediate zero enough nahi.
+## Example
+
+```js
+hasPathSum({val:5,left:{val:4,left:{val:11,left:{val:7},right:{val:2}}},right:{val:8}}, 22);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { hasPathSum };
   ```
 
   Expected: `false`
+
+**Hinglish:** Root-to-leaf path mein node values target se subtract; leaf par balance zero toh true. Intermediate zero enough nahi.
 
 ## Follow-up
 

@@ -67,8 +67,6 @@ Level: Intermediate
 
 **English:** They are microtasks processed at a microtask checkpoint after the current synchronous work, before moving to a later ordinary task.
 
-**Hinglish:** Promise reactions microtasks mein queue hoti hain; current JS stack complete hone par checkpoint mein normally run, next task se pehle.
-
 **Runnable illustration — Microtask queued during reaction**
 
 ```js
@@ -82,6 +80,8 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o097)
+
+**Hinglish:** Promise reactions microtasks mein queue hoti hain; current JS stack complete hone par checkpoint mein normally run, next task se pehle.
 
 </details>
 
@@ -135,8 +135,6 @@ Level: Intermediate
 
 **English:** It establishes a delay after which the callback becomes eligible, not an exact deadline. Busy code, throttling and host policies can postpone execution.
 
-**Hinglish:** setTimeout delay minimum scheduling threshold hai, exact clock guarantee nahi. Busy stack, throttling aur host policies callback delay kar sakti hain.
-
 **Runnable illustration — Timer versus microtask**
 
 ```js
@@ -150,6 +148,8 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o098)
+
+**Hinglish:** setTimeout delay minimum scheduling threshold hai, exact clock guarantee nahi. Busy stack, throttling aur host policies callback delay kar sakti hain.
 
 </details>
 

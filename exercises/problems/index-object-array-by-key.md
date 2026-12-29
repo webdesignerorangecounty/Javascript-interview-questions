@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Returns a null-prototype dictionary; last duplicate wins.
 
-## Example
-
-```js
-keyBy([{id:'u1',n:'A'},{id:'u2',n:'B'}], 'id').u2;
-```
-Expected output:
-
-```text
-{"id":"u2","n":"B"}
-```
-
 ## Start
 
 1. Open [starter code](../starter/index-object-array-by-key.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Build a null-prototype lookup using derived keys, with later duplicates replacing earlier entries.
 
-**Hinglish:** Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
+## Example
+
+```js
+keyBy([{id:'u1',n:'A'},{id:'u2',n:'B'}], 'id').u2;
+```
+Expected output:
+
+```text
+{"id":"u2","n":"B"}
+```
 
 ## Full sample solution
 
@@ -83,6 +81,8 @@ module.exports = { keyBy };
   ```
 
   Expected: `[7,true]`
+
+**Hinglish:** Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
 
 ## Follow-up
 

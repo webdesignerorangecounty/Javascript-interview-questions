@@ -53,8 +53,6 @@ Level: Intermediate
 
 **English:** Length measures UTF-16 code units. Supplementary code points occupy two units and a displayed grapheme may contain multiple code points.
 
-**Hinglish:** length UTF-16 code units count karta hai, visual glyphs nahi. Emoji multiple units aur combining characters multiple code points ho sakte hain.
-
 **Runnable illustration — UTF-16 versus code points**
 
 ```js
@@ -68,6 +66,8 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o058)
+
+**Hinglish:** length UTF-16 code units count karta hai, visual glyphs nahi. Emoji multiple units aur combining characters multiple code points ho sakte hain.
 
 </details>
 
@@ -85,8 +85,6 @@ Level: Intermediate
 
 **English:** String iteration yields Unicode code points as strings, not necessarily complete grapheme clusters. Use Intl.Segmenter for user-perceived grapheme segmentation when supported.
 
-**Hinglish:** for-of string ke Unicode code points iterate karta hai, har visible grapheme nahi. Grapheme segmentation ke liye Intl.Segmenter useful hai.
-
 **Runnable illustration — UTF-16 versus code points**
 
 ```js
@@ -100,6 +98,8 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o058)
+
+**Hinglish:** for-of string ke Unicode code points iterate karta hai, har visible grapheme nahi. Grapheme segmentation ke liye Intl.Segmenter useful hai.
 
 </details>
 
@@ -135,8 +135,6 @@ Level: Advanced
 
 **English:** Different code point sequences can display equivalent text, such as a letter with a combining mark. String.normalize can canonicalize forms, but choose normalization based on domain and avoid corrupting opaque tokens.
 
-**Hinglish:** Visually same accented text different code point sequences mein ho sakta hai. normalize('NFC') comparison consistent bana sakta hai, case folding alag hai.
-
 **Runnable illustration — Canonical Unicode forms**
 
 ```js
@@ -150,6 +148,8 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o059)
+
+**Hinglish:** Visually same accented text different code point sequences mein ho sakta hai. normalize('NFC') comparison consistent bana sakta hai, case folding alag hai.
 
 </details>
 
@@ -239,8 +239,6 @@ Level: Intermediate
 
 **English:** It receives match data and returns text for that match, allowing replacement logic rather than substitution string patterns. It can avoid accidental special dollar-token interpretation in user data.
 
-**Hinglish:** Replacement function match ke details le kar dynamic replacement string calculate karta hai. Dollar substitution syntax ki jagah actual callback result insert hota hai.
-
 **Runnable illustration — String replacement callback**
 
 ```js
@@ -254,6 +252,8 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o064)
+
+**Hinglish:** Replacement function match ke details le kar dynamic replacement string calculate karta hai. Dollar substitution syntax ki jagah actual callback result insert hota hai.
 
 </details>
 
@@ -271,8 +271,6 @@ Level: Intermediate
 
 **English:** Split's limit caps the number of returned pieces during the operation. It does not necessarily preserve the unprocessed remainder as the last piece.
 
-**Hinglish:** split limit output pieces ki count cap karta hai aur leftover necessarily preserve nahi. Puri split karke slice ka allocation aur semantics differ kar sakte hain.
-
 **Runnable illustration — String split limit**
 
 ```js
@@ -286,6 +284,8 @@ return 'a:b:c:d'.split(':',2);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o065)
+
+**Hinglish:** split limit output pieces ki count cap karta hai aur leftover necessarily preserve nahi. Puri split karke slice ka allocation aur semantics differ kar sakte hain.
 
 </details>
 
@@ -321,8 +321,6 @@ Level: Intermediate
 
 **English:** A global or sticky regex updates lastIndex during matching. Reusing that stateful object without resetting lastIndex can surprise subsequent calls.
 
-**Hinglish:** Global ya sticky RegExp test lastIndex update karta hai. Same string repeatedly test karne par matching starting position badalti hai.
-
 **Runnable illustration — Global regex state**
 
 ```js
@@ -336,6 +334,8 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o061)
+
+**Hinglish:** Global ya sticky RegExp test lastIndex update karta hai. Same string repeatedly test karne par matching starting position badalti hai.
 
 </details>
 
@@ -353,8 +353,6 @@ Level: Intermediate
 
 **English:** Sticky matching must start exactly at lastIndex. Global matching can scan forward to a later match; both track lastIndex.
 
-**Hinglish:** Sticky y flag exactly lastIndex position se match demand karta hai. Global g flag wahan se aage bhi valid match dhoondh sakta hai.
-
 **Runnable illustration — Sticky regex position**
 
 ```js
@@ -368,6 +366,8 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o062)
+
+**Hinglish:** Sticky y flag exactly lastIndex position se match demand karta hai. Global g flag wahan se aage bhi valid match dhoondh sakta hai.
 
 </details>
 
@@ -475,8 +475,6 @@ Level: Advanced
 
 **English:** Match results include start and end offsets for captured groups. They support highlighting and parsing without separately searching captured text.
 
-**Hinglish:** d flag match/capture ke start aur end offsets indices result mein provide karta hai, useful highlighting aur parsing without manually offset calculation.
-
 **Runnable illustration — Regex match indices**
 
 ```js
@@ -490,6 +488,8 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o063)
+
+**Hinglish:** d flag match/capture ke start aur end offsets indices result mein provide karta hai, useful highlighting aur parsing without manually offset calculation.
 
 </details>
 
@@ -507,8 +507,6 @@ Level: Intermediate
 
 **English:** Modern String.prototype.isWellFormed checks for lone surrogate code units; toWellFormed replaces such units with the replacement character.
 
-**Hinglish:** isWellFormed unpaired UTF-16 surrogates detect karne mein help karta hai; toWellFormed invalid units ko replacement character deta hai.
-
 **Runnable illustration — Well-formed string repair**
 
 ```js
@@ -522,6 +520,8 @@ const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o060)
+
+**Hinglish:** isWellFormed unpaired UTF-16 surrogates detect karne mein help karta hai; toWellFormed invalid units ko replacement character deta hai.
 
 </details>
 

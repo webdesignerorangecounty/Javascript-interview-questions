@@ -8,17 +8,6 @@ Sum primary and secondary diagonals of square matrix without double counting cen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-diagonalSum([[1,2,3],[4,5,6],[7,8,9]]);
-```
-Expected output:
-
-```text
-25
-```
-
 ## Start
 
 1. Open [starter code](../starter/matrix-diagonal-sum.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sum both diagonal index positions while ensuring odd center contributes only once.
 
-**Hinglish:** Primary [i][i], secondary [i][n-1-i]. Same center index ho toh once add.
+## Example
+
+```js
+diagonalSum([[1,2,3],[4,5,6],[7,8,9]]);
+```
+Expected output:
+
+```text
+25
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { diagonalSum };
   ```
 
   Expected: `5`
+
+**Hinglish:** Primary [i][i], secondary [i][n-1-i]. Same center index ho toh once add.
 
 ## Follow-up
 

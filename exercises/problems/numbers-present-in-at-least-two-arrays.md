@@ -8,17 +8,6 @@ Return distinct values present in at least 2 of the 3 arrays. Implement `twoOutO
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-twoOutOfThree([1,1,3,2],[2,3],[3]).sort((x,y)=>x-y);
-```
-Expected output:
-
-```text
-[2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/numbers-present-in-at-least-two-arrays.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Deduplicate each input, count array membership per value, and keep numbers present in at least two arrays.
 
-**Hinglish:** Har array ke within duplicates ignore; cross-array membership count>=2 value output.
+## Example
+
+```js
+twoOutOfThree([1,1,3,2],[2,3],[3]).sort((x,y)=>x-y);
+```
+Expected output:
+
+```text
+[2,3]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { twoOutOfThree };
   ```
 
   Expected: `[1]`
+
+**Hinglish:** Har array ke within duplicates ignore; cross-array membership count>=2 value output.
 
 ## Follow-up
 

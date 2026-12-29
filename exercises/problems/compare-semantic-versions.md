@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - SemVer precedence with optional one/two-component core shorthand normalized to zero; build metadata ignored; invalid input throws SyntaxError.
 
-## Example
-
-```js
-[compareSemver('1.10.0','1.2.0'), compareSemver('1.0','1.0.0')];
-```
-Expected output:
-
-```text
-[1,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/compare-semantic-versions.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Parse numeric core and prerelease identifiers; compare precedence using integer-safe comparison, ignore build metadata.
 
-**Hinglish:** Version ke main numbers BigInt se compare, prerelease release se lower aur numeric identifiers lexicographic nahi numeric. Build metadata precedence affect nahi.
+## Example
+
+```js
+[compareSemver('1.10.0','1.2.0'), compareSemver('1.0','1.0.0')];
+```
+Expected output:
+
+```text
+[1,0]
+```
 
 ## Full sample solution
 
@@ -97,6 +95,8 @@ module.exports = { compareSemver };
   ```
 
   Expected: `[1,-1,0,1]`
+
+**Hinglish:** Version ke main numbers BigInt se compare, prerelease release se lower aur numeric identifiers lexicographic nahi numeric. Build metadata precedence affect nahi.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const r = createRingBuffer(3); r.write(1); r.write(2); r.write(3); r.write(4); return r.items();
-```
-Expected output:
-
-```text
-[2,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/fixed-size-circular-ring-buffer.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Keep items in arrival order, evict oldest when full, and return copied contents.
 
-**Hinglish:** Capacity par shift oldest, new item push. items() snapshot copy deta hai; actual circular indices implementation nahi.
+## Example
+
+```js
+const r = createRingBuffer(3); r.write(1); r.write(2); r.write(3); r.write(4); return r.items();
+```
+Expected output:
+
+```text
+[2,3,4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createRingBuffer };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Capacity par shift oldest, new item push. items() snapshot copy deta hai; actual circular indices implementation nahi.
 
 ## Follow-up
 

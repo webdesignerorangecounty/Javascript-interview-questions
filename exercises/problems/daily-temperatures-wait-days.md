@@ -8,17 +8,6 @@ For each day, compute days until a warmer temperature. Implement `dailyTemperatu
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-dailyTemperatures([73,74,75,71,69,72,76,73]);
-```
-Expected output:
-
-```text
-[1,1,4,2,1,1,0,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/daily-temperatures-wait-days.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Keep unresolved day indices in a decreasing stack; a warmer day resolves prior indices.
 
-**Hinglish:** Temperature higher aaye toh stack ke cooler days pop aur current-day difference answer mein store. Unresolved days zero.
+## Example
+
+```js
+dailyTemperatures([73,74,75,71,69,72,76,73]);
+```
+Expected output:
+
+```text
+[1,1,4,2,1,1,0,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { dailyTemperatures };
   ```
 
   Expected: `[0]`
+
+**Hinglish:** Temperature higher aaye toh stack ke cooler days pop aur current-day difference answer mein store. Unresolved days zero.
 
 ## Follow-up
 

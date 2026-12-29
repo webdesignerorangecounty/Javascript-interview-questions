@@ -8,17 +8,6 @@ Return true if word is all caps, all lowercase, or Titlecase. Implement `detectC
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[detectCapitalUse('USA'), detectCapitalUse('FlaG'), detectCapitalUse('Google')];
-```
-Expected output:
-
-```text
-[true,false,true]
-```
-
 ## Start
 
 1. Open [starter code](../starter/detect-capital-usage-validity.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Validate capitalization as all uppercase, all lowercase, or only first letter uppercase.
 
-**Hinglish:** Word ke teen valid patterns check; mixed uppercase in middle invalid.
+## Example
+
+```js
+[detectCapitalUse('USA'), detectCapitalUse('FlaG'), detectCapitalUse('Google')];
+```
+Expected output:
+
+```text
+[true,false,true]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { detectCapitalUse };
   ```
 
   Expected: `true`
+
+**Hinglish:** Word ke teen valid patterns check; mixed uppercase in middle invalid.
 
 ## Follow-up
 

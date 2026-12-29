@@ -8,17 +8,6 @@ Generate all well-formed combinations of `n` pairs of parentheses. Implement `ge
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-generateParenthesis(2);
-```
-Expected output:
-
-```text
-["(())","()()"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/generate-valid-parentheses-combinations.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Backtrack with opening and closing counts, allowing closes only when an unmatched opening exists.
 
-**Hinglish:** Open n tak add; close tab possible jab close<open. Length 2n complete par valid string collect.
+## Example
+
+```js
+generateParenthesis(2);
+```
+Expected output:
+
+```text
+["(())","()()"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { generateParenthesis };
   ```
 
   Expected: `5`
+
+**Hinglish:** Open n tak add; close tab possible jab close<open. Length 2n complete par valid string collect.
 
 ## Follow-up
 

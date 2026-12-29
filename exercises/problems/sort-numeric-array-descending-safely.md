@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-sortDesc([10, 2, 100, 35]);
-```
-Expected output:
-
-```text
-[100,35,10,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sort-numeric-array-descending-safely.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Sort a copied numeric array with descending comparator.
 
-**Hinglish:** b-a comparator se high-to-low numerical order; copy use karke source untouched.
+## Example
+
+```js
+sortDesc([10, 2, 100, 35]);
+```
+Expected output:
+
+```text
+[100,35,10,2]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { sortDesc };
   ```
 
   Expected: `[0,-1,-5]`
+
+**Hinglish:** b-a comparator se high-to-low numerical order; copy use karke source untouched.
 
 ## Follow-up
 

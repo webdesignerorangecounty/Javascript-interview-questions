@@ -8,17 +8,6 @@ Compute the `n`th ugly number (`1, 2, 3, 4, 5, 6, 8, ...`). Implement `nthUglyNu
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[nthUglyNumber(10), nthUglyNumber(1)];
-```
-Expected output:
-
-```text
-[12,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-nth-ugly-number-factors-2-3-5.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Generate ugly numbers in increasing order using pointers for previously generated values times 2, 3 and 5.
 
-**Hinglish:** Next min(2*a,3*b,5*c) generate karo; equal minimum dene wale pointers advance to avoid duplicates. nth sequence value answer.
+## Example
+
+```js
+[nthUglyNumber(10), nthUglyNumber(1)];
+```
+Expected output:
+
+```text
+[12,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { nthUglyNumber };
   ```
 
   Expected: `24`
+
+**Hinglish:** Next min(2*a,3*b,5*c) generate karo; equal minimum dene wale pointers advance to avoid duplicates. nth sequence value answer.
 
 ## Follow-up
 

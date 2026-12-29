@@ -8,17 +8,6 @@ Return peak index `i` of strictly increasing-then-decreasing array. Implement `p
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-peakIndexInMountain([0,2,1,0]);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/peak-index-in-a-mountain-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search the rising and falling sides to locate mountain peak.
 
-**Hinglish:** Mid value next se smaller toh uphill -> right. Else downhill -> left incl mid. Meet at maximum.
+## Example
+
+```js
+peakIndexInMountain([0,2,1,0]);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { peakIndexInMountain };
   ```
 
   Expected: `2`
+
+**Hinglish:** Mid value next se smaller toh uphill -> right. Else downhill -> left incl mid. Meet at maximum.
 
 ## Follow-up
 

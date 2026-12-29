@@ -8,17 +8,6 @@ Every element appears twice except one in sorted array. Find it in O(log n). Imp
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-singleNonDuplicate([1,1,2,3,3,4,4,8,8]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/single-element-in-a-sorted-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search sorted paired values where pairs shift after singleton.
 
-**Hinglish:** Mid even index ko pair boundary banao; matching pair toh singleton right, nahi toh left incl mid.
+## Example
+
+```js
+singleNonDuplicate([1,1,2,3,3,4,4,8,8]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { singleNonDuplicate };
   ```
 
   Expected: `9`
+
+**Hinglish:** Mid even index ko pair boundary banao; matching pair toh singleton right, nahi toh left incl mid.
 
 ## Follow-up
 

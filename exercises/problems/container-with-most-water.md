@@ -8,17 +8,6 @@ Maximize area formed by two vertical lines and the x-axis. Implement `maxArea(he
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxArea([1,8,6,2,5,4,8,3,7]);
-```
-Expected output:
-
-```text
-49
-```
-
 ## Start
 
 1. Open [starter code](../starter/container-with-most-water.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Evaluate the two-endpoint area, then move the smaller height inward because it limits capacity.
 
-**Hinglish:** Left-right height ka minimum times width area hai. Chhoti height wala pointer move karke maximum search karo.
+## Example
+
+```js
+maxArea([1,8,6,2,5,4,8,3,7]);
+```
+Expected output:
+
+```text
+49
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxArea };
   ```
 
   Expected: `16`
+
+**Hinglish:** Left-right height ka minimum times width area hai. Chhoti height wala pointer move karke maximum search karo.
 
 ## Follow-up
 

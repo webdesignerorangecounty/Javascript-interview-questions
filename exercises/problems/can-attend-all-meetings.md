@@ -8,17 +8,6 @@ Return true if no two `[start, end]` meeting intervals overlap. Implement `canAt
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-canAttendMeetings([[0,30],[5,10],[15,20]]);
-```
-Expected output:
-
-```text
-false
-```
-
 ## Start
 
 1. Open [starter code](../starter/can-attend-all-meetings.cjs).
@@ -30,7 +19,16 @@ false
 
 **English:** Sort meetings by start and check each adjacent pair for overlapping end/start times.
 
-**Hinglish:** Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
+## Example
+
+```js
+canAttendMeetings([[0,30],[5,10],[15,20]]);
+```
+Expected output:
+
+```text
+false
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canAttendMeetings };
   ```
 
   Expected: `true`
+
+**Hinglish:** Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
 
 ## Follow-up
 

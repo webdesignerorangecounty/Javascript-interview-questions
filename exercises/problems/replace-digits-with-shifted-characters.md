@@ -8,17 +8,6 @@ Replace odd-indexed digit `d` with character shifted `d` ahead of previous lette
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-replaceDigits('a1c1e1');
-```
-Expected output:
-
-```text
-"abcdef"
-```
-
 ## Start
 
 1. Open [starter code](../starter/replace-digits-with-shifted-characters.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Copy even-position letters and replace each following digit with previous letter shifted by that digit.
 
-**Hinglish:** 'a1' mein a retain, digit 1 ko a+1=b se replace. Character code arithmetic pair-based contract.
+## Example
+
+```js
+replaceDigits('a1c1e1');
+```
+Expected output:
+
+```text
+"abcdef"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { replaceDigits };
   ```
 
   Expected: `"z"`
+
+**Hinglish:** 'a1' mein a retain, digit 1 ko a+1=b se replace. Character code arithmetic pair-based contract.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Move all 0s to the end while keeping relative order of non-zeros. Implement `mov
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-moveZeroes([0,1,0,3,12]);
-```
-Expected output:
-
-```text
-[1,3,12,0,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/move-zeroes-to-end-in-place.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compact nonzero elements forward in their original order; fill the remaining positions with zero.
 
-**Hinglish:** Write pointer se nonzero values aage copy karo, baaki positions zero. Original array mutate hota hai.
+## Example
+
+```js
+moveZeroes([0,1,0,3,12]);
+```
+Expected output:
+
+```text
+[1,3,12,0,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { moveZeroes };
   ```
 
   Expected: `[1,2]`
+
+**Hinglish:** Write pointer se nonzero values aage copy karo, baaki positions zero. Original array mutate hota hai.
 
 ## Follow-up
 

@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty and boundary inputs cleanly
 - Single CSV record without external newline; doubled quotes escape quote characters; malformed quoting throws SyntaxError.
 
-## Example
-
-```js
-parseCsvLine('"Kumar, Mohit",30,"React, Next"');
-```
-Expected output:
-
-```text
-["Kumar, Mohit","30","React, Next"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/parse-single-csv-row-respecting-quotes.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Parse comma-separated fields with a quoted-state flag, treating doubled quotes as escapes.
 
-**Hinglish:** Quoted segment mein comma literal; doubled quote single quote character. Closing quote/invalid syntax verify, trailing empty field retain.
+## Example
+
+```js
+parseCsvLine('"Kumar, Mohit",30,"React, Next"');
+```
+Expected output:
+
+```text
+["Kumar, Mohit","30","React, Next"]
+```
 
 ## Full sample solution
 
@@ -94,6 +92,8 @@ module.exports = { parseCsvLine };
   ```
 
   Expected: `[["say \"yes\"","","last"],true]`
+
+**Hinglish:** Quoted segment mein comma literal; doubled quote single quote character. Closing quote/invalid syntax verify, trailing empty field retain.
 
 ## Follow-up
 

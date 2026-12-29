@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const ps = createPubSub(); const out=[]; const unsub = ps.sub('a', x=>out.push(x)); ps.pub('a', 1); unsub(); ps.pub('a', 2); return out;
-```
-Expected output:
-
-```text
-[1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/pubsub-with-unsubscribe-function.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Maintain listener sets per event and return a closure removing the subscriber.
 
-**Hinglish:** Subscription Set mein callback add; returned unsubscribe callback delete karta hai. Publish registered listeners ko notification.
+## Example
+
+```js
+const ps = createPubSub(); const out=[]; const unsub = ps.sub('a', x=>out.push(x)); ps.pub('a', 1); unsub(); ps.pub('a', 2); return out;
+```
+Expected output:
+
+```text
+[1]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createPubSub };
   ```
 
   Expected: `9`
+
+**Hinglish:** Subscription Set mein callback add; returned unsubscribe callback delete karta hai. Publish registered listeners ko notification.
 
 ## Follow-up
 

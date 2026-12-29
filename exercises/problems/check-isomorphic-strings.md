@@ -8,17 +8,6 @@ Return true if characters in `s` map one-to-one preserving order to `t`. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isIsomorphic('egg','add'), isIsomorphic('foo','bar')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-isomorphic-strings.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain character maps in both directions to ensure a one-to-one mapping between strings.
 
-**Hinglish:** s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
+## Example
+
+```js
+[isIsomorphic('egg','add'), isIsomorphic('foo','bar')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isIsomorphic };
   ```
 
   Expected: `false`
+
+**Hinglish:** s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return longest contiguous run of `1`s in binary array. Implement `findMaxConsecu
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findMaxConsecutiveOnes([1,1,0,1,1,1]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-consecutive-ones-streak.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count current consecutive ones, reset on zero and retain maximum streak.
 
-**Hinglish:** 1 par running count++, non-one par reset, largest count returned.
+## Example
+
+```js
+findMaxConsecutiveOnes([1,1,0,1,1,1]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findMaxConsecutiveOnes };
   ```
 
   Expected: `1`
+
+**Hinglish:** 1 par running count++, non-one par reset, largest count returned.
 
 ## Follow-up
 

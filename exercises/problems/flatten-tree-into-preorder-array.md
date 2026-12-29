@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-flattenTree([{id:1,children:[{id:2,children:[]},{id:3,children:[{id:4,children:[]}]}]}]);
-```
-Expected output:
-
-```text
-[1,2,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/flatten-tree-into-preorder-array.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Recursively visit each node before its children and append its value in preorder.
 
-**Hinglish:** Parent pehle output, phir children recursive order. Tree flatten se traversal sequence milti hai.
+## Example
+
+```js
+flattenTree([{id:1,children:[{id:2,children:[]},{id:3,children:[{id:4,children:[]}]}]}]);
+```
+Expected output:
+
+```text
+[1,2,3,4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { flattenTree };
   ```
 
   Expected: `[9]`
+
+**Hinglish:** Parent pehle output, phir children recursive order. Tree flatten se traversal sequence milti hai.
 
 ## Follow-up
 

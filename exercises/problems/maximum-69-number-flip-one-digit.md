@@ -8,17 +8,6 @@ Change at most one `6` to `9` to maximize integer. Implement `maximum69Number(n)
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[maximum69Number(9669), maximum69Number(9996), maximum69Number(9999)];
-```
-Expected output:
-
-```text
-[9969,9999,9999]
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-69-number-flip-one-digit.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Replace first occurrence of digit 6 with 9 to maximize the resulting number.
 
-**Hinglish:** Most significant 6 ko 9 karne se largest increase milta hai; none ho toh same number.
+## Example
+
+```js
+[maximum69Number(9669), maximum69Number(9996), maximum69Number(9999)];
+```
+Expected output:
+
+```text
+[9969,9999,9999]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maximum69Number };
   ```
 
   Expected: `9`
+
+**Hinglish:** Most significant 6 ko 9 karne se largest increase milta hai; none ho toh same number.
 
 ## Follow-up
 

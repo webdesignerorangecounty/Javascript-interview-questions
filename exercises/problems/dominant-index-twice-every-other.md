@@ -8,17 +8,6 @@ Return index of largest integer if it is `>= 2 * every other`, else `-1`. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[dominantIndex([3,6,1,0]), dominantIndex([1,2,3,4])];
-```
-Expected output:
-
-```text
-[1,-1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/dominant-index-twice-every-other.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Identify maximum and check whether it is at least twice every other element; return its index or -1.
 
-**Hinglish:** Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
+## Example
+
+```js
+[dominantIndex([3,6,1,0]), dominantIndex([1,2,3,4])];
+```
+Expected output:
+
+```text
+[1,-1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { dominantIndex };
   ```
 
   Expected: `3`
+
+**Hinglish:** Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
 
 ## Follow-up
 

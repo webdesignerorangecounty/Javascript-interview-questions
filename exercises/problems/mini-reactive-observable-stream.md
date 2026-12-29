@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const out=[]; fromArray([1,2,3,4]).filter(x=>x%2===0).map(x=>x*10).subscribe(v=>out.push(v)); return out;
-```
-Expected output:
-
-```text
-[20,40]
-```
-
 ## Start
 
 1. Open [starter code](../starter/mini-reactive-observable-stream.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Construct chainable map/filter wrappers over arrays; subscribe iterates final values.
 
-**Hinglish:** map/filter transformed array se new wrapper return; subscribe final values callback ko deliver. Simplified eager Observable, async stream nahi.
+## Example
+
+```js
+const out=[]; fromArray([1,2,3,4]).filter(x=>x%2===0).map(x=>x*10).subscribe(v=>out.push(v)); return out;
+```
+Expected output:
+
+```text
+[20,40]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { fromArray };
   ```
 
   Expected: `10`
+
+**Hinglish:** map/filter transformed array se new wrapper return; subscribe final values callback ko deliver. Simplified eager Observable, async stream nahi.
 
 ## Follow-up
 

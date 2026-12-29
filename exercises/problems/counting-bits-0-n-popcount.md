@@ -8,17 +8,6 @@ Return array of number of `1` bits for every `i` from `0` to `n`. Implement `cou
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countBits(5);
-```
-Expected output:
-
-```text
-[0,1,1,2,1,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/counting-bits-0-n-popcount.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Reuse dp[i>>1] and add the least significant bit (i & 1) to obtain the popcount for i.
 
-**Hinglish:** i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
+## Example
+
+```js
+countBits(5);
+```
+Expected output:
+
+```text
+[0,1,1,2,1,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countBits };
   ```
 
   Expected: `[0,1,1]`
+
+**Hinglish:** i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
 
 ## Follow-up
 

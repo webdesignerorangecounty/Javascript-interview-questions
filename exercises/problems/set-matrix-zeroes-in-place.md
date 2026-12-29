@@ -8,17 +8,6 @@ If an element is 0, set its entire row and column to 0. Implement `setZeroes(m)`
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-setZeroes([[1,1,1],[1,0,1],[1,1,1]]);
-```
-Expected output:
-
-```text
-[[1,0,1],[0,0,0],[1,0,1]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/set-matrix-zeroes-in-place.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Collect zero rows/columns before editing; then zero cells whose row or column is marked.
 
-**Hinglish:** Pehle original zeros ki rows/cols Set mein store. Second pass marked row/col zero karo; new zeros propagation issue avoid.
+## Example
+
+```js
+setZeroes([[1,1,1],[1,0,1],[1,1,1]]);
+```
+Expected output:
+
+```text
+[[1,0,1],[0,0,0],[1,0,1]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { setZeroes };
   ```
 
   Expected: `[[1]]`
+
+**Hinglish:** Pehle original zeros ki rows/cols Set mein store. Second pass marked row/col zero karo; new zeros propagation issue avoid.
 
 ## Follow-up
 

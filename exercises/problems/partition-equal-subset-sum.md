@@ -8,17 +8,6 @@ Return true if array can be partitioned into two subsets with equal sum. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-canPartition([1,5,11,5]);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/partition-equal-subset-sum.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** If total is even, incrementally build reachable subset sums up to half the total.
 
-**Hinglish:** Total odd toh impossible; Set of reachable sums mein current number add karke target half check.
+## Example
+
+```js
+canPartition([1,5,11,5]);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canPartition };
   ```
 
   Expected: `true`
+
+**Hinglish:** Total odd toh impossible; Set of reachable sums mein current number add karke target half check.
 
 ## Follow-up
 

@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-[isBipartite([[1,3],[0,2],[1,3],[0,2]]), isBipartite([[1,2,3],[0,2],[0,1,3],[0,2]])];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-if-undirected-graph-is-bipartite.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Two-color each connected component; reject an edge joining vertices assigned identical colors.
 
-**Hinglish:** Graph ko 0/1 colors alternately assign karo. Already colored neighbor same color ho toh odd-cycle conflict, bipartite nahi.
+## Example
+
+```js
+[isBipartite([[1,3],[0,2],[1,3],[0,2]]), isBipartite([[1,2,3],[0,2],[0,1,3],[0,2]])];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -71,6 +69,8 @@ module.exports = { isBipartite };
   ```
 
   Expected: `true`
+
+**Hinglish:** Graph ko 0/1 colors alternately assign karo. Already colored neighbor same color ho toh odd-cycle conflict, bipartite nahi.
 
 ## Follow-up
 

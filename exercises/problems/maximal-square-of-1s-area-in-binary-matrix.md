@@ -8,17 +8,6 @@ Find area of largest square containing only `1`s in 2D binary matrix. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maximalSquare([['1','0','1','0','0'],['1','0','1','1','1'],['1','1','1','1','1'],['1','0','0','1','0']]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximal-square-of-1s-area-in-binary-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** DP tracks largest square ending at each 1 cell using minimum of top, left and diagonal plus one.
 
-**Hinglish:** 1 cell par min(upper,left,diagonal)+1 side length, zero resets. Max side squared area.
+## Example
+
+```js
+maximalSquare([['1','0','1','0','0'],['1','0','1','1','1'],['1','1','1','1','1'],['1','0','0','1','0']]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maximalSquare };
   ```
 
   Expected: `4`
+
+**Hinglish:** 1 cell par min(upper,left,diagonal)+1 side length, zero resets. Max side squared area.
 
 ## Follow-up
 

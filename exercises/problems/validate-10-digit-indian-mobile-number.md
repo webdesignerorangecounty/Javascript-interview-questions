@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[isValidIndianMobile('+91 98765 43210'), isValidIndianMobile('1234567890')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/validate-10-digit-indian-mobile-number.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Strip non-digits and accepted prefix, then test ten digits beginning 6–9; format validation only.
 
-**Hinglish:** Phone text normalize karke 91/0 prefix eligible case remove. Ten-digit pattern check; actual ownership/delivery verification nahi.
+## Example
+
+```js
+[isValidIndianMobile('+91 98765 43210'), isValidIndianMobile('1234567890')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isValidIndianMobile };
   ```
 
   Expected: `false`
+
+**Hinglish:** Phone text normalize karke 91/0 prefix eligible case remove. Ten-digit pattern check; actual ownership/delivery verification nahi.
 
 ## Follow-up
 

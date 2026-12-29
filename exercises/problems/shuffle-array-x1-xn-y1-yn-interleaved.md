@@ -8,17 +8,6 @@ Interleave first half and second half `[x1, y1, x2, y2, ...]`. Implement `shuffl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-shufflePairs([2,5,1,3,4,7], 3);
-```
-Expected output:
-
-```text
-[2,3,5,4,1,7]
-```
-
 ## Start
 
 1. Open [starter code](../starter/shuffle-array-x1-xn-y1-yn-interleaved.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Interleave corresponding elements of first and second halves.
 
-**Hinglish:** i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
+## Example
+
+```js
+shufflePairs([2,5,1,3,4,7], 3);
+```
+Expected output:
+
+```text
+[2,3,5,4,1,7]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { shufflePairs };
   ```
 
   Expected: `[1,1]`
+
+**Hinglish:** i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
 
 ## Follow-up
 

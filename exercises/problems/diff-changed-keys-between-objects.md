@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-diffObjects({a:1,b:2}, {a:1,b:9,c:3});
-```
-Expected output:
-
-```text
-{"b":9,"c":3}
-```
-
 ## Start
 
 1. Open [starter code](../starter/diff-changed-keys-between-objects.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Union both key sets and report the next value for each strict inequality.
 
-**Hinglish:** Previous aur new object keys combine; differing values ka new value diff mein store, deleted key undefined ho sakta hai.
+## Example
+
+```js
+diffObjects({a:1,b:2}, {a:1,b:9,c:3});
+```
+Expected output:
+
+```text
+{"b":9,"c":3}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { diffObjects };
   ```
 
   Expected: `{"x":1}`
+
+**Hinglish:** Previous aur new object keys combine; differing values ka new value diff mein store, deleted key undefined ho sakta hai.
 
 ## Follow-up
 

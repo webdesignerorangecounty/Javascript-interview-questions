@@ -8,17 +8,6 @@ Return true if `s` is a subsequence of `t`. Implement `isSubsequence(s, t)` and 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isSubsequence('abc','ahbgdc'), isSubsequence('axc','ahbgdc')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-subsequence-order.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Advance subsequence pointer only when a matching character is encountered in the larger string.
 
-**Hinglish:** Main string scan, desired next char match toh pointer++. All target chars order mein mile toh true.
+## Example
+
+```js
+[isSubsequence('abc','ahbgdc'), isSubsequence('axc','ahbgdc')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isSubsequence };
   ```
 
   Expected: `false`
+
+**Hinglish:** Main string scan, desired next char match toh pointer++. All target chars order mein mile toh true.
 
 ## Follow-up
 

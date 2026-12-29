@@ -8,17 +8,6 @@ Count connected city groups from n×n adjacency matrix `isConnected`. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findProvinces([[1,1,0],[1,1,0],[0,0,1]]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-connected-components-provinces.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Traverse each unseen node in adjacency matrix; increment component count at each starting point.
 
-**Hinglish:** Unvisited city par traversal connected cities mark, one new province count. Repeat all nodes until visited.
+## Example
+
+```js
+findProvinces([[1,1,0],[1,1,0],[0,0,1]]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findProvinces };
   ```
 
   Expected: `1`
+
+**Hinglish:** Unvisited city par traversal connected cities mark, one new province count. Repeat all nodes until visited.
 
 ## Follow-up
 

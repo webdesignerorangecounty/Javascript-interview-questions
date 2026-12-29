@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-pipeAsync(async x=>x+2, x=>x*4)(3);
-```
-Expected output:
-
-```text
-20
-```
-
 ## Start
 
 1. Open [starter code](../starter/async-left-to-right-pipe.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Pass resolved output from each asynchronous step into the next using await.
 
-**Hinglish:** Async pipe har fn(current) ko sequentially await karta hai. Previous step ka resolved result agle step ka input banta hai.
+## Example
+
+```js
+pipeAsync(async x=>x+2, x=>x*4)(3);
+```
+Expected output:
+
+```text
+20
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { pipeAsync };
   ```
 
   Expected: `"yo!"`
+
+**Hinglish:** Async pipe har fn(current) ko sequentially await karta hai. Previous step ka resolved result agle step ka input banta hai.
 
 ## Follow-up
 

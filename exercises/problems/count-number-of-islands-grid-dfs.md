@@ -8,17 +8,6 @@ Count islands of `'1'` connected horizontally/vertically in 2D grid. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-numIslands([['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-number-of-islands-grid-dfs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Scan the grid; each unseen land cell starts DFS that marks its connected four-neighbor island.
 
-**Hinglish:** Grid copy par '1' mile toh count++, DFS four directions se connected land '0' mark. Ek island ek count.
+## Example
+
+```js
+numIslands([['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { numIslands };
   ```
 
   Expected: `1`
+
+**Hinglish:** Grid copy par '1' mile toh count++, DFS four directions se connected land '0' mark. Ek island ek count.
 
 ## Follow-up
 

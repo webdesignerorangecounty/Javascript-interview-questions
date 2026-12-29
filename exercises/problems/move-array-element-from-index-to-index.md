@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-moveItem(['a','b','c','d'], 0, 2);
-```
-Expected output:
-
-```text
-["b","c","a","d"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/move-array-element-from-index-to-index.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Copy array, remove element at source index, insert it at target index with splice.
 
-**Hinglish:** Original copy karo, from index se item extract, to index par insert. Remaining values relative order retain.
+## Example
+
+```js
+moveItem(['a','b','c','d'], 0, 2);
+```
+Expected output:
+
+```text
+["b","c","a","d"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { moveItem };
   ```
 
   Expected: `[1,2]`
+
+**Hinglish:** Original copy karo, from index se item extract, to index par insert. Remaining values relative order retain.
 
 ## Follow-up
 

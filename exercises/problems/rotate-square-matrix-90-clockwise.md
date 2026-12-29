@@ -8,17 +8,6 @@ Rotate an n×n 2D matrix 90 degrees clockwise in-place. Implement `rotateMatrix(
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-rotateMatrix([[1,2,3],[4,5,6],[7,8,9]]);
-```
-Expected output:
-
-```text
-[[7,4,1],[8,5,2],[9,6,3]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/rotate-square-matrix-90-clockwise.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Transpose square matrix across diagonal, then reverse each row for clockwise rotation.
 
-**Hinglish:** m[i][j] aur m[j][i] swap transpose; har row reverse se 90-degree clockwise rotation in-place.
+## Example
+
+```js
+rotateMatrix([[1,2,3],[4,5,6],[7,8,9]]);
+```
+Expected output:
+
+```text
+[[7,4,1],[8,5,2],[9,6,3]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { rotateMatrix };
   ```
 
   Expected: `[[5]]`
+
+**Hinglish:** m[i][j] aur m[j][i] swap transpose; har row reverse se 90-degree clockwise rotation in-place.
 
 ## Follow-up
 

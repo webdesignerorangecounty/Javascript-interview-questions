@@ -8,17 +8,6 @@ Return true if `note` can be constructed from characters of `magazine`. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[canConstruct('aa','aab'), canConstruct('aa','ab')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/ransom-note-letter-budget.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count available characters and decrement when constructing the requested note; fail on insufficient supply.
 
-**Hinglish:** Magazine letters ki frequency count karo, note ke each letter par available count decrease. Missing count zero ho toh false.
+## Example
+
+```js
+[canConstruct('aa','aab'), canConstruct('aa','ab')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canConstruct };
   ```
 
   Expected: `false`
+
+**Hinglish:** Magazine letters ki frequency count karo, note ke each letter par available count decrease. Missing count zero ho toh false.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find path from top-left to bottom-right minimizing sum of visited cells. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minPathSum([[1,3,1],[1,5,1],[4,2,1]]);
-```
-Expected output:
-
-```text
-7
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-path-sum-in-grid.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Accumulate the smallest path total from top or left in a one-dimensional rolling row.
 
-**Hinglish:** First row aur column ka cumulative sum banao. Har next cell mein weight+min(up,left) store karo; aakhri dp lowest path cost hai.
+## Example
+
+```js
+minPathSum([[1,3,1],[1,5,1],[4,2,1]]);
+```
+Expected output:
+
+```text
+7
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minPathSum };
   ```
 
   Expected: `5`
+
+**Hinglish:** First row aur column ka cumulative sum banao. Har next cell mein weight+min(up,left) store karo; aakhri dp lowest path cost hai.
 
 ## Follow-up
 

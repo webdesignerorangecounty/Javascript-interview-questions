@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-rgbToHex(124, 58, 237);
-```
-Expected output:
-
-```text
-"#7c3aed"
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-rgb-to-hex-color.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Clamp integral channels to 0-255 and emit two hexadecimal digits per channel.
 
-**Hinglish:** RGB values valid range mein clamp, hex string ko length 2 pad aur '#' ke baad concatenate.
+## Example
+
+```js
+rgbToHex(124, 58, 237);
+```
+Expected output:
+
+```text
+"#7c3aed"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { rgbToHex };
   ```
 
   Expected: `"#000fff"`
+
+**Hinglish:** RGB values valid range mein clamp, hex string ko length 2 pad aur '#' ke baad concatenate.
 
 ## Follow-up
 

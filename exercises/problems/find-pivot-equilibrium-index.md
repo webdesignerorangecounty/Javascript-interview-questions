@@ -8,17 +8,6 @@ Return leftmost index where left sum equals right sum, else `-1`. Implement `piv
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-pivotIndex([1,7,3,6,5,6]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-pivot-equilibrium-index.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain left sum while deriving right sum from total minus current and left; return matching index.
 
-**Hinglish:** Total sum calculate, har i par right=total-left-current. Equal left/right par pivot return.
+## Example
+
+```js
+pivotIndex([1,7,3,6,5,6]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { pivotIndex };
   ```
 
   Expected: `0`
+
+**Hinglish:** Total sum calculate, har i par right=total-left-current. Equal left/right par pivot return.
 
 ## Follow-up
 

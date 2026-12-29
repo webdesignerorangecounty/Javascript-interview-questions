@@ -8,17 +8,6 @@ Return true if string can be formed by repeatedly inserting `'abc'`. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isValidAbc('aabcbc'), isValidAbc('abccba')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-string-valid-by-inserting-abc.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Push characters and remove suffix abc whenever formed; accept empty residual stack.
 
-**Hinglish:** Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
+## Example
+
+```js
+[isValidAbc('aabcbc'), isValidAbc('abccba')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isValidAbc };
   ```
 
   Expected: `false`
+
+**Hinglish:** Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
 
 ## Follow-up
 

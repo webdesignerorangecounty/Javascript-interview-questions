@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-mapAsync([1,2,3], async x => x * x);
-```
-Expected output:
-
-```text
-[1,4,9]
-```
-
 ## Start
 
 1. Open [starter code](../starter/async-map-with-order-preservation.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Map tasks to promises and collect with Promise.all, retaining input order.
 
-**Hinglish:** Async callback operations parallel start, Promise.all result input indices maintain karta hai, not completion order.
+## Example
+
+```js
+mapAsync([1,2,3], async x => x * x);
+```
+Expected output:
+
+```text
+[1,4,9]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { mapAsync };
   ```
 
   Expected: `["a0"]`
+
+**Hinglish:** Async callback operations parallel start, Promise.all result input indices maintain karta hai, not completion order.
 
 ## Follow-up
 

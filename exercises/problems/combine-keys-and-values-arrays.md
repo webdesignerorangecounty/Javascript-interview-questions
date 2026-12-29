@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-zipObject(['a','b'], [1,2]);
-```
-Expected output:
-
-```text
-{"a":1,"b":2}
-```
-
 ## Start
 
 1. Open [starter code](../starter/combine-keys-and-values-arrays.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Pair keys with values by index, substituting null for missing or nullish values.
 
-**Hinglish:** Keys list iterate karo aur corresponding vals[i] assign karo. Missing/nullish value ki jagah null; duplicate key par last wins.
+## Example
+
+```js
+zipObject(['a','b'], [1,2]);
+```
+Expected output:
+
+```text
+{"a":1,"b":2}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { zipObject };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Keys list iterate karo aur corresponding vals[i] assign karo. Missing/nullish value ki jagah null; duplicate key par last wins.
 
 ## Follow-up
 

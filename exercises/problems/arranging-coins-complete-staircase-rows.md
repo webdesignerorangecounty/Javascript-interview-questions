@@ -8,17 +8,6 @@ Count complete rows of `1+2+...+k <= n` coins. Implement `arrangeCoins(n)` and e
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[arrangeCoins(5), arrangeCoins(8)];
-```
-Expected output:
-
-```text
-[2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/arranging-coins-complete-staircase-rows.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Determine the largest k with triangular coin count k(k+1)/2 not exceeding available coins.
 
-**Hinglish:** Row lengths 1..k ka sum triangular number. Coins enough hone wale maximum complete rows calculate.
+## Example
+
+```js
+[arrangeCoins(5), arrangeCoins(8)];
+```
+Expected output:
+
+```text
+[2,3]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { arrangeCoins };
   ```
 
   Expected: `0`
+
+**Hinglish:** Row lengths 1..k ka sum triangular number. Coins enough hone wale maximum complete rows calculate.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if string contains every English letter `a..z` at least once. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-checkIfPangram('thequickbrownfoxjumpsoverthelazydog');
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-if-sentence-is-pangram.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Collect lowercase English alphabet characters and test whether all 26 occur.
 
-**Hinglish:** Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
+## Example
+
+```js
+checkIfPangram('thequickbrownfoxjumpsoverthelazydog');
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { checkIfPangram };
   ```
 
   Expected: `false`
+
+**Hinglish:** Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
 
 ## Follow-up
 

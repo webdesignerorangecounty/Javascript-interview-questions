@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-maskEmail('mohit@gmail.com');
-```
-Expected output:
-
-```text
-"m***t@gmail.com"
-```
-
 ## Start
 
 1. Open [starter code](../starter/mask-email-privacy-utility.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Split local part and domain, preserve selected edge characters, replace remaining local characters with asterisks.
 
-**Hinglish:** Email username ke edges visible aur beech stars; domain retained. Ye display masking hai, anonymization guarantee nahi.
+## Example
+
+```js
+maskEmail('mohit@gmail.com');
+```
+Expected output:
+
+```text
+"m***t@gmail.com"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { maskEmail };
   ```
 
   Expected: `"a**x@site.in"`
+
+**Hinglish:** Email username ke edges visible aur beech stars; domain retained. Ye display masking hai, anonymization guarantee nahi.
 
 ## Follow-up
 

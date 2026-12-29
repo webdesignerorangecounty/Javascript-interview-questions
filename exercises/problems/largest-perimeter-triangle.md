@@ -8,17 +8,6 @@ Return largest valid triangle perimeter from 3 side lengths, or 0. Implement `la
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[largestPerimeter([2,1,2]), largestPerimeter([1,2,1,10])];
-```
-Expected output:
-
-```text
-[5,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/largest-perimeter-triangle.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort side lengths descending and find first triple satisfying triangle inequality; return its perimeter.
 
-**Hinglish:** Largest sides se try karo; smaller two sum > largest ho toh valid triangle. First valid descending triple ka sum maximum perimeter.
+## Example
+
+```js
+[largestPerimeter([2,1,2]), largestPerimeter([1,2,1,10])];
+```
+Expected output:
+
+```text
+[5,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { largestPerimeter };
   ```
 
   Expected: `0`
+
+**Hinglish:** Largest sides se try karo; smaller two sum > largest ho toh valid triangle. First valid descending triple ka sum maximum perimeter.
 
 ## Follow-up
 

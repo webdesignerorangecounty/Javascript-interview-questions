@@ -8,17 +8,6 @@ Given `encoded[i] = arr[i] ^ arr[i+1]` and `first`, reconstruct `arr`. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-decodeXor([1,2,3], 1);
-```
-Expected output:
-
-```text
-[1,0,2,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/decode-xored-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Recover original sequence by XORing previous recovered value with next encoded element.
 
-**Hinglish:** Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
+## Example
+
+```js
+decodeXor([1,2,3], 1);
+```
+Expected output:
+
+```text
+[1,0,2,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { decodeXor };
   ```
 
   Expected: `[5]`
+
+**Hinglish:** Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
 
 ## Follow-up
 

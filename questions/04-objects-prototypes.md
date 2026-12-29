@@ -92,8 +92,6 @@ Level: Beginner
 
 **English:** Object.hasOwn(obj, key) ignores inherited properties and works even for objects without Object.prototype methods.
 
-**Hinglish:** Object.hasOwn(obj,key) own property test karta hai, even property value undefined ho. Prototype se inherited key own nahi hai.
-
 **Runnable illustration — Own keys versus inherited keys**
 
 ```js
@@ -107,6 +105,8 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o022)
+
+**Hinglish:** Object.hasOwn(obj,key) own property test karta hai, even property value undefined ho. Prototype se inherited key own nahi hai.
 
 </details>
 
@@ -124,8 +124,6 @@ Level: Intermediate
 
 **English:** The in operator finds own or inherited properties. Object.hasOwn reports only keys directly present on the object.
 
-**Hinglish:** in operator own aur inherited dono keys check karta hai. Object.hasOwn sirf directly stored property check karta hai.
-
 **Runnable illustration — Own keys versus inherited keys**
 
 ```js
@@ -139,6 +137,8 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o022)
+
+**Hinglish:** in operator own aur inherited dono keys check karta hai. Object.hasOwn sirf directly stored property check karta hai.
 
 </details>
 
@@ -192,8 +192,6 @@ Level: Intermediate
 
 **English:** When defining a new property without specifying writable, enumerable and configurable, the flags default to false. Assignment-created properties usually have all three true.
 
-**Hinglish:** Nayi Object.defineProperty descriptor mein omitted boolean flags false hote hain. Normal literal properties ke defaults in se alag hote hain.
-
 **Runnable illustration — Object property descriptor flags**
 
 ```js
@@ -207,6 +205,8 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o023)
+
+**Hinglish:** Nayi Object.defineProperty descriptor mein omitted boolean flags false hote hain. Normal literal properties ke defaults in se alag hote hain.
 
 </details>
 
@@ -260,8 +260,6 @@ Level: Intermediate
 
 **English:** It operates on the object's own descriptors but does not recursively freeze referenced objects. A nested array or object can remain mutable.
 
-**Hinglish:** Freeze direct object properties ko lock karta hai; nested object still mutable ho sakta hai. Deep freeze ko recursive traversal aur cycle handling chahiye.
-
 **Runnable illustration — Freeze shallow mutation**
 
 ```js
@@ -275,6 +273,8 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o027)
+
+**Hinglish:** Freeze direct object properties ko lock karta hai; nested object still mutable ho sakta hai. Deep freeze ko recursive traversal aur cycle handling chahiye.
 
 </details>
 
@@ -310,8 +310,6 @@ Level: Intermediate
 
 **English:** Own enumerable string and symbol properties are read from sources and assigned to a target. It is shallow and may invoke source getters or target setters.
 
-**Hinglish:** Object.assign source ke enumerable own string aur symbol keys read karke target par assign karta hai. Nested objects references hi rehte hain.
-
 **Runnable illustration — Assign invokes a setter**
 
 ```js
@@ -325,6 +323,8 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o025)
+
+**Hinglish:** Object.assign source ke enumerable own string aur symbol keys read karke target par assign karta hai. Nested objects references hi rehte hain.
 
 </details>
 
@@ -342,8 +342,6 @@ Level: Intermediate
 
 **English:** Both copy own enumerable properties shallowly. Spread defines data properties in a new object literal rather than invoking target setters as assign can.
 
-**Hinglish:** Object spread fresh own properties create karta hai; assign existing target setter ko invoke kar sakta hai. Dono shallow aur source accessors read karte hain.
-
 **Runnable illustration — Spread converts getter to data property**
 
 ```js
@@ -357,6 +355,8 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o026)
+
+**Hinglish:** Object spread fresh own properties create karta hai; assign existing target setter ko invoke kar sakta hai. Dono shallow aur source accessors read karte hain.
 
 </details>
 
@@ -392,8 +392,6 @@ Level: Intermediate
 
 **English:** It handles cyclic graph references and many structured built-in types such as Date, Map and typed arrays. Functions and DOM nodes generally are not cloneable; it is not a custom prototype copier.
 
-**Hinglish:** structuredClone supported object graphs ke cycles, arrays, Map, Set aur Date preserve kar sakta hai. Functions aur DOM nodes jaise unsupported types clone nahi hote.
-
 **Runnable illustration — Structured graph clone**
 
 ```js
@@ -407,6 +405,8 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o028)
+
+**Hinglish:** structuredClone supported object graphs ke cycles, arrays, Map, Set aur Date preserve kar sakta hai. Functions aur DOM nodes jaise unsupported types clone nahi hote.
 
 </details>
 
@@ -424,8 +424,6 @@ Level: Advanced
 
 **English:** A supported structured clone transfer moves ownership of its memory into the result. The original buffer is detached and should no longer be used.
 
-**Hinglish:** Transfer ArrayBuffer ka backing data destination ko move karta hai aur original buffer detached ho jata hai. Old views use karna safe nahi.
-
 **Runnable illustration — ArrayBuffer transfer detaches**
 
 ```js
@@ -439,6 +437,8 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o077)
+
+**Hinglish:** Transfer ArrayBuffer ka backing data destination ko move karta hai aur original buffer detached ho jata hai. Old views use karna safe nahi.
 
 </details>
 
@@ -456,8 +456,6 @@ Level: Intermediate
 
 **English:** Own enumerable string keys are reported in the specified property order: array-index keys numerically first, other string keys by creation order. Symbols are excluded.
 
-**Hinglish:** Object.keys own enumerable string keys deta hai: array-index keys pehle numeric order mein, phir baaki strings insertion order mein.
-
 **Runnable illustration — Object integer-like key ordering**
 
 ```js
@@ -471,6 +469,8 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o021)
+
+**Hinglish:** Object.keys own enumerable string keys deta hai: array-index keys pehle numeric order mein, phir baaki strings insertion order mein.
 
 </details>
 
@@ -488,8 +488,6 @@ Level: Intermediate
 
 **English:** Object.getOwnPropertySymbols returns own symbol keys regardless of enumerability. Reflect.ownKeys combines all own string and symbol keys.
 
-**Hinglish:** Object.getOwnPropertySymbols own symbol keys deta hai; Reflect.ownKeys strings aur symbols dono deta hai including non-enumerable.
-
 **Runnable illustration — Symbol property enumeration**
 
 ```js
@@ -503,6 +501,8 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o024)
+
+**Hinglish:** Object.getOwnPropertySymbols own symbol keys deta hai; Reflect.ownKeys strings aur symbols dono deta hai including non-enumerable.
 
 </details>
 

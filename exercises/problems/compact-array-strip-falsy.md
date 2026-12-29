@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-compact([0, 1, false, 2, '', 3, null, undefined, NaN]);
-```
-Expected output:
-
-```text
-[1,2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/compact-array-strip-falsy.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use Boolean truthiness as the filter predicate.
 
-**Hinglish:** Boolean false wale 0, false, null, undefined, NaN aur empty string remove; baaki values preserve.
+## Example
+
+```js
+compact([0, 1, false, 2, '', 3, null, undefined, NaN]);
+```
+Expected output:
+
+```text
+[1,2,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { compact };
   ```
 
   Expected: `["a"]`
+
+**Hinglish:** Boolean false wale 0, false, null, undefined, NaN aur empty string remove; baaki values preserve.
 
 ## Follow-up
 

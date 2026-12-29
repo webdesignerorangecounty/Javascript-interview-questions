@@ -8,17 +8,6 @@ Find length of longest substring without duplicate characters. Implement `length
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-lengthOfLongestSubstring('abcabcbb');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-substring-without-repeating-characters.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use a sliding window and last-seen indices to move its start past repeated characters.
 
-**Hinglish:** Duplicate character mile toh left pointer last occurrence ke aage. Har valid window ki length ka maximum track karo.
+## Example
+
+```js
+lengthOfLongestSubstring('abcabcbb');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { lengthOfLongestSubstring };
   ```
 
   Expected: `0`
+
+**Hinglish:** Duplicate character mile toh left pointer last occurrence ke aage. Har valid window ki length ka maximum track karo.
 
 ## Follow-up
 

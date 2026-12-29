@@ -8,17 +8,6 @@ Keep only the first `k` space-separated words. Implement `truncateSentence(s, k)
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-truncateSentence('Hello how are you Contestant', 4);
-```
-Expected output:
-
-```text
-"Hello how are you"
-```
-
 ## Start
 
 1. Open [starter code](../starter/truncate-sentence-to-k-words.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Split sentence into words and take first k, joining as one space-separated string.
 
-**Hinglish:** Words split, slice(0,k) aur join. Sentence suffix discard; character-length truncation different hai.
+## Example
+
+```js
+truncateSentence('Hello how are you Contestant', 4);
+```
+Expected output:
+
+```text
+"Hello how are you"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { truncateSentence };
   ```
 
   Expected: `"chopper"`
+
+**Hinglish:** Words split, slice(0,k) aur join. Sentence suffix discard; character-length truncation different hai.
 
 ## Follow-up
 

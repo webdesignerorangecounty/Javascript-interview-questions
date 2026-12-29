@@ -57,8 +57,6 @@ Level: Intermediate
 
 **English:** Usually not merely because of HTTP status. Inspect response.ok or status; fetch rejects for failures such as network errors or an abort.
 
-**Hinglish:** 404/500 HTTP response par fetch usually fulfill karta hai, reject nahi. response.ok/status inspect karo; network/cancellation errors reject kar sakte hain.
-
 **Runnable illustration — Response status handling**
 
 ```js
@@ -72,6 +70,8 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o103)
+
+**Hinglish:** 404/500 HTTP response par fetch usually fulfill karta hai, reject nahi. response.ok/status inspect karo; network/cancellation errors reject kar sakte hain.
 
 </details>
 
@@ -89,8 +89,6 @@ Level: Intermediate
 
 **English:** The body stream is consumed by reading unless cloned or buffered before subsequent reads. Plan a single decoding path to avoid wasted memory.
 
-**Hinglish:** Response body stream once consume ho jaati hai. Dobara json/text parse karne par already used error; clone before reading ya parsed value reuse karo.
-
 **Runnable illustration — Response body consumed**
 
 ```js
@@ -104,6 +102,8 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o104)
+
+**Hinglish:** Response body stream once consume ho jaati hai. Dobara json/text parse karne par already used error; clone before reading ya parsed value reuse karo.
 
 </details>
 
@@ -139,8 +139,6 @@ Level: Intermediate
 
 **English:** It provides query parameter construction and encoding with repeated-key support. Use append/getAll for multiple values rather than assuming keys are unique.
 
-**Hinglish:** URLSearchParams query parameter names/values encode aur parse karta hai, repeated keys support karta hai. Manual string concatenation se escaping bugs kam hote hain.
-
 **Runnable illustration — Repeated query values**
 
 ```js
@@ -154,6 +152,8 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o101)
+
+**Hinglish:** URLSearchParams query parameter names/values encode aur parse karta hai, repeated keys support karta hai. Manual string concatenation se escaping bugs kam hote hain.
 
 </details>
 
@@ -171,8 +171,6 @@ Level: Intermediate
 
 **English:** It parses an absolute URL or resolves a relative reference against an explicit base. Validation of protocols and destination is still required.
 
-**Hinglish:** new URL(relative, base) host URL resolution rules se absolute URL banata hai; invalid input throw ho sakta hai. Trusted origin policy separately verify karo.
-
 **Runnable illustration — URL relative resolution**
 
 ```js
@@ -186,6 +184,8 @@ return new URL('../x','https://example.com/a/b/').href;
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o100)
+
+**Hinglish:** new URL(relative, base) host URL resolution rules se absolute URL banata hai; invalid input throw ho sakta hai. Trusted origin policy separately verify karo.
 
 </details>
 
@@ -527,8 +527,6 @@ Level: Intermediate
 
 **English:** A multibyte character can be split across chunks. Decode with stream:true between chunks and flush at completion to avoid corruption.
 
-**Hinglish:** Multibyte code point chunk boundary par split ho sakta hai. TextDecoder streaming mode incomplete bytes retain karta hai aur final flush complete decoding karta hai.
-
 **Runnable illustration — TextDecoder split UTF-8**
 
 ```js
@@ -542,6 +540,8 @@ const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.d
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o105)
+
+**Hinglish:** Multibyte code point chunk boundary par split ho sakta hai. TextDecoder streaming mode incomplete bytes retain karta hai aur final flush complete decoding karta hai.
 
 </details>
 

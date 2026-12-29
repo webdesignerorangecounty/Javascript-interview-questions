@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Nonnegative integer jump lengths; returns -1 when the final position is unreachable.
 
-## Example
-
-```js
-minJumps([2,3,1,1,4]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/minimum-jumps-to-reach-end.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Greedily track reachable frontier per jump; return -1 when unable to extend it.
 
-**Hinglish:** Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
+## Example
+
+```js
+minJumps([2,3,1,1,4]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -86,6 +84,8 @@ module.exports = { minJumps };
   ```
 
   Expected: `[-1,-1,1]`
+
+**Hinglish:** Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
 
 ## Follow-up
 

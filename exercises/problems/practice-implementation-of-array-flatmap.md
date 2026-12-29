@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-myFlatMap([1,2,3], x => [x, x*2]);
-```
-Expected output:
-
-```text
-[1,2,2,4,3,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-array-flatmap.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Invoke mapper per index and expand array results by one level; append scalar results directly.
 
-**Hinglish:** Callback output array ho toh spread push, scalar normal push. Ye simplified dense-array implementation hai, sparse native fidelity claim nahi.
+## Example
+
+```js
+myFlatMap([1,2,3], x => [x, x*2]);
+```
+Expected output:
+
+```text
+[1,2,2,4,3,6]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { myFlatMap };
   ```
 
   Expected: `[2,3]`
+
+**Hinglish:** Callback output array ho toh spread push, scalar normal push. Ye simplified dense-array implementation hai, sparse native fidelity claim nahi.
 
 ## Follow-up
 

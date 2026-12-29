@@ -8,17 +8,6 @@ Return index of `target` in sorted array, or sorted insertion index. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[searchInsert([1,3,5,6], 5), searchInsert([1,3,5,6], 2)];
-```
-Expected output:
-
-```text
-[2,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/binary-search-insert-position.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search lower bound and return the first index whose value is at least target.
 
-**Hinglish:** Sorted array mein left/right narrow karke pehla >=target index locate, missing target ka insertion point bhi wahi.
+## Example
+
+```js
+[searchInsert([1,3,5,6], 5), searchInsert([1,3,5,6], 2)];
+```
+Expected output:
+
+```text
+[2,1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { searchInsert };
   ```
 
   Expected: `0`
+
+**Hinglish:** Sorted array mein left/right narrow karke pehla >=target index locate, missing target ka insertion point bhi wahi.
 
 ## Follow-up
 

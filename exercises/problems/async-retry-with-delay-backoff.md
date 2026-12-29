@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-let a=0; return await retryDelay(async()=>{a++; if(a<2) throw 'x'; return 'done';}, 2, 10);
-```
-Expected output:
-
-```text
-"done"
-```
-
 ## Start
 
 1. Open [starter code](../starter/async-retry-with-delay-backoff.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Retry after a fixed timer delay until attempts are exhausted; propagate final rejection.
 
-**Hinglish:** fn fail ho toh configured delay await, phir next try. Ye fixed delay implementation hai, exponential backoff nahi.
+## Example
+
+```js
+let a=0; return await retryDelay(async()=>{a++; if(a<2) throw 'x'; return 'done';}, 2, 10);
+```
+Expected output:
+
+```text
+"done"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { retryDelay };
   ```
 
   Expected: `7`
+
+**Hinglish:** fn fail ho toh configured delay await, phir next try. Ye fixed delay implementation hai, exponential backoff nahi.
 
 ## Follow-up
 

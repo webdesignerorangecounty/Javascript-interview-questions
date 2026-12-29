@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-resolveOrder({ app:['db','auth'], auth:['db'], db:[] });
-```
-Expected output:
-
-```text
-["db","auth","app"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/resolve-task-dependency-order.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Depth-first visit each dependency before its task using visited and visiting sets; throw on a back edge.
 
-**Hinglish:** DFS mein dependency pehle resolve karo. visiting Set mein current node dobara mila toh cycle error; visited task repeat mat karo.
+## Example
+
+```js
+resolveOrder({ app:['db','auth'], auth:['db'], db:[] });
+```
+Expected output:
+
+```text
+["db","auth","app"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { resolveOrder };
   ```
 
   Expected: `true`
+
+**Hinglish:** DFS mein dependency pehle resolve karo. visiting Set mein current node dobara mila toh cycle error; visited task repeat mat karo.
 
 ## Follow-up
 

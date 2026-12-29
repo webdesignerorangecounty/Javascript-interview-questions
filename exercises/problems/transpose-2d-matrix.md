@@ -8,17 +8,6 @@ Return transpose of an m×n 2D matrix. Implement `transpose(m)` and export `{ tr
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-transpose([[1,2,3],[4,5,6]]);
-```
-Expected output:
-
-```text
-[[1,4],[2,5],[3,6]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/transpose-2d-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Build columns as rows by reading matrix[row][column] for every coordinate.
 
-**Hinglish:** Transpose mein positions swap: new row corresponding original column. Rectangular dimension reverse ho jati hai.
+## Example
+
+```js
+transpose([[1,2,3],[4,5,6]]);
+```
+Expected output:
+
+```text
+[[1,4],[2,5],[3,6]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { transpose };
   ```
 
   Expected: `[[1,3],[2,4]]`
+
+**Hinglish:** Transpose mein positions swap: new row corresponding original column. Rectangular dimension reverse ho jati hai.
 
 ## Follow-up
 

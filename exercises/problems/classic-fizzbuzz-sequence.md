@@ -8,17 +8,6 @@ Return array from `1..n` replacing multiples of 3 (`Fizz`), 5 (`Buzz`), 15 (`Fiz
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-fizzBuzz(5);
-```
-Expected output:
-
-```text
-["1","2","Fizz","4","Buzz"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/classic-fizzbuzz-sequence.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Generate integers 1 through n, preferring divisibility by both 3 and 5, then individual rules.
 
-**Hinglish:** 15 ke multiples FizzBuzz, 3 ke Fizz, 5 ke Buzz; warna numeric string. Combined check pehle karna zaroori hai.
+## Example
+
+```js
+fizzBuzz(5);
+```
+Expected output:
+
+```text
+["1","2","Fizz","4","Buzz"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { fizzBuzz };
   ```
 
   Expected: `"FizzBuzz"`
+
+**Hinglish:** 15 ke multiples FizzBuzz, 3 ke Fizz, 5 ke Buzz; warna numeric string. Combined check pehle karna zaroori hai.
 
 ## Follow-up
 

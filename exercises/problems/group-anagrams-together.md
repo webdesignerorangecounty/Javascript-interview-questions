@@ -8,17 +8,6 @@ Group strings that are anagrams of each other. Implement `groupAnagrams(strs)` a
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-groupAnagrams(['eat','tea','tan','ate','nat','bat']).length;
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/group-anagrams-together.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort letters of each word to form a canonical signature, then group by signature.
 
-**Hinglish:** Anagram ke letters sort hone par same key milti hai; Map mein same key ke words collect karo.
+## Example
+
+```js
+groupAnagrams(['eat','tea','tan','ate','nat','bat']).length;
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { groupAnagrams };
   ```
 
   Expected: `0`
+
+**Hinglish:** Anagram ke letters sort hone par same key milti hai; Map mein same key ke words collect karo.
 
 ## Follow-up
 

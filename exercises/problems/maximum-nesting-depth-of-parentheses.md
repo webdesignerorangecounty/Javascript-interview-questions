@@ -8,17 +8,6 @@ Find max nesting parenthesis depth inside balanced string. Implement `maxDepthPa
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxDepthParens('(1+(2*3)+((8)/4))+1');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-nesting-depth-of-parentheses.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Increase depth on opening parenthesis, decrease on closing, retain deepest count.
 
-**Hinglish:** Opening bracket '(' par depth+1, ')' par depth-1. Maximum depth track karo; valid syntax assumption separately defined hai.
+## Example
+
+```js
+maxDepthParens('(1+(2*3)+((8)/4))+1');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxDepthParens };
   ```
 
   Expected: `0`
+
+**Hinglish:** Opening bracket '(' par depth+1, ')' par depth-1. Maximum depth track karo; valid syntax assumption separately defined hai.
 
 ## Follow-up
 

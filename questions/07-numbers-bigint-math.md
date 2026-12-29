@@ -29,8 +29,6 @@ Level: Beginner
 
 **English:** Binary floating-point cannot represent all decimal fractions exactly. The sum and 0.3 round to nearby but different representable numbers.
 
-**Hinglish:** Number binary floating-point use karta hai, decimal 0.1 aur 0.2 exactly represent nahi hote. Addition mein chhota rounding difference aa sakta hai.
-
 **Runnable illustration — Floating rounding formatting**
 
 ```js
@@ -44,6 +42,8 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o057)
+
+**Hinglish:** Number binary floating-point use karta hai, decimal 0.1 aur 0.2 exactly represent nahi hote. Addition mein chhota rounding difference aa sakta hai.
 
 </details>
 
@@ -79,8 +79,6 @@ Level: Beginner
 
 **English:** An integer in the inclusive range between -(2^53-1) and 2^53-1, where Number can represent consecutive integers exactly.
 
-**Hinglish:** Safe integer Number range -(2^53-1) se +(2^53-1) tak hai, jahan integers ki exact representation distinguish hoti hai.
-
 **Runnable illustration — Safe integer boundary**
 
 ```js
@@ -94,6 +92,8 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o052)
+
+**Hinglish:** Safe integer Number range -(2^53-1) se +(2^53-1) tak hai, jahan integers ki exact representation distinguish hoti hai.
 
 </details>
 
@@ -111,8 +111,6 @@ Level: Intermediate
 
 **English:** Some distinct integer values round to the same Number, making exact counting or identifiers unsafe. Consider BigInt or strings instead.
 
-**Hinglish:** Safe range ke bahar adjacent integer values same Number tak round ho sakti hain. Exact large integer ke liye BigInt use karo.
-
 **Runnable illustration — Safe integer boundary**
 
 ```js
@@ -126,6 +124,8 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o052)
+
+**Hinglish:** Safe range ke bahar adjacent integer values same Number tak round ho sakti hain. Exact large integer ke liye BigInt use karo.
 
 </details>
 
@@ -143,8 +143,6 @@ Level: Intermediate
 
 **English:** Object.is(x, -0) distinguishes it. Division by zero also exposes the sign in Infinity, but Object.is is clearer.
 
-**Hinglish:** Object.is(value,-0) negative zero detect karta hai, normal === nahi. 1/-0 negative Infinity bhi deta hai.
-
 **Runnable illustration — Object.is signed zero**
 
 ```js
@@ -158,6 +156,8 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o050)
+
+**Hinglish:** Object.is(value,-0) negative zero detect karta hai, normal === nahi. 1/-0 negative Infinity bhi deta hai.
 
 </details>
 
@@ -193,8 +193,6 @@ Level: Intermediate
 
 **English:** Integer division truncates toward zero. Use Number arithmetic or rational representations if fractional results are required.
 
-**Hinglish:** BigInt division fractional part truncate karke integer deta hai; 5n/2n ka 2n. Zero divisor RangeError deta hai.
-
 **Runnable illustration — BigInt quotient and remainder**
 
 ```js
@@ -208,6 +206,8 @@ return [String(-11n/4n),String(-11n%4n)];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o053)
+
+**Hinglish:** BigInt division fractional part truncate karke integer deta hai; 5n/2n ka 2n. Zero divisor RangeError deta hai.
 
 </details>
 
@@ -261,8 +261,6 @@ Level: Intermediate
 
 **English:** JavaScript % is remainder with sign following the dividend. For positive modulus m, ((x % m) + m) % m provides a nonnegative modulo.
 
-**Hinglish:** JS % remainder ka sign dividend se aata hai. Positive m ke saath ((n % m)+m)%m mathematical nonnegative modulo deta hai.
-
 **Runnable illustration — Signed modulo correction**
 
 ```js
@@ -276,6 +274,8 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o055)
+
+**Hinglish:** JS % remainder ka sign dividend se aata hai. Positive m ke saath ((n % m)+m)%m mathematical nonnegative modulo deta hai.
 
 </details>
 
@@ -329,8 +329,6 @@ Level: Intermediate
 
 **English:** Unsigned right shift interprets a Number's 32-bit representation as unsigned and inserts zero bits. BigInt does not define this unsigned shift.
 
-**Hinglish:** Unsigned right shift Number ko unsigned 32-bit representation mein shift karta hai aur left bits zero fill karta hai. BigInt ke liye >>> nahi.
-
 **Runnable illustration — Unsigned shift**
 
 ```js
@@ -344,6 +342,8 @@ return [-2>>1,-2>>>1];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o056)
+
+**Hinglish:** Unsigned right shift Number ko unsigned 32-bit representation mein shift karta hai aur left bits zero fill karta hai. BigInt ke liye >>> nahi.
 
 </details>
 
@@ -397,8 +397,6 @@ Level: Advanced
 
 **English:** It formats an already rounded binary value and returns a string. It does not make earlier floating-point computations exact.
 
-**Hinglish:** toFixed rounded text return karta hai, underlying binary representation aur earlier arithmetic errors fix nahi karta. Exact units/decimal arithmetic use karo.
-
 **Runnable illustration — Floating rounding formatting**
 
 ```js
@@ -412,6 +410,8 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o057)
+
+**Hinglish:** toFixed rounded text return karta hai, underlying binary representation aur earlier arithmetic errors fix nahi karta. Exact units/decimal arithmetic use karo.
 
 </details>
 

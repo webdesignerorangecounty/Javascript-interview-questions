@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-collectKey({id:1, children:[{id:2},{id:3, nested:{id:4}}]}, 'id');
-```
-Expected output:
-
-```text
-[1,2,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/collect-all-values-for-a-deep-key.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Recursively visit nested records and arrays, gathering each property value with the target key.
 
-**Hinglish:** Object entries mein target key equality par value collect, child objects/arrays recurse. Multiple matches output.
+## Example
+
+```js
+collectKey({id:1, children:[{id:2},{id:3, nested:{id:4}}]}, 'id');
+```
+Expected output:
+
+```text
+[1,2,3,4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { collectKey };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Object entries mein target key equality par value collect, child objects/arrays recurse. Multiple matches output.
 
 ## Follow-up
 

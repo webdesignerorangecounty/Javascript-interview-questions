@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-countVal([1,2,2,3,2], 2);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-target-value-occurrences.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Count array values strictly matching the target.
 
-**Hinglish:** Every occurrence scan karke value===target par counter increment; nonmatches ignore.
+## Example
+
+```js
+countVal([1,2,2,3,2], 2);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { countVal };
   ```
 
   Expected: `0`
+
+**Hinglish:** Every occurrence scan karke value===target par counter increment; nonmatches ignore.
 
 ## Follow-up
 

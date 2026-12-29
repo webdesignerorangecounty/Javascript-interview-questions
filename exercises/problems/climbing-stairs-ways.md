@@ -8,17 +8,6 @@ Count distinct ways to reach step `n` taking 1 or 2 steps at a time. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[climbStairs(2), climbStairs(3), climbStairs(5)];
-```
-Expected output:
-
-```text
-[2,3,8]
-```
-
 ## Start
 
 1. Open [starter code](../starter/climbing-stairs-ways.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute the number of ways using the previous one-step and two-step totals.
 
-**Hinglish:** n tak last move 1 ya 2 step ho sakta hai, so previous two counts add karo. Rolling variables enough.
+## Example
+
+```js
+[climbStairs(2), climbStairs(3), climbStairs(5)];
+```
+Expected output:
+
+```text
+[2,3,8]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { climbStairs };
   ```
 
   Expected: `13`
+
+**Hinglish:** n tak last move 1 ya 2 step ho sakta hai, so previous two counts add karo. Rolling variables enough.
 
 ## Follow-up
 

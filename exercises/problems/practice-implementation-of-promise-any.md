@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-myPromiseAny([Promise.reject('a'), Promise.resolve('win')]);
-```
-Expected output:
-
-```text
-"win"
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-promise-any.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Resolve on first fulfillment; retain rejection reasons by input index and reject when all fail.
 
-**Hinglish:** Fulfillment immediately success; rejected errors index mein store aur failures count. Sab fail par AggregateError.
+## Example
+
+```js
+myPromiseAny([Promise.reject('a'), Promise.resolve('win')]);
+```
+Expected output:
+
+```text
+"win"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { myPromiseAny };
   ```
 
   Expected: `true`
+
+**Hinglish:** Fulfillment immediately success; rejected errors index mein store aur failures count. Sab fail par AggregateError.
 
 ## Follow-up
 

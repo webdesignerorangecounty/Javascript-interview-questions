@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-let c=0; const m = memoizeAsync(async x => { c++; return x*2; }); const res = await Promise.all([m(5), m(5)]); return [...res, c];
-```
-Expected output:
-
-```text
-[10,10,1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/memoize-concurrent-async-promises.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Cache in-flight promises keyed by serialized arguments and remove rejected entries for retry.
 
-**Hinglish:** Concurrent same args same promise share karte hain; failure par cache delete so future retry possible.
+## Example
+
+```js
+let c=0; const m = memoizeAsync(async x => { c++; return x*2; }); const res = await Promise.all([m(5), m(5)]); return [...res, c];
+```
+Expected output:
+
+```text
+[10,10,1]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { memoizeAsync };
   ```
 
   Expected: `"hi"`
+
+**Hinglish:** Concurrent same args same promise share karte hain; failure par cache delete so future retry possible.
 
 ## Follow-up
 

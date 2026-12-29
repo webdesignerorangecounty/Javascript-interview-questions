@@ -151,8 +151,6 @@ Level: Beginner
 
 **English:** Const restricts reassignment of the binding, not mutation of the referenced object. Object.freeze is a separate, shallow protection.
 
-**Hinglish:** const sirf binding ko reassign hone se rokta hai; object ke andar ki property badal sakti hai. Freeze alag operation hai aur shallow hota hai.
-
 **Runnable illustration — Freeze shallow mutation**
 
 ```js
@@ -166,6 +164,8 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o027)
+
+**Hinglish:** const sirf binding ko reassign hone se rokta hai; object ke andar ki property badal sakti hai. Freeze alag operation hai aur shallow hota hai.
 
 </details>
 
@@ -201,8 +201,6 @@ Level: Beginner
 
 **English:** Let scoped to a loop can create a distinct binding per iteration, so callbacks capture individual values. Var has one shared function-scoped binding.
 
-**Hinglish:** Loop ke har iteration mein let ki nayi binding mil sakti hai, isliye closure sahi iteration value padhta hai. var ek hi binding share karta hai.
-
 **Runnable illustration — Loop lexical bindings**
 
 ```js
@@ -216,6 +214,8 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o036)
+
+**Hinglish:** Loop ke har iteration mein let ki nayi binding mil sakti hai, isliye closure sahi iteration value padhta hai. var ek hi binding share karta hai.
 
 </details>
 
@@ -233,8 +233,6 @@ Level: Intermediate
 
 **English:** A lexical binding exists once its scope starts but is inaccessible until its declaration initializes it. Access before initialization throws ReferenceError, even with typeof on that binding.
 
-**Hinglish:** let aur const block mein declare toh hote hain, lekin initialization se pehle access karoge toh ReferenceError milega. Isi interval ko TDZ kehte hain.
-
 **Runnable illustration — TDZ under typeof**
 
 ```js
@@ -248,6 +246,8 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o123)
+
+**Hinglish:** let aur const block mein declare toh hote hain, lekin initialization se pehle access karoge toh ReferenceError milega. Isi interval ko TDZ kehte hain.
 
 </details>
 
@@ -319,8 +319,6 @@ Level: Intermediate
 
 **English:** The operator returns undefined for a reference that cannot be resolved. It still throws for a lexical declaration in its temporal dead zone.
 
-**Hinglish:** Undeclared identifier par typeof usually 'undefined' deta hai, lekin lexical binding TDZ mein ho toh ReferenceError aata hai.
-
 **Runnable illustration — TDZ under typeof**
 
 ```js
@@ -334,6 +332,8 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o123)
+
+**Hinglish:** Undeclared identifier par typeof usually 'undefined' deta hai, lekin lexical binding TDZ mein ho toh ReferenceError aata hai.
 
 </details>
 
@@ -459,8 +459,6 @@ Level: Beginner
 
 **English:** The argument value is copied, which may refer to the same object. Mutating that object is visible to the caller; reassigning the parameter is not.
 
-**Hinglish:** Object ka reference-value copy pass hota hai. Function property badal sakta hai, lekin parameter ko naye object se assign karne par caller ki binding nahi badalti.
-
 **Runnable illustration — Array reference replacement**
 
 ```js
@@ -474,6 +472,8 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o003)
+
+**Hinglish:** Object ka reference-value copy pass hota hai. Function property badal sakta hai, lekin parameter ko naye object se assign karne par caller ki binding nahi badalti.
 
 </details>
 
@@ -491,8 +491,6 @@ Level: Intermediate
 
 **English:** A null or undefined base causes the optional access to yield undefined rather than throw. It does not suppress exceptions from existing getters or arbitrary nested expressions.
 
-**Hinglish:** ?. chain mein receiver null ya undefined ho toh evaluation short-circuit karke undefined milta hai. False aur zero par chain rukti nahi.
-
 **Runnable illustration — Optional chaining side effects**
 
 ```js
@@ -506,6 +504,8 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o047)
+
+**Hinglish:** ?. chain mein receiver null ya undefined ho toh evaluation short-circuit karke undefined milta hai. False aur zero par chain rukti nahi.
 
 </details>
 
@@ -523,8 +523,6 @@ Level: Intermediate
 
 **English:** Use ?? when only null and undefined mean missing. Logical OR also replaces falsy values such as zero, false and an empty string.
 
-**Hinglish:** ?? sirf null aur undefined ko fallback karta hai, jabki logical OR zero, false aur empty string ko bhi replace karta hai.
-
 **Runnable illustration — Short-circuit with truthy data**
 
 ```js
@@ -538,6 +536,8 @@ return [0||8,0??8,'ok'&&6,false&&6];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o046)
+
+**Hinglish:** ?? sirf null aur undefined ko fallback karta hai, jabki logical OR zero, false aur empty string ko bhi replace karta hai.
 
 </details>
 
@@ -555,8 +555,6 @@ Level: Intermediate
 
 **English:** It returns the first falsy operand, or the final operand if none is falsy. It short-circuits and does not necessarily return a boolean.
 
-**Hinglish:** AND pehli falsy value return karta hai, ya agar sab truthy hain toh aakhri operand. Result hamesha boolean nahi hota.
-
 **Runnable illustration — Short-circuit with truthy data**
 
 ```js
@@ -570,6 +568,8 @@ return [0||8,0??8,'ok'&&6,false&&6];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o046)
+
+**Hinglish:** AND pehli falsy value return karta hai, ya agar sab truthy hain toh aakhri operand. Result hamesha boolean nahi hota.
 
 </details>
 

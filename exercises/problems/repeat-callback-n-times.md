@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-times(4, i => i * 2);
-```
-Expected output:
-
-```text
-[0,2,4,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/repeat-callback-n-times.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Invoke a callback n times with successive indices and collect its return values.
 
-**Hinglish:** Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
+## Example
+
+```js
+times(4, i => i * 2);
+```
+Expected output:
+
+```text
+[0,2,4,6]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { times };
   ```
 
   Expected: `["x","x"]`
+
+**Hinglish:** Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return the single missing number from range `[0, n]`. Implement `missingNumber(n
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-missingNumber([3,0,1]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-missing-number-in-0-n.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute sum of integers 0 through n, subtract every input, and return the difference.
 
-**Hinglish:** Expected n*(n+1)/2 se array ka actual sum subtract karne par missing number milta hai.
+## Example
+
+```js
+missingNumber([3,0,1]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { missingNumber };
   ```
 
   Expected: `8`
+
+**Hinglish:** Expected n*(n+1)/2 se array ka actual sum subtract karne par missing number milta hai.
 
 ## Follow-up
 

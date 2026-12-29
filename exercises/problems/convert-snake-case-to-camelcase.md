@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-toCamelCase('user_first_name');
-```
-Expected output:
-
-```text
-"userFirstName"
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-snake-case-to-camelcase.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Replace underscore followed by a lowercase letter/digit with its uppercase form.
 
-**Hinglish:** Regex underscore-next character match karta hai; underscore remove aur character uppercase, snake_case -> snakeCase.
+## Example
+
+```js
+toCamelCase('user_first_name');
+```
+Expected output:
+
+```text
+"userFirstName"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { toCamelCase };
   ```
 
   Expected: `"hello"`
+
+**Hinglish:** Regex underscore-next character match karta hai; underscore remove aur character uppercase, snake_case -> snakeCase.
 
 ## Follow-up
 

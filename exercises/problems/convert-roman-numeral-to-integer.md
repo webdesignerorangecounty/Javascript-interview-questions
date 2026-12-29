@@ -8,17 +8,6 @@ Parse Roman numeral string `I, V, X, L, C, D, M` into integer. Implement `romanT
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[romanToInt('III'), romanToInt('MCMXCIV')];
-```
-Expected output:
-
-```text
-[3,1994]
-```
-
 ## Start
 
 1. Open [starter code](../starter/convert-roman-numeral-to-integer.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Map Roman symbols to values; subtract a symbol when its successor is larger, otherwise add.
 
-**Hinglish:** IV mein I smaller before V hai toh -1+5; general scan next value bada ho toh subtract, otherwise add.
+## Example
+
+```js
+[romanToInt('III'), romanToInt('MCMXCIV')];
+```
+Expected output:
+
+```text
+[3,1994]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { romanToInt };
   ```
 
   Expected: `4`
+
+**Hinglish:** IV mein I smaller before V hai toh -1+5; general scan next value bada ho toh subtract, otherwise add.
 
 ## Follow-up
 

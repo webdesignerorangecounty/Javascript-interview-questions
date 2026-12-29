@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-groupConsecutive([1,1,2,2,2,1]);
-```
-Expected output:
-
-```text
-[[1,1],[2,2,2],[1]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/group-consecutive-equal-items.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Accumulate adjacent equal values into consecutive groups, starting a new bucket when value changes.
 
-**Hinglish:** Current group ke last value se compare, equal toh same group; different toh new group. Global grouping nahi.
+## Example
+
+```js
+groupConsecutive([1,1,2,2,2,1]);
+```
+Expected output:
+
+```text
+[[1,1],[2,2,2],[1]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { groupConsecutive };
   ```
 
   Expected: `[["a"]]`
+
+**Hinglish:** Current group ke last value se compare, equal toh same group; different toh new group. Global grouping nahi.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Use Sieve of Eratosthenes to count primes strictly less than `n`. Implement `cou
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[countPrimes(10), countPrimes(0), countPrimes(2)];
-```
-Expected output:
-
-```text
-[4,0,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-primes-strictly-less-than-n.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use sieve marking multiples of primes below n, then count unmarked candidates.
 
-**Hinglish:** 2 se prime candidates, each prime multiples composite mark. n strictly exclude, remaining count primes.
+## Example
+
+```js
+[countPrimes(10), countPrimes(0), countPrimes(2)];
+```
+Expected output:
+
+```text
+[4,0,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countPrimes };
   ```
 
   Expected: `1`
+
+**Hinglish:** 2 se prime candidates, each prime multiples composite mark. n strictly exclude, remaining count primes.
 
 ## Follow-up
 

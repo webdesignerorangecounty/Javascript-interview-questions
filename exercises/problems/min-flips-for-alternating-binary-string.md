@@ -8,17 +8,6 @@ Find min flips to make `0`/`1` string alternate (`0101...` or `1010...`). Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[minOperationsAlt('0100'), minOperationsAlt('10'), minOperationsAlt('1111')];
-```
-Expected output:
-
-```text
-[1,0,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/min-flips-for-alternating-binary-string.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compare with alternating 0101 and 1010 patterns and take smaller mismatch count.
 
-**Hinglish:** Binary string ko 0101 aur 1010 patterns se compare karo. Har mismatch ek flip; dono counts ka minimum answer.
+## Example
+
+```js
+[minOperationsAlt('0100'), minOperationsAlt('10'), minOperationsAlt('1111')];
+```
+Expected output:
+
+```text
+[1,0,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minOperationsAlt };
   ```
 
   Expected: `1`
+
+**Hinglish:** Binary string ko 0101 aur 1010 patterns se compare karo. Har mismatch ek flip; dono counts ka minimum answer.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return the first string inside `words` that reads identically forwards and backw
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-firstPalindrome(['abc','car','ada','racecar','cool']);
-```
-Expected output:
-
-```text
-"ada"
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-first-palindromic-string-in-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Scan words in order and return the first that equals its reversed text.
 
-**Hinglish:** Har word palindrome check; pehla matching return. None ho toh empty string.
+## Example
+
+```js
+firstPalindrome(['abc','car','ada','racecar','cool']);
+```
+Expected output:
+
+```text
+"ada"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { firstPalindrome };
   ```
 
   Expected: `"racecar"`
+
+**Hinglish:** Har word palindrome check; pehla matching return. None ho toh empty string.
 
 ## Follow-up
 

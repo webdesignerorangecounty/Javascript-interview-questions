@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Uses powers of 1024 with conventional KB labels; IEC-style units would instead be KiB, MiB, etc.
 
-## Example
-
-```js
-[formatBytes(0), formatBytes(1536), formatBytes(1048576)];
-```
-Expected output:
-
-```text
-["0 B","1.5 KB","1.0 MB"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/format-bytes-to-human-size.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Scale a finite nonnegative byte count by powers of 1024 and format it with a bounded unit.
 
-**Hinglish:** 1024 se repeatedly divide jab tak suitable unit na aaye; B integer aur larger unit decimal precision, invalid value error.
+## Example
+
+```js
+[formatBytes(0), formatBytes(1536), formatBytes(1048576)];
+```
+Expected output:
+
+```text
+["0 B","1.5 KB","1.0 MB"]
+```
 
 ## Full sample solution
 
@@ -85,6 +83,8 @@ module.exports = { formatBytes };
   ```
 
   Expected: `["1.0 PB",true]`
+
+**Hinglish:** 1024 se repeatedly divide jab tak suitable unit na aaye; B integer aur larger unit decimal precision, invalid value error.
 
 ## Follow-up
 

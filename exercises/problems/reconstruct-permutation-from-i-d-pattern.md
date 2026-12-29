@@ -8,17 +8,6 @@ Given `I` (increase) and `D` (decrease) pattern of length `n`, return valid `0..
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-diStringMatch('IDID');
-```
-Expected output:
-
-```text
-[0,4,1,3,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/reconstruct-permutation-from-i-d-pattern.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Consume smallest available value for I and largest for D; append the remaining number.
 
-**Hinglish:** Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
+## Example
+
+```js
+diStringMatch('IDID');
+```
+Expected output:
+
+```text
+[0,4,1,3,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { diStringMatch };
   ```
 
   Expected: `[3,2,0,1]`
+
+**Hinglish:** Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-matchRoute('/users/:id/posts/:pid', '/users/42/posts/9');
-```
-Expected output:
-
-```text
-{"id":"42","pid":"9"}
-```
-
 ## Start
 
 1. Open [starter code](../starter/dynamic-url-path-param-matcher.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Split path and pattern into segments; static segments must match and colon segments capture params.
 
-**Hinglish:** Segments ki count same chahiye; :id se parameter value capture karo. Static segment mismatch ho toh null, otherwise params object.
+## Example
+
+```js
+matchRoute('/users/:id/posts/:pid', '/users/42/posts/9');
+```
+Expected output:
+
+```text
+{"id":"42","pid":"9"}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { matchRoute };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Segments ki count same chahiye; :id se parameter value capture karo. Static segment mismatch ho toh null, otherwise params object.
 
 ## Follow-up
 

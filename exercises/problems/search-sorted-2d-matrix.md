@@ -8,17 +8,6 @@ Search `target` in row-sorted matrix where next row exceeds previous row. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-searchMatrix([[1,3,5,7],[10,11,16,20],[23,30,34,60]], 3);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/search-sorted-2d-matrix.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Binary-search the conceptual flattened matrix using index-to-row/column conversion.
 
-**Hinglish:** Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
+## Example
+
+```js
+searchMatrix([[1,3,5,7],[10,11,16,20],[23,30,34,60]], 3);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { searchMatrix };
   ```
 
   Expected: `true`
+
+**Hinglish:** Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
 
 ## Follow-up
 

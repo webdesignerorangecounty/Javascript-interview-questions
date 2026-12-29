@@ -8,17 +8,6 @@ Merge all overlapping `[start, end]` intervals and return sorted result. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-mergeIntervals([[1,3],[2,6],[8,10],[15,18]]);
-```
-Expected output:
-
-```text
-[[1,6],[8,10],[15,18]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/merge-overlapping-intervals.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort by interval start; merge into the last result if overlapping, otherwise append.
 
-**Hinglish:** Start time sort karo. Current start last end tak hai toh end maximum se extend, nahi toh naya interval.
+## Example
+
+```js
+mergeIntervals([[1,3],[2,6],[8,10],[15,18]]);
+```
+Expected output:
+
+```text
+[[1,6],[8,10],[15,18]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { mergeIntervals };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Start time sort karo. Current start last end tak hai toh end maximum se extend, nahi toh naya interval.
 
 ## Follow-up
 

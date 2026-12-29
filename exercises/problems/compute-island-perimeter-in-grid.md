@@ -8,17 +8,6 @@ Compute total perimeter of connected 1 cells in binary matrix. Implement `island
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-islandPerimeter([[0,1,0,0],[1,1,1,0],[0,1,0,0],[1,1,0,0]]);
-```
-Expected output:
-
-```text
-16
-```
-
 ## Start
 
 1. Open [starter code](../starter/compute-island-perimeter-in-grid.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count four boundary edges per land cell minus shared interior edges.
 
-**Hinglish:** Har land cell chaar edges deta hai; neighboring land ke shared edges remove karo. Water ya boundary wali sides perimeter mein.
+## Example
+
+```js
+islandPerimeter([[0,1,0,0],[1,1,1,0],[0,1,0,0],[1,1,0,0]]);
+```
+Expected output:
+
+```text
+16
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { islandPerimeter };
   ```
 
   Expected: `4`
+
+**Hinglish:** Har land cell chaar edges deta hai; neighboring land ke shared edges remove karo. Water ya boundary wali sides perimeter mein.
 
 ## Follow-up
 

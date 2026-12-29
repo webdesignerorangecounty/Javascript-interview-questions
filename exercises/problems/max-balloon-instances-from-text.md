@@ -8,17 +8,6 @@ Count max times word `'balloon'` can be formed using letters of `text`. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[maxNumberOfBalloons('nlaebolko'), maxNumberOfBalloons('loonbalxballpoon')];
-```
-Expected output:
-
-```text
-[1,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-balloon-instances-from-text.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count text letters and calculate minimum available quotient for required balloon character counts.
 
-**Hinglish:** b,a,n single; l,o double required. Frequencies se min(b,a,n,floor(l/2),floor(o/2)) word count.
+## Example
+
+```js
+[maxNumberOfBalloons('nlaebolko'), maxNumberOfBalloons('loonbalxballpoon')];
+```
+Expected output:
+
+```text
+[1,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxNumberOfBalloons };
   ```
 
   Expected: `0`
+
+**Hinglish:** b,a,n single; l,o double required. Frequencies se min(b,a,n,floor(l/2),floor(o/2)) word count.
 
 ## Follow-up
 

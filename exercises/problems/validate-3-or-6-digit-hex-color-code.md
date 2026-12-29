@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-[isHexColor('#7c3aed'), isHexColor('#FFF'), isHexColor('123456')];
-```
-Expected output:
-
-```text
-[true,true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/validate-3-or-6-digit-hex-color-code.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Match leading hash with exactly three or six hexadecimal characters under the specified color format.
 
-**Hinglish:** Hash ke baad exactly 3 ya 6 hex digits regex se verify karo. CSS named colors aur alpha variants is contract mein nahi.
+## Example
+
+```js
+[isHexColor('#7c3aed'), isHexColor('#FFF'), isHexColor('123456')];
+```
+Expected output:
+
+```text
+[true,true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isHexColor };
   ```
 
   Expected: `false`
+
+**Hinglish:** Hash ke baad exactly 3 ya 6 hex digits regex se verify karo. CSS named colors aur alpha variants is contract mein nahi.
 
 ## Follow-up
 

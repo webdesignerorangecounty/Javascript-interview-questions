@@ -8,17 +8,6 @@ Sort array containing only `0`, `1`, and `2` in a single O(n) pass. Implement `s
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-sortColors([2,0,2,1,1,0]);
-```
-Expected output:
-
-```text
-[0,0,1,1,2,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sort-colors-dutch-national-flag.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use three pointers to partition 0s to front, 2s to back, and scan 1s.
 
-**Hinglish:** Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
+## Example
+
+```js
+sortColors([2,0,2,1,1,0]);
+```
+Expected output:
+
+```text
+[0,0,1,1,2,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sortColors };
   ```
 
   Expected: `[1]`
+
+**Hinglish:** Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-replaceDeep({a:'OLD', b:[1,'OLD']}, 'OLD', 'NEW');
-```
-Expected output:
-
-```text
-{"a":"NEW","b":[1,"NEW"]}
-```
-
 ## Start
 
 1. Open [starter code](../starter/replace-target-value-deeply-in-json-tree.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Recursively copy JSON-like arrays/objects and substitute matching leaf values.
 
-**Hinglish:** Target primitive match par replacement, arrays/records recurse. Original tree mutate nahi, unmatched values remain.
+## Example
+
+```js
+replaceDeep({a:'OLD', b:[1,'OLD']}, 'OLD', 'NEW');
+```
+Expected output:
+
+```text
+{"a":"NEW","b":[1,"NEW"]}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { replaceDeep };
   ```
 
   Expected: `null`
+
+**Hinglish:** Target primitive match par replacement, arrays/records recurse. Original tree mutate nahi, unmatched values remain.
 
 ## Follow-up
 

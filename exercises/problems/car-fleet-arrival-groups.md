@@ -8,17 +8,6 @@ Count car fleets arriving at `target` given positions and speeds. Implement `car
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-carFleet(12, [10,8,0,5,3], [2,4,1,1,3]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/car-fleet-arrival-groups.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort cars by decreasing starting position and compare arrival times to the fleet in front.
 
-**Hinglish:** Target ke nearest se scan; current arrival time front fleet se late ho toh new fleet, else catch existing.
+## Example
+
+```js
+carFleet(12, [10,8,0,5,3], [2,4,1,1,3]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { carFleet };
   ```
 
   Expected: `1`
+
+**Hinglish:** Target ke nearest se scan; current arrival time front fleet se late ho toh new fleet, else catch existing.
 
 ## Follow-up
 

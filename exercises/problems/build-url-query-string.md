@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-buildQuery({q:'react js', page:2});
-```
-Expected output:
-
-```text
-"q=react%20js&page=2"
-```
-
 ## Start
 
 1. Open [starter code](../starter/build-url-query-string.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Filter nullish values and URL-encode each key/value pair before joining with separators.
 
-**Hinglish:** Null/undefined ignore, key aur value encodeURIComponent se encode karke name=value format mein & se join.
+## Example
+
+```js
+buildQuery({q:'react js', page:2});
+```
+Expected output:
+
+```text
+"q=react%20js&page=2"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { buildQuery };
   ```
 
   Expected: `""`
+
+**Hinglish:** Null/undefined ignore, key aur value encodeURIComponent se encode karke name=value format mein & se join.
 
 ## Follow-up
 

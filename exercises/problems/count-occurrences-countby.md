@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Returns a null-prototype dictionary.
 
-## Example
-
-```js
-countBy(['js','react','js'], (x)=>x);
-```
-Expected output:
-
-```text
-{"js":2,"react":1}
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-occurrences-countby.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Derive the group key per item and increment its frequency in a prototype-less record.
 
-**Hinglish:** Property/callback se key nikaal kar count +1. Null prototype constructor jaise names ko normal keys rakhta hai.
+## Example
+
+```js
+countBy(['js','react','js'], (x)=>x);
+```
+Expected output:
+
+```text
+{"js":2,"react":1}
+```
 
 ## Full sample solution
 
@@ -86,6 +84,8 @@ module.exports = { countBy };
   ```
 
   Expected: `[2,1]`
+
+**Hinglish:** Property/callback se key nikaal kar count +1. Null prototype constructor jaise names ko normal keys rakhta hai.
 
 ## Follow-up
 

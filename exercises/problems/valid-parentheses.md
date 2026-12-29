@@ -8,17 +8,6 @@ Determine if `()[]{}` brackets close in valid nested order. Implement `isValidBr
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-isValidBrackets('()[]{}');
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/valid-parentheses.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Push opening brackets; pop and match the expected opening for each closer, then ensure stack empty.
 
-**Hinglish:** Opening brackets stack mein push; closing bracket top se match hona chahiye. Aakhir mein stack empty ho toh balanced.
+## Example
+
+```js
+isValidBrackets('()[]{}');
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isValidBrackets };
   ```
 
   Expected: `true`
+
+**Hinglish:** Opening brackets stack mein push; closing bracket top se match hona chahiye. Aakhir mein stack empty ho toh balanced.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find length of longest consecutive integer sequence in O(n). Implement `longestC
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-longestConsecutive([100,4,200,1,3,2]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-consecutive-sequence.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Put values in a Set; explore runs only from numbers without a predecessor.
 
-**Hinglish:** Jiska n-1 absent hai wahi sequence start hai. n+1 consecutive check until missing; longest length track.
+## Example
+
+```js
+longestConsecutive([100,4,200,1,3,2]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { longestConsecutive };
   ```
 
   Expected: `9`
+
+**Hinglish:** Jiska n-1 absent hai wahi sequence start hai. n+1 consecutive check until missing; longest length track.
 
 ## Follow-up
 

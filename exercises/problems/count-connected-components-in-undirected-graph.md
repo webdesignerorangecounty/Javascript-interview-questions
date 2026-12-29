@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-[countComponents(5,[[0,1],[1,2],[3,4]]), countComponents(4,[])];
-```
-Expected output:
-
-```text
-[2,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-connected-components-in-undirected-graph.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Build graph adjacency and traverse from each unvisited vertex to count connected components.
 
-**Hinglish:** Undirected edges dono sides; unvisited vertex par DFS/BFS and count++. Isolated nodes bhi component.
+## Example
+
+```js
+[countComponents(5,[[0,1],[1,2],[3,4]]), countComponents(4,[])];
+```
+Expected output:
+
+```text
+[2,4]
+```
 
 ## Full sample solution
 
@@ -71,6 +69,8 @@ module.exports = { countComponents };
   ```
 
   Expected: `1`
+
+**Hinglish:** Undirected edges dono sides; unvisited vertex par DFS/BFS and count++. Isolated nodes bhi component.
 
 ## Follow-up
 

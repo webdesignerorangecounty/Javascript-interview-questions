@@ -8,17 +8,6 @@ Compute `(product of digits) - (sum of digits)` for integer `n`. Implement `subt
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[subtractProductAndSum(234), subtractProductAndSum(4421)];
-```
-Expected output:
-
-```text
-[15,21]
-```
-
 ## Start
 
 1. Open [starter code](../starter/subtract-sum-from-product-of-digits.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Extract digits and calculate their product minus sum.
 
-**Hinglish:** Number decimal digits loop, product multiply each digit aur sum add. Output product-sum.
+## Example
+
+```js
+[subtractProductAndSum(234), subtractProductAndSum(4421)];
+```
+Expected output:
+
+```text
+[15,21]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { subtractProductAndSum };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Number decimal digits loop, product multiply each digit aur sum add. Output product-sum.
 
 ## Follow-up
 

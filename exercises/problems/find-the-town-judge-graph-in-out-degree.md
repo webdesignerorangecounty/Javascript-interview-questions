@@ -8,17 +8,6 @@ Judge trusts nobody (`out=0`) and everyone else trusts judge (`in=n-1`). Find la
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[findJudge(3, [[1,3],[2,3]]), findJudge(3, [[1,3],[2,3],[3,1]])];
-```
-Expected output:
-
-```text
-[3,-1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-the-town-judge-graph-in-out-degree.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count incoming and outgoing trust edges; find a person trusted by all others who trusts nobody.
 
-**Hinglish:** Judge indegree n-1 aur outdegree 0 hona chahiye. Aisa candidate mile toh label, nahi toh -1.
+## Example
+
+```js
+[findJudge(3, [[1,3],[2,3]]), findJudge(3, [[1,3],[2,3],[3,1]])];
+```
+Expected output:
+
+```text
+[3,-1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findJudge };
   ```
 
   Expected: `1`
+
+**Hinglish:** Judge indegree n-1 aur outdegree 0 hona chahiye. Aisa candidate mile toh label, nahi toh -1.
 
 ## Follow-up
 

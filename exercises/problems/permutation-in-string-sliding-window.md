@@ -8,17 +8,6 @@ Return true if `s2` contains any permutation of `s1`. Implement `checkInclusion(
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[checkInclusion('ab','eidbaooo'), checkInclusion('ab','eidboaoo')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/permutation-in-string-sliding-window.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Slide pattern-length window over text and check whether any window's character counts match target.
 
-**Hinglish:** Permutation contiguous substring ke letter counts same hote hain. Fixed-size window match milte hi true.
+## Example
+
+```js
+[checkInclusion('ab','eidbaooo'), checkInclusion('ab','eidboaoo')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { checkInclusion };
   ```
 
   Expected: `false`
+
+**Hinglish:** Permutation contiguous substring ke letter counts same hote hain. Fixed-size window match milte hi true.
 
 ## Follow-up
 

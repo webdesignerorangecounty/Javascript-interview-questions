@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const next = createStepper(0, 4, 2); return [next(), next(), next()];
-```
-Expected output:
-
-```text
-[{"done":false,"value":0},{"done":false,"value":2},{"done":true,"value":null}]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-pull-based-next-stepper.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Capture current value and return an iterator-like record per call until exclusive end.
 
-**Hinglish:** Closure cur start se increment step. cur>=end par done true/value null, otherwise current emit. Positive step assumed.
+## Example
+
+```js
+const next = createStepper(0, 4, 2); return [next(), next(), next()];
+```
+Expected output:
+
+```text
+[{"done":false,"value":0},{"done":false,"value":2},{"done":true,"value":null}]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createStepper };
   ```
 
   Expected: `1`
+
+**Hinglish:** Closure cur start se increment step. cur>=end par done true/value null, otherwise current emit. Positive step assumed.
 
 ## Follow-up
 

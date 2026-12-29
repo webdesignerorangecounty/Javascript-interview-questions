@@ -8,17 +8,6 @@ Compute sum of every contiguous subarray with odd length. Implement `sumOddLengt
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-sumOddLengthSubarrays([1,4,2,5,3]);
-```
-Expected output:
-
-```text
-58
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-of-all-odd-length-subarrays.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** For index i, (i+1)*(n-i) subarrays contain it; ceil(half) of those have odd length, so multiply by the contribution.
 
-**Hinglish:** Har element kitne subarrays mein present hai count=(i+1)*(n-i). Odd length contribution ceil(count/2)*value, sab add karo.
+## Example
+
+```js
+sumOddLengthSubarrays([1,4,2,5,3]);
+```
+Expected output:
+
+```text
+58
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sumOddLengthSubarrays };
   ```
 
   Expected: `66`
+
+**Hinglish:** Har element kitne subarrays mein present hai count=(i+1)*(n-i). Odd length contribution ceil(count/2)*value, sab add karo.
 
 ## Follow-up
 

@@ -236,8 +236,6 @@ Level: Intermediate
 
 **English:** When wrapping a lower-level error, cause preserves the underlying value while providing additional context. Avoid leaking internal details to unauthorized clients.
 
-**Hinglish:** Error cause wrapped low-level error retain karta hai, high-level context ke saath debugging improving. Public response mein sensitive error details mat expose karo.
-
 **Runnable illustration — Error cause chain**
 
 ```js
@@ -251,6 +249,8 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o106)
+
+**Hinglish:** Error cause wrapped low-level error retain karta hai, high-level context ke saath debugging improving. Public response mein sensitive error details mat expose karo.
 
 </details>
 

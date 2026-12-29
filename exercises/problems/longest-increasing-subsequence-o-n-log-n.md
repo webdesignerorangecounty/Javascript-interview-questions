@@ -8,17 +8,6 @@ Return length of strictly longest increasing subsequence. Implement `lengthOfLIS
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-lengthOfLIS([10,9,2,5,3,7,101,18]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-increasing-subsequence-o-n-log-n.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use binary search over minimum tails for each subsequence length, replacing or extending tails.
 
-**Hinglish:** tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
+## Example
+
+```js
+lengthOfLIS([10,9,2,5,3,7,101,18]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { lengthOfLIS };
   ```
 
   Expected: `0`
+
+**Hinglish:** tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Simulate score ops (`+` sum prev two, `D` double prev, `C` invalidate prev, numb
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-calPoints(['5','2','C','D','+']);
-```
-Expected output:
-
-```text
-30
-```
-
 ## Start
 
 1. Open [starter code](../starter/baseball-game-score-stack.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Simulate score operations: numeric push, plus last two sum, double last, cancel last; sum stack.
 
-**Hinglish:** Baseball record history stack use karo. C pop, D top double, '+' last two add, final valid scores sum.
+## Example
+
+```js
+calPoints(['5','2','C','D','+']);
+```
+Expected output:
+
+```text
+30
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { calPoints };
   ```
 
   Expected: `1`
+
+**Hinglish:** Baseball record history stack use karo. C pop, D top double, '+' last two add, final valid scores sum.
 
 ## Follow-up
 

@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Do not use external libraries
 
-## Example
-
-```js
-const sum = curry((a, b, c) => a + b + c); return [sum(1)(2)(3), sum(1, 2)(3), sum(1)(2, 3)];
-```
-Expected output:
-
-```text
-[6,6,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-infinite-fixed-currying.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Accumulate arguments through successive calls until the function's declared arity is met.
 
-**Hinglish:** Har partial call arguments jodti hai. Jab fn.length jitne args ho jayein toh original function invoke karo.
+## Example
+
+```js
+const sum = curry((a, b, c) => a + b + c); return [sum(1)(2)(3), sum(1, 2)(3), sum(1)(2, 3)];
+```
+Expected output:
+
+```text
+[6,6,6]
+```
 
 ## Full sample solution
 
@@ -73,6 +71,8 @@ module.exports = { curry };
   ```
 
   Expected: `[6,15]`
+
+**Hinglish:** Har partial call arguments jodti hai. Jab fn.length jitne args ho jayein toh original function invoke karo.
 
 ## Follow-up
 

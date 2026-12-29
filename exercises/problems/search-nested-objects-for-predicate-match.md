@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-findDeep({a:[{id:1},{id:2, ok:true}]}, x => x && x.ok === true);
-```
-Expected output:
-
-```text
-{"id":2,"ok":true}
-```
-
 ## Start
 
 1. Open [starter code](../starter/search-nested-objects-for-predicate-match.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Test current value first, then recursively search nested values until a predicate match appears.
 
-**Hinglish:** DFS mein current object pred satisfy toh return; otherwise children search. No match null (null sentinel contract).
+## Example
+
+```js
+findDeep({a:[{id:1},{id:2, ok:true}]}, x => x && x.ok === true);
+```
+Expected output:
+
+```text
+{"id":2,"ok":true}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { findDeep };
   ```
 
   Expected: `null`
+
+**Hinglish:** DFS mein current object pred satisfy toh return; otherwise children search. No match null (null sentinel contract).
 
 ## Follow-up
 

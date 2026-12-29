@@ -8,17 +8,6 @@ Return true if string `s` can be segmented into dictionary words. Implement `wor
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-wordBreak('leetcode', ['leet','code']);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/word-break-dictionary-segmentation.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Mark dp[i] true if a prior reachable prefix ends before a dictionary word spanning to i.
 
-**Hinglish:** String prefix segmentation DP: agar dp[j] true aur s[j:i] dictionary word hai toh dp[i] true. End reachable answer.
+## Example
+
+```js
+wordBreak('leetcode', ['leet','code']);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { wordBreak };
   ```
 
   Expected: `true`
+
+**Hinglish:** String prefix segmentation DP: agar dp[j] true aur s[j:i] dictionary word hai toh dp[i] true. End reachable answer.
 
 ## Follow-up
 

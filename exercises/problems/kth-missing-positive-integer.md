@@ -8,17 +8,6 @@ Find the `k`th missing positive integer not present in sorted array. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[findKthPositive([2,3,4,7,11], 5), findKthPositive([1,2,3,4], 2)];
-```
-Expected output:
-
-```text
-[9,6]
-```
-
 ## Start
 
 1. Open [starter code](../starter/kth-missing-positive-integer.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search using arr[i]-(i+1) as the number of missing integers before that index; return lower bound plus k.
 
-**Hinglish:** Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
+## Example
+
+```js
+[findKthPositive([2,3,4,7,11], 5), findKthPositive([1,2,3,4], 2)];
+```
+Expected output:
+
+```text
+[9,6]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findKthPositive };
   ```
 
   Expected: `2`
+
+**Hinglish:** Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[factorial(0), factorial(5)];
-```
-Expected output:
-
-```text
-[1,120]
-```
-
 ## Start
 
 1. Open [starter code](../starter/iterative-factorial-calculator.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Multiply successive integers from 2 to n with accumulator starting at one.
 
-**Hinglish:** 1 se accumulator, 2..n multiply. 0! aur 1! unit value 1.
+## Example
+
+```js
+[factorial(0), factorial(5)];
+```
+Expected output:
+
+```text
+[1,120]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { factorial };
   ```
 
   Expected: `720`
+
+**Hinglish:** 1 se accumulator, 2..n multiply. 0! aur 1! unit value 1.
 
 ## Follow-up
 

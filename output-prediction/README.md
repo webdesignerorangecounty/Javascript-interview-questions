@@ -136,17 +136,19 @@
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The default is applied only to undefined, not all falsy or null values.
+
 ```js
 const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [7,null,0]
 ```
-
-**English:** The default is applied only to undefined, not all falsy or null values.
 
 **Hinglish:** choose() ko undefined milne par default 7 use hota hai; null aur 0 explicitly pass hue hain, isliye waise hi remain hote hain.
 
@@ -162,17 +164,19 @@ const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
+
 ```js
 const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,false,true,-1]
 ```
-
-**English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
 
 **Hinglish:** Index 0 absent hai, isliye hasOwn aur in false. includes hole ko undefined samajhta hai, indexOf hole skip karke -1 deta hai.
 
@@ -188,17 +192,19 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Spread copies the containing array, not nested objects.
+
 ```js
 const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [8,1,2]
 ```
-
-**English:** Spread copies the containing array, not nested objects.
 
 **Hinglish:** Spread array container ka copy banata hai but nested object share hai; b[0].n change se a mein 8, push sirf b ki length badhata hai.
 
@@ -214,17 +220,19 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Default sort compares the string representations lexicographically.
+
 ```js
 return [22,3,12,1].sort();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,12,22,3]
 ```
-
-**English:** Default sort compares the string representations lexicographically.
 
 **Hinglish:** Default sort numbers ko text jaise order karta hai; '1', '12', '22', '3' ka lexical order numeric ascending nahi.
 
@@ -240,17 +248,19 @@ return [22,3,12,1].sort();
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Modern stable sort preserves relative order for equal comparator keys.
+
 ```js
 const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["b","a","c"]
 ```
-
-**English:** Modern stable sort preserves relative order for equal comparator keys.
 
 **Hinglish:** Key 1 wala b pehle aata hai, key 2 wale a aur c pehle se relative order mein rehte hain: stable sort ka result b,a,c.
 
@@ -266,17 +276,19 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** ToSorted sorts a copy; the receiver remains unchanged.
+
 ```js
 const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [[4,1,3],[1,3,4]]
 ```
-
-**English:** ToSorted sorts a copy; the receiver remains unchanged.
 
 **Hinglish:** toSorted new sorted copy [1,3,4] banata hai; a apni original order [4,1,3] retain karta hai.
 
@@ -292,17 +304,19 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** ToSpliced returns the updated array instead of mutating the input.
+
 ```js
 const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [["a","b","c"],["a","x","y","c"]]
 ```
-
-**English:** ToSpliced returns the updated array instead of mutating the input.
 
 **Hinglish:** toSpliced b se index 1 ka element hata ke x,y insert karta hai; a unchanged rehta hai. Result copied array mein a,x,y,c.
 
@@ -318,17 +332,19 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A negative index counts from the end; with returns a fresh copy.
+
 ```js
 const a=[7,8,9]; return [a.with(-2,5),a];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [[7,5,9],[7,8,9]]
 ```
-
-**English:** A negative index counts from the end; with returns a fresh copy.
 
 **Hinglish:** Index -2 yani second-last element 8 ki jagah 5. with fresh array return karta hai; original [7,8,9] same.
 
@@ -344,17 +360,19 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Depth 2 removes at most two layers of nested arrays.
+
 ```js
 return [1,[2,[3,[4]]]].flat(2);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,2,3,[4]]
 ```
-
-**English:** Depth 2 removes at most two layers of nested arrays.
 
 **Hinglish:** flat(2) sirf do nesting levels remove karta hai; sabse andar [4] abhi array rehta hai.
 
@@ -370,17 +388,19 @@ return [1,[2,[3,[4]]]].flat(2);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
+
 ```js
 return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [3,30]
 ```
-
-**English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
 
 **Hinglish:** 2 aur 4 even hain toh empty arrays emit aur flatten ho jaati hain. Odd 3 se [3,30] output milta hai.
 
@@ -396,17 +416,19 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The initial accumulator participates before the first element.
+
 ```js
 return [2,3,5].reduce((acc,n)=>acc+n,10);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 20
 ```
-
-**English:** The initial accumulator participates before the first element.
 
 **Hinglish:** Accumulator shuruaat mein 10 hai, phir 2+3+5 add hoke 20. Initial value sum ka part hai.
 
@@ -422,17 +444,19 @@ return [2,3,5].reduce((acc,n)=>acc+n,10);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Reduce chooses the first present element as its accumulator, then skips holes.
+
 ```js
 return [,5,,2].reduce((a,b)=>a-b);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 3
 ```
-
-**English:** Reduce chooses the first present element as its accumulator, then skips holes.
 
 **Hinglish:** Pehla present value 5 accumulator hai, holes skip ho jaate hain, last 2 subtract karke 3.
 
@@ -448,17 +472,19 @@ return [,5,,2].reduce((a,b)=>a-b);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Array.from reads the array-like length and invokes the mapper for successive indices.
+
 ```js
 return Array.from({length:4},(_,i)=>2*i+1);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,3,5,7]
 ```
-
-**English:** Array.from reads the array-like length and invokes the mapper for successive indices.
 
 **Hinglish:** Array.from length 4 se indices 0,1,2,3 banata hai; 2*i+1 se odd sequence 1,3,5,7.
 
@@ -474,17 +500,19 @@ return Array.from({length:4},(_,i)=>2*i+1);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A single numeric Array constructor argument establishes length, not an element.
+
 ```js
 return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [4,1,false]
 ```
-
-**English:** A single numeric Array constructor argument establishes length, not an element.
 
 **Hinglish:** new Array(4) chaar holes banata hai, Array.of(4) actual single element. Pehle array ka index 0 own property nahi.
 
@@ -500,17 +528,19 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Map matches both NaN values using SameValueZero.
+
 ```js
 const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m.get(NaN)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,"updated"]
 ```
-
-**English:** Map matches both NaN values using SameValueZero.
 
 **Hinglish:** Number('x') NaN hai; Map SameValueZero se existing NaN key update karta hai. Ek hi entry updated value rakhti hai.
 
@@ -526,17 +556,19 @@ const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
+
 ```js
 const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [2,2]
 ```
-
-**English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
 
 **Hinglish:** a aur b alag objects hain, a repeat ignore; signed zeros ek value aur NaN ek value, dono sets size 2.
 
@@ -552,17 +584,19 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Replacement preserves position, while deletion followed by insertion appends a key.
+
 ```js
 const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [["q",2],["p",4]]
 ```
-
-**English:** Replacement preserves position, while deletion followed by insertion appends a key.
 
 **Hinglish:** Existing p update se order same, delete/reinsert par p last mein aata hai. Ab q=2 then p=4.
 
@@ -578,17 +612,19 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Object.groupBy stores coerced keys in a null-prototype object.
+
 ```js
 const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,[2],[1,3]]
 ```
-
-**English:** Object.groupBy stores coerced keys in a null-prototype object.
 
 **Hinglish:** Object.groupBy parity keys 0,1 property strings bante hain, result null-prototype; even [2], odd [1,3].
 
@@ -604,17 +640,19 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Map.groupBy uses original key identities, not string coercion.
+
 ```js
 const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m.size,m.get(keyA),m.get(keyB)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [2,[1,3],[2]]
 ```
-
-**English:** Map.groupBy uses original key identities, not string coercion.
 
 **Hinglish:** Map.groupBy keyA aur keyB actual object identities use karta hai. Odd [1,3] keyA par, even [2] keyB par.
 
@@ -630,17 +668,19 @@ const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** These operations create new sets and do not mutate the input.
+
 ```js
 const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.difference(b)],[...a]];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [[2],[1,3],[1,2,3]]
 ```
-
-**English:** These operations create new sets and do not mutate the input.
 
 **Hinglish:** Intersection common 2, difference 1,3; dono methods new sets dete hain so a unchanged [1,2,3].
 
@@ -656,17 +696,19 @@ const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Index-like property names precede other string keys and are numerically ordered.
+
 ```js
 const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["2","10","z","a"]
 ```
-
-**English:** Index-like property names precede other string keys and are numerically ordered.
 
 **Hinglish:** Integer-like keys numeric order 2,10 pehle, phir z,a insertion order mein.
 
@@ -682,17 +724,19 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
+
 ```js
 const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [["y"],true,false]
 ```
-
-**English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
 
 **Hinglish:** y own enumerable key hai, x prototype se inherited hai; in true aur hasOwn false.
 
@@ -708,17 +752,19 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** New descriptor flags omitted in defineProperty default to false.
+
 ```js
 const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [[],false]
 ```
-
-**English:** New descriptor flags omitted in defineProperty default to false.
 
 **Hinglish:** defineProperty omitted flags false karta hai, n non-enumerable aur non-writable; keys empty.
 
@@ -734,17 +780,19 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
+
 ```js
 const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [["a"],2,1]
 ```
-
-**English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
 
 **Hinglish:** Object.keys symbol ignore karke sirf a deta hai; Reflect.ownKeys dono aur getOwnPropertySymbols ek symbol.
 
@@ -760,17 +808,19 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Assignment semantics can invoke the target's setter.
+
 ```js
 let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [6]
 ```
-
-**English:** Assignment semantics can invoke the target's setter.
 
 **Hinglish:** Object.assign target ke n setter se assignment karta hai; setter seen mein 6 push karta hai.
 
@@ -786,17 +836,19 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Spread reads the getter once, then creates an ordinary data property.
+
 ```js
 let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,1,1]
 ```
-
-**English:** Spread reads the getter once, then creates an ordinary data property.
 
 **Hinglish:** Spread getter ek baar read karke plain data property banata hai. Dono reads 1 aur count bhi 1.
 
@@ -812,17 +864,19 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Freeze prevents changing outer own properties, not referenced objects.
+
 ```js
 const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,9]
 ```
-
-**English:** Freeze prevents changing outer own properties, not referenced objects.
 
 **Hinglish:** Outer object frozen hai, nested x object frozen nahi; 9 update ho jata hai.
 
@@ -838,17 +892,19 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Structured clone preserves graph cycles in the copied result.
+
 ```js
 const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,true,1]
 ```
-
-**English:** Structured clone preserves graph cycles in the copied result.
 
 **Hinglish:** Clone naya object hai, but self cycle naye clone ko point karti hai; x ka 1 preserve hai.
 
@@ -864,17 +920,19 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The derived instance includes private elements initialized by the base constructor.
+
 ```js
 class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 7
 ```
-
-**English:** The derived instance includes private elements initialized by the base constructor.
 
 **Hinglish:** B construction A ka private slot initialize karta hai; inherited get correctly this.#x se 7 deta hai.
 
@@ -890,17 +948,19 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Static field evaluation runs once, instance field evaluation runs per construction.
+
 ```js
 let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,2,3]
 ```
-
-**English:** Static field evaluation runs once, instance field evaluation runs per construction.
 
 **Hinglish:** Static total class create par 1; first instance value 2 aur second value 3. Counter har instance initialization par increment.
 
@@ -916,17 +976,19 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Super chooses the base method but uses the derived receiver.
+
 ```js
 class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "B!"
 ```
-
-**English:** Super chooses the base method but uses the derived receiver.
 
 **Hinglish:** super.show parent method select karta hai but this B instance hai. label B aur suffix !, result B!.
 
@@ -942,17 +1004,19 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Ordinary constructor explicit object returns can replace the constructed instance.
+
 ```js
 function A(){this.n=1;return {n:2}} return new A().n;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 2
 ```
-
-**English:** Ordinary constructor explicit object returns can replace the constructed instance.
 
 **Hinglish:** Constructor this.n=1 assign karta hai, but explicit returned object {n:2} actual result replace karta hai.
 
@@ -968,17 +1032,19 @@ function A(){this.n=1;return {n:2}} return new A().n;
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Construction uses a newly created receiver; bound leading arguments still apply.
+
 ```js
 function User(name){this.name=name} const other={}; const Bound=User.bind(other,'Asha'); const u=new Bound(); return [u.name,other.name===undefined,u instanceof User];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["Asha",true,true]
 ```
-
-**English:** Construction uses a newly created receiver; bound leading arguments still apply.
 
 **Hinglish:** new Bound bound receiver other ko ignore karta hai; name Asha bound argument se milta hai, new instance User ka hai.
 
@@ -994,17 +1060,19 @@ function User(name){this.name=name} const other={}; const Bound=User.bind(other,
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Each factory invocation establishes a separate captured environment.
+
 ```js
 function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),b(),a()];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,2,1,3]
 ```
-
-**English:** Each factory invocation establishes a separate captured environment.
 
 **Hinglish:** a aur b separate closure counters hain: a 1,2; b first 1; a again 3.
 
@@ -1020,17 +1088,19 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Closures read the binding's current value, not its original snapshot.
+
 ```js
 let score=1; const get=()=>score; score=9; return get();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 9
 ```
-
-**English:** Closures read the binding's current value, not its original snapshot.
 
 **Hinglish:** Closure score binding ko live read karta hai, initial snapshot 1 nahi; assignment ke baad 9 return.
 
@@ -1046,17 +1116,19 @@ let score=1; const get=()=>score; score=9; return get();
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Var shares a function binding while let provides per-iteration bindings.
+
 ```js
 const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [[3,3,3],[0,1,2]]
 ```
-
-**English:** Var shares a function binding while let provides per-iteration bindings.
 
 **Hinglish:** var callbacks ek i binding share karte hain jo loop end par 3. let callbacks har j binding se 0,1,2.
 
@@ -1072,17 +1144,19 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The inner function name is available recursively but not as an outer binding.
+
 ```js
 const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),typeof recur];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [8,"undefined"]
 ```
-
-**English:** The inner function name is available recursively but not as an outer binding.
 
 **Hinglish:** Inner recur name recursion mein visible hai; fib(6)=8. Outer scope mein recur undeclared hai, typeof undefined.
 
@@ -1098,17 +1172,19 @@ const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),t
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
+
 ```js
 function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f.bind({base:99},3); return [f(4),g()];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [16,15]
 ```
-
-**English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
 
 **Hinglish:** f initial base 10 aur a=2 retain karta hai; f(4)=16. g additional b=3 bind karta hai, new receiver ignored; 15.
 
@@ -1124,17 +1200,19 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The arrow captures the surrounding method call receiver.
+
 ```js
 const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({n:9});
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 4
 ```
-
-**English:** The arrow captures the surrounding method call receiver.
 
 **Hinglish:** Arrow this original obj.make call se capture karta hai. fn.call({n:9}) receiver change nahi karta, output 4.
 
@@ -1150,17 +1228,19 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Function.length stops before the first default parameter and excludes rest parameters.
+
 ```js
 function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,1,2,[3,4]]
 ```
-
-**English:** Function.length stops before the first default parameter and excludes rest parameters.
 
 **Hinglish:** Function.length first default se pehle sirf a count karta hai. b default 2, rest [3,4].
 
@@ -1176,17 +1256,19 @@ function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
+
 ```js
 const x=4; function f(a=x){let x=8;return a} return f();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 4
 ```
-
-**English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
 
 **Hinglish:** Default a=x evaluate hone par body ka let x=8 visible nahi; outer x=4 use hota hai.
 
@@ -1202,17 +1284,19 @@ const x=4; function f(a=x){let x=8;return a} return f();
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Null is retained; only the missing y triggers the default expression.
+
 ```js
 let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [null,1,1]
 ```
-
-**English:** Null is retained; only the missing y triggers the default expression.
 
 **Hinglish:** x null explicitly available hai, default skip. y absent hai toh hits ek baar increment, y=1.
 
@@ -1228,17 +1312,19 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Object rest collects remaining own enumerable properties.
+
 ```js
 const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,{"b":2,"c":3}]
 ```
-
-**English:** Object rest collects remaining own enumerable properties.
 
 **Hinglish:** Destructuring a separate 1 leta hai aur rest remaining enumerable {b:2,c:3} collect karta hai.
 
@@ -1254,17 +1340,19 @@ const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Set removes the duplicate and spread passes the iterable values as arguments.
+
 ```js
 function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4,5]));
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 11
 ```
-
-**English:** Set removes the duplicate and spread passes the iterable values as arguments.
 
 **Hinglish:** Set duplicate 2 remove karta hai. Spread 2,4,5 arguments banata hai aur reduce total 11.
 
@@ -1280,17 +1368,19 @@ function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Only b is nullish, so the right operand is evaluated once.
+
 ```js
 let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [0,1,1]
 ```
-
-**English:** Only b is nullish, so the right operand is evaluated once.
 
 **Hinglish:** a=0 nullish nahi, increment skip. b=null ke liye ++n evaluate hokar b=1, n=1.
 
@@ -1306,17 +1396,19 @@ let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Logical operators can return their operands instead of a boolean.
+
 ```js
 return [0||8,0??8,'ok'&&6,false&&6];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [8,0,6,false]
 ```
-
-**English:** Logical operators can return their operands instead of a boolean.
 
 **Hinglish:** OR 0 ko falsy maan kar 8; ?? 0 preserve. 'ok' truthy toh AND 6, false par false hi.
 
@@ -1332,17 +1424,19 @@ return [0||8,0??8,'ok'&&6,false&&6];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The optional access short-circuits without evaluating its computed key.
+
 ```js
 let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,0]
 ```
-
-**English:** The optional access short-circuits without evaluating its computed key.
 
 **Hinglish:** o null hone se computed key ++n evaluate nahi hota. v undefined aur n=0.
 
@@ -1358,17 +1452,19 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Addition requests default primitive conversion; String requests the string hint.
+
 ```js
 const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}}; return [obj+2,String(obj),seen];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [5,"3",["default","string"]]
 ```
-
-**English:** Addition requests default primitive conversion; String requests the string hint.
 
 **Hinglish:** Addition default hint se primitive 3 lekar 5, String string hint se '3'. seen dono hints capture karta hai.
 
@@ -1384,17 +1480,19 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
+
 ```js
 return [''==0,''===0,null==undefined,null==0];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,false,true,false]
 ```
-
-**English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
 
 **Hinglish:** Loose equality empty string ko 0 bana deti hai; strict coercion nahi. null==undefined special true, null==0 false.
 
@@ -1410,17 +1508,19 @@ return [''==0,''===0,null==undefined,null==0];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Object.is differs from strict equality for NaN and signed zero.
+
 ```js
 return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,false,true,false]
 ```
-
-**English:** Object.is differs from strict equality for NaN and signed zero.
 
 **Hinglish:** Strict equality signed zeros same aur NaN unequal; Object.is exact opposite in dono corner cases.
 
@@ -1436,17 +1536,19 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The wrapper object is truthy even when its held primitive is false.
+
 ```js
 const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,false,false]
 ```
-
-**English:** The wrapper object is truthy even when its held primitive is false.
 
 **Hinglish:** new Boolean(false) object truthy hai. valueOf false primitive deta hai, object itself false primitive ke strict equal nahi.
 
@@ -1462,17 +1564,19 @@ const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
+
 ```js
 const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,true,false]
 ```
-
-**English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
 
 **Hinglish:** Safe limit ke baad n+1 aur n+2 same representable Number ho sakte hain; n safe, n+1 unsafe.
 
@@ -1488,17 +1592,19 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
+
 ```js
 return [String(-11n/4n),String(-11n%4n)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["-2","-3"]
 ```
-
-**English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
 
 **Hinglish:** -11n/4n truncate toward zero se -2n, remainder -3n. String conversion n suffix hata kar text output deta hai.
 
@@ -1514,17 +1620,19 @@ return [String(-11n/4n),String(-11n%4n)];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
+
 ```js
 return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [0,16,true,5]
 ```
-
-**English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
 
 **Hinglish:** Number spaces ko 0; parseInt 16px prefix 16; Number invalid whole syntax NaN; binary 101 =5.
 
@@ -1540,17 +1648,19 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Remainder may be negative; the second expression normalizes it for positive m.
+
 ```js
 const n=-13,m=5; return [n%m,((n%m)+m)%m];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [-3,2]
 ```
-
-**English:** Remainder may be negative; the second expression normalizes it for positive m.
 
 **Hinglish:** -13 remainder 5 se -3. Positive modulo correction ((-3+5)%5) se 2.
 
@@ -1566,17 +1676,19 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
+
 ```js
 return [-2>>1,-2>>>1];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [-1,2147483647]
 ```
-
-**English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
 
 **Hinglish:** Signed right shift negative sign extend karta hai -1; unsigned zero-fill se 2147483647 ka positive 32-bit result.
 
@@ -1592,17 +1704,19 @@ return [-2>>1,-2>>>1];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
+
 ```js
 return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,"0.30"]
 ```
-
-**English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
 
 **Hinglish:** 0.1+0.2 binary rounded Number 0.3 ke strictly equal nahi. toFixed(2) sirf text '0.30' format karta hai.
 
@@ -1618,17 +1732,19 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The emoji spans two UTF-16 code units but one Unicode code point.
+
 ```js
 const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [3,2,128512]
 ```
-
-**English:** The emoji spans two UTF-16 code units but one Unicode code point.
 
 **Hinglish:** 'A' ek UTF-16 unit aur emoji do units; length 3, spread do code points, emoji 128512.
 
@@ -1644,17 +1760,19 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
+
 ```js
 const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,true]
 ```
-
-**English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
 
 **Hinglish:** Combining e+accent aur precomposed é binary strings different. NFC normalization equivalent canonical form banati hai.
 
@@ -1670,17 +1788,19 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A lone surrogate is ill-formed and replaced by U+FFFD.
+
 ```js
 const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,"�x"]
 ```
-
-**English:** A lone surrogate is ill-formed and replaced by U+FFFD.
 
 **Hinglish:** Lone high surrogate valid pair mein nahi, isWellFormed false. toWellFormed replacement character plus x deta hai.
 
@@ -1696,17 +1816,19 @@ const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The next search begins at lastIndex; a failed global match resets it.
+
 ```js
 const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,1,false,0]
 ```
-
-**English:** The next search begins at lastIndex; a failed global match resets it.
 
 **Hinglish:** Global regex pehla a match karke lastIndex=1, next search fail aur reset 0.
 
@@ -1722,17 +1844,19 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Sticky matching cannot scan ahead of lastIndex.
+
 ```js
 const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,true]
 ```
-
-**English:** Sticky matching cannot scan ahead of lastIndex.
 
 **Hinglish:** Sticky match exactly index 1 par b ko x se match nahi kar sakta; index 2 par x match true.
 
@@ -1748,17 +1872,19 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The d flag exposes start and exclusive end offsets for captures.
+
 ```js
 const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [5,8]
 ```
-
-**English:** The d flag exposes start and exclusive end offsets for captures.
 
 **Hinglish:** 'iced tea' mein tea index 5 se shuru, exclusive end 8. d flag named group offset directly deta hai.
 
@@ -1774,17 +1900,19 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Each matched digit is converted and independently replaced by the callback.
+
 ```js
 return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "x3 y10"
 ```
-
-**English:** Each matched digit is converted and independently replaced by the callback.
 
 **Hinglish:** Digit 2 ko callback 3 aur 9 ko 10 banata hai; replacements independently, resulting x3 y10.
 
@@ -1800,17 +1928,19 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
+
 ```js
 return 'a:b:c:d'.split(':',2);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["a","b"]
 ```
-
-**English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
 
 **Hinglish:** split limit 2 sirf first do pieces a,b deta hai; c:d remainder retained nahi.
 
@@ -1826,17 +1956,19 @@ return 'a:b:c:d'.split(':',2);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Grapheme segmentation retains the combining mark with its base letter.
+
 ```js
 const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment('e\u0301🙂')].map(p=>p.segment);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["é","🙂"]
 ```
-
-**English:** Grapheme segmentation retains the combining mark with its base letter.
 
 **Hinglish:** Segmenter e aur combining accent ko ek grapheme, smile emoji ko doosra grapheme rakhta hai.
 
@@ -1852,17 +1984,19 @@ const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
+
 ```js
 return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5])];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["{\"b\":null,\"c\":5}","[null,null,5]"]
 ```
-
-**English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
 
 **Hinglish:** Object undefined key a omit, NaN b null. Array mein undefined position null aur NaN bhi null.
 
@@ -1878,17 +2012,19 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The replacer returns undefined to omit an object property.
+
 ```js
 return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?undefined:v);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "{\"id\":7,\"active\":true}"
 ```
-
-**English:** The replacer returns undefined to omit an object property.
 
 **Hinglish:** Replacer token key par undefined return karta hai, property omit; id aur active preserved.
 
@@ -1904,17 +2040,19 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** An undefined reviver return removes that property from the reconstructed object.
+
 ```js
 return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 {"y":4}
 ```
-
-**English:** An undefined reviver return removes that property from the reconstructed object.
 
 **Hinglish:** Reviver x par undefined return karne se x delete hota hai; y=4 remain.
 
@@ -1930,17 +2068,19 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
+
 ```js
 const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.parse(JSON.stringify(x))];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["\"2027-01-01T00:00:00.000Z\"","string"]
 ```
-
-**English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
 
 **Hinglish:** Date.toJSON ISO UTC string deta hai. JSON.parse usko plain string banata hai, automatically Date constructor nahi.
 
@@ -1956,17 +2096,19 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
+
 ```js
 const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [2027,0,1]
 ```
-
-**English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
 
 **Hinglish:** -02:00 offset wala 23:30 UTC mein next day 01:30 hai, so year 2027, month zero-based 0, day 1.
 
@@ -1982,17 +2124,19 @@ const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getU
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** An invalid date has a NaN time value.
+
 ```js
 return Number.isNaN(new Date('not-a-date').getTime());
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 true
 ```
-
-**English:** An invalid date has a NaN time value.
 
 **Hinglish:** Invalid date ka getTime NaN hota hai, Number.isNaN true.
 
@@ -2008,17 +2152,19 @@ true
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
+
 ```js
 return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [[4,255,2],[255,0,3]]
 ```
-
-**English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
 
 **Hinglish:** Uint8 260 ko modulo 256 se 4, -1 ko 255, 2.9 truncate 2. Clamped array boundaries 255,0 aur round 3.
 
@@ -2034,17 +2180,19 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Little-endian reading reverses the byte significance for this two-byte value.
+
 ```js
 const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [4660,13330]
 ```
-
-**English:** Little-endian reading reverses the byte significance for this two-byte value.
 
 **Hinglish:** Bytes 0x12,0x34 hain. Big endian mein 0x1234=4660; little endian reverse byte significance se 0x3412=13330.
 
@@ -2060,17 +2208,19 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Subarray creates another view over the same backing buffer.
+
 ```js
 const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [4,9,6]
 ```
-
-**English:** Subarray creates another view over the same backing buffer.
 
 **Hinglish:** subarray same buffer share karta hai; b[0] original a[1] ko 9 banata hai.
 
@@ -2086,17 +2236,19 @@ const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Slice allocates new storage instead of preserving sharing.
+
 ```js
 const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [4,5,6]
 ```
-
-**English:** Slice allocates new storage instead of preserving sharing.
 
 **Hinglish:** slice new copied buffer deta hai, b[0] update a ke [4,5,6] ko affect nahi.
 
@@ -2112,17 +2264,19 @@ const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Transfer moves the buffer's backing memory and detaches the original.
+
 ```js
 const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [0,4]
 ```
-
-**English:** Transfer moves the buffer's backing memory and detaches the original.
 
 **Hinglish:** Transfer source buffer detach karta hai, byteLength 0; destination bytes length 4.
 
@@ -2138,17 +2292,19 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** First next starts evaluation; the second supplies the suspended yield's result.
+
 ```js
 function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [{"value":2,"done":false},{"value":15,"done":true}]
 ```
-
-**English:** First next starts evaluation; the second supplies the suspended yield's result.
 
 **Hinglish:** First next(100) generator start karke yield 2; 100 ignored. Next(5) suspended yield ko 5 deta hai, return 15 done true.
 
@@ -2164,17 +2320,19 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** For-of early exit closes a generator, allowing its finally cleanup.
+
 ```js
 let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(const n of g()){break}return closed;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 true
 ```
-
-**English:** For-of early exit closes a generator, allowing its finally cleanup.
 
 **Hinglish:** for-of break generator close invoke karta hai, finally closed=true run kar deta hai.
 
@@ -2190,17 +2348,19 @@ true
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Yield* yields delegate values and evaluates to its completion value.
+
 ```js
 function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [...b()];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,9]
 ```
-
-**English:** Yield* yields delegate values and evaluates to its completion value.
 
 **Hinglish:** yield* a se 1 outer yield hota hai; inner return 9 expression result n ban kar outer generator 9 bhi yield karta hai.
 
@@ -2216,17 +2376,19 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Iterator helpers apply mapping on demand as next advances the pipeline.
+
 ```js
 let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const before=visits,v=it.next().value;return [before,v,visits];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [0,2,1]
 ```
-
-**English:** Iterator helpers apply mapping on demand as next advances the pipeline.
 
 **Hinglish:** Map helper lazy hai; next se pehle visits=0. Pehla next 1*2=2 aur visits=1.
 
@@ -2242,17 +2404,19 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Async iteration awaits the produced values in sequence.
+
 ```js
 async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(const n of g())out.push(n);return out;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [2,3]
 ```
-
-**English:** Async iteration awaits the produced values in sequence.
 
 **Hinglish:** Async generator 2 aur resolved 3 yield karta hai, for-await dono awaited values sequence mein collect karta hai.
 
@@ -2268,17 +2432,19 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The executor runs synchronously and then handlers are jobs queued after the current body.
+
 ```js
 const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["executor","sync",7]
 ```
-
-**English:** The executor runs synchronously and then handlers are jobs queued after the current body.
 
 **Hinglish:** Executor sync push hota hai, phir sync; then reaction stack ke baad 7 push karti hai.
 
@@ -2294,17 +2460,19 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A callback return determines the next promise's fulfillment value.
+
 ```js
 return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 14
 ```
-
-**English:** A callback return determines the next promise's fulfillment value.
 
 **Hinglish:** Resolved 3 pehla then 7 produce, next double 14. Return value downstream promise fulfillment banta hai.
 
@@ -2320,17 +2488,19 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The catch returns a fulfillment value, so the following then runs.
+
 ```js
 return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 8
 ```
-
-**English:** The catch returns a fulfillment value, so the following then runs.
 
 **Hinglish:** Reject 'missing' catch mein string length 7 ban jata hai, subsequent then +1 se 8.
 
@@ -2346,17 +2516,19 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Normal finally completion preserves the original fulfillment value.
+
 ```js
 return await Promise.resolve(4).finally(()=>99);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 4
 ```
-
-**English:** Normal finally completion preserves the original fulfillment value.
 
 **Hinglish:** Finally callback 99 return karta hai but normal cleanup original fulfillment 4 preserve karta hai.
 
@@ -2372,17 +2544,19 @@ return await Promise.resolve(4).finally(()=>99);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A thrown cleanup error rejects the downstream promise.
+
 ```js
 return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e.message);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "cleanup"
 ```
-
-**English:** A thrown cleanup error rejects the downstream promise.
 
 **Hinglish:** Finally throw cleanup downstream rejection bana deta hai; catch message 'cleanup' return karta hai.
 
@@ -2398,17 +2572,19 @@ return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** All preserves input order even when one promise finishes later.
+
 ```js
 const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["slow","fast",7]
 ```
-
-**English:** All preserves input order even when one promise finishes later.
 
 **Hinglish:** Slow promise baad mein complete ho, result input positions mein slow,fast,7 hi aate hain.
 
@@ -2424,17 +2600,19 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Each settled result describes its individual outcome.
+
 ```js
 return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [{"status":"fulfilled","value":2},{"status":"rejected","reason":"bad"}]
 ```
-
-**English:** Each settled result describes its individual outcome.
 
 **Hinglish:** allSettled failure ko reject nahi karta; fulfilled value 2 aur rejected reason bad records deta hai.
 
@@ -2450,17 +2628,19 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Rejection does not decide Promise.any if another input fulfills.
+
 ```js
 return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "yes"
 ```
-
-**English:** Rejection does not decide Promise.any if another input fulfills.
 
 **Hinglish:** Any pehli rejection no ignore karta hai, kyunki yes fulfill hota hai. Result yes.
 
@@ -2476,17 +2656,19 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
+
 ```js
 return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.length]);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,0]
 ```
-
-**English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
 
 **Hinglish:** Empty any mein koi fulfill nahi kar sakta; AggregateError reject hota hai jiske errors empty.
 
@@ -2502,17 +2684,19 @@ return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.leng
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Without inputs, no settlement can win.
+
 ```js
 const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 false
 ```
-
-**English:** Without inputs, no settlement can win.
 
 **Hinglish:** Empty race mein settle karne wala input nahi, microtask checkpoint ke baad settled flag false.
 
@@ -2528,17 +2712,19 @@ false
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Only the first settlement attempt fixes the outcome.
+
 ```js
 const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 4
 ```
-
-**English:** Only the first settlement attempt fixes the outcome.
 
 **Hinglish:** Resolver pehli resolve(4) se fixed; later reject aur resolve attempts ignored, output 4.
 
@@ -2554,17 +2740,19 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Async functions return their own promise adopting the result.
+
 ```js
 const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,3]
 ```
-
-**English:** Async functions return their own promise adopting the result.
 
 **Hinglish:** Async function apna promise q create karti hai, p ki settlement adopt karti hai, q===p false while await=3.
 
@@ -2580,17 +2768,19 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Await converts rejection into a throw inside the surrounding try block.
+
 ```js
 async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "caught fail"
 ```
-
-**English:** Await converts rejection into a throw inside the surrounding try block.
 
 **Hinglish:** return await rejection ko local try ke andar throw jaisa karta hai; catch 'caught fail' return.
 
@@ -2606,17 +2796,19 @@ async function f(){try{return await Promise.reject('fail')}catch(e){return 'caug
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
+
 ```js
 async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}return await f().catch(x=>x);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "fail"
 ```
-
-**English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
 
 **Hinglish:** Direct return rejected promise local try se exit ke baad adoption karta hai; local catch nahi, outer catch 'fail'.
 
@@ -2632,17 +2824,19 @@ async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}r
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A new microtask joins the tail after already queued jobs.
+
 ```js
 const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push('nested'))});queueMicrotask(()=>a.push('second'));await new Promise(r=>setTimeout(r,0));return a;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["first","second","nested"]
 ```
-
-**English:** A new microtask joins the tail after already queued jobs.
 
 **Hinglish:** First reaction pehle nested microtask queue karti hai, lekin second already queued hai; order first,second,nested.
 
@@ -2658,17 +2852,19 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Current synchronous work finishes, then pending microtasks run before later timers.
+
 ```js
 const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'));a.push('sync');await new Promise(r=>setTimeout(r,10));return a;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["sync","micro","timer"]
 ```
-
-**English:** Current synchronous work finishes, then pending microtasks run before later timers.
 
 **Hinglish:** Synchronous push pehle, microtask checkpoint next aur timer task last: sync,micro,timer.
 
@@ -2684,17 +2880,19 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Aborting fixes the signal's reason and dispatches the abort event once.
+
 ```js
 const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>hits++);c.abort('done');c.abort('again');return [c.signal.aborted,c.signal.reason,hits];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,"done",1]
 ```
-
-**English:** Aborting fixes the signal's reason and dispatches the abort event once.
 
 **Hinglish:** abort first reason done set karke event ek baar fire; subsequent abort('again') ignored.
 
@@ -2710,17 +2908,19 @@ const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>h
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The relative reference resolves against the base URL's path.
+
 ```js
 return new URL('../x','https://example.com/a/b/').href;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "https://example.com/a/x"
 ```
-
-**English:** The relative reference resolves against the base URL's path.
 
 **Hinglish:** Base /a/b/ se ../ parent /a/ tak, x append; resulting absolute https://example.com/a/x.
 
@@ -2736,17 +2936,19 @@ return new URL('../x','https://example.com/a/b/').href;
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Get selects the first value; getAll returns every occurrence.
+
 ```js
 const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["js",["js","web","api"]]
 ```
-
-**English:** Get selects the first value; getAll returns every occurrence.
 
 **Hinglish:** URLSearchParams get pehla js deta hai; append api ke baad getAll original js,web aur api return karta hai.
 
@@ -2762,17 +2964,19 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
+
 ```js
 const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "q=a+b%2Bc"
 ```
-
-**English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
 
 **Hinglish:** Form encoding space ko + aur literal plus ko %2B banata hai; q=a+b%2Bc.
 
@@ -2788,17 +2992,19 @@ const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Response status is independent of successfully reading its body.
+
 ```js
 const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,404,"missing"]
 ```
-
-**English:** Response status is independent of successfully reading its body.
 
 **Hinglish:** 404 status se ok false, but Response body read valid hai. Text missing milta hai.
 
@@ -2814,17 +3020,19 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The stream is consumed after the first read; a second direct read fails.
+
 ```js
 const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["ok",true,true]
 ```
-
-**English:** The stream is consumed after the first read; a second direct read fails.
 
 **Hinglish:** First text body consume karti hai, bodyUsed true. Second text read rejects, catch second=true.
 
@@ -2840,17 +3048,19 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
+
 ```js
 const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["","é"]
 ```
-
-**English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
 
 **Hinglish:** Pehla byte incomplete UTF-8 sequence hai, streaming decode empty string deta hai; next byte complete é banata hai.
 
@@ -2866,17 +3076,19 @@ const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.d
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Cause retains the original error while the outer error adds context.
+
 ```js
 const root=new Error('disk');const err=new Error('save failed',{cause:root});return [err.message,err.cause.message];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 ["save failed","disk"]
 ```
-
-**English:** Cause retains the original error while the outer error adds context.
 
 **Hinglish:** Outer error message save failed aur cause inner disk error retain karta hai. Context aur source failure dono available.
 
@@ -2892,17 +3104,19 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A catch binding isn't required when the error value is not used; finally still runs.
+
 ```js
 let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 true
 ```
-
-**English:** A catch binding isn't required when the error value is not used; finally still runs.
 
 **Hinglish:** catch error binding optional hai; thrown 7 discard, done true; finally true maintain karta hai.
 
@@ -2918,17 +3132,19 @@ true
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
+
 ```js
 function f(){try{return 1}finally{return 2}}return f();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 2
 ```
-
-**English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
 
 **Hinglish:** Finally ka explicit return 2 earlier try return 1 override karta hai, result 2.
 
@@ -2944,17 +3160,19 @@ function f(){try{return 1}finally{return 2}}return f();
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
+
 ```js
 const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect.set(o,'x',9),o.x];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,1]
 ```
-
-**English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
 
 **Hinglish:** Readonly x assign Reflect.set false return karta hai; value 1 unchanged without assignment syntax throw.
 
@@ -2970,17 +3188,19 @@ const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
+
 ```js
 const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,k,r){if(k==='x')return 5;return Reflect.get(t,k,r)}});return [p.total,target.total];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [15,6]
 ```
-
-**English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
 
 **Hinglish:** Reflect.get getter ka receiver proxy rakhta hai, this.x trap 5 deta hai; proxy total 15, target 6.
 
@@ -2996,17 +3216,19 @@ const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** After revocation, the proxy no longer delegates operations and access throws.
+
 ```js
 const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;try{proxy.x;b=false}catch{b=true}return [a,b];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,true]
 ```
-
-**English:** After revocation, the proxy no longer delegates operations and access throws.
 
 **Hinglish:** Revocation se pehle proxy.x 1; revoke ke baad lookup TypeError, caught flag true.
 
@@ -3022,17 +3244,19 @@ const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;tr
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
+
 ```js
 return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFor(Symbol.for('x'))];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,true,"x"]
 ```
-
-**English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
 
 **Hinglish:** Symbol('x') calls different identities; Symbol.for registry same symbol; keyFor se x.
 
@@ -3048,17 +3272,19 @@ return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFo
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Spread invokes the iterable's iterator protocol.
+
 ```js
 const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [4,9]
 ```
-
-**English:** Spread invokes the iterable's iterator protocol.
 
 **Hinglish:** Spread custom Symbol.iterator generator se 4,9 consume karta hai, ordinary object properties iterate nahi.
 
@@ -3074,17 +3300,19 @@ const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A custom hasInstance method controls the instanceof result.
+
 ```js
 class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}return [4 instanceof Even,3 instanceof Even];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,false]
 ```
-
-**English:** A custom hasInstance method controls the instanceof result.
 
 **Hinglish:** Custom hasInstance even numbers accept karta hai. 4 true aur 3 false, actual constructed instance hona required nahi.
 
@@ -3100,17 +3328,19 @@ class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}r
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Different empty objects are different WeakMap keys.
+
 ```js
 const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,false,6]
 ```
-
-**English:** Different empty objects are different WeakMap keys.
 
 **Hinglish:** WeakMap key a identity se found, structurally equal-looking b different object; get(a)=6.
 
@@ -3126,17 +3356,19 @@ const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)]
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The right-side array is evaluated before destructuring assignments.
+
 ```js
 let a=2,b=5;[a,b]=[b,a];return [a,b];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [5,2]
 ```
-
-**English:** The right-side array is evaluated before destructuring assignments.
 
 **Hinglish:** Right array [5,2] pehle evaluate hota hai, then assignments simultaneous-style swap karte hain.
 
@@ -3152,17 +3384,19 @@ let a=2,b=5;[a,b]=[b,a];return [a,b];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Computed keys use evaluated values; missing binding gets a default.
+
 ```js
 const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,rest.score];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,8]
 ```
-
-**English:** Computed keys use evaluated values; missing binding gets a default.
 
 **Hinglish:** Computed key score value 8 store karta hai. Missing default 1; rest mein score 8 retained.
 
@@ -3178,17 +3412,19 @@ const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
+
 ```js
 const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [false,true,false]
 ```
-
-**English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
 
 **Hinglish:** 'x' Number conversion NaN hai; sort comparator se pehle detect karo. NaN flags false,true,false.
 
@@ -3204,17 +3440,19 @@ const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Deleting the own property reveals the inherited value.
+
 ```js
 const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [4,false]
 ```
-
-**English:** Deleting the own property reveals the inherited value.
 
 **Hinglish:** Own x=7 delete karne par prototype x=4 visible ho jata hai; own property false.
 
@@ -3230,17 +3468,19 @@ const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Strict code throws on writing the nonwritable frozen property.
+
 ```js
 const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2})()}catch{threw=true}return [o.x,threw];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [1,true]
 ```
-
-**English:** Strict code throws on writing the nonwritable frozen property.
 
 **Hinglish:** Frozen x strict assignment throw karta hai; x=1 intact aur threw=true.
 
@@ -3256,17 +3496,19 @@ const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2}
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
+
 ```js
 return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)?'NaN':n});
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [10,"NaN",2]
 ```
-
-**English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
 
 **Hinglish:** map index as radix 0,1,2 pass hota hai; '10' decimal 10, invalid base 1 NaN, binary 2.
 
@@ -3282,17 +3524,19 @@ return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Same-scope function declarations at function-body level can resolve to the later declaration.
+
 ```js
 function scope(){function f(){return 1} function f(){return 2}return f()}return scope();
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 2
 ```
-
-**English:** Same-scope function declarations at function-body level can resolve to the later declaration.
 
 **Hinglish:** Same function body mein second declaration f return 2 effective binding hai, scope()=2.
 
@@ -3308,17 +3552,19 @@ function scope(){function f(){return 1} function f(){return 2}return f()}return 
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Typeof does not bypass a lexical binding's uninitialized state.
+
 ```js
 let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "ReferenceError"
 ```
-
-**English:** Typeof does not bypass a lexical binding's uninitialized state.
 
 **Hinglish:** n lexical binding TDZ mein hai, typeof bhi ReferenceError, caught error name wahi.
 
@@ -3334,17 +3580,19 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Ordinary JSON serialization cannot represent a cycle and throws.
+
 ```js
 const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return n;
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 "TypeError"
 ```
-
-**English:** Ordinary JSON serialization cannot represent a cycle and throws.
 
 **Hinglish:** obj.self cycle JSON tree mein represent nahi ho sakti; stringify TypeError throw.
 
@@ -3360,17 +3608,19 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 
 What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
 
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
+
 ```js
 return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(9007199254740992)];
 ```
 
-<details><summary>Expected JSON result and reasoning</summary>
+**Expected JSON:**
 
 ```json
 [true,false]
 ```
-
-**English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
 
 **Hinglish:** 5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.
 

@@ -8,17 +8,6 @@ Sort array ascending by popcount (`1` bits), breaking ties numerically. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-sortByBits([0,1,2,3,4,5,6,7,8]);
-```
-Expected output:
-
-```text
-[0,1,2,4,8,3,5,6,7]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sort-integers-by-number-of-1-bits.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count each integer's set bits and sort by count, breaking ties numerically.
 
-**Hinglish:** Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
+## Example
+
+```js
+sortByBits([0,1,2,3,4,5,6,7,8]);
+```
+Expected output:
+
+```text
+[0,1,2,4,8,3,5,6,7]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { sortByBits };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
 
 ## Follow-up
 

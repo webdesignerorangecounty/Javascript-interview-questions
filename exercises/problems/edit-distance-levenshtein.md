@@ -8,17 +8,6 @@ Compute minimum insert/delete/replace operations to convert `a` into `b`. Implem
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minDistance('horse', 'ros');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/edit-distance-levenshtein.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute insertion, deletion, and replacement choices with rolling rows of edit-distance DP.
 
-**Hinglish:** Matching char par diagonal value unchanged; mismatch par 1+min(delete,insert,replace). Last cell minimum edits.
+## Example
+
+```js
+minDistance('horse', 'ros');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minDistance };
   ```
 
   Expected: `3`
+
+**Hinglish:** Matching char par diagonal value unchanged; mismatch par 1+min(delete,insert,replace). Last cell minimum edits.
 
 ## Follow-up
 

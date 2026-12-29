@@ -8,17 +8,6 @@ Count triplets in strictly increasing array with constant `diff`. Implement `ari
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-arithmeticTriplets([0,1,4,6,7,10], 3);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/number-of-arithmetic-triplets.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Find distinct increasing sequence values x, x+diff, x+2*diff using membership checks.
 
-**Hinglish:** Set mein x plus diff aur double diff present ho toh valid arithmetic triplet count.
+## Example
+
+```js
+arithmeticTriplets([0,1,4,6,7,10], 3);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { arithmeticTriplets };
   ```
 
   Expected: `0`
+
+**Hinglish:** Set mein x plus diff aur double diff present ho toh valid arithmetic triplet count.
 
 ## Follow-up
 

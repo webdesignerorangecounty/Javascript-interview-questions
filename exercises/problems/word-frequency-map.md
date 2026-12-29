@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-wordFrequency('JS is fun, js is fast');
-```
-Expected output:
-
-```text
-{"js":2,"is":2,"fun":1,"fast":1}
-```
-
 ## Start
 
 1. Open [starter code](../starter/word-frequency-map.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Lowercase text, tokenize alphanumeric words, and count occurrences by word.
 
-**Hinglish:** Text lowercase aur regex words extract; frequency dictionary each word +1. Punctuation separate hota hai.
+## Example
+
+```js
+wordFrequency('JS is fun, js is fast');
+```
+Expected output:
+
+```text
+{"js":2,"is":2,"fun":1,"fast":1}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { wordFrequency };
   ```
 
   Expected: `{"one":1}`
+
+**Hinglish:** Text lowercase aur regex words extract; frequency dictionary each word +1. Punctuation separate hota hai.
 
 ## Follow-up
 

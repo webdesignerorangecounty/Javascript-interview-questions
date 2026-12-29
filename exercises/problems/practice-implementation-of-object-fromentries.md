@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-myFromEntries(new Map([['a',1],['b',2]]));
-```
-Expected output:
-
-```text
-{"a":1,"b":2}
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-object-fromentries.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Iterate entry objects and create own enumerable data properties using defineProperty, including special keys.
 
-**Hinglish:** Pairs se key/value read aur defineProperty se write; '__proto__' setter invoke kiye bina normal own key create.
+## Example
+
+```js
+myFromEntries(new Map([['a',1],['b',2]]));
+```
+Expected output:
+
+```text
+{"a":1,"b":2}
+```
 
 ## Full sample solution
 
@@ -85,6 +83,8 @@ module.exports = { myFromEntries };
   ```
 
   Expected: `[true,true,2]`
+
+**Hinglish:** Pairs se key/value read aur defineProperty se write; '__proto__' setter invoke kiye bina normal own key create.
 
 ## Follow-up
 

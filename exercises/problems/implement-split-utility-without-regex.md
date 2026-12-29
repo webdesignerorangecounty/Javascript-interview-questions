@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-splitBy('a,b,c', ',');
-```
-Expected output:
-
-```text
-["a","b","c"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-split-utility-without-regex.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Find successive separator positions with indexOf and slice segments, handling empty separator separately.
 
-**Hinglish:** Regex ke bina separator search, previous index se match tak substring push. Match missing par remainder; empty separator spread.
+## Example
+
+```js
+splitBy('a,b,c', ',');
+```
+Expected output:
+
+```text
+["a","b","c"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { splitBy };
   ```
 
   Expected: `["hello"]`
+
+**Hinglish:** Regex ke bina separator search, previous index se match tak substring push. Match missing par remainder; empty separator spread.
 
 ## Follow-up
 

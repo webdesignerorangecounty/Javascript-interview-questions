@@ -8,17 +8,6 @@ Return true if every occurring character appears the exact same number of times.
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[areOccurrencesEqual('abacbc'), areOccurrencesEqual('aaabb')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-all-characters-have-equal-frequency.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count character occurrences and verify all nonzero frequency values are equal.
 
-**Hinglish:** Map counts values compare against first frequency. Different count ho toh false, otherwise equal-frequency condition.
+## Example
+
+```js
+[areOccurrencesEqual('abacbc'), areOccurrencesEqual('aaabb')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { areOccurrencesEqual };
   ```
 
   Expected: `true`
+
+**Hinglish:** Map counts values compare against first frequency. Different count ho toh false, otherwise equal-frequency condition.
 
 ## Follow-up
 

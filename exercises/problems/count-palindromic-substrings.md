@@ -8,17 +8,6 @@ Count how many substrings of `s` are palindromes. Implement `countSubstrings(s)`
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-countSubstrings('aaa');
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-palindromic-substrings.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Expand around all potential odd and even centers, counting each matching palindrome.
 
-**Hinglish:** Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
+## Example
+
+```js
+countSubstrings('aaa');
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { countSubstrings };
   ```
 
   Expected: `0`
+
+**Hinglish:** Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
 
 ## Follow-up
 

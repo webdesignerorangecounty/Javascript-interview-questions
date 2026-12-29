@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const t = Date.now(); const ret = await sleep(20); return [ret === 20, Date.now() - t >= 15];
-```
-Expected output:
-
-```text
-[true,true]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-promise-sleep-helper.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Wrap setTimeout in a promise resolving after the given delay.
 
-**Hinglish:** Promise executor timer set karta hai; await sleep se current async function pause, thread block nahi.
+## Example
+
+```js
+const t = Date.now(); const ret = await sleep(20); return [ret === 20, Date.now() - t >= 15];
+```
+Expected output:
+
+```text
+[true,true]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { sleep };
   ```
 
   Expected: `5`
+
+**Hinglish:** Promise executor timer set karta hai; await sleep se current async function pause, thread block nahi.
 
 ## Follow-up
 

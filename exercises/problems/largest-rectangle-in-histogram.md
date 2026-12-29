@@ -8,17 +8,6 @@ Find maximum rectangular area under histogram bar heights. Implement `largestRec
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-largestRectangleArea([2,1,5,6,2,3]);
-```
-Expected output:
-
-```text
-10
-```
-
 ## Start
 
 1. Open [starter code](../starter/largest-rectangle-in-histogram.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain increasing heights stack; when a shorter bar arrives, pop and calculate maximal width.
 
-**Hinglish:** Shorter bar par higher bars pop karo; current aur new stack top ke gap se width. End sentinel all remaining pop.
+## Example
+
+```js
+largestRectangleArea([2,1,5,6,2,3]);
+```
+Expected output:
+
+```text
+10
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { largestRectangleArea };
   ```
 
   Expected: `5`
+
+**Hinglish:** Shorter bar par higher bars pop karo; current aur new stack top ke gap se width. End sentinel all remaining pop.
 
 ## Follow-up
 

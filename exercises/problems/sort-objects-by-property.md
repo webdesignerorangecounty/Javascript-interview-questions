@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-sortBy([{n:3},{n:1},{n:2}], 'n').map(x=>x.n);
-```
-Expected output:
-
-```text
-[1,2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sort-objects-by-property.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Sort a copied array using the specified property as comparator key.
 
-**Hinglish:** Copy sort mein a[key],b[key] compare karke -1,0,1 return. Original sequence untouched.
+## Example
+
+```js
+sortBy([{n:3},{n:1},{n:2}], 'n').map(x=>x.n);
+```
+Expected output:
+
+```text
+[1,2,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { sortBy };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Copy sort mein a[key],b[key] compare karke -1,0,1 return. Original sequence untouched.
 
 ## Follow-up
 

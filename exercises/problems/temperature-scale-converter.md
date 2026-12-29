@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[cToF(0), cToF(100)];
-```
-Expected output:
-
-```text
-[32,212]
-```
-
 ## Start
 
 1. Open [starter code](../starter/temperature-scale-converter.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Convert Celsius to Fahrenheit using c*9/5+32, rounded to two decimal places.
 
-**Hinglish:** Celsius ko 9/5 se multiply aur 32 add karo. Result ko two decimal round karke Number return.
+## Example
+
+```js
+[cToF(0), cToF(100)];
+```
+Expected output:
+
+```text
+[32,212]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { cToF };
   ```
 
   Expected: `98.6`
+
+**Hinglish:** Celsius ko 9/5 se multiply aur 32 add karo. Result ko two decimal round karke Number return.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Repeatedly delete each row’s greatest remaining value, and add the maximum of 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-deleteGreatestValue([[1,2,4],[3,3,1]]);
-```
-Expected output:
-
-```text
-8
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-nesting-number-grid-row-max.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort each row and sum the maximum across rows at every corresponding removal round.
 
-**Hinglish:** Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
+## Example
+
+```js
+deleteGreatestValue([[1,2,4],[3,3,1]]);
+```
+Expected output:
+
+```text
+8
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { deleteGreatestValue };
   ```
 
   Expected: `3`
+
+**Hinglish:** Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
 
 ## Follow-up
 

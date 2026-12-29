@@ -8,17 +8,6 @@ Find repeated number in `n+1` integers in `[1..n]` without extra space. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findDuplicate([1,3,4,2,2]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-duplicate-number-o-1-space.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Treat array values as next pointers and use Floyd cycle detection to find the duplicate entry.
 
-**Hinglish:** Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
+## Example
+
+```js
+findDuplicate([1,3,4,2,2]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findDuplicate };
   ```
 
   Expected: `1`
+
+**Hinglish:** Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
 
 ## Follow-up
 

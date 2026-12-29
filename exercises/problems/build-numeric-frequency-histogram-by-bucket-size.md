@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-bucketHistogram([3,7,12,18,19,21], 10);
-```
-Expected output:
-
-```text
-{"0":2,"10":3,"20":1}
-```
-
 ## Start
 
 1. Open [starter code](../starter/build-numeric-frequency-histogram-by-bucket-size.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Map every value to bucket lower bound floor(value/size)*size and increment count.
 
-**Hinglish:** Bucket boundaries fixed size; negative numbers floor correctly lower range. Every count bucket key mein.
+## Example
+
+```js
+bucketHistogram([3,7,12,18,19,21], 10);
+```
+Expected output:
+
+```text
+{"0":2,"10":3,"20":1}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { bucketHistogram };
   ```
 
   Expected: `{"5":1}`
+
+**Hinglish:** Bucket boundaries fixed size; negative numbers floor correctly lower range. Every count bucket key mein.
 
 ## Follow-up
 

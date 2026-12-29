@@ -8,17 +8,6 @@ Return level-by-level values array from tree `{ val, left, right }`. Implement `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-levelOrder({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
-```
-Expected output:
-
-```text
-[[3],[9,20],[15,7]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/binary-tree-level-order-traversal-bfs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Use BFS queue, consuming one level's node count before appending its child nodes.
 
-**Hinglish:** Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
+## Example
+
+```js
+levelOrder({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+```
+Expected output:
+
+```text
+[[3],[9,20],[15,7]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { levelOrder };
   ```
 
   Expected: `[[1]]`
+
+**Hinglish:** Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
 
 ## Follow-up
 

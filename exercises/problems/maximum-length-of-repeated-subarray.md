@@ -8,17 +8,6 @@ Return max length of subarray appearing identically in both `a` and `b`. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findLengthSubarray([1,2,3,2,1], [3,2,1,4,7]);
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-length-of-repeated-subarray.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Dynamic programming tracks matching suffix lengths for pairs of positions, retaining the maximum contiguous match.
 
-**Hinglish:** A[i]===B[j] toh diagonal previous length+1, else zero. Maximum contiguous repeated subarray length.
+## Example
+
+```js
+findLengthSubarray([1,2,3,2,1], [3,2,1,4,7]);
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findLengthSubarray };
   ```
 
   Expected: `0`
+
+**Hinglish:** A[i]===B[j] toh diagonal previous length+1, else zero. Maximum contiguous repeated subarray length.
 
 ## Follow-up
 

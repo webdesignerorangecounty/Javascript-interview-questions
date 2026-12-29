@@ -8,17 +8,6 @@ Increment integer represented as array of decimal digits by 1. Implement `plusOn
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-plusOne([1,2,9]);
-```
-Expected output:
-
-```text
-[1,3,0]
-```
-
 ## Start
 
 1. Open [starter code](../starter/plus-one-to-big-integer-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Carry one from the last digit toward the front; prepend one if all digits overflow.
 
-**Hinglish:** Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
+## Example
+
+```js
+plusOne([1,2,9]);
+```
+Expected output:
+
+```text
+[1,3,0]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { plusOne };
   ```
 
   Expected: `[1]`
+
+**Hinglish:** Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
 
 ## Follow-up
 

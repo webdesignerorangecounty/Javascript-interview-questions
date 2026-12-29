@@ -8,17 +8,6 @@ Find the `k`th smallest element in row/col sorted matrix. Implement `kthSmallest
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-kthSmallestMatrix([[1,5,9],[10,11,13],[12,13,15]], 8);
-```
-Expected output:
-
-```text
-13
-```
-
 ## Start
 
 1. Open [starter code](../starter/kth-smallest-element-in-sorted-matrix.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Flatten matrix, numeric-sort all entries, and return index k-1.
 
-**Hinglish:** Matrix values flat aur sort ascending; k-th smallest position k-1. Simpler solution memory/sort cost leta hai.
+## Example
+
+```js
+kthSmallestMatrix([[1,5,9],[10,11,13],[12,13,15]], 8);
+```
+Expected output:
+
+```text
+13
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { kthSmallestMatrix };
   ```
 
   Expected: `1`
+
+**Hinglish:** Matrix values flat aur sort ascending; k-th smallest position k-1. Simpler solution memory/sort cost leta hai.
 
 ## Follow-up
 

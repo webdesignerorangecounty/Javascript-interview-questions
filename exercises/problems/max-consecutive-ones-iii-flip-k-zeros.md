@@ -8,17 +8,6 @@ Return longest subarray of 1s possible by flipping at most `k` zeros. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-longestOnes([1,1,1,0,0,0,1,1,1,1,0], 2);
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/max-consecutive-ones-iii-flip-k-zeros.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count zeroes in a moving window, shrink whenever more than k zeroes require flipping.
 
-**Hinglish:** Ones streak with up to k zero flips: right expand, zeros>k par left remove, max valid window.
+## Example
+
+```js
+longestOnes([1,1,1,0,0,0,1,1,1,1,0], 2);
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { longestOnes };
   ```
 
   Expected: `0`
+
+**Hinglish:** Ones streak with up to k zero flips: right expand, zeros>k par left remove, max valid window.
 
 ## Follow-up
 

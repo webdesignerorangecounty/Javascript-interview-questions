@@ -8,17 +8,6 @@ Return longest distance between consecutive 1 bits in binary representation of `
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[binaryGap(22), binaryGap(8), binaryGap(5)];
-```
-Expected output:
-
-```text
-[2,0,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-distance-between-adjacent-1-bits.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Inspect positions of set bits and retain largest distance between consecutive ones.
 
-**Hinglish:** Binary representation scan; previous 1 index remember, next 1 par gap calculate. Largest adjacent set-bit distance.
+## Example
+
+```js
+[binaryGap(22), binaryGap(8), binaryGap(5)];
+```
+Expected output:
+
+```text
+[2,0,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { binaryGap };
   ```
 
   Expected: `0`
+
+**Hinglish:** Binary representation scan; previous 1 index remember, next 1 par gap calculate. Largest adjacent set-bit distance.
 
 ## Follow-up
 

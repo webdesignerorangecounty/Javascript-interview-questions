@@ -8,17 +8,6 @@ Return array of characters appearing in every word including duplicates. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-commonChars(['bella','label','roller']);
-```
-Expected output:
-
-```text
-["e","l","l"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-common-characters-across-all-words.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Build frequency counts for each word and retain minimum frequency of each character across all words.
 
-**Hinglish:** Har letter ka min count all words mein common occurrences decide. min times char append.
+## Example
+
+```js
+commonChars(['bella','label','roller']);
+```
+Expected output:
+
+```text
+["e","l","l"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { commonChars };
   ```
 
   Expected: `["a"]`
+
+**Hinglish:** Har letter ka min count all words mein common occurrences decide. min times char append.
 
 ## Follow-up
 

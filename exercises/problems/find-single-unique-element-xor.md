@@ -8,17 +8,6 @@ Every element appears twice except one — find it in O(1) space. Implement `sin
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-singleNumber([2,2,1]);
-```
-Expected output:
-
-```text
-1
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-single-unique-element-xor.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** XOR all integers; equal pairs cancel and remaining value survives.
 
-**Hinglish:** a XOR a =0 aur a XOR 0=a, isliye pair values cancel hoke unique 32-bit number bachta hai.
+## Example
+
+```js
+singleNumber([2,2,1]);
+```
+Expected output:
+
+```text
+1
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { singleNumber };
   ```
 
   Expected: `7`
+
+**Hinglish:** a XOR a =0 aur a XOR 0=a, isliye pair values cancel hoke unique 32-bit number bachta hai.
 
 ## Follow-up
 

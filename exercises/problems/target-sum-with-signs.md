@@ -8,17 +8,6 @@ Count ways to assign `+` or `-` before each element to sum to `target`. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findTargetSumWays([1,1,1,1,1], 3);
-```
-Expected output:
-
-```text
-5
-```
-
 ## Start
 
 1. Open [starter code](../starter/target-sum-with-signs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count reachable signed sums by extending each prior sum with both +n and -n.
 
-**Hinglish:** DP Map sum->ways. Har number se plus aur minus new sums, same sum ke ways accumulate; target count.
+## Example
+
+```js
+findTargetSumWays([1,1,1,1,1], 3);
+```
+Expected output:
+
+```text
+5
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findTargetSumWays };
   ```
 
   Expected: `0`
+
+**Hinglish:** DP Map sum->ways. Har number se plus aur minus new sums, same sum ke ways accumulate; target count.
 
 ## Follow-up
 

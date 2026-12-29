@@ -8,17 +8,6 @@ Count strings in `[left..right]` starting and ending with a vowel. Implement `vo
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-vowelStrings(['are','amy','u'], 0, 2);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-vowel-strings-in-range.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count selected-range words whose first and last letter both belong to lowercase vowel set.
 
-**Hinglish:** Indices l..r inclusive, w[0] aur last char vowels hon toh count++. Middle letters irrelevant.
+## Example
+
+```js
+vowelStrings(['are','amy','u'], 0, 2);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { vowelStrings };
   ```
 
   Expected: `1`
+
+**Hinglish:** Indices l..r inclusive, w[0] aur last char vowels hon toh count++. Middle letters irrelevant.
 
 ## Follow-up
 

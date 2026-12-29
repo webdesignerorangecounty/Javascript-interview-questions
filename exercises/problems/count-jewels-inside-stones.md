@@ -8,17 +8,6 @@ Count how many characters in `stones` exist in `jewels`. Implement `numJewelsInS
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-numJewelsInStones('aA', 'aAAbbbb');
-```
-Expected output:
-
-```text
-3
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-jewels-inside-stones.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Build Set of jewel symbols and count each matching stone occurrence.
 
-**Hinglish:** Jewel types ko Set mein rakho, stones scan karo. Har matching stone par count increment, duplicate occurrences included hain.
+## Example
+
+```js
+numJewelsInStones('aA', 'aAAbbbb');
+```
+Expected output:
+
+```text
+3
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { numJewelsInStones };
   ```
 
   Expected: `0`
+
+**Hinglish:** Jewel types ko Set mein rakho, stones scan karo. Har matching stone par count increment, duplicate occurrences included hain.
 
 ## Follow-up
 

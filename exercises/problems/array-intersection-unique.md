@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-intersection([1,2,2,3], [2,3,4]);
-```
-Expected output:
-
-```text
-[2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/array-intersection-unique.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Build membership Set for second array, then emit each common first-array item once.
 
-**Hinglish:** Second array Set se membership check karo. Seen Set duplicate common values skip karta hai, first-array order preserve.
+## Example
+
+```js
+intersection([1,2,2,3], [2,3,4]);
+```
+Expected output:
+
+```text
+[2,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { intersection };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Second array Set se membership check karo. Seen Set duplicate common values skip karta hai, first-array order preserve.
 
 ## Follow-up
 

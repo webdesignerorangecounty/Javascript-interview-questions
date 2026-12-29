@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const c = createContainer(); c.register('db', ()=>({ok:true})); c.register('svc', (r)=>({db:r.resolve('db')})); return c.resolve('svc').db.ok;
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/mini-dependency-injection-container.cjs).
@@ -35,7 +24,16 @@ true
 
 **English:** Register factories in a Map and lazily cache their resolved instances.
 
-**Hinglish:** resolve key missing instance par registered factory run, result cache. Missing registration error; singleton-style simplified container.
+## Example
+
+```js
+const c = createContainer(); c.register('db', ()=>({ok:true})); c.register('svc', (r)=>({db:r.resolve('db')})); return c.resolve('svc').db.ok;
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createContainer };
   ```
 
   Expected: `true`
+
+**Hinglish:** resolve key missing instance par registered factory run, result cache. Missing registration error; singleton-style simplified container.
 
 ## Follow-up
 

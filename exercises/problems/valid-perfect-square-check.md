@@ -8,17 +8,6 @@ Return true if positive integer `num` is a perfect square without `Math.sqrt`. I
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isPerfectSquare(16), isPerfectSquare(14)];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/valid-perfect-square-check.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search positive integer candidates, comparing their square with n until equal or exhausted.
 
-**Hinglish:** Mid ka square compare karo; chhota toh higher candidate, bada toh lower. Exact match true, otherwise false.
+## Example
+
+```js
+[isPerfectSquare(16), isPerfectSquare(14)];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isPerfectSquare };
   ```
 
   Expected: `true`
+
+**Hinglish:** Mid ka square compare karo; chhota toh higher candidate, bada toh lower. Exact match true, otherwise false.
 
 ## Follow-up
 

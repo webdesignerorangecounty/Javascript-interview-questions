@@ -8,17 +8,6 @@ Count pairs `i < j` such that `nums[i] === nums[j]`. Implement `numIdenticalPair
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-numIdenticalPairs([1,2,3,1,1,3]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/number-of-identical-good-pairs.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count equal-value index pairs, either directly or from frequency contributions.
 
-**Hinglish:** Same value ke prior occurrences jitne naye equal pairs current index se bante hain. Count unordered i<j pairs.
+## Example
+
+```js
+numIdenticalPairs([1,2,3,1,1,3]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { numIdenticalPairs };
   ```
 
   Expected: `0`
+
+**Hinglish:** Same value ke prior occurrences jitne naye equal pairs current index se bante hain. Count unordered i<j pairs.
 
 ## Follow-up
 

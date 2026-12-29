@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-countAllKeys({a:1, b:{c:2, d:{e:3}}});
-```
-Expected output:
-
-```text
-5
-```
-
 ## Start
 
 1. Open [starter code](../starter/count-total-keys-across-nested-objects.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Count keys of plain records recursively; return zero for arrays and primitive values under this contract.
 
-**Hinglish:** Object keys count mein 1 add per entry aur record-valued child recurse. Arrays aur primitives ko skip karta hai.
+## Example
+
+```js
+countAllKeys({a:1, b:{c:2, d:{e:3}}});
+```
+Expected output:
+
+```text
+5
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { countAllKeys };
   ```
 
   Expected: `0`
+
+**Hinglish:** Object keys count mein 1 add per entry aur record-valued child recurse. Arrays aur primitives ko skip karta hai.
 
 ## Follow-up
 

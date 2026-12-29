@@ -8,17 +8,6 @@ Compute the Nth Fibonacci number cleanly in O(n) time & O(1) space. Implement `f
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[fib(2), fib(4), fib(10)];
-```
-Expected output:
-
-```text
-[1,3,55]
-```
-
 ## Start
 
 1. Open [starter code](../starter/fibonacci-number-o-1-space.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Start with the two base Fibonacci values and roll the pair n times.
 
-**Hinglish:** Previous a,b se next a+b; pair update se O(1) variables mein nth Fibonacci.
+## Example
+
+```js
+[fib(2), fib(4), fib(10)];
+```
+Expected output:
+
+```text
+[1,3,55]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { fib };
   ```
 
   Expected: `1`
+
+**Hinglish:** Previous a,b se next a+b; pair update se O(1) variables mein nth Fibonacci.
 
 ## Follow-up
 

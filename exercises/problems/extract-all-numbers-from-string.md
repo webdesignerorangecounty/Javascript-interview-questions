@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-extractNumbers('order 42 costs -5 dollars and 19 cents');
-```
-Expected output:
-
-```text
-[42,-5,19]
-```
-
 ## Start
 
 1. Open [starter code](../starter/extract-all-numbers-from-string.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use a regex for optional minus and digits; convert each match to a Number.
 
-**Hinglish:** Text mein signed integer substrings regex se find karo, Number map return. Decimal/exponent parsing is simplified contract se alag.
+## Example
+
+```js
+extractNumbers('order 42 costs -5 dollars and 19 cents');
+```
+Expected output:
+
+```text
+[42,-5,19]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { extractNumbers };
   ```
 
   Expected: `[100]`
+
+**Hinglish:** Text mein signed integer substrings regex se find karo, Number map return. Decimal/exponent parsing is simplified contract se alag.
 
 ## Follow-up
 

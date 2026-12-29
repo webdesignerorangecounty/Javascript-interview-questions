@@ -8,17 +8,6 @@ Among points sharing `x` or `y`, return index with smallest Manhattan distance, 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-nearestValidPoint(3,4,[[1,2],[3,1],[2,4],[2,3],[4,4]]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-nearest-valid-point-sharing-x-or-y.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** For each point sharing x or y with target, minimize Manhattan distance, preserving earliest tie index.
 
-**Hinglish:** Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
+## Example
+
+```js
+nearestValidPoint(3,4,[[1,2],[3,1],[2,4],[2,3],[4,4]]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { nearestValidPoint };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
 
 ## Follow-up
 

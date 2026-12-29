@@ -8,17 +8,6 @@ Multiply two arbitrary-length decimal digit strings accurately. Implement `multi
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[multiplyStrings('2','3'), multiplyStrings('123','456')];
-```
-Expected output:
-
-```text
-["6","56088"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/multiply-two-non-negative-numeric-strings.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Multiply individual digit pairs into positional result array and propagate carries, removing leading zeros.
 
-**Hinglish:** Long multiplication har digit pair contribution positions i+j ke aas-paas add. Carry normalize aur zero formatting.
+## Example
+
+```js
+[multiplyStrings('2','3'), multiplyStrings('123','456')];
+```
+Expected output:
+
+```text
+["6","56088"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { multiplyStrings };
   ```
 
   Expected: `"9801"`
+
+**Hinglish:** Long multiplication har digit pair contribution positions i+j ke aas-paas add. Carry normalize aur zero formatting.
 
 ## Follow-up
 

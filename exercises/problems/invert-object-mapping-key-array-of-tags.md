@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-invertGroups({a:['x','y'], b:['y']});
-```
-Expected output:
-
-```text
-{"x":["a"],"y":["a","b"]}
-```
-
 ## Start
 
 1. Open [starter code](../starter/invert-object-mapping-key-array-of-tags.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** For each original key and its tag list, append that key to the tag's output group.
 
-**Hinglish:** Reverse mapping: category->tags list ko tag->categories list mein convert. Shared tag multiple keys collect.
+## Example
+
+```js
+invertGroups({a:['x','y'], b:['y']});
+```
+Expected output:
+
+```text
+{"x":["a"],"y":["a","b"]}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { invertGroups };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Reverse mapping: category->tags list ko tag->categories list mein convert. Shared tag multiple keys collect.
 
 ## Follow-up
 

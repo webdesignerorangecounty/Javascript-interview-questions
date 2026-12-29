@@ -8,17 +8,6 @@ Check whether binary tree `{ val, left, right }` satisfies BST ordering. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-isValidBST({val:2,left:{val:1},right:{val:3}});
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/validate-binary-search-tree.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Carry valid lower/upper bounds down the tree; each node must be strictly inside its inherited range.
 
-**Hinglish:** BST sirf parent compare nahi; ancestors ki min/max range maintain. Left upper=node val, right lower=node val.
+## Example
+
+```js
+isValidBST({val:2,left:{val:1},right:{val:3}});
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isValidBST };
   ```
 
   Expected: `true`
+
+**Hinglish:** BST sirf parent compare nahi; ancestors ki min/max range maintain. Left upper=node val, right lower=node val.
 
 ## Follow-up
 

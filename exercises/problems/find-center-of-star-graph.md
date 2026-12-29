@@ -8,17 +8,6 @@ Find center node shared across star graph edges in O(1). Implement `findCenter(e
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findCenter([[1,2],[2,3],[4,2]]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-center-of-star-graph.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Inspect the shared endpoint in first two edges of a valid star graph.
 
-**Hinglish:** Star graph ki har edge center share karti hai; first two edges ka common vertex center.
+## Example
+
+```js
+findCenter([[1,2],[2,3],[4,2]]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findCenter };
   ```
 
   Expected: `9`
+
+**Hinglish:** Star graph ki har edge center share karti hai; first two edges ka common vertex center.
 
 ## Follow-up
 

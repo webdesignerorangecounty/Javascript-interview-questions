@@ -8,17 +8,6 @@ Return `1`, `-1`, or `0` for product sign without overflowing. Implement `arrayS
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[arraySign([-1,-2,-3,-4,3,2,1]), arraySign([1,5,0,2,-3]), arraySign([-1,1,-1,1,-1])];
-```
-Expected output:
-
-```text
-[1,0,-1]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sign-of-the-product-of-an-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track sign through negatives and return zero immediately if any zero occurs.
 
-**Hinglish:** Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
+## Example
+
+```js
+[arraySign([-1,-2,-3,-4,3,2,1]), arraySign([1,5,0,2,-3]), arraySign([-1,1,-1,1,-1])];
+```
+Expected output:
+
+```text
+[1,0,-1]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { arraySign };
   ```
 
   Expected: `-1`
+
+**Hinglish:** Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
 
 ## Follow-up
 

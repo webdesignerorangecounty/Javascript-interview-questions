@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { blocks, verify } from './same-page.mjs';
 import { readmeGroups } from './readme-groups.mjs';
-import { attachBilingual, bilingual } from './bilingual.mjs';
+import { sampleIds } from './sample-ids.mjs';
+import { attachBilingual, bilingual, englishAnswer, hinglishAnswer } from './bilingual.mjs';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -17,7 +18,7 @@ const label=s=>s.replace(/^\d+-/,'').split('-').map(w=>w==='dom'?'DOM':w==='intl
 const code='\x60\x60\x60';
 function cell(s){return String(s).replaceAll('|','\\|').replaceAll('\n',' ')}
 // Reuse the already validated tracing examples for matching concepts, without adding to item counts.
-const sampleIds={Q007:27,Q009:36,Q010:123,Q014:123,Q021:3,Q022:47,Q023:46,Q024:46,Q032:50,Q033:16,Q036:54,Q037:54,Q040:48,Q042:16,Q043:49,Q047:51,Q052:34,Q056:39,Q060:38,Q062:42,Q063:41,Q072:40,Q079:22,Q080:22,Q083:23,Q086:27,Q088:25,Q089:26,Q091:28,Q092:77,Q093:21,Q094:24,Q105:29,Q109:30,Q110:31,Q116:7,Q119:12,Q122:4,Q124:5,Q125:6,Q127:7,Q128:8,Q130:2,Q131:2,Q133:13,Q134:14,Q135:10,Q137:16,Q139:17,Q145:18,Q148:74,Q149:73,Q151:57,Q153:52,Q154:52,Q155:50,Q157:53,Q160:55,Q163:56,Q166:57,Q168:58,Q169:58,Q171:59,Q176:64,Q177:65,Q179:61,Q180:62,Q186:63,Q187:60,Q191:83,Q192:84,Q193:85,Q194:86,Q196:88,Q197:89,Q198:92,Q199:90,Q200:93,Q202:94,Q204:95,Q216:97,Q219:98,Q251:78,Q253:78,Q254:80,Q256:79,Q258:81,Q262:82,Q264:70,Q266:71,Q268:72,Q275:67,Q276:68,Q277:69,Q279:124,Q310:103,Q311:104,Q313:101,Q314:100,Q333:105,Q423:106};
+
 function relatedExample(r){
  const index=sampleIds[r.id];
  if(!index)return '';
@@ -29,11 +30,11 @@ for(const topic of topics){
  const rows=concepts.filter(r=>r.topic===topic);
  const intro='Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).';
  const toc=rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')').join('\n');
- const body=rows.map(r=>'## '+r.id+'\n\n**'+r.q+'**\n\nLevel: '+r.level+'\n\n<details><summary>Interview answer</summary>\n\n'+bilingual(r.answer,r.hinglish)+relatedExample(r)+'\n\n</details>\n\n[Back to chapter](#'+topic.replace(/^\d+-/,'')+') · [All topics](../README.md#interview-theory)').join('\n\n---\n\n');
+ const body=rows.map(r=>'## '+r.id+'\n\n**'+r.q+'**\n\nLevel: '+r.level+'\n\n<details><summary>Interview answer</summary>\n\n'+bilingual(r.answer,r.hinglish,relatedExample(r))+'\n\n</details>\n\n[Back to chapter](#'+topic.replace(/^\d+-/,'')+') · [All topics](../README.md#interview-theory)').join('\n\n---\n\n');
  write('questions/'+topic+'.md','# '+label(topic)+'\n\n'+intro+'\n\n'+toc+'\n\n'+body);
 }
 const outputsToc=outputs.map(r=>'| ['+r.id+'](#'+r.id.toLowerCase()+') | '+cell(r.title)+' | '+r.level+' |').join('\n');
-const outputsBody=outputs.map(r=>'## '+r.id+'\n\n**'+r.title+'** · '+r.level+'\n\nWhat value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.\n\n'+code+'js\n'+r.body+'\n'+code+'\n\n<details><summary>Expected JSON result and reasoning</summary>\n\n'+code+'json\n'+r.expected+'\n'+code+'\n\n'+bilingual(r.explanation,r.hinglish)+'\n\n</details>\n\n[Back to list](#output-prediction)').join('\n\n---\n\n');
+const outputsBody=outputs.map(r=>'## '+r.id+'\n\n**'+r.title+'** · '+r.level+'\n\nWhat value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.\n\n<details><summary>Code, expected JSON result and reasoning</summary>\n\n'+bilingual(r.explanation,r.hinglish,code+'js\n'+r.body+'\n'+code+'\n\n**Expected JSON:**\n\n'+code+'json\n'+r.expected+'\n'+code)+'\n\n</details>\n\n[Back to list](#output-prediction)').join('\n\n---\n\n');
 write('output-prediction/README.md','# Output prediction\n\n'+outputs.length+' standalone code tracing questions with explicit expected values; run them with the repo QA command.\n\n| ID | Topic | Level |\n|---|---|---|\n'+outputsToc+'\n\n'+outputsBody);
 const difficulty={Easy:'Beginner',Medium:'Intermediate',Hard:'Advanced'};
 const fixtureCount=tasks.reduce((n,t)=>n+t.tests.length,0);
@@ -44,7 +45,7 @@ for(const t of tasks){
  const examples=(t.examples||[]).map(e=>code+'js\n'+e.input+'\n'+code+'\nExpected: '+code.replace('','','') /* replace below */).map((s,i)=>s.slice(0,s.indexOf('Expected:'))+'Expected output:\n\n'+code+'text\n'+String(t.examples[i].output)+'\n'+code).join('\n\n');
  const fixture=t.tests.map(x=>'- **'+x.label+'**\n\n  '+code+'js\n  '+x.code+'\n  '+code+'\n\n  Expected: `'+JSON.stringify(x.expected).replaceAll('`','\\`')+'`').join('\n\n');
  const constr=(t.constraints||[]).map(c=>'- '+c).join('\n');
- const doc='# '+t.title+'\n\n**Level:** '+(difficulty[t.difficulty]||t.difficulty)+' · **Topics:** '+(t.tags||[]).join(', ')+'\n\n## Task\n\n'+t.prompt+'\n\nWork against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.\n\n'+(constr?'## Scope\n\n'+constr+'\n\n':'')+(examples?'## Example\n\n'+examples+'\n\n':'')+'## Start\n\n1. Open [starter code](../starter/'+t.slug+'.cjs).\n2. Implement the exported function.\n3. Run `node scripts/check.mjs '+t.slug+' starter` from the repository root.\n4. Review the [sample solution](../solution/'+t.slug+'.cjs) and compare approaches.\n\n## Solution explained\n\n'+bilingual(t.explanation,t.hinglish)+'\n\n## Full sample solution\n\n'+code+'js\n'+t.solutionCode+'\n'+code+'\n\n## Fixture contract\n\n'+fixture+'\n\n## Follow-up\n\nExplain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.\n\n[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)';
+ const doc='# '+t.title+'\n\n**Level:** '+(difficulty[t.difficulty]||t.difficulty)+' · **Topics:** '+(t.tags||[]).join(', ')+'\n\n## Task\n\n'+t.prompt+'\n\nWork against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.\n\n'+(constr?'## Scope\n\n'+constr+'\n\n':'')+'## Start\n\n1. Open [starter code](../starter/'+t.slug+'.cjs).\n2. Implement the exported function.\n3. Run `node scripts/check.mjs '+t.slug+' starter` from the repository root.\n4. Review the [sample solution](../solution/'+t.slug+'.cjs) and compare approaches.\n\n## Solution explained\n\n'+englishAnswer(t.explanation)+'\n\n'+(examples?'## Example\n\n'+examples+'\n\n':'')+'## Full sample solution\n\n'+code+'js\n'+t.solutionCode+'\n'+code+'\n\n## Fixture contract\n\n'+fixture+'\n\n'+hinglishAnswer(t.hinglish)+'\n\n## Follow-up\n\nExplain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.\n\n[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)';
  write('exercises/problems/'+t.slug+'.md',doc);write('exercises/starter/'+t.slug+'.cjs',t.starterCode);write('exercises/solution/'+t.slug+'.cjs',t.solutionCode);
 }
 const topicRows=topics.map(t=>'| ['+label(t)+'](questions/'+t+'.md) | '+concepts.filter(r=>r.topic===t).length+' |').join('\n');
@@ -60,7 +61,7 @@ const readme=`# JavaScript Interview Questions & Coding Practice — 2027 Editio
 
 **${total.toLocaleString('en-US')} interview preparation items**: ${concepts.length} original theory answers + ${outputs.length} executable output-prediction questions + ${tasks.length} selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
-Every item includes independent **English + Roman-script Hinglish** explanations. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
+Every item includes independent **English + Roman-script Hinglish** explanations, with English first, relevant code/examples next, and Hinglish last. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
 
 ## Learning resources
 

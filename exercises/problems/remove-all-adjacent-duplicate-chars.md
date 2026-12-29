@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-removeAdjDups('abbaca');
-```
-Expected output:
-
-```text
-"ca"
-```
-
 ## Start
 
 1. Open [starter code](../starter/remove-all-adjacent-duplicate-chars.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use stack to cancel adjacent equal characters, including new adjacency formed after removals.
 
-**Hinglish:** Current char top equal ho toh pop pair; otherwise push. End stack join after all cascading removals.
+## Example
+
+```js
+removeAdjDups('abbaca');
+```
+Expected output:
+
+```text
+"ca"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { removeAdjDups };
   ```
 
   Expected: `""`
+
+**Hinglish:** Current char top equal ho toh pop pair; otherwise push. End stack join after all cascading removals.
 
 ## Follow-up
 

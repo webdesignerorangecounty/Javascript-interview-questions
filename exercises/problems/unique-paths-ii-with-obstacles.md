@@ -8,17 +8,6 @@ Count paths from `(0,0)` to bottom-right avoiding `1` obstacle cells. Implement 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-uniquePathsWithObstacles([[0,0,0],[0,1,0],[0,0,0]]);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/unique-paths-ii-with-obstacles.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Compute grid path counts from top/left, resetting blocked cells to zero.
 
-**Hinglish:** Blocked grid cell par dp zero karo. Free cell ke liye above+left counts add, last cell total paths.
+## Example
+
+```js
+uniquePathsWithObstacles([[0,0,0],[0,1,0],[0,0,0]]);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { uniquePathsWithObstacles };
   ```
 
   Expected: `0`
+
+**Hinglish:** Blocked grid cell par dp zero karo. Free cell ke liye above+left counts add, last cell total paths.
 
 ## Follow-up
 

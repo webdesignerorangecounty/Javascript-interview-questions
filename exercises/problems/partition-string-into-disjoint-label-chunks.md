@@ -8,17 +8,6 @@ Partition string into max chunks so each letter appears in at most one chunk. Im
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-partitionLabels('ababcbacadefegdehijhklij');
-```
-Expected output:
-
-```text
-[9,7,8]
-```
-
 ## Start
 
 1. Open [starter code](../starter/partition-string-into-disjoint-label-chunks.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Record final occurrence of every character; expand current partition boundary to cover them all.
 
-**Hinglish:** Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
+## Example
+
+```js
+partitionLabels('ababcbacadefegdehijhklij');
+```
+Expected output:
+
+```text
+[9,7,8]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { partitionLabels };
   ```
 
   Expected: `[1]`
+
+**Hinglish:** Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
 
 ## Follow-up
 

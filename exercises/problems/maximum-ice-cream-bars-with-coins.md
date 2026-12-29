@@ -8,17 +8,6 @@ Buy max number of items from `costs` array within `coins` budget. Implement `max
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maxIceCream([1,3,2,4,1], 7);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-ice-cream-bars-with-coins.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort ice-cream costs ascending and buy greedily until next exceeds remaining coins.
 
-**Hinglish:** Cheapest first purchase maximum count allow. Coins subtract per item, insufficient par stop.
+## Example
+
+```js
+maxIceCream([1,3,2,4,1], 7);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maxIceCream };
   ```
 
   Expected: `6`
+
+**Hinglish:** Cheapest first purchase maximum count allow. Coins subtract per item, insufficient par stop.
 
 ## Follow-up
 

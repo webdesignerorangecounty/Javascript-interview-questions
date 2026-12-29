@@ -8,17 +8,6 @@ Return elements of an m×n matrix in clockwise spiral order. Implement `spiralOr
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-spiralOrder([[1,2,3],[4,5,6],[7,8,9]]);
-```
-Expected output:
-
-```text
-[1,2,3,6,9,8,7,4,5]
-```
-
 ## Start
 
 1. Open [starter code](../starter/spiral-matrix-traversal.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Traverse matrix boundaries clockwise and shrink top/right/bottom/left until they cross.
 
-**Hinglish:** Top row, right column, bottom reverse, left reverse visit karo; boundaries update se duplicate traversal avoid.
+## Example
+
+```js
+spiralOrder([[1,2,3],[4,5,6],[7,8,9]]);
+```
+Expected output:
+
+```text
+[1,2,3,6,9,8,7,4,5]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { spiralOrder };
   ```
 
   Expected: `[7]`
+
+**Hinglish:** Top row, right column, bottom reverse, left reverse visit karo; boundaries update se duplicate traversal avoid.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Count elements `x` in `a` where no `y` in `b` satisfies `|x - y| <= d`. Implemen
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findTheDistanceValue([4,5,8], [10,9,1,8], 2);
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-distance-value-between-two-arrays.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** For each value in first array, ensure all second-array distances exceed d, then count successes.
 
-**Hinglish:** Every x in A ke liye abs(x-y)>d for all B. Ek close y milte hi x exclude.
+## Example
+
+```js
+findTheDistanceValue([4,5,8], [10,9,1,8], 2);
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findTheDistanceValue };
   ```
 
   Expected: `0`
+
+**Hinglish:** Every x in A ke liye abs(x-y)>d for all B. Ek close y milte hi x exclude.
 
 ## Follow-up
 

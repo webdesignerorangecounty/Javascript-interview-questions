@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-omit({a:1,b:2,c:3}, ['b']);
-```
-Expected output:
-
-```text
-{"a":1,"c":3}
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-omit-object-utility.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Make a Set of omitted keys and copy all remaining own enumerable entries.
 
-**Hinglish:** Remove list Set mein rakho, Object.entries se usme nahi aane wali properties new object mein copy.
+## Example
+
+```js
+omit({a:1,b:2,c:3}, ['b']);
+```
+Expected output:
+
+```text
+{"a":1,"c":3}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { omit };
   ```
 
   Expected: `{"x":9}`
+
+**Hinglish:** Remove list Set mein rakho, Object.entries se usme nahi aane wali properties new object mein copy.
 
 ## Follow-up
 

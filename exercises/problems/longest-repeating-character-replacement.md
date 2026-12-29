@@ -8,17 +8,6 @@ Longest substring after replacing at most `k` characters to make all equal. Impl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-characterReplacement('AABABBA', 1);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-repeating-character-replacement.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain window counts and maximum frequency; shrink when window size minus major count exceeds k.
 
-**Hinglish:** Longest same-letter window ke liye replacements=windowLength-maxFreq. Budget k exceed ho toh left move.
+## Example
+
+```js
+characterReplacement('AABABBA', 1);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { characterReplacement };
   ```
 
   Expected: `1`
+
+**Hinglish:** Longest same-letter window ke liye replacements=windowLength-maxFreq. Budget k exceed ho toh left move.
 
 ## Follow-up
 

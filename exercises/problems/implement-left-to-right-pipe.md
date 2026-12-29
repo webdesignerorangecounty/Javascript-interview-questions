@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-pipe((x)=>x+1, (x)=>x*3)(4);
-```
-Expected output:
-
-```text
-15
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-left-to-right-pipe.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Reduce through supplied functions from left to right.
 
-**Hinglish:** Input first function ko, output second ko. reduce accumulator chain se next transform milta hai.
+## Example
+
+```js
+pipe((x)=>x+1, (x)=>x*3)(4);
+```
+Expected output:
+
+```text
+15
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { pipe };
   ```
 
   Expected: `9`
+
+**Hinglish:** Input first function ko, output second ko. reduce accumulator chain se next transform milta hai.
 
 ## Follow-up
 

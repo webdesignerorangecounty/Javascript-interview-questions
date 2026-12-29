@@ -8,17 +8,6 @@ Return true if any integer appears at least twice. Implement `containsDuplicate(
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-containsDuplicate([1,2,3,1]);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/contains-duplicate-element.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Compare unique Set size with original length.
 
-**Hinglish:** Set duplicates hata deta hai. Agar size length se kam hai toh repeated element mila.
+## Example
+
+```js
+containsDuplicate([1,2,3,1]);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { containsDuplicate };
   ```
 
   Expected: `false`
+
+**Hinglish:** Set duplicates hata deta hai. Agar size length se kam hai toh repeated element mila.
 
 ## Follow-up
 

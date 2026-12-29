@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-runMiddlewares({log:[]}, [async(c,n)=>{c.log.push(1); await n(); c.log.push(3);}, async(c)=>{c.log.push(2);}]);
-```
-Expected output:
-
-```text
-{"log":[1,2,3]}
-```
-
 ## Start
 
 1. Open [starter code](../starter/express-style-async-middleware-runner.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Compose middleware through recursive dispatch with a guarded next callback.
 
-**Hinglish:** Middleware ctx aur next accept karta hai; await next se downstream run, repeated next same dispatch index error.
+## Example
+
+```js
+runMiddlewares({log:[]}, [async(c,n)=>{c.log.push(1); await n(); c.log.push(3);}, async(c)=>{c.log.push(2);}]);
+```
+Expected output:
+
+```text
+{"log":[1,2,3]}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { runMiddlewares };
   ```
 
   Expected: `{"x":9}`
+
+**Hinglish:** Middleware ctx aur next accept karta hai; await next se downstream run, repeated next same dispatch index error.
 
 ## Follow-up
 

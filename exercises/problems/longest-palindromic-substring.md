@@ -8,17 +8,6 @@ Return the longest palindromic substring in `s`. Implement `longestPalindrome(s)
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-longestPalindrome('babad');
-```
-Expected output:
-
-```text
-"bab"
-```
-
 ## Start
 
 1. Open [starter code](../starter/longest-palindromic-substring.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Expand around every odd and even center; retain the longest valid slice.
 
-**Hinglish:** Har index se odd center aur adjacent pair even center expand karo while chars equal. Max length/start track karke substring return.
+## Example
+
+```js
+longestPalindrome('babad');
+```
+Expected output:
+
+```text
+"bab"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { longestPalindrome };
   ```
 
   Expected: `"a"`
+
+**Hinglish:** Har index se odd center aur adjacent pair even center expand karo while chars equal. Max length/start track karke substring return.
 
 ## Follow-up
 

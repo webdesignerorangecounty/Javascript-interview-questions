@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-takeRight([1,2,3,4], 2);
-```
-Expected output:
-
-```text
-[3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/take-last-n-elements-safely.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Return empty for nonpositive n, otherwise use slice with negative offset.
 
-**Hinglish:** Last n elements slice(-n) se milte hain; n<=0 explicitly empty, input untouched.
+## Example
+
+```js
+takeRight([1,2,3,4], 2);
+```
+Expected output:
+
+```text
+[3,4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { takeRight };
   ```
 
   Expected: `[]`
+
+**Hinglish:** Last n elements slice(-n) se milte hain; n<=0 explicitly empty, input untouched.
 
 ## Follow-up
 

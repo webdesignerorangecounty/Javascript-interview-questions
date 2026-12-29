@@ -8,17 +8,6 @@ Maximize sum of non-adjacent elements in array. Implement `rob(nums)` and export
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-rob([1,2,3,1]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/house-robber-maximum-loot.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain maximum loot with and without the previous house; never pick adjacent houses.
 
-**Hinglish:** Har house par skip ka total vs current+two-back ka total maximum lo. Adjacent house select nahi hoga.
+## Example
+
+```js
+rob([1,2,3,1]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { rob };
   ```
 
   Expected: `5`
+
+**Hinglish:** Har house par skip ka total vs current+two-back ka total maximum lo. Adjacent house select nahi hoga.
 
 ## Follow-up
 

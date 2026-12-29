@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const m = createMachine({initial:'idle', states:{idle:{on:{FETCH:'loading'}}, loading:{on:{OK:'done'}}}}); return [m.get(), m.send('FETCH'), m.send('NOOP'), m.send('OK')];
-```
-Expected output:
-
-```text
-["idle","loading","loading","done"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/finite-state-machine-runner.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Store current state and lookup an allowed next-state transition for each event.
 
-**Hinglish:** Machine initial state closure mein, event send par config[state].on[event] valid ho toh update; unknown event state same.
+## Example
+
+```js
+const m = createMachine({initial:'idle', states:{idle:{on:{FETCH:'loading'}}, loading:{on:{OK:'done'}}}}); return [m.get(), m.send('FETCH'), m.send('NOOP'), m.send('OK')];
+```
+Expected output:
+
+```text
+["idle","loading","loading","done"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createMachine };
   ```
 
   Expected: `"a"`
+
+**Hinglish:** Machine initial state closure mein, event send par config[state].on[event] valid ho toh update; unknown event state same.
 
 ## Follow-up
 

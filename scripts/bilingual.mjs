@@ -26,4 +26,6 @@ export function attachBilingual(theory,outputs,tasks) {
  tasks.forEach((r,i)=>{r.explanation=cr[i][0];r.hinglish=cr[i][1];});
  return {theory:theory.length,outputs:outputs.length,coding:tasks.length,total:theory.length+outputs.length+tasks.length};
 }
-export const bilingual=(english,hinglish)=>'**English:** '+english+'\n\n**Hinglish:** '+hinglish;
+export const englishAnswer=english=>'**English:** '+english;
+export const hinglishAnswer=hinglish=>'**Hinglish:** '+hinglish;
+export const bilingual=(english,hinglish,example='')=>[englishAnswer(english),example.trim(),hinglishAnswer(hinglish)].filter(Boolean).join('\n\n');

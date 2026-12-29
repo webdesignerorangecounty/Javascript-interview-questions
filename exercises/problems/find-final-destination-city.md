@@ -8,17 +8,6 @@ Given `[from, to]` path pairs with no loops, return destination city with no out
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-destCity([['London','New York'],['New York','Lima'],['Lima','Sao Paulo']]);
-```
-Expected output:
-
-```text
-"Sao Paulo"
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-final-destination-city.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Collect cities with outgoing paths, then find destination that never appears as a source.
 
-**Hinglish:** All source cities Set banao, destination list mein absent source city terminal destination hai.
+## Example
+
+```js
+destCity([['London','New York'],['New York','Lima'],['Lima','Sao Paulo']]);
+```
+Expected output:
+
+```text
+"Sao Paulo"
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { destCity };
   ```
 
   Expected: `"Z"`
+
+**Hinglish:** All source cities Set banao, destination list mein absent source city terminal destination hai.
 
 ## Follow-up
 

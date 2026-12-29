@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Keep function pure where expected
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-const h=createHistory(2); h.log('a'); h.log('b'); h.log('c'); return h.recent();
-```
-Expected output:
-
-```text
-["b","c"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-bounded-call-history-ring.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Append call records and drop oldest when capacity exceeded; return a copy of recent history.
 
-**Hinglish:** Bounded history array mein log add, length>cap toh shift. recent() copy, older records discarded.
+## Example
+
+```js
+const h=createHistory(2); h.log('a'); h.log('b'); h.log('c'); return h.recent();
+```
+Expected output:
+
+```text
+["b","c"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createHistory };
   ```
 
   Expected: `[5]`
+
+**Hinglish:** Bounded history array mein log add, length>cap toh shift. recent() copy, older records discarded.
 
 ## Follow-up
 

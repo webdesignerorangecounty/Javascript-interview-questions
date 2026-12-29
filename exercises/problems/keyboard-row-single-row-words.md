@@ -8,17 +8,6 @@ Return words typeable using letters of only one American keyboard row. Implement
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-findWordsRow(['Hello','Alaska','Dad','Peace']);
-```
-Expected output:
-
-```text
-["Alaska","Dad"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/keyboard-row-single-row-words.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Check each normalized word against keyboard row membership and include only single-row words.
 
-**Hinglish:** QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
+## Example
+
+```js
+findWordsRow(['Hello','Alaska','Dad','Peace']);
+```
+Expected output:
+
+```text
+["Alaska","Dad"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { findWordsRow };
   ```
 
   Expected: `["adsdf","sfd"]`
+
+**Hinglish:** QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return true if `t` is an anagram of `s`. Implement `isAnagram(s, t)` and export 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[isAnagram('anagram','nagaram'), isAnagram('rat','car')];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/valid-anagram-o-n-frequency.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count characters in one string and consume counts while scanning the other; lengths must match.
 
-**Hinglish:** Frequency count characters add, second string subtract. Extra/missing char par anagram false.
+## Example
+
+```js
+[isAnagram('anagram','nagaram'), isAnagram('rat','car')];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { isAnagram };
   ```
 
   Expected: `true`
+
+**Hinglish:** Frequency count characters add, second string subtract. Extra/missing char par anagram false.
 
 ## Follow-up
 

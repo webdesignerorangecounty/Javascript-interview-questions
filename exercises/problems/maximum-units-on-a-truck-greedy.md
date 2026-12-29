@@ -8,17 +8,6 @@ Given `[boxes, unitsPerBox]`, pick up to `truckSize` boxes maximizing total unit
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-maximumUnits([[1,3],[2,2],[3,1]], 4);
-```
-Expected output:
-
-```text
-8
-```
-
 ## Start
 
 1. Open [starter code](../starter/maximum-units-on-a-truck-greedy.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort box types by units per box descending and greedily fill remaining truck capacity.
 
-**Hinglish:** Per-box units highest first choose karo, remaining capacity tak boxes load. Greedy total units maximize karta hai.
+## Example
+
+```js
+maximumUnits([[1,3],[2,2],[3,1]], 4);
+```
+Expected output:
+
+```text
+8
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { maximumUnits };
   ```
 
   Expected: `0`
+
+**Hinglish:** Per-box units highest first choose karo, remaining capacity tak boxes load. Greedy total units maximize karta hai.
 
 ## Follow-up
 

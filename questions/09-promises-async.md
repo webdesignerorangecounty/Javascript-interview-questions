@@ -74,8 +74,6 @@ Level: Intermediate
 
 **English:** No. The executor runs synchronously during construction. Registered then handlers run asynchronously as promise reaction jobs.
 
-**Hinglish:** Promise constructor executor synchronously run karta hai. then reactions later microtask mein run hoti hain; creation automatically work defer nahi karti.
-
 **Runnable illustration — Promise executor scheduling**
 
 ```js
@@ -89,6 +87,8 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o083)
+
+**Hinglish:** Promise constructor executor synchronously run karta hai. then reactions later microtask mein run hoti hain; creation automatically work defer nahi karti.
 
 </details>
 
@@ -106,8 +106,6 @@ Level: Intermediate
 
 **English:** Its callback result determines a separate downstream promise, allowing independent continuations. A thrown exception rejects that returned promise.
 
-**Hinglish:** then ka resulting promise callback result adopt karta hai, thrown exception ko rejection banata hai. Isliye chaining mein har step naya promise hai.
-
 **Runnable illustration — Promise continuation return**
 
 ```js
@@ -121,6 +119,8 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o084)
+
+**Hinglish:** then ka resulting promise callback result adopt karta hai, thrown exception ko rejection banata hai. Isliye chaining mein har step naya promise hai.
 
 </details>
 
@@ -138,8 +138,6 @@ Level: Intermediate
 
 **English:** Catch is effectively then(undefined, onRejected) for the promise it follows. It handles upstream rejection, not errors thrown by an unrelated branch.
 
-**Hinglish:** catch rejection handler hai; preceding chain ki rejection ya thrown error handle karta hai. Handler return value se chain recover bhi ho sakti hai.
-
 **Runnable illustration — Recovering from rejected promise**
 
 ```js
@@ -153,6 +151,8 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o085)
+
+**Hinglish:** catch rejection handler hai; preceding chain ki rejection ya thrown error handle karta hai. Handler return value se chain recover bhi ho sakti hai.
 
 </details>
 
@@ -170,8 +170,6 @@ Level: Intermediate
 
 **English:** A normally completing cleanup preserves the original settlement. Throwing or returning a rejected promise from finally replaces the downstream rejection with the cleanup failure.
 
-**Hinglish:** finally cleanup run karta hai regardless settlement. Normal completion original state pass through, throw/reject original outcome replace kar sakta hai.
-
 **Runnable illustration — Finally preserving result**
 
 ```js
@@ -185,6 +183,8 @@ return await Promise.resolve(4).finally(()=>99);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o086)
+
+**Hinglish:** finally cleanup run karta hai regardless settlement. Normal completion original state pass through, throw/reject original outcome replace kar sakta hai.
 
 </details>
 
@@ -220,8 +220,6 @@ Level: Intermediate
 
 **English:** On success it returns fulfillment values in input iteration order, regardless of completion order. A rejection produces a rejection of the aggregate without canceling remaining operations.
 
-**Hinglish:** Promise.all input order mein values return karta hai, finishing order mein nahi. Kisi input ki rejection overall result reject karti hai.
-
 **Runnable illustration — All result input order**
 
 ```js
@@ -235,6 +233,8 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o088)
+
+**Hinglish:** Promise.all input order mein values return karta hai, finishing order mein nahi. Kisi input ki rejection overall result reject karti hai.
 
 </details>
 
@@ -252,8 +252,6 @@ Level: Intermediate
 
 **English:** When every outcome must be reported even if some operations fail. It returns per-input status records with value or reason after all settle.
 
-**Hinglish:** allSettled use karo jab har task ka success/failure status chahiye, even kuch fail ho jaaye. Result records input order mein aate hain.
-
 **Runnable illustration — AllSettled records**
 
 ```js
@@ -267,6 +265,8 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o089)
+
+**Hinglish:** allSettled use karo jab har task ka success/failure status chahiye, even kuch fail ho jaaye. Result records input order mein aate hain.
 
 </details>
 
@@ -284,8 +284,6 @@ Level: Intermediate
 
 **English:** The first settled input determines fulfillment or rejection; racing an empty iterable remains pending. It does not cancel the losing operations.
 
-**Hinglish:** race first settle hone wale input ka value ya rejection leta hai. Empty iterable pending forever; remaining tasks cancel nahi hote.
-
 **Runnable illustration — Race's empty pending status**
 
 ```js
@@ -299,6 +297,8 @@ false
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o092)
+
+**Hinglish:** race first settle hone wale input ka value ya rejection leta hai. Empty iterable pending forever; remaining tasks cancel nahi hote.
 
 </details>
 
@@ -316,8 +316,6 @@ Level: Intermediate
 
 **English:** It fulfills on the first fulfillment. When every input rejects, including an empty iterable, it rejects with an AggregateError.
 
-**Hinglish:** any first fulfilled promise leta hai. Sirf sab reject hone par AggregateError milta hai jisme errors input order mein hain.
-
 **Runnable illustration — Any tolerates early rejection**
 
 ```js
@@ -331,6 +329,8 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o090)
+
+**Hinglish:** any first fulfilled promise leta hai. Sirf sab reject hone par AggregateError milta hai jisme errors input order mein hain.
 
 </details>
 
@@ -348,8 +348,6 @@ Level: Intermediate
 
 **English:** It exposes a promise together with its resolve and reject functions without manually capturing them in an executor. Keep ownership clear to avoid unresolved work.
 
-**Hinglish:** withResolvers ek object mein promise, resolve aur reject provide karta hai. External event ko future promise settlement se link karna simpler hota hai.
-
 **Runnable illustration — External resolver once only**
 
 ```js
@@ -363,6 +361,8 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o093)
+
+**Hinglish:** withResolvers ek object mein promise, resolve aur reject provide karta hai. External event ko future promise settlement se link karna simpler hota hai.
 
 </details>
 
@@ -398,8 +398,6 @@ Level: Beginner
 
 **English:** A promise that fulfills with the returned value or rejects with an uncaught exception. Returning an existing promise adopts its settlement rather than returning the same identity.
 
-**Hinglish:** Async function always promise return karti hai, even normal return value ho. Thrown error rejected promise ban jata hai.
-
 **Runnable illustration — Async returning promise identity**
 
 ```js
@@ -413,6 +411,8 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o094)
+
+**Hinglish:** Async function always promise return karti hai, even normal return value ho. Thrown error rejected promise ban jata hai.
 
 </details>
 
@@ -448,8 +448,6 @@ Level: Intermediate
 
 **English:** Wrap the await in try/catch if handling locally, and rethrow when callers should know about failure. Returning a promise without await inside try may skip local rejection handling.
 
-**Hinglish:** Related awaited operations ko try/catch mein wrap karo aur expected failure handle karo. Catch mein meaningful recovery ya rethrow choose karo.
-
 **Runnable illustration — Await in try catches rejection**
 
 ```js
@@ -463,6 +461,8 @@ async function f(){try{return await Promise.reject('fail')}catch(e){return 'caug
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o095)
+
+**Hinglish:** Related awaited operations ko try/catch mein wrap karo aur expected failure handle karo. Catch mein meaningful recovery ya rethrow choose karo.
 
 </details>
 

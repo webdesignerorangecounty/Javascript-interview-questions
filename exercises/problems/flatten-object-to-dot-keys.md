@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-flattenObject({a:{b:{c:1}}, d:2});
-```
-Expected output:
-
-```text
-{"a.b.c":1,"d":2}
-```
-
 ## Start
 
 1. Open [starter code](../starter/flatten-object-to-dot-keys.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Traverse nested plain records, joining parent and child key with dots; keep leaves as values.
 
-**Hinglish:** Object andar object ho toh dot path extend karte jao. Primitive ya array leaf ko path key par store karo.
+## Example
+
+```js
+flattenObject({a:{b:{c:1}}, d:2});
+```
+Expected output:
+
+```text
+{"a.b.c":1,"d":2}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { flattenObject };
   ```
 
   Expected: `{}`
+
+**Hinglish:** Object andar object ho toh dot path extend karte jao. Primitive ya array leaf ko path key par store karo.
 
 ## Follow-up
 

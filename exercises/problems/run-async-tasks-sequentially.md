@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-runSequential([async()=>1, async()=>2, async()=>3]);
-```
-Expected output:
-
-```text
-[1,2,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/run-async-tasks-sequentially.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Await task functions one by one, storing results in invocation order.
 
-**Hinglish:** for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
+## Example
+
+```js
+runSequential([async()=>1, async()=>2, async()=>3]);
+```
+Expected output:
+
+```text
+[1,2,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { runSequential };
   ```
 
   Expected: `[10]`
+
+**Hinglish:** for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
 
 ## Follow-up
 

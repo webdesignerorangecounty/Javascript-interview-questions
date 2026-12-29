@@ -8,17 +8,6 @@ Return all subsets of a distinct integer array. Implement `subsets(nums)` and ex
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-subsets([1,2]);
-```
-Expected output:
-
-```text
-[[],[1],[2],[1,2]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/all-subsets-power-set.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Start with empty subset and duplicate existing subsets plus each new element.
 
-**Hinglish:** Har element ke liye previous subsets ka snapshot lo, each mein element add karke nayi subset list append.
+## Example
+
+```js
+subsets([1,2]);
+```
+Expected output:
+
+```text
+[[],[1],[2],[1,2]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { subsets };
   ```
 
   Expected: `8`
+
+**Hinglish:** Har element ke liye previous subsets ka snapshot lo, each mein element add karke nayi subset list append.
 
 ## Follow-up
 

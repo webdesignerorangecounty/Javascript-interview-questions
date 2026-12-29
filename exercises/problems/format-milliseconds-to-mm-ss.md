@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[formatMs(65000), formatMs(5000), formatMs(0)];
-```
-Expected output:
-
-```text
-["01:05","00:05","00:00"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/format-milliseconds-to-mm-ss.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Convert milliseconds to whole seconds, split minutes and seconds, and zero-pad both fields.
 
-**Hinglish:** ms/1000 floor, totalSeconds/60 floor minutes aur %60 seconds. Dono 2-digit minimum padding.
+## Example
+
+```js
+[formatMs(65000), formatMs(5000), formatMs(0)];
+```
+Expected output:
+
+```text
+["01:05","00:05","00:00"]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { formatMs };
   ```
 
   Expected: `"00:00"`
+
+**Hinglish:** ms/1000 floor, totalSeconds/60 floor minutes aur %60 seconds. Dono 2-digit minimum padding.
 
 ## Follow-up
 

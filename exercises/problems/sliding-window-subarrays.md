@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-windows([1,2,3,4], 2);
-```
-Expected output:
-
-```text
-[[1,2],[2,3],[3,4]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/sliding-window-subarrays.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Enumerate each consecutive k-element slice; reject window sizes outside the array bounds.
 
-**Hinglish:** i=0..length-k tak k-length slices push. k<=0 ya k>length par [].
+## Example
+
+```js
+windows([1,2,3,4], 2);
+```
+Expected output:
+
+```text
+[[1,2],[2,3],[3,4]]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { windows };
   ```
 
   Expected: `[[1,2]]`
+
+**Hinglish:** i=0..length-k tak k-length slices push. k<=0 ya k>length par [].
 
 ## Follow-up
 

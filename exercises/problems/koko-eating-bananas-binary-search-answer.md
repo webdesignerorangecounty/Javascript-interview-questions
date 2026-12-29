@@ -8,17 +8,6 @@ Find minimum integer eating speed `k` to finish all piles within `h` hours. Impl
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-minEatingSpeed([3,6,7,11], 8);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/koko-eating-bananas-binary-search-answer.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Binary-search eating speed; calculate total hours with ceiling division at each candidate.
 
-**Hinglish:** Speed m par har pile ceil(pile/m) hour. Sum <=h feasible, smaller speed search; otherwise speed badhao.
+## Example
+
+```js
+minEatingSpeed([3,6,7,11], 8);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minEatingSpeed };
   ```
 
   Expected: `23`
+
+**Hinglish:** Speed m par har pile ceil(pile/m) hour. Sum <=h feasible, smaller speed search; otherwise speed badhao.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find minimum minutes for all fresh oranges (1) to rot (2), or -1. Implement `ora
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-orangesRotting([[2,1,1],[1,1,0],[0,1,1]]);
-```
-Expected output:
-
-```text
-4
-```
-
 ## Start
 
 1. Open [starter code](../starter/rotting-oranges-minimum-minutes.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Multi-source BFS from all rotten cells; each layer consumes one minute and infects fresh neighbors.
 
-**Hinglish:** Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
+## Example
+
+```js
+orangesRotting([[2,1,1],[1,1,0],[0,1,1]]);
+```
+Expected output:
+
+```text
+4
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { orangesRotting };
   ```
 
   Expected: `0`
+
+**Hinglish:** Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
 
 ## Follow-up
 

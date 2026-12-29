@@ -12,17 +12,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 
 - Handle empty and boundary inputs cleanly
 
-## Example
-
-```js
-sumTreeVals({val:1,left:{val:2},right:{val:3}});
-```
-Expected output:
-
-```text
-6
-```
-
 ## Start
 
 1. Open [starter code](../starter/sum-all-node-values-in-binary-tree.cjs).
@@ -34,7 +23,16 @@ Expected output:
 
 **English:** Recursively add current node value and both child subtree sums.
 
-**Hinglish:** Null node contributes 0; root val + left sum + right sum se total tree values.
+## Example
+
+```js
+sumTreeVals({val:1,left:{val:2},right:{val:3}});
+```
+Expected output:
+
+```text
+6
+```
 
 ## Full sample solution
 
@@ -71,6 +69,8 @@ module.exports = { sumTreeVals };
   ```
 
   Expected: `-5`
+
+**Hinglish:** Null node contributes 0; root val + left sum + right sum se total tree values.
 
 ## Follow-up
 

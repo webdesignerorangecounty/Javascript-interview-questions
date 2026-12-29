@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-union([1,2], [2,3], [3,4]);
-```
-Expected output:
-
-```text
-[1,2,3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/union-of-multiple-arrays.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Flatten the input arrays by one level into a Set, then return unique values in encounter order.
 
-**Hinglish:** All arrays concat-like flatten karke Set banate hain; duplicates remove aur encounter order se result.
+## Example
+
+```js
+union([1,2], [2,3], [3,4]);
+```
+Expected output:
+
+```text
+[1,2,3,4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { union };
   ```
 
   Expected: `[]`
+
+**Hinglish:** All arrays concat-like flatten karke Set banate hain; duplicates remove aur encounter order se result.
 
 ## Follow-up
 

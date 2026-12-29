@@ -8,17 +8,6 @@ Moving +/-2 costs 0, +/-1 costs 1. Find minimum cost to stack all chips. Impleme
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[minCostToMoveChips([1,2,3]), minCostToMoveChips([2,2,2,3,3])];
-```
-Expected output:
-
-```text
-[1,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/min-cost-move-chips-same-position.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Count odd/even positions and choose smaller group to move at unit cost.
 
-**Hinglish:** Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
+## Example
+
+```js
+[minCostToMoveChips([1,2,3]), minCostToMoveChips([2,2,2,3,3])];
+```
+Expected output:
+
+```text
+[1,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { minCostToMoveChips };
   ```
 
   Expected: `0`
+
+**Hinglish:** Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
 
 ## Follow-up
 

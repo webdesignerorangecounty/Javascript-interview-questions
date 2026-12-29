@@ -14,17 +14,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Do not mutate input objects/arrays unnecessarily
 - Ordinary arrays; empty slots are skipped.
 
-## Example
-
-```js
-[myEvery([2,4,6], x=>x%2===0), myEvery([2,3], x=>x%2===0)];
-```
-Expected output:
-
-```text
-[true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-array-every.cjs).
@@ -36,7 +25,16 @@ Expected output:
 
 **English:** Snapshot length, skip absent indices, and terminate on first false predicate result.
 
-**Hinglish:** Har present element test karo; predicate false mila toh immediately false. Empty ya only holes hain toh true.
+## Example
+
+```js
+[myEvery([2,4,6], x=>x%2===0), myEvery([2,3], x=>x%2===0)];
+```
+Expected output:
+
+```text
+[true,false]
+```
 
 ## Full sample solution
 
@@ -84,6 +82,8 @@ module.exports = { myEvery };
   ```
 
   Expected: `[true,0]`
+
+**Hinglish:** Har present element test karo; predicate false mila toh immediately false. Empty ya only holes hain toh true.
 
 ## Follow-up
 

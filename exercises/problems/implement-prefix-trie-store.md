@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const t = createTrie(); t.insert('react'); return [t.startsWith('re'), t.has('re'), t.has('react')];
-```
-Expected output:
-
-```text
-[true,false,true]
-```
-
 ## Start
 
 1. Open [starter code](../starter/implement-prefix-trie-store.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Insert characters along nested trie nodes and mark word ends; prefix queries stop after traversed prefix.
 
-**Hinglish:** Har char child node, complete word terminal marker. Prefix exists means traversal success, exact word ke liye marker.
+## Example
+
+```js
+const t = createTrie(); t.insert('react'); return [t.startsWith('re'), t.has('re'), t.has('react')];
+```
+Expected output:
+
+```text
+[true,false,true]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { createTrie };
   ```
 
   Expected: `true`
+
+**Hinglish:** Har char child node, complete word terminal marker. Prefix exists means traversal success, exact word ke liye marker.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Find all unique `[a,b,c]` triplets summing to 0. Implement `threeSum(nums)` and 
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-threeSum([-1,0,1,2,-1,-4]);
-```
-Expected output:
-
-```text
-[[-1,-1,2],[-1,0,1]]
-```
-
 ## Start
 
 1. Open [starter code](../starter/three-sum-unique-triplets.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Sort, fix one element, and scan remaining pair with two pointers while skipping duplicates.
 
-**Hinglish:** Ek number fix, left/right se zero sum search. Sorted duplicate values skip karo taaki unique triplets milen.
+## Example
+
+```js
+threeSum([-1,0,1,2,-1,-4]);
+```
+Expected output:
+
+```text
+[[-1,-1,2],[-1,0,1]]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { threeSum };
   ```
 
   Expected: `[[0,0,0]]`
+
+**Hinglish:** Ek number fix, left/right se zero sum search. Sorted duplicate values skip karo taaki unique triplets milen.
 
 ## Follow-up
 

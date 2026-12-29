@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-difference([1,2,3,4], [2,4]);
-```
-Expected output:
-
-```text
-[1,3]
-```
-
 ## Start
 
 1. Open [starter code](../starter/array-difference.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Filter the first array against a membership Set of the second.
 
-**Hinglish:** B ka Set banao aur A mein jo B mein nahi unhe retain karo; A ke remaining duplicates preserve.
+## Example
+
+```js
+difference([1,2,3,4], [2,4]);
+```
+Expected output:
+
+```text
+[1,3]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { difference };
   ```
 
   Expected: `[5]`
+
+**Hinglish:** B ka Set banao aur A mein jo B mein nahi unhe retain karo; A ke remaining duplicates preserve.
 
 ## Follow-up
 

@@ -8,17 +8,6 @@ Return middle node value using slow/fast pointers (second middle if even). Imple
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-middleNodeVal({val:1,next:{val:2,next:{val:3,next:null}}});
-```
-Expected output:
-
-```text
-2
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-middle-of-linked-list.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Advance slow pointer once and fast pointer twice until fast reaches end.
 
-**Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
+## Example
+
+```js
+middleNodeVal({val:1,next:{val:2,next:{val:3,next:null}}});
+```
+Expected output:
+
+```text
+2
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { middleNodeVal };
   ```
 
   Expected: `null`
+
+**Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
 
 ## Follow-up
 

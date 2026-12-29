@@ -8,17 +8,6 @@ Maximize balanced substrings containing equal `L` and `R` counts. Implement `bal
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[balancedStringSplit('RLRRLLRLRL'), balancedStringSplit('RLRRRLLRLL')];
-```
-Expected output:
-
-```text
-[4,2]
-```
-
 ## Start
 
 1. Open [starter code](../starter/split-balanced-l-r-strings.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Track L/R balance, increment split count whenever it resets to zero.
 
-**Hinglish:** L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
+## Example
+
+```js
+[balancedStringSplit('RLRRLLRLRL'), balancedStringSplit('RLRRRLLRLL')];
+```
+Expected output:
+
+```text
+[4,2]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { balancedStringSplit };
   ```
 
   Expected: `0`
+
+**Hinglish:** L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
 
 ## Follow-up
 

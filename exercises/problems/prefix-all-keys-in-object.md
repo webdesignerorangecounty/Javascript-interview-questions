@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-prefixKeys({id:1, name:'JS'}, 'user_');
-```
-Expected output:
-
-```text
-{"user_id":1,"user_name":"JS"}
-```
-
 ## Start
 
 1. Open [starter code](../starter/prefix-all-keys-in-object.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Build a new shallow object with the supplied prefix prepended to each own enumerable string key.
 
-**Hinglish:** Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
+## Example
+
+```js
+prefixKeys({id:1, name:'JS'}, 'user_');
+```
+Expected output:
+
+```text
+{"user_id":1,"user_name":"JS"}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { prefixKeys };
   ```
 
   Expected: `{"a":1}`
+
+**Hinglish:** Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
 
 ## Follow-up
 

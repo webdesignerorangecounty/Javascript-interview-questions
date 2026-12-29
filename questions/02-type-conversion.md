@@ -49,8 +49,6 @@ Level: Intermediate
 
 **English:** Object.is treats NaN as equal to NaN and distinguishes +0 from -0. Both compare object identities rather than deep contents.
 
-**Hinglish:** Object.is NaN ko NaN ke equal aur +0 ko -0 se different maanta hai. Normal strict comparison in dono cases mein ulta behavior deta hai.
-
 **Runnable illustration — Object.is signed zero**
 
 ```js
@@ -64,6 +62,8 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o050)
+
+**Hinglish:** Object.is NaN ko NaN ke equal aur +0 ko -0 se different maanta hai. Normal strict comparison in dono cases mein ulta behavior deta hai.
 
 </details>
 
@@ -81,8 +81,6 @@ Level: Intermediate
 
 **English:** SameValueZero considers NaN equal to itself and both signed zeros equal. Objects still match by identity, not by structure.
 
-**Hinglish:** Set SameValueZero use karta hai: NaN duplicates aur signed zeros merge hote hain, par alag object references distinct rehte hain.
-
 **Runnable illustration — Set objects and primitive identities**
 
 ```js
@@ -96,6 +94,8 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o016)
+
+**Hinglish:** Set SameValueZero use karta hai: NaN duplicates aur signed zeros merge hote hain, par alag object references distinct rehte hain.
 
 </details>
 
@@ -149,8 +149,6 @@ Level: Intermediate
 
 **English:** Number.isNaN is true only for the actual numeric NaN value. Global isNaN first coerces the argument to number, which can turn nonnumeric strings into NaN.
 
-**Hinglish:** Number.isNaN sirf actual numeric NaN par true deta hai. Global isNaN pehle coercion karta hai, isliye text inputs ke results surprising ho sakte hain.
-
 **Runnable illustration — Number conversion selection**
 
 ```js
@@ -164,6 +162,8 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o054)
+
+**Hinglish:** Number.isNaN sirf actual numeric NaN par true deta hai. Global isNaN pehle coercion karta hai, isliye text inputs ke results surprising ho sakte hain.
 
 </details>
 
@@ -181,8 +181,6 @@ Level: Beginner
 
 **English:** parseInt consumes a valid prefix for the requested radix; Number requires the whole string to represent a number after whitespace handling.
 
-**Hinglish:** parseInt valid numeric prefix 42 read karta hai. Number ko poori string valid number chahiye, isliye '42px' NaN hai.
-
 **Runnable illustration — Number conversion selection**
 
 ```js
@@ -196,6 +194,8 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o054)
+
+**Hinglish:** parseInt valid numeric prefix 42 read karta hai. Number ko poori string valid number chahiye, isliye '42px' NaN hai.
 
 </details>
 
@@ -249,8 +249,6 @@ Level: Advanced
 
 **English:** Symbol.toPrimitive can supply a primitive for a requested hint; otherwise valueOf and toString are tried in a hint-dependent order. Returning only objects ultimately throws TypeError.
 
-**Hinglish:** Object primitive banate waqt Symbol.toPrimitive aur hint ke hisab se valueOf/toString use ho sakte hain. Custom method result primitive hona chahiye.
-
 **Runnable illustration — Object string coercion hint**
 
 ```js
@@ -264,6 +262,8 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o048)
+
+**Hinglish:** Object primitive banate waqt Symbol.toPrimitive aur hint ke hisab se valueOf/toString use ho sakte hain. Custom method result primitive hona chahiye.
 
 </details>
 
@@ -299,8 +299,6 @@ Level: Intermediate
 
 **English:** Each object creation creates a separate identity. Compare selected fields or an explicit deep equality algorithm when content comparison is required.
 
-**Hinglish:** Do separately created objects same fields rakh sakte hain, fir bhi identity alag hoti hai. Structural equality ke liye properties compare karni padti hain.
-
 **Runnable illustration — Set objects and primitive identities**
 
 ```js
@@ -314,6 +312,8 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o016)
+
+**Hinglish:** Do separately created objects same fields rakh sakte hain, fir bhi identity alag hoti hai. Structural equality ke liye properties compare karni padti hain.
 
 </details>
 
@@ -331,8 +331,6 @@ Level: Intermediate
 
 **English:** They compare equal with ==, but neither equals other primitive values by this special rule. For ordinary application code use explicit conditions or ===.
 
-**Hinglish:** Loose equality null aur undefined ko equal maanta hai, jabki strict equality nahi. Is behavior ko intentional nullish check mein use kar sakte ho.
-
 **Runnable illustration — Loose equality empty string**
 
 ```js
@@ -346,6 +344,8 @@ return [''==0,''===0,null==undefined,null==0];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o049)
+
+**Hinglish:** Loose equality null aur undefined ko equal maanta hai, jabki strict equality nahi. Is behavior ko intentional nullish check mein use kar sakte ho.
 
 </details>
 
@@ -417,8 +417,6 @@ Level: Intermediate
 
 **English:** Object(3) or new Number(3) makes an object holding a primitive value internally. It is truthy and not strictly equal to 3; prefer primitives for ordinary data.
 
-**Hinglish:** String, number jaise primitive values property access par temporary object-like wrapper behavior dikhate hain. Explicit new Boolean(false) object truthy hota hai.
-
 **Runnable illustration — Boolean object truthiness**
 
 ```js
@@ -432,6 +430,8 @@ const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 ```
 
 [Trace and bilingual reasoning](../output-prediction/README.md#o051)
+
+**Hinglish:** String, number jaise primitive values property access par temporary object-like wrapper behavior dikhate hain. Explicit new Boolean(false) object truthy hota hai.
 
 </details>
 

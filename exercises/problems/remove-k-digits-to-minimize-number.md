@@ -8,17 +8,6 @@ Remove `k` digits from numeric string leaving smallest possible non-negative num
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[removeKdigits('1432219',3), removeKdigits('10200',1), removeKdigits('10',2)];
-```
-Expected output:
-
-```text
-["1219","200","0"]
-```
-
 ## Start
 
 1. Open [starter code](../starter/remove-k-digits-to-minimize-number.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Maintain increasing digit stack, removing larger previous digits while deletion budget remains; trim leading zeros.
 
-**Hinglish:** Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
+## Example
+
+```js
+[removeKdigits('1432219',3), removeKdigits('10200',1), removeKdigits('10',2)];
+```
+Expected output:
+
+```text
+["1219","200","0"]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { removeKdigits };
   ```
 
   Expected: `"11"`
+
+**Hinglish:** Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
 
 ## Follow-up
 

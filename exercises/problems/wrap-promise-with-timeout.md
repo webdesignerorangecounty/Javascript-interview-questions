@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-withTimeout(Promise.resolve('ok'), 50);
-```
-Expected output:
-
-```text
-"ok"
-```
-
 ## Start
 
 1. Open [starter code](../starter/wrap-promise-with-timeout.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Race the source promise against a timer rejection; the winner controls the wrapper result.
 
-**Hinglish:** Timer elapsed par timeout reject, source pehle settle toh uska result. Race underlying operation ko automatically cancel nahi karta.
+## Example
+
+```js
+withTimeout(Promise.resolve('ok'), 50);
+```
+Expected output:
+
+```text
+"ok"
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { withTimeout };
   ```
 
   Expected: `123`
+
+**Hinglish:** Timer elapsed par timeout reject, source pehle settle toh uska result. Race underlying operation ko automatically cancel nahi karta.
 
 ## Follow-up
 

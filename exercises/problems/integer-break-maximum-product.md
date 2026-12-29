@@ -8,17 +8,6 @@ Split positive integer `n >= 2` into `k >= 2` positive integers maximizing produ
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-[integerBreak(2), integerBreak(10)];
-```
-Expected output:
-
-```text
-[1,36]
-```
-
 ## Start
 
 1. Open [starter code](../starter/integer-break-maximum-product.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** For n>3 repeatedly extract factor 3 until the remainder is 2, 3 or 4, then multiply; handle small n by n-1.
 
-**Hinglish:** Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
+## Example
+
+```js
+[integerBreak(2), integerBreak(10)];
+```
+Expected output:
+
+```text
+[1,36]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { integerBreak };
   ```
 
   Expected: `18`
+
+**Hinglish:** Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-const o = deepFreeze({a:{b:1}}); return [Object.isFrozen(o), Object.isFrozen(o.a)];
-```
-Expected output:
-
-```text
-[true,true]
-```
-
 ## Start
 
 1. Open [starter code](../starter/recursively-freeze-object-tree.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Recursively freeze each object and nested enumerable child under the acyclic plain-tree contract.
 
-**Hinglish:** Outer freeze alone shallow hai; children recurse karke freeze karo. Cycles is simplified implementation mein supported nahi.
+## Example
+
+```js
+const o = deepFreeze({a:{b:1}}); return [Object.isFrozen(o), Object.isFrozen(o.a)];
+```
+Expected output:
+
+```text
+[true,true]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { deepFreeze };
   ```
 
   Expected: `true`
+
+**Hinglish:** Outer freeze alone shallow hai; children recurse karke freeze karo. Cycles is simplified implementation mein supported nahi.
 
 ## Follow-up
 

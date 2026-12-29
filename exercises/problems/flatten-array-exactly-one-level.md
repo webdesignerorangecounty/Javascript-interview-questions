@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-flattenOnce([1, [2, [3]], 4]);
-```
-Expected output:
-
-```text
-[1,2,[3],4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/flatten-array-exactly-one-level.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Expand array-valued elements exactly once, leaving deeper arrays nested.
 
-**Hinglish:** Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
+## Example
+
+```js
+flattenOnce([1, [2, [3]], 4]);
+```
+Expected output:
+
+```text
+[1,2,[3],4]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { flattenOnce };
   ```
 
   Expected: `[1,2]`
+
+**Hinglish:** Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
 
 ## Follow-up
 

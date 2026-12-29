@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-myAllSettled([Promise.resolve(1), Promise.reject('err')]);
-```
-Expected output:
-
-```text
-[{"status":"fulfilled","value":1},{"status":"rejected","reason":"err"}]
-```
-
 ## Start
 
 1. Open [starter code](../starter/practice-implementation-of-promise-allsettled.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Convert each result into a fulfilled/rejected record, then aggregate the records in order.
 
-**Hinglish:** Har input ke success/error ko status object bana ke Promise.all combine karta hai, individual rejection outer failure nahi.
+## Example
+
+```js
+myAllSettled([Promise.resolve(1), Promise.reject('err')]);
+```
+Expected output:
+
+```text
+[{"status":"fulfilled","value":1},{"status":"rejected","reason":"err"}]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { myAllSettled };
   ```
 
   Expected: `[{"status":"fulfilled","value":5}]`
+
+**Hinglish:** Har input ke success/error ko status object bana ke Promise.all combine karta hai, individual rejection outer failure nahi.
 
 ## Follow-up
 

@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-[isEmpty(null), isEmpty([]), isEmpty({}), isEmpty(''), isEmpty({a:1})];
-```
-Expected output:
-
-```text
-[true,true,true,true,false]
-```
-
 ## Start
 
 1. Open [starter code](../starter/check-whether-value-is-empty.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Use the contract-specific length/size/key count for containers and nullish values as empty.
 
-**Hinglish:** Nullish true; array/string length, Map/Set size aur object keys count zero check karo. Numbers/boolean empty nahi.
+## Example
+
+```js
+[isEmpty(null), isEmpty([]), isEmpty({}), isEmpty(''), isEmpty({a:1})];
+```
+Expected output:
+
+```text
+[true,true,true,true,false]
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { isEmpty };
   ```
 
   Expected: `false`
+
+**Hinglish:** Nullish true; array/string length, Map/Set size aur object keys count zero check karo. Numbers/boolean empty nahi.
 
 ## Follow-up
 

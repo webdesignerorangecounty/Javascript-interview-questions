@@ -8,17 +8,6 @@ Return `[firstIdx, lastIdx]` of `target`, or `[-1,-1]`. Implement `searchRange(n
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-searchRange([5,7,7,8,8,10], 8);
-```
-Expected output:
-
-```text
-[3,4]
-```
-
 ## Start
 
 1. Open [starter code](../starter/find-first-and-last-position-in-sorted-array.cjs).
@@ -30,7 +19,16 @@ Expected output:
 
 **English:** Find target's first and last positions using two binary-search boundary scans.
 
-**Hinglish:** Lower/upper bound search se first >=target aur last <=target. Target absent [-1,-1].
+## Example
+
+```js
+searchRange([5,7,7,8,8,10], 8);
+```
+Expected output:
+
+```text
+[3,4]
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { searchRange };
   ```
 
   Expected: `[-1,-1]`
+
+**Hinglish:** Lower/upper bound search se first >=target aur last <=target. Target absent [-1,-1].
 
 ## Follow-up
 

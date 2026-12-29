@@ -13,17 +13,6 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 - Handle empty/edge inputs cleanly
 - Do not mutate input objects/arrays unnecessarily
 
-## Example
-
-```js
-resolveObjectPromises({a:Promise.resolve(1), b:2});
-```
-Expected output:
-
-```text
-{"a":1,"b":2}
-```
-
 ## Start
 
 1. Open [starter code](../starter/resolve-object-values-async.cjs).
@@ -35,7 +24,16 @@ Expected output:
 
 **English:** Await every property value through parallel entries and rebuild object from resolved pairs.
 
-**Hinglish:** Object.entries map async [key,await value], Promise.all complete par fromEntries. Key-value association preserved.
+## Example
+
+```js
+resolveObjectPromises({a:Promise.resolve(1), b:2});
+```
+Expected output:
+
+```text
+{"a":1,"b":2}
+```
 
 ## Full sample solution
 
@@ -72,6 +70,8 @@ module.exports = { resolveObjectPromises };
   ```
 
   Expected: `{"x":"hi"}`
+
+**Hinglish:** Object.entries map async [key,await value], Promise.all complete par fromEntries. Key-value association preserved.
 
 ## Follow-up
 

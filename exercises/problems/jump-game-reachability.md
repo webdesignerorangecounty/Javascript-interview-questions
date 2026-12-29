@@ -8,17 +8,6 @@ Determine if you can reach the last index from index 0. Implement `canJump(nums)
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
-## Example
-
-```js
-canJump([2,3,1,1,4]);
-```
-Expected output:
-
-```text
-true
-```
-
 ## Start
 
 1. Open [starter code](../starter/jump-game-reachability.cjs).
@@ -30,7 +19,16 @@ true
 
 **English:** Maintain farthest reachable index; fail if a position exceeds it.
 
-**Hinglish:** Har reachable i se i+nums[i] max update karo. i reach se aage hua toh gap cross nahi kar sakte.
+## Example
+
+```js
+canJump([2,3,1,1,4]);
+```
+Expected output:
+
+```text
+true
+```
 
 ## Full sample solution
 
@@ -67,6 +65,8 @@ module.exports = { canJump };
   ```
 
   Expected: `true`
+
+**Hinglish:** Har reachable i se i+nums[i] max update karo. i reach se aage hua toh gap cross nahi kar sakte.
 
 ## Follow-up
 
