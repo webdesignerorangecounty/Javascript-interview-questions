@@ -62,7 +62,7 @@ for(let start=0;start<tasks.length;start+=100){
  const doc=['# Coding solutions · '+list[0].id+'–'+list.at(-1).id,'[All questions](../../../README.md#question-index) · [Exercise index](../../../exercises/README.md)','## Questions',...list.map(({t,id})=>'- ['+id+' · '+t.title+'](#'+id.toLowerCase()+')'),'## Answers',...list.flatMap(({t,id})=>['### '+id,'**'+t.title+'**',t.prompt,'Level: '+(difficulty[t.difficulty]||t.difficulty),bilingual(t.explanation,t.hinglish,codingExample(t)+'\n\n[Problem, starter and full fixture contract](../../../exercises/problems/'+t.slug+'.md)')])].join('\n\n');
  write(codingChapterPath(start),doc);
 }
-const chapterIndex=['# Expanded code and diagram library','Every theory question and every coding solution has a rendered chapter entry. All 125 output questions also contain full snippets in the root.','[Main repository index](../README.md#question-index)','## Theory',...topics.map(t=>'- ['+label(t)+'](theory/'+t+'/README.md)'),'## Coding solutions',...Array.from({length:Math.ceil(tasks.length/100)},(_,i)=>'- ['+codingId(i*100)+'–'+codingId(Math.min(tasks.length-1,i*100+99))+'](coding/'+codingChapter(i*100)+'/README.md)')].join('\n\n');
+const chapterIndex=['# Expanded code and diagram library','Every theory question and every coding solution has a rendered chapter entry. All '+outputs.length+' output questions also contain full snippets in the root.','[Main repository index](../README.md#question-index)','## Theory',...topics.map(t=>'- ['+label(t)+'](theory/'+t+'/README.md)'),'## Coding solutions',...Array.from({length:Math.ceil(tasks.length/100)},(_,i)=>'- ['+codingId(i*100)+'–'+codingId(Math.min(tasks.length-1,i*100+99))+'](coding/'+codingChapter(i*100)+'/README.md)')].join('\n\n');
 write('readmes/README.md',chapterIndex);
 
 const groups=readmeGroups(concepts,outputs,tasks,label);
@@ -87,7 +87,7 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 - [Coding — ${tasks.length} challenges](exercises/README.md)
 - [30-day interview plan](STUDY-PLAN.md)
 - [Coverage, provenance and limitations](SOURCES.md)
-- [Contribution guidelines](CONTRIBUTING.md)
+- [Contribute a correction or original example](CONTRIBUTING.md) · [Good first issues](https://github.com/mohitdjcet/Javascript-interview-questions/labels/good%20first%20issue)
 
 ## More Mohit Decodes interview guides
 
@@ -95,7 +95,7 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 
 ## Interview theory
 
-Detailed chapter answers are expandable. All bilingual answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and ${inlineCodingSet(tasks).size} complete coding solutions are inline here. Every coding item links to a rendered chapter with its full code, then to the detailed exercise for fixtures and starter files. The expanded library avoids the GitHub README size limit without dropping any answer or solution. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
+Detailed chapter answers are expandable. All bilingual answers, ${outputs.length} output snippets, ${Object.keys(sampleIds).length} tested theory illustrations, five concept diagrams and ${inlineCodingSet(tasks).size} complete coding solutions are inline here. Every coding item links to a rendered chapter with its full code, then to the detailed exercise for fixtures and starter files. The expanded library avoids the GitHub README size limit without dropping any answer or solution. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
 
 | Chapter | Questions |
 |---|---:|

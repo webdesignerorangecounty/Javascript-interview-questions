@@ -11,13 +11,19 @@ body:
   - type: textarea
     id: question
     attributes:
-      label: Original question, explanation and rationale
+      label: Original English question, English answer and rationale
     validations:
       required: true
   - type: textarea
     id: test
     attributes:
       label: Optional runnable example and expected result
+  - type: textarea
+    id: hinglish
+    attributes:
+      label: Separate Roman-script Hinglish explanation
+    validations:
+      required: true
   - type: checkboxes
     id: originality
     attributes:

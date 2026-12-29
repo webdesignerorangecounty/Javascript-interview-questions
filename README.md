@@ -18,7 +18,7 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 - [Coding — 470 challenges](exercises/README.md)
 - [30-day interview plan](STUDY-PLAN.md)
 - [Coverage, provenance and limitations](SOURCES.md)
-- [Contribution guidelines](CONTRIBUTING.md)
+- [Contribute a correction or original example](CONTRIBUTING.md) · [Good first issues](https://github.com/mohitdjcet/Javascript-interview-questions/labels/good%20first%20issue)
 
 ## More Mohit Decodes interview guides
 
