@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs plus-one-to-big-integer-array starter` from the repository root.
 4. Review the [sample solution](../solution/plus-one-to-big-integer-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Carry one from the last digit toward the front; prepend one if all digits overflow.
+
+**Hinglish:** Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
+
+## Full sample solution
+
+```js
+function plusOne(digits) {
+  const d=[...digits]; for(let i=d.length-1;i>=0;i--){ if(d[i]<9){d[i]++; return d;} d[i]=0; } d.unshift(1); return d;
+}
+
+module.exports = { plusOne };
+```
+
 ## Fixture contract
 
 - **Standard example case**

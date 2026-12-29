@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs kids-with-greatest-number-of-candies starter` from the repository root.
 4. Review the [sample solution](../solution/kids-with-greatest-number-of-candies.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Find highest initial candy count and compare every child's candies plus extra against it.
+
+**Hinglish:** Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
+
+## Full sample solution
+
+```js
+function kidsWithCandies(candies, extra) {
+  const max=Math.max(...candies); return candies.map(c=>c+extra>=max);
+}
+
+module.exports = { kidsWithCandies };
+```
+
 ## Fixture contract
 
 - **Standard example case**

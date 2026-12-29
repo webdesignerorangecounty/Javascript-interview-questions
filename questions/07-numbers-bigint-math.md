@@ -27,7 +27,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Binary floating-point cannot represent all decimal fractions exactly. The sum and 0.3 round to nearby but different representable numbers.
+**English:** Binary floating-point cannot represent all decimal fractions exactly. The sum and 0.3 round to nearby but different representable numbers.
+
+**Hinglish:** Number binary floating-point use karta hai, decimal 0.1 aur 0.2 exactly represent nahi hote. Addition mein chhota rounding difference aa sakta hai.
+
+**Runnable illustration — Floating rounding formatting**
+
+```js
+return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+```
+
+**Expected JSON:**
+
+```json
+[false,"0.30"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o057)
 
 </details>
 
@@ -43,7 +59,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It represents the spacing between 1 and the next representable number greater than 1. Relative or scale-aware comparisons are usually better than a fixed epsilon for arbitrary magnitudes.
+**English:** It represents the spacing between 1 and the next representable number greater than 1. Relative or scale-aware comparisons are usually better than a fixed epsilon for arbitrary magnitudes.
+
+**Hinglish:** Number.EPSILON 1 ke aas-paas representable numbers ka gap hai. Approx comparison mein magnitude ke hisab se tolerance choose karo.
 
 </details>
 
@@ -59,7 +77,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-An integer in the inclusive range between -(2^53-1) and 2^53-1, where Number can represent consecutive integers exactly.
+**English:** An integer in the inclusive range between -(2^53-1) and 2^53-1, where Number can represent consecutive integers exactly.
+
+**Hinglish:** Safe integer Number range -(2^53-1) se +(2^53-1) tak hai, jahan integers ki exact representation distinguish hoti hai.
+
+**Runnable illustration — Safe integer boundary**
+
+```js
+const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+```
+
+**Expected JSON:**
+
+```json
+[true,true,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o052)
 
 </details>
 
@@ -75,7 +109,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Some distinct integer values round to the same Number, making exact counting or identifiers unsafe. Consider BigInt or strings instead.
+**English:** Some distinct integer values round to the same Number, making exact counting or identifiers unsafe. Consider BigInt or strings instead.
+
+**Hinglish:** Safe range ke bahar adjacent integer values same Number tak round ho sakti hain. Exact large integer ke liye BigInt use karo.
+
+**Runnable illustration — Safe integer boundary**
+
+```js
+const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+```
+
+**Expected JSON:**
+
+```json
+[true,true,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o052)
 
 </details>
 
@@ -91,7 +141,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Object.is(x, -0) distinguishes it. Division by zero also exposes the sign in Infinity, but Object.is is clearer.
+**English:** Object.is(x, -0) distinguishes it. Division by zero also exposes the sign in Infinity, but Object.is is clearer.
+
+**Hinglish:** Object.is(value,-0) negative zero detect karta hai, normal === nahi. 1/-0 negative Infinity bhi deta hai.
+
+**Runnable illustration — Object.is signed zero**
+
+```js
+return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+```
+
+**Expected JSON:**
+
+```json
+[true,false,true,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o050)
 
 </details>
 
@@ -107,7 +173,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It accepts only finite Number values; Infinity, -Infinity, NaN and nonnumbers return false. Global isFinite coerces first.
+**English:** It accepts only finite Number values; Infinity, -Infinity, NaN and nonnumbers return false. Global isFinite coerces first.
+
+**Hinglish:** Number.isFinite actual finite numbers accept karta hai, Infinity, NaN aur numeric strings reject; global isFinite coercion karta hai.
 
 </details>
 
@@ -123,7 +191,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Integer division truncates toward zero. Use Number arithmetic or rational representations if fractional results are required.
+**English:** Integer division truncates toward zero. Use Number arithmetic or rational representations if fractional results are required.
+
+**Hinglish:** BigInt division fractional part truncate karke integer deta hai; 5n/2n ka 2n. Zero divisor RangeError deta hai.
+
+**Runnable illustration — BigInt quotient and remainder**
+
+```js
+return [String(-11n/4n),String(-11n%4n)];
+```
+
+**Expected JSON:**
+
+```json
+["-2","-3"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o053)
 
 </details>
 
@@ -139,7 +223,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Most Math operations expect Number and throw for BigInt. Use appropriate BigInt arithmetic or explicit safe conversions.
+**English:** Most Math operations expect Number and throw for BigInt. Use appropriate BigInt arithmetic or explicit safe conversions.
+
+**Hinglish:** Math methods BigInt accept nahi karte; explicit Number conversion precision lose kar sakti hai. Integer algorithm ya BigInt operations use karo.
 
 </details>
 
@@ -155,7 +241,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Fractions such as 0.1 can produce rounding errors across calculations. Integer minor units or a decimal library with explicit rounding are often safer.
+**English:** Fractions such as 0.1 can produce rounding errors across calculations. Integer minor units or a decimal library with explicit rounding are often safer.
+
+**Hinglish:** Floating-point currency totals rounding errors accumulate kar sakte hain. Smallest units jaise paise integers mein store karo aur rounding policy explicit rakho.
 
 </details>
 
@@ -171,7 +259,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-JavaScript % is remainder with sign following the dividend. For positive modulus m, ((x % m) + m) % m provides a nonnegative modulo.
+**English:** JavaScript % is remainder with sign following the dividend. For positive modulus m, ((x % m) + m) % m provides a nonnegative modulo.
+
+**Hinglish:** JS % remainder ka sign dividend se aata hai. Positive m ke saath ((n % m)+m)%m mathematical nonnegative modulo deta hai.
+
+**Runnable illustration — Signed modulo correction**
+
+```js
+const n=-13,m=5; return [n%m,((n%m)+m)%m];
+```
+
+**Expected JSON:**
+
+```json
+[-3,2]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o055)
 
 </details>
 
@@ -187,7 +291,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Floor rounds toward negative infinity while trunc removes the fractional portion toward zero. They differ for negative nonintegers.
+**English:** Floor rounds toward negative infinity while trunc removes the fractional portion toward zero. They differ for negative nonintegers.
+
+**Hinglish:** floor neeche integer ki taraf round karta hai, trunc zero ki taraf. Negative -2.7 par floor -3 aur trunc -2 hoga.
 
 </details>
 
@@ -203,7 +309,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Number bitwise operations generally convert to 32-bit integer representations, discarding high bits. BigInt supports arbitrary-width bitwise operations with different constraints.
+**English:** Number bitwise operations generally convert to 32-bit integer representations, discarding high bits. BigInt supports arbitrary-width bitwise operations with different constraints.
+
+**Hinglish:** Number bitwise operations operands ko 32-bit representation tak convert karte hain. Large integer bits lose ho sakte hain; BigInt operations suitable ho sakte hain.
 
 </details>
 
@@ -219,7 +327,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Unsigned right shift interprets a Number's 32-bit representation as unsigned and inserts zero bits. BigInt does not define this unsigned shift.
+**English:** Unsigned right shift interprets a Number's 32-bit representation as unsigned and inserts zero bits. BigInt does not define this unsigned shift.
+
+**Hinglish:** Unsigned right shift Number ko unsigned 32-bit representation mein shift karta hai aur left bits zero fill karta hai. BigInt ke liye >>> nahi.
+
+**Runnable illustration — Unsigned shift**
+
+```js
+return [-2>>1,-2>>>1];
+```
+
+**Expected JSON:**
+
+```json
+[-1,2147483647]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o056)
 
 </details>
 
@@ -235,7 +359,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It is not specified as cryptographically secure. Use Web Crypto getRandomValues or crypto.randomUUID where suitable.
+**English:** It is not specified as cryptographically secure. Use Web Crypto getRandomValues or crypto.randomUUID where suitable.
+
+**Hinglish:** Math.random cryptographic unpredictability guarantee nahi karta. Secret tokens ke liye host secure random API jaise crypto.getRandomValues use karo.
 
 </details>
 
@@ -251,7 +377,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-For a small ordinary range, floor(random*(max-min+1))+min gives min through max. Use cryptographic random and unbiased rejection sampling when security matters.
+**English:** For a small ordinary range, floor(random*(max-min+1))+min gives min through max. Use cryptographic random and unbiased rejection sampling when security matters.
+
+**Hinglish:** Inclusive integer range mein min aur max dono count karne ke liye floor(random*(max-min+1))+min, reasonable numeric bounds ke andar use karo.
 
 </details>
 
@@ -267,7 +395,23 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-It formats an already rounded binary value and returns a string. It does not make earlier floating-point computations exact.
+**English:** It formats an already rounded binary value and returns a string. It does not make earlier floating-point computations exact.
+
+**Hinglish:** toFixed rounded text return karta hai, underlying binary representation aur earlier arithmetic errors fix nahi karta. Exact units/decimal arithmetic use karo.
+
+**Runnable illustration — Floating rounding formatting**
+
+```js
+return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+```
+
+**Expected JSON:**
+
+```json
+[false,"0.30"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o057)
 
 </details>
 

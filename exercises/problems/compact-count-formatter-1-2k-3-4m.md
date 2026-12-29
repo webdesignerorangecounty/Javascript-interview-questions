@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs compact-count-formatter-1-2k-3-4m starter` from the repository root.
 4. Review the [sample solution](../solution/compact-count-formatter-1-2k-3-4m.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scale counts at thousand/million thresholds and round to one decimal, otherwise output original number text.
+
+**Hinglish:** 1000 se upar K aur million se upar M unit choose karo. One decimal tak rounded display hai, exact raw count nahi.
+
+## Full sample solution
+
+```js
+function formatCompact(n) {
+  if(n>=1e6) return Number((n/1e6).toFixed(1))+'M'; if(n>=1e3) return Number((n/1e3).toFixed(1))+'K'; return String(n);
+}
+
+module.exports = { formatCompact };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

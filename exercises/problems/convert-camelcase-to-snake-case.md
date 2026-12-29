@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-camelcase-to-snake-case starter` from the repository root.
 4. Review the [sample solution](../solution/convert-camelcase-to-snake-case.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Insert underscores between lowercase/digit and uppercase transitions, then lowercase.
+
+**Hinglish:** Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
+
+## Full sample solution
+
+```js
+function toSnakeCase(str) {
+  return String(str).replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+}
+
+module.exports = { toSnakeCase };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs two-sum-ii-1-indexed-sorted-array starter` from the repository root.
 4. Review the [sample solution](../solution/two-sum-ii-1-indexed-sorted-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use two pointers on sorted input, adjusting based on sum; convert zero-based indices to one-based.
+
+**Hinglish:** Sum chhota toh left badhao, bada toh right ghatao. Match par indices mein 1 add karke return.
+
+## Full sample solution
+
+```js
+function twoSumSorted(nums, target) {
+  let l=0,r=nums.length-1; while(l<r){ const s=nums[l]+nums[r]; if(s===target) return [l+1,r+1]; if(s<target) l++; else r--; } return [];
+}
+
+module.exports = { twoSumSorted };
+```
+
 ## Fixture contract
 
 - **Standard example case**

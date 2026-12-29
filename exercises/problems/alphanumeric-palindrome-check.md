@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs alphanumeric-palindrome-check starter` from the repository root.
 4. Review the [sample solution](../solution/alphanumeric-palindrome-check.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Normalize to lowercase alphanumeric characters and compare from both ends.
+
+**Hinglish:** Punctuation/spaces hatao aur case normalize karo. Left/right se chars match till center; dono match hon toh palindrome.
+
+## Full sample solution
+
+```js
+function isPalindromeStr(str) {
+  const clean = String(str).toLowerCase().replace(/[^a-z0-9]/g, ''); return clean === clean.split('').reverse().join('');
+}
+
+module.exports = { isPalindromeStr };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

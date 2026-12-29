@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-box-with-maximum-count starter` from the repository root.
 4. Review the [sample solution](../solution/find-box-with-maximum-count.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute digit sum for each number in inclusive interval, group balls by that sum and track maximum bucket size.
+
+**Hinglish:** Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
+
+## Full sample solution
+
+```js
+function countBalls(low, high) {
+  const m=new Map(); let best=0; for(let i=low;i<=high;i++){ let x=i,s=0; while(x){s+=x%10;x=Math.floor(x/10);} const c=(m.get(s)||0)+1; m.set(s,c); best=Math.max(best,c); } return best;
+}
+
+module.exports = { countBalls };
+```
+
 ## Fixture contract
 
 - **Standard example case**

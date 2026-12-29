@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-missing-number-in-0-n starter` from the repository root.
 4. Review the [sample solution](../solution/find-missing-number-in-0-n.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute sum of integers 0 through n, subtract every input, and return the difference.
+
+**Hinglish:** Expected n*(n+1)/2 se array ka actual sum subtract karne par missing number milta hai.
+
+## Full sample solution
+
+```js
+function missingNumber(nums) {
+  const n=nums.length; let expected=(n*(n+1))/2; for(const x of nums) expected-=x; return expected;
+}
+
+module.exports = { missingNumber };
+```
+
 ## Fixture contract
 
 - **Standard example case**

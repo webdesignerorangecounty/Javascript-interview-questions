@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs spiral-matrix-traversal starter` from the repository root.
 4. Review the [sample solution](../solution/spiral-matrix-traversal.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Traverse matrix boundaries clockwise and shrink top/right/bottom/left until they cross.
+
+**Hinglish:** Top row, right column, bottom reverse, left reverse visit karo; boundaries update se duplicate traversal avoid.
+
+## Full sample solution
+
+```js
+function spiralOrder(mat) {
+  if(!mat.length) return []; const out=[]; let top=0, bot=mat.length-1, left=0, right=mat[0].length-1; while(top<=bot&&left<=right){ for(let c=left;c<=right;c++) out.push(mat[top][c]); top++; for(let r=top;r<=bot;r++) out.push(mat[r][right]); right--; if(top<=bot){ for(let c=right;c>=left;c--) out.push(mat[bot][c]); bot--; } if(left<=right){ for(let r=bot;r>=top;r--) out.push(mat[r][left]); left++; } } return out;
+}
+
+module.exports = { spiralOrder };
+```
+
 ## Fixture contract
 
 - **Standard example case**

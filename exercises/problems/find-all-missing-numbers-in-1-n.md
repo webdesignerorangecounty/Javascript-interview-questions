@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-all-missing-numbers-in-1-n starter` from the repository root.
 4. Review the [sample solution](../solution/find-all-missing-numbers-in-1-n.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Identify expected numbers in 1..n not present in input using membership or marked positions.
+
+**Hinglish:** Input presence track karo; 1 se n tak absent values output list. Duplicate visits missing count alter nahi.
+
+## Full sample solution
+
+```js
+function findDisappearedNumbers(nums) {
+  const set=new Set(nums), out=[]; for(let i=1;i<=nums.length;i++) if(!set.has(i)) out.push(i); return out;
+}
+
+module.exports = { findDisappearedNumbers };
+```
+
 ## Fixture contract
 
 - **Standard example case**

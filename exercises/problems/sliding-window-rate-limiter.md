@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sliding-window-rate-limiter starter` from the repository root.
 4. Review the [sample solution](../solution/sliding-window-rate-limiter.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain recent timestamps per ID; discard expired ones and reject calls at the limit.
+
+**Hinglish:** Har key ke timestamps window se purane filter; count limit reach toh false, allowed par current time store.
+
+## Full sample solution
+
+```js
+function createRateLimiter(limit, windowMs) {
+  const hits = new Map(); return (id, now = Date.now()) => { const list = (hits.get(id) || []).filter(t => now - t < windowMs); if (list.length >= limit) { hits.set(id, list); return false; } list.push(now); hits.set(id, list); return true; };
+}
+
+module.exports = { createRateLimiter };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs container-with-most-water starter` from the repository root.
 4. Review the [sample solution](../solution/container-with-most-water.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Evaluate the two-endpoint area, then move the smaller height inward because it limits capacity.
+
+**Hinglish:** Left-right height ka minimum times width area hai. Chhoti height wala pointer move karke maximum search karo.
+
+## Full sample solution
+
+```js
+function maxArea(height) {
+  let l=0, r=height.length-1, best=0; while(l<r){ best=Math.max(best, Math.min(height[l],height[r])*(r-l)); if(height[l]<height[r]) l++; else r--; } return best;
+}
+
+module.exports = { maxArea };
+```
+
 ## Fixture contract
 
 - **Standard example case**

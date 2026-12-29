@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs evaluate-reverse-polish-notation starter` from the repository root.
 4. Review the [sample solution](../solution/evaluate-reverse-polish-notation.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Push operands; for operators pop right then left, perform arithmetic, truncating integer division.
+
+**Hinglish:** Numbers stack mein push. Operator mile toh b phir a pop, a op b push. Division zero ki taraf truncate.
+
+## Full sample solution
+
+```js
+function evalRPN(tokens) {
+  const st=[]; for(const t of tokens){ if(t==='+'||t==='-'||t==='*'||t==='/'){ const b=st.pop(), a=st.pop(); if(t==='+') st.push(a+b); else if(t==='-') st.push(a-b); else if(t==='*') st.push(a*b); else st.push(Math.trunc(a/b)); } else st.push(Number(t)); } return st[0];
+}
+
+module.exports = { evalRPN };
+```
+
 ## Fixture contract
 
 - **Standard example case**

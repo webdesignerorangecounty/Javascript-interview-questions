@@ -30,6 +30,28 @@ Expected output:
 3. Run `node scripts/check.mjs implement-function-memoization starter` from the repository root.
 4. Review the [sample solution](../solution/implement-function-memoization.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Serialize arguments into a Map key and cache computed results for supported input contracts.
+
+**Hinglish:** Arguments ka JSON key banao, pehle computed result reuse karo. Nonserializable args aur differing receivers ke limitations samjho.
+
+## Full sample solution
+
+```js
+function memoize(fn) {
+  const cache = new Map();
+  return function (...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key);
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+module.exports = { memoize };
+```
+
 ## Fixture contract
 
 - **Avoids recomputation for identical arguments**

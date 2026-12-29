@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs can-form-arithmetic-progression starter` from the repository root.
 4. Review the [sample solution](../solution/can-form-arithmetic-progression.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort values and check if all adjacent differences equal the first difference.
+
+**Hinglish:** Ascending sort possible progression order; consecutive gap same ho toh true.
+
+## Full sample solution
+
+```js
+function canMakeAP(arr) {
+  const s=[...arr].sort((a,b)=>a-b), d=s[1]-s[0]; for(let i=2;i<s.length;i++) if(s[i]-s[i-1]!==d) return false; return true;
+}
+
+module.exports = { canMakeAP };
+```
+
 ## Fixture contract
 
 - **Standard example case**

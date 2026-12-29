@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs truncate-sentence-to-k-words starter` from the repository root.
 4. Review the [sample solution](../solution/truncate-sentence-to-k-words.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split sentence into words and take first k, joining as one space-separated string.
+
+**Hinglish:** Words split, slice(0,k) aur join. Sentence suffix discard; character-length truncation different hai.
+
+## Full sample solution
+
+```js
+function truncateSentence(s, k) {
+  return s.split(' ').slice(0, k).join(' ');
+}
+
+module.exports = { truncateSentence };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs course-schedule-cycle-detection starter` from the repository root.
 4. Review the [sample solution](../solution/course-schedule-cycle-detection.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Topologically process zero-indegree courses and compare processed count with total.
+
+**Hinglish:** Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
+
+## Full sample solution
+
+```js
+function canFinish(n, prereqs) {
+  const adj=Array.from({length:n},()=>[]), ind=new Array(n).fill(0); for(const [a,b] of prereqs){ adj[b].push(a); ind[a]++; } const q=[]; for(let i=0;i<n;i++) if(!ind[i]) q.push(i); let done=0; while(q.length){ const u=q.shift(); done++; for(const v of adj[u]) if(--ind[v]===0) q.push(v); } return done===n;
+}
+
+module.exports = { canFinish };
+```
+
 ## Fixture contract
 
 - **Standard example case**

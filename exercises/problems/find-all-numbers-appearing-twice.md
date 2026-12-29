@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-all-numbers-appearing-twice starter` from the repository root.
 4. Review the [sample solution](../solution/find-all-numbers-appearing-twice.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use values in 1..n as indices; negate their indexed markers, reporting a value when its marker is already negative.
+
+**Hinglish:** Absolute value se index=value-1 nikalo. Marker pehle negative ho toh repeated value, warna negate karo. Input in-place mutate hota hai.
+
+## Full sample solution
+
+```js
+function findDuplicates(nums) {
+  const res=[]; for(let i=0;i<nums.length;i++){ const idx=Math.abs(nums[i])-1; if(nums[idx]<0) res.push(idx+1); else nums[idx]=-nums[idx]; } return res;
+}
+
+module.exports = { findDuplicates };
+```
+
 ## Fixture contract
 
 - **Standard example case**

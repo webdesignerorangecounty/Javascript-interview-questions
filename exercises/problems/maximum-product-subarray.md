@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-product-subarray starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-product-subarray.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track minimum and maximum products ending at each index because negative multiplication can swap them.
+
+**Hinglish:** Negative value min ko max bana sakti hai. Current, current*prevMax, current*prevMin compare aur global maximum.
+
+## Full sample solution
+
+```js
+function maxProduct(nums) {
+  let min=nums[0], max=nums[0], best=nums[0]; for(let i=1;i<nums.length;i++){ const x=nums[i]; const cands=[x, x*max, x*min]; max=Math.max(...cands); min=Math.min(...cands); best=Math.max(best, max); } return best;
+}
+
+module.exports = { maxProduct };
+```
+
 ## Fixture contract
 
 - **Standard example case**

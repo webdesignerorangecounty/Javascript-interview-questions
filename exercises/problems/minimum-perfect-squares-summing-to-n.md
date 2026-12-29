@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-perfect-squares-summing-to-n starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-perfect-squares-summing-to-n.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use dp[i] as minimum square count and minimize over subtracting each square not exceeding i.
+
+**Hinglish:** Perfect squares 1,4,9... candidate subtract; dp[i-square]+1 ka minimum. Base dp[0]=0.
+
+## Full sample solution
+
+```js
+function numSquares(n) {
+  const dp=new Array(n+1).fill(Infinity); dp[0]=0; for(let i=1;i<=n;i++) for(let s=1;s*s<=i;s++) dp[i]=Math.min(dp[i], dp[i-s*s]+1); return dp[n];
+}
+
+module.exports = { numSquares };
+```
+
 ## Fixture contract
 
 - **Standard example case**

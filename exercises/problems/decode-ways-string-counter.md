@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs decode-ways-string-counter starter` from the repository root.
 4. Review the [sample solution](../solution/decode-ways-string-counter.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count valid one-digit and two-digit decodings using two rolling DP states.
+
+**Hinglish:** Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
+
+## Full sample solution
+
+```js
+function numDecodings(s) {
+  if(!s||s[0]==='0') return 0; let p2=1, p1=1; for(let i=1;i<s.length;i++){ let cur=0; if(s[i]!=='0') cur+=p1; const two=Number(s.slice(i-1,i+1)); if(two>=10&&two<=26) cur+=p2; p2=p1; p1=cur; } return p1;
+}
+
+module.exports = { numDecodings };
+```
+
 ## Fixture contract
 
 - **Standard example case**

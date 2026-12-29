@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs take-last-n-elements-safely starter` from the repository root.
 4. Review the [sample solution](../solution/take-last-n-elements-safely.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Return empty for nonpositive n, otherwise use slice with negative offset.
+
+**Hinglish:** Last n elements slice(-n) se milte hain; n<=0 explicitly empty, input untouched.
+
+## Full sample solution
+
+```js
+function takeRight(arr, n = 1) {
+  if (n <= 0) return []; return arr.slice(-n);
+}
+
+module.exports = { takeRight };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

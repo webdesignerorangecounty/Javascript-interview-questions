@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs min-difference-between-highest-and-lowest-of-k-scores starter` from the repository root.
 4. Review the [sample solution](../solution/min-difference-between-highest-and-lowest-of-k-scores.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort scores and minimize s[i+k-1]-s[i] over every k-sized sorted window.
+
+**Hinglish:** Sorted array ke k consecutive scores lo aur highest-lowest gap calculate karo. Sab windows mein minimum difference answer.
+
+## Full sample solution
+
+```js
+function minimumDifferenceK(nums, k) {
+  const s=[...nums].sort((a,b)=>a-b); let best=Infinity; for(let i=0;i<=s.length-k;i++) best=Math.min(best, s[i+k-1]-s[i]); return best===Infinity?0:best;
+}
+
+module.exports = { minimumDifferenceK };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-power-of-three starter` from the repository root.
 4. Review the [sample solution](../solution/check-power-of-three.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Divide positive integer repeatedly by three while divisible; accept final one.
+
+**Hinglish:** n>0 and divisible by 3 toh n/=3 repeat. Remaining 1 power of three, other false.
+
+## Full sample solution
+
+```js
+function isPowerOfThree(n) {
+  if(n<1) return false; while(n%3===0) n/=3; return n===1;
+}
+
+module.exports = { isPowerOfThree };
+```
+
 ## Fixture contract
 
 - **Standard example case**

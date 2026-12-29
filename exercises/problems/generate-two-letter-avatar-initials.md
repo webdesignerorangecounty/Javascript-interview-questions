@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs generate-two-letter-avatar-initials starter` from the repository root.
 4. Review the [sample solution](../solution/generate-two-letter-avatar-initials.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Trim and split name; use first two letters of single word or first and last initials.
+
+**Hinglish:** Single name first 2 uppercase; multi-word first word aur last word ka initial uppercase, empty returns ''.
+
+## Full sample solution
+
+```js
+function getInitials(name) {
+  const parts = String(name).trim().split(/\s+/).filter(Boolean); if (!parts.length) return ''; if (parts.length === 1) return parts[0].slice(0,2).toUpperCase(); return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
+}
+
+module.exports = { getInitials };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

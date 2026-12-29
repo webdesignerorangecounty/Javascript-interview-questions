@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs run-async-tasks-sequentially starter` from the repository root.
 4. Review the [sample solution](../solution/run-async-tasks-sequentially.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Await task functions one by one, storing results in invocation order.
+
+**Hinglish:** for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
+
+## Full sample solution
+
+```js
+async function runSequential(tasks) {
+  const out = []; for (const t of tasks) out.push(await t()); return out;
+}
+
+module.exports = { runSequential };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

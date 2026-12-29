@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs capitalize-first-letter-of-each-word starter` from the repository root.
 4. Review the [sample solution](../solution/capitalize-first-letter-of-each-word.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split into words, uppercase initial letter, lowercase remainder, then rejoin.
+
+**Hinglish:** Whitespace normalize karke har word ka first capital aur baaki small, space se join.
+
+## Full sample solution
+
+```js
+function capitalizeWords(str) {
+  return String(str).split(/\s+/).map(w => w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : '').join(' ').trim();
+}
+
+module.exports = { capitalizeWords };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

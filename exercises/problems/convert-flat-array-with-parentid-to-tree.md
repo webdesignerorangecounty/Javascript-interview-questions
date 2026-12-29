@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-flat-array-with-parentid-to-tree starter` from the repository root.
 4. Review the [sample solution](../solution/convert-flat-array-with-parentid-to-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Create all ID-indexed nodes first, then attach children to parents and collect root objects.
+
+**Hinglish:** Pehle har id ke liye node aur empty children banao; parentId se child attach karo. Null parentId root list mein jata hai.
+
+## Full sample solution
+
+```js
+function buildTree(nodes) {
+  const map={}, roots=[]; nodes.forEach(n=>{ map[n.id]={...n, children:[]}; }); nodes.forEach(n=>{ if(n.parentId==null) roots.push(map[n.id]); else map[n.parentId]?.children.push(map[n.id]); }); return roots;
+}
+
+module.exports = { buildTree };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

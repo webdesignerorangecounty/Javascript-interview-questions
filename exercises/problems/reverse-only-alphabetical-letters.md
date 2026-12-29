@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reverse-only-alphabetical-letters starter` from the repository root.
 4. Review the [sample solution](../solution/reverse-only-alphabetical-letters.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use two pointers to swap only alphabetic characters while keeping other positions fixed.
+
+**Hinglish:** Left/right non-letter skip; letters swap. Digits/punctuation original indices par unchanged.
+
+## Full sample solution
+
+```js
+function reverseOnlyLetters(s) {
+  const a=s.split(''); const isL=c=>/[a-zA-Z]/.test(c); let l=0,r=a.length-1; while(l<r){ if(!isL(a[l])) l++; else if(!isL(a[r])) r--; else { [a[l],a[r]]=[a[r],a[l]]; l++; r--; } } return a.join('');
+}
+
+module.exports = { reverseOnlyLetters };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-strict-mountain-array starter` from the repository root.
 4. Review the [sample solution](../solution/check-strict-mountain-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Require a strictly ascending prefix followed by strictly descending suffix with an interior peak.
+
+**Hinglish:** Pehle increase until peak; peak endpoints valid nahi. Phir strict decrease to end. Plateau fail.
+
+## Full sample solution
+
+```js
+function validMountainArray(a) {
+  const n=a.length; if(n<3) return false; let i=0; while(i+1<n&&a[i]<a[i+1]) i++; if(i===0||i===n-1) return false; while(i+1<n&&a[i]>a[i+1]) i++; return i===n-1;
+}
+
+module.exports = { validMountainArray };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs remove-adjacent-opposite-case-pairs starter` from the repository root.
 4. Review the [sample solution](../solution/remove-adjacent-opposite-case-pairs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use a stack to cancel adjacent same-letter pairs with opposite case, then join survivors.
+
+**Hinglish:** Top aur current same lowercase but different original case ho toh pop; cascading pairs bhi remove.
+
+## Full sample solution
+
+```js
+function makeGood(s) {
+  const st=[]; for(const c of s){ const top=st[st.length-1]; if(top && top!==c && top.toLowerCase()===c.toLowerCase()) st.pop(); else st.push(c); } return st.join('');
+}
+
+module.exports = { makeGood };
+```
+
 ## Fixture contract
 
 - **Standard example case**

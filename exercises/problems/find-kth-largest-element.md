@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-kth-largest-element starter` from the repository root.
 4. Review the [sample solution](../solution/find-kth-largest-element.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort a copy descending and select index k-1.
+
+**Hinglish:** Original mutate na ho isliye copy sort descending, k-th item zero-based k-1 par milta hai.
+
+## Full sample solution
+
+```js
+function findKthLargest(nums, k) {
+  return [...nums].sort((a,b)=>b-a)[k-1];
+}
+
+module.exports = { findKthLargest };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs kth-smallest-element-in-sorted-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/kth-smallest-element-in-sorted-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Flatten matrix, numeric-sort all entries, and return index k-1.
+
+**Hinglish:** Matrix values flat aur sort ascending; k-th smallest position k-1. Simpler solution memory/sort cost leta hai.
+
+## Full sample solution
+
+```js
+function kthSmallestMatrix(mat, k) {
+  return mat.flat().sort((a,b)=>a-b)[k-1];
+}
+
+module.exports = { kthSmallestMatrix };
+```
+
 ## Fixture contract
 
 - **Standard example case**

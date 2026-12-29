@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs longest-increasing-subsequence-o-n-log-n starter` from the repository root.
 4. Review the [sample solution](../solution/longest-increasing-subsequence-o-n-log-n.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use binary search over minimum tails for each subsequence length, replacing or extending tails.
+
+**Hinglish:** tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
+
+## Full sample solution
+
+```js
+function lengthOfLIS(nums) {
+  const tails=[]; for(const x of nums){ let l=0,r=tails.length; while(l<r){ const m=(l+r)>>1; if(tails[m]<x) l=m+1; else r=m; } tails[l]=x; } return tails.length;
+}
+
+module.exports = { lengthOfLIS };
+```
+
 ## Fixture contract
 
 - **Standard example case**

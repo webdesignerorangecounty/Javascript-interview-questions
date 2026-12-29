@@ -30,6 +30,24 @@ Expected output:
 3. Run `node scripts/check.mjs implement-infinite-fixed-currying starter` from the repository root.
 4. Review the [sample solution](../solution/implement-infinite-fixed-currying.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Accumulate arguments through successive calls until the function's declared arity is met.
+
+**Hinglish:** Har partial call arguments jodti hai. Jab fn.length jitne args ho jayein toh original function invoke karo.
+
+## Full sample solution
+
+```js
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length >= fn.length) return fn.apply(this, args);
+    return (...nextArgs) => curried.apply(this, [...args, ...nextArgs]);
+  };
+}
+module.exports = { curry };
+```
+
 ## Fixture contract
 
 - **Supports single and grouped args**

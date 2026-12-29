@@ -37,7 +37,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-A promise for a Response, usually once response headers become available. Reading the body requires another asynchronous operation.
+**English:** A promise for a Response, usually once response headers become available. Reading the body requires another asynchronous operation.
+
+**Hinglish:** fetch Response ka promise return karta hai; body separately stream/read/parse hoti hai. Request complete and body fully consumed ek hi cheez nahi.
 
 </details>
 
@@ -53,7 +55,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Usually not merely because of HTTP status. Inspect response.ok or status; fetch rejects for failures such as network errors or an abort.
+**English:** Usually not merely because of HTTP status. Inspect response.ok or status; fetch rejects for failures such as network errors or an abort.
+
+**Hinglish:** 404/500 HTTP response par fetch usually fulfill karta hai, reject nahi. response.ok/status inspect karo; network/cancellation errors reject kar sakte hain.
+
+**Runnable illustration — Response status handling**
+
+```js
+const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
+```
+
+**Expected JSON:**
+
+```json
+[false,404,"missing"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o103)
 
 </details>
 
@@ -69,7 +87,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The body stream is consumed by reading unless cloned or buffered before subsequent reads. Plan a single decoding path to avoid wasted memory.
+**English:** The body stream is consumed by reading unless cloned or buffered before subsequent reads. Plan a single decoding path to avoid wasted memory.
+
+**Hinglish:** Response body stream once consume ho jaati hai. Dobara json/text parse karne par already used error; clone before reading ya parsed value reuse karo.
+
+**Runnable illustration — Response body consumed**
+
+```js
+const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
+```
+
+**Expected JSON:**
+
+```json
+["ok",true,true]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o104)
 
 </details>
 
@@ -85,7 +119,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It tees a response body for two independent consumers, such as cache and application processing. Uneven consumers may increase buffering, so avoid indiscriminate cloning of huge responses.
+**English:** It tees a response body for two independent consumers, such as cache and application processing. Uneven consumers may increase buffering, so avoid indiscriminate cloning of huge responses.
+
+**Hinglish:** Response.clone body ko separate readers use karne deta hai, jaise cache aur UI. Large slow branch buffering memory consume kar sakti hai.
 
 </details>
 
@@ -101,7 +137,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It provides query parameter construction and encoding with repeated-key support. Use append/getAll for multiple values rather than assuming keys are unique.
+**English:** It provides query parameter construction and encoding with repeated-key support. Use append/getAll for multiple values rather than assuming keys are unique.
+
+**Hinglish:** URLSearchParams query parameter names/values encode aur parse karta hai, repeated keys support karta hai. Manual string concatenation se escaping bugs kam hote hain.
+
+**Runnable illustration — Repeated query values**
+
+```js
+const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
+```
+
+**Expected JSON:**
+
+```json
+["js",["js","web","api"]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o101)
 
 </details>
 
@@ -117,7 +169,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It parses an absolute URL or resolves a relative reference against an explicit base. Validation of protocols and destination is still required.
+**English:** It parses an absolute URL or resolves a relative reference against an explicit base. Validation of protocols and destination is still required.
+
+**Hinglish:** new URL(relative, base) host URL resolution rules se absolute URL banata hai; invalid input throw ho sakta hai. Trusted origin policy separately verify karo.
+
+**Runnable illustration — URL relative resolution**
+
+```js
+return new URL('../x','https://example.com/a/b/').href;
+```
+
+**Expected JSON:**
+
+```json
+"https://example.com/a/x"
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o100)
 
 </details>
 
@@ -133,7 +201,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A collection of form fields including binary Blob/File values. When passing it to fetch, allow the browser to set the corresponding multipart boundary.
+**English:** A collection of form fields including binary Blob/File values. When passing it to fetch, allow the browser to set the corresponding multipart boundary.
+
+**Hinglish:** FormData form fields aur binary file parts represent karta hai, multipart upload ke liye. Browser-generated Content-Type boundary manually overwrite mat karo.
 
 </details>
 
@@ -149,7 +219,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Blob represents immutable binary data with size/type. File extends Blob with file-related metadata such as name; do not trust the supplied filename/type for server validation.
+**English:** Blob represents immutable binary data with size/type. File extends Blob with file-related metadata such as name; do not trust the supplied filename/type for server validation.
+
+**Hinglish:** Blob raw binary/text bytes with size/type represent karta hai; File blob ke saath filename aur lastModified metadata add karta hai.
 
 </details>
 
@@ -165,7 +237,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-URL.createObjectURL makes a reference that can keep a Blob alive. Revoke it once consumers no longer need it.
+**English:** URL.createObjectURL makes a reference that can keep a Blob alive. Revoke it once consumers no longer need it.
+
+**Hinglish:** createObjectURL browser resource ko address assign karta hai. Use ke baad revokeObjectURL karna chahiye, warna backing data longer live reh sakta hai.
 
 </details>
 
@@ -181,7 +255,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Synchronous origin-scoped string storage persisted across sessions subject to browser policies. Avoid large data, secrets and treating it as trusted input.
+**English:** Synchronous origin-scoped string storage persisted across sessions subject to browser policies. Avoid large data, secrets and treating it as trusted input.
+
+**Hinglish:** localStorage same-origin synchronous string key-value store hai, sessions ke across persist ho sakta hai. Quota/security constraints aur sensitive data risk hai.
 
 </details>
 
@@ -197,7 +273,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It is scoped to an origin within a top-level browsing context, persisting through reloads but generally ending with that page session.
+**English:** It is scoped to an origin within a top-level browsing context, persisting through reloads but generally ending with that page session.
+
+**Hinglish:** sessionStorage origin aur top-level browsing context ke hisab se scoped hota hai. Tab reload survive kar sakta hai, normal close par session end.
 
 </details>
 
@@ -213,7 +291,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Larger structured datasets and asynchronous indexed transactions. Handle schema upgrades, transaction lifetimes, quota and failures rather than treating it as unlimited storage.
+**English:** Larger structured datasets and asynchronous indexed transactions. Handle schema upgrades, transaction lifetimes, quota and failures rather than treating it as unlimited storage.
+
+**Hinglish:** IndexedDB larger structured records, indexes aur transactions ke liye asynchronous store hai. Offline cache aur local datasets use cases hain.
 
 </details>
 
@@ -229,7 +309,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-The transaction can become inactive or commit when it has no pending operations. Structure database requests within the appropriate transaction lifecycle.
+**English:** The transaction can become inactive or commit when it has no pending operations. Structure database requests within the appropriate transaction lifecycle.
+
+**Hinglish:** IndexedDB transaction unrelated promise await ke beech inactive/auto-commit ho sakti hai. Requests transaction lifetime mein sequence karo, unrelated network await outside rakho.
 
 </details>
 
@@ -245,7 +327,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Other documents sharing a relevant storage area can receive updates when storage changes. Typically the writing document does not receive its own event.
+**English:** Other documents sharing a relevant storage area can receive updates when storage changes. Typically the writing document does not receive its own event.
+
+**Hinglish:** storage event doosre compatible browsing context ko storage key/value change notify karta hai. Change karne wali same window par generally event nahi fire.
 
 </details>
 
@@ -261,7 +345,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Same-origin browsing contexts can exchange messages through a named channel. Close unused channels; don't use channel names as authentication secrets.
+**English:** Same-origin browsing contexts can exchange messages through a named channel. Close unused channels; don't use channel names as authentication secrets.
+
+**Hinglish:** BroadcastChannel same-origin/partition-compatible contexts ke beech structured messages pass karta hai. Delivery queue ko durable database ya reliable lock na samjho.
 
 </details>
 
@@ -277,7 +363,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The sender constrains targetOrigin, and the recipient validates origin/source and message schema. Wildcard destinations should not carry sensitive data.
+**English:** The sender constrains targetOrigin, and the recipient validates origin/source and message schema. Wildcard destinations should not carry sensitive data.
+
+**Hinglish:** postMessage mein exact targetOrigin choose karo; receiver event.origin, expected source aur data schema validate kare. Sensitive payload wildcard par mat bhejo.
 
 </details>
 
@@ -293,7 +381,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It can intercept applicable network requests within its scope and support background event handling and caches. It has its own lifecycle and no direct DOM access.
+**English:** It can intercept applicable network requests within its scope and support background event handling and caches. It has its own lifecycle and no direct DOM access.
+
+**Hinglish:** Service worker browser background event-driven worker hai jo applicable requests intercept, cache aur offline responses manage kar sakta hai; secure context required.
 
 </details>
 
@@ -309,7 +399,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Use versioned cache names, precache an intentional manifest, clean obsolete caches on activation and avoid serving incompatible old/new assets. Account for waiting clients.
+**English:** Use versioned cache names, precache an intentional manifest, clean obsolete caches on activation and avoid serving incompatible old/new assets. Account for waiting clients.
+
+**Hinglish:** New cache version prepare karo, activation par only owned stale caches clean karo. Existing clients ko mixed-version assets serve karne se breakage avoid karo.
 
 </details>
 
@@ -325,7 +417,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Cache Storage allows programmatic request/response entries managed by scripts or service workers. HTTP cache obeys networking and response-header policies, independent of manual cache code.
+**English:** Cache Storage allows programmatic request/response entries managed by scripts or service workers. HTTP cache obeys networking and response-header policies, independent of manual cache code.
+
+**Hinglish:** Cache Storage explicit request-response storage hai service worker/app code control karta hai. HTTP cache browser protocol headers aur freshness rules handle karta hai.
 
 </details>
 
@@ -341,7 +435,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Serve a cached result promptly while updating it for future use. Never apply this blindly to personalized private or rapidly changing data.
+**English:** Serve a cached result promptly while updating it for future use. Never apply this blindly to personalized private or rapidly changing data.
+
+**Hinglish:** Cached response immediately show karo, background refresh se next view update karo. Personalized/stale-sensitive data ke liye freshness and isolation policy essential hai.
 
 </details>
 
@@ -357,7 +453,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-PushState and replaceState modify same-origin history entries without navigating the document. Handle popstate to restore route state.
+**English:** PushState and replaceState modify same-origin history entries without navigating the document. Handle popstate to restore route state.
+
+**Hinglish:** pushState URL/history entry modify karta hai without full navigation. App route render khud manage karta hai aur back/forward popstate handle karta hai.
 
 </details>
 
@@ -373,7 +471,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A persistent bidirectional message connection after a protocol handshake. Design reconnect, message validation, authentication and backpressure handling.
+**English:** A persistent bidirectional message connection after a protocol handshake. Design reconnect, message validation, authentication and backpressure handling.
+
+**Hinglish:** WebSocket long-lived bidirectional message channel hai, chat/live state updates ke liye. Reconnect, authorization aur message limits define karo.
 
 </details>
 
@@ -389,7 +489,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Server-sent events provide a one-way server-to-client stream with automatic reconnection mechanisms. Use a separate request path for client commands.
+**English:** Server-sent events provide a one-way server-to-client stream with automatic reconnection mechanisms. Use a separate request path for client commands.
+
+**Hinglish:** Server-only streaming text updates ke liye EventSource simple HTTP event stream aur reconnect behavior deta hai. Client bidirectional messages chahiye toh WebSocket.
 
 </details>
 
@@ -405,7 +507,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Process data in chunks as it arrives instead of buffering the entire content. Coordinate consumption with cancellation, errors and backpressure.
+**English:** Process data in chunks as it arrives instead of buffering the entire content. Coordinate consumption with cancellation, errors and backpressure.
+
+**Hinglish:** ReadableStream pieces mein data consume karta hai, full response memory mein collect karna compulsory nahi. Reader backpressure/cancellation respect karo.
 
 </details>
 
@@ -421,7 +525,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A multibyte character can be split across chunks. Decode with stream:true between chunks and flush at completion to avoid corruption.
+**English:** A multibyte character can be split across chunks. Decode with stream:true between chunks and flush at completion to avoid corruption.
+
+**Hinglish:** Multibyte code point chunk boundary par split ho sakta hai. TextDecoder streaming mode incomplete bytes retain karta hai aur final flush complete decoding karta hai.
+
+**Runnable illustration — TextDecoder split UTF-8**
+
+```js
+const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
+```
+
+**Expected JSON:**
+
+```json
+["","é"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o105)
 
 </details>
 
@@ -437,7 +557,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-The credentials option controls whether credentials accompany relevant fetches and whether credential-related response handling applies. Cross-origin requests also depend on CORS and cookie policies.
+**English:** The credentials option controls whether credentials accompany relevant fetches and whether credential-related response handling applies. Cross-origin requests also depend on CORS and cookie policies.
+
+**Hinglish:** Fetch credentials option decide karta hai applicable cookies/auth info request mein include ho aur response cookies respect hon. CORS aur SameSite policies still apply.
 
 </details>
 

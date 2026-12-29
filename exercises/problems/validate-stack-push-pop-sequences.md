@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs validate-stack-push-pop-sequences starter` from the repository root.
 4. Review the [sample solution](../solution/validate-stack-push-pop-sequences.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Simulate pushes and pop matching desired sequence items as soon as stack top agrees.
+
+**Hinglish:** Each pushed value stack par, while top equals next popped value pop. Entire sequence processed toh valid.
+
+## Full sample solution
+
+```js
+function validateStackSequences(pushed, popped) {
+  const st=[]; let j=0; for(const x of pushed){ st.push(x); while(st.length&&st[st.length-1]===popped[j]){st.pop(); j++;} } return j===popped.length;
+}
+
+module.exports = { validateStackSequences };
+```
+
 ## Fixture contract
 
 - **Standard example case**

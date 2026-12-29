@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs first-missing-positive-integer starter` from the repository root.
 4. Review the [sample solution](../solution/first-missing-positive-integer.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Place each positive n-range value at index value-1, then scan for the first mismatched position.
+
+**Hinglish:** In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
+
+## Full sample solution
+
+```js
+function firstMissingPositive(nums) {
+  const n=nums.length; for(let i=0;i<n;i++) while(nums[i]>0&&nums[i]<=n&&nums[nums[i]-1]!==nums[i]){ const j=nums[i]-1; [nums[i],nums[j]]=[nums[j],nums[i]]; } for(let i=0;i<n;i++) if(nums[i]!==i+1) return i+1; return n+1;
+}
+
+module.exports = { firstMissingPositive };
+```
+
 ## Fixture contract
 
 - **Standard example case**

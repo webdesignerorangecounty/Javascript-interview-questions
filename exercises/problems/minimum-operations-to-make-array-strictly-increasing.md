@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-operations-to-make-array-strictly-increasing starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-operations-to-make-array-strictly-increasing.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Ensure each next value is at least previous+1; add required increments and track adjusted value.
+
+**Hinglish:** Strict increasing means current>previous. Nahi toh current ko prev+1 tak badhao, difference operations count.
+
+## Full sample solution
+
+```js
+function minOperationsInc(nums) {
+  let ops=0, prev=-Infinity; for(const n of nums){ if(n<=prev){ const nxt=prev+1; ops+=nxt-n; prev=nxt; } else prev=n; } return ops;
+}
+
+module.exports = { minOperationsInc };
+```
+
 ## Fixture contract
 
 - **Standard example case**

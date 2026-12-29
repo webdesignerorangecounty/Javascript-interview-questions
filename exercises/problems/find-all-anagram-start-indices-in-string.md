@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-all-anagram-start-indices-in-string starter` from the repository root.
 4. Review the [sample solution](../solution/find-all-anagram-start-indices-in-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain a fixed-length character frequency window matching the pattern counts; return matching starts.
+
+**Hinglish:** Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
+
+## Full sample solution
+
+```js
+function findAnagrams(s, p) {
+  if(s.length<p.length) return []; const need=new Array(26).fill(0), cur=new Array(26).fill(0); for(const c of p) need[c.charCodeAt(0)-97]++; const key=need.join(','), res=[]; for(let i=0;i<s.length;i++){ cur[s.charCodeAt(i)-97]++; if(i>=p.length) cur[s.charCodeAt(i-p.length)-97]--; if(i>=p.length-1&&cur.join(',')===key) res.push(i-p.length+1); } return res;
+}
+
+module.exports = { findAnagrams };
+```
+
 ## Fixture contract
 
 - **Standard example case**

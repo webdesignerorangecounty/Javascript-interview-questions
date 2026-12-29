@@ -1,10 +1,10 @@
-# Async Retry With Delay Backoff
+# Async Retry With Fixed Delay
 
 **Level:** Intermediate · **Topics:** Promises, Timers
 
 ## Task
 
-Implement `retryDelay(fn, retries, delayMs)` and export `{ retryDelay }`.
+Retry an asynchronous operation up to the requested retry count, waiting the fixed delay between failures. Implement retryDelay(fn, retries, delayMs).
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
@@ -30,6 +30,22 @@ Expected output:
 2. Implement the exported function.
 3. Run `node scripts/check.mjs async-retry-with-delay-backoff starter` from the repository root.
 4. Review the [sample solution](../solution/async-retry-with-delay-backoff.cjs) and compare approaches.
+
+## Solution explained
+
+**English:** Retry after a fixed timer delay until attempts are exhausted; propagate final rejection.
+
+**Hinglish:** fn fail ho toh configured delay await, phir next try. Ye fixed delay implementation hai, exponential backoff nahi.
+
+## Full sample solution
+
+```js
+async function retryDelay(fn, retries, delayMs) {
+  return (async()=>{ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=retries) throw e; await new Promise(r=>setTimeout(r, delayMs)); } } })();
+}
+
+module.exports = { retryDelay };
+```
 
 ## Fixture contract
 

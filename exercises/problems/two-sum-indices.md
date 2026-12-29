@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs two-sum-indices starter` from the repository root.
 4. Review the [sample solution](../solution/two-sum-indices.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Store previous values and indices in a Map; find target minus current value before inserting it.
+
+**Hinglish:** Har number ke liye target-current Map mein dhoondho. Pehle mila index aur current index answer hain, same element reuse nahi.
+
+## Full sample solution
+
+```js
+function twoSum(nums, target) {
+  const seen=new Map(); for(let i=0;i<nums.length;i++){ const need=target-nums[i]; if(seen.has(need)) return [seen.get(need), i]; seen.set(nums[i], i); } return [];
+}
+
+module.exports = { twoSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

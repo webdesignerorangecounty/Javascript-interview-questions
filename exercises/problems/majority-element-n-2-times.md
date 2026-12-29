@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs majority-element-n-2-times starter` from the repository root.
 4. Review the [sample solution](../solution/majority-element-n-2-times.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use Boyer-Moore cancellation to retain a majority candidate under the guaranteed-majority contract.
+
+**Hinglish:** Different value par count decrement, zero count par naya candidate. Guaranteed majority cancellation ke baad candidate hi bachta hai.
+
+## Full sample solution
+
+```js
+function majorityElement(nums) {
+  let cand=null, cnt=0; for(const n of nums){ if(cnt===0) cand=n; cnt += (n===cand ? 1 : -1); } return cand;
+}
+
+module.exports = { majorityElement };
+```
+
 ## Fixture contract
 
 - **Standard example case**

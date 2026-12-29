@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs format-milliseconds-to-mm-ss starter` from the repository root.
 4. Review the [sample solution](../solution/format-milliseconds-to-mm-ss.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Convert milliseconds to whole seconds, split minutes and seconds, and zero-pad both fields.
+
+**Hinglish:** ms/1000 floor, totalSeconds/60 floor minutes aur %60 seconds. Dono 2-digit minimum padding.
+
+## Full sample solution
+
+```js
+function formatMs(ms) {
+  const tot = Math.floor(ms/1000); const m = String(Math.floor(tot/60)).padStart(2,'0'); const s = String(tot%60).padStart(2,'0'); return m+':'+s;
+}
+
+module.exports = { formatMs };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

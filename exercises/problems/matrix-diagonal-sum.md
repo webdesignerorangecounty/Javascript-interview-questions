@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs matrix-diagonal-sum starter` from the repository root.
 4. Review the [sample solution](../solution/matrix-diagonal-sum.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sum both diagonal index positions while ensuring odd center contributes only once.
+
+**Hinglish:** Primary [i][i], secondary [i][n-1-i]. Same center index ho toh once add.
+
+## Full sample solution
+
+```js
+function diagonalSum(m) {
+  let s=0, n=m.length; for(let i=0;i<n;i++){ s+=m[i][i]; if(i!==n-1-i) s+=m[i][n-1-i]; } return s;
+}
+
+module.exports = { diagonalSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

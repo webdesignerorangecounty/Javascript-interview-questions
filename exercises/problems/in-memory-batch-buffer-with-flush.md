@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs in-memory-batch-buffer-with-flush starter` from the repository root.
 4. Review the [sample solution](../solution/in-memory-batch-buffer-with-flush.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Buffer incoming items, emit a saved batch on reaching capacity, and flush any remainder.
+
+**Hinglish:** Push buffer mein add; size limit par flushed list mein chunk save aur reset. flush leftover partial batch bhi collect.
+
+## Full sample solution
+
+```js
+function createBatcher(size) {
+  let buf=[], flushed=[]; return { push(x){ buf.push(x); if(buf.length>=size){ flushed.push(buf); buf=[]; } }, flush(){ if(buf.length){ flushed.push(buf); buf=[]; } return flushed; } };
+}
+
+module.exports = { createBatcher };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

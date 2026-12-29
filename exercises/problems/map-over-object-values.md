@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs map-over-object-values starter` from the repository root.
 4. Review the [sample solution](../solution/map-over-object-values.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Apply the mapper to each own enumerable value while retaining its key.
+
+**Hinglish:** Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
+
+## Full sample solution
+
+```js
+function mapValues(obj, fn) {
+  const out = {}; for (const [k, v] of Object.entries(obj)) out[k] = fn(v, k); return out;
+}
+
+module.exports = { mapValues };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

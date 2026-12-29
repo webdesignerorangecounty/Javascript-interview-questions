@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs root-to-leaf-path-sum-equals-target starter` from the repository root.
 4. Review the [sample solution](../solution/root-to-leaf-path-sum-equals-target.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Subtract node value from remaining target and accept only at a leaf with zero remainder.
+
+**Hinglish:** Root-to-leaf path mein node values target se subtract; leaf par balance zero toh true. Intermediate zero enough nahi.
+
+## Full sample solution
+
+```js
+function hasPathSum(root, target) {
+  if(!root) return false; if(!root.left&&!root.right) return root.val===target; return hasPathSum(root.left, target-root.val) || hasPathSum(root.right, target-root.val);
+}
+
+module.exports = { hasPathSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

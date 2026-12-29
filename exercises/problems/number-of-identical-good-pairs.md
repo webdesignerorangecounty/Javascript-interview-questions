@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs number-of-identical-good-pairs starter` from the repository root.
 4. Review the [sample solution](../solution/number-of-identical-good-pairs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count equal-value index pairs, either directly or from frequency contributions.
+
+**Hinglish:** Same value ke prior occurrences jitne naye equal pairs current index se bante hain. Count unordered i<j pairs.
+
+## Full sample solution
+
+```js
+function numIdenticalPairs(nums) {
+  const m=new Map(); let ans=0; for(const x of nums){ const c=m.get(x)||0; ans+=c; m.set(x,c+1); } return ans;
+}
+
+module.exports = { numIdenticalPairs };
+```
+
 ## Fixture contract
 
 - **Standard example case**

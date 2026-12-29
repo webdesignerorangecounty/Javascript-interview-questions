@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs average-value-of-even-numbers-divisible-by-3 starter` from the repository root.
 4. Review the [sample solution](../solution/average-value-of-even-numbers-divisible-by-3.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Filter numbers divisible by both two and three, then compute integer average per contract.
+
+**Hinglish:** n%6===0 condition. Count aur sum se floor average; no valid element zero.
+
+## Full sample solution
+
+```js
+function averageEvenDiv3(nums) {
+  const f=nums.filter(x=>x%6===0); return f.length ? Math.floor(f.reduce((a,b)=>a+b,0)/f.length) : 0;
+}
+
+module.exports = { averageEvenDiv3 };
+```
+
 ## Fixture contract
 
 - **Standard example case**

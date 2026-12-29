@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs search-sorted-2d-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/search-sorted-2d-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search the conceptual flattened matrix using index-to-row/column conversion.
+
+**Hinglish:** Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
+
+## Full sample solution
+
+```js
+function searchMatrix(m, target) {
+  if(!m.length) return false; const rows=m.length, cols=m[0].length; let l=0,r=rows*cols-1; while(l<=r){ const mid=(l+r)>>1, val=m[Math.floor(mid/cols)][mid%cols]; if(val===target) return true; if(val<target) l=mid+1; else r=mid-1; } return false;
+}
+
+module.exports = { searchMatrix };
+```
+
 ## Fixture contract
 
 - **Standard example case**

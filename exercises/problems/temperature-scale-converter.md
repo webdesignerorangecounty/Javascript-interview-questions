@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs temperature-scale-converter starter` from the repository root.
 4. Review the [sample solution](../solution/temperature-scale-converter.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Convert Celsius to Fahrenheit using c*9/5+32, rounded to two decimal places.
+
+**Hinglish:** Celsius ko 9/5 se multiply aur 32 add karo. Result ko two decimal round karke Number return.
+
+## Full sample solution
+
+```js
+function cToF(c) {
+  return Number(((c * 9/5) + 32).toFixed(2));
+}
+
+module.exports = { cToF };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-indices-differing-from-sorted-order starter` from the repository root.
 4. Review the [sample solution](../solution/count-indices-differing-from-sorted-order.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort a copy and count positions whose original values differ from sorted arrangement.
+
+**Hinglish:** Expected sorted copy; i par original !== sorted toh mismatch count. Source order intact.
+
+## Full sample solution
+
+```js
+function heightChecker(heights) {
+  const s=[...heights].sort((a,b)=>a-b); let c=0; for(let i=0;i<heights.length;i++) if(heights[i]!==s[i]) c++; return c;
+}
+
+module.exports = { heightChecker };
+```
+
 ## Fixture contract
 
 - **Standard example case**

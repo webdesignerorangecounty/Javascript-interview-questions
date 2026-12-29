@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sort-numeric-array-descending-safely starter` from the repository root.
 4. Review the [sample solution](../solution/sort-numeric-array-descending-safely.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort a copied numeric array with descending comparator.
+
+**Hinglish:** b-a comparator se high-to-low numerical order; copy use karke source untouched.
+
+## Full sample solution
+
+```js
+function sortDesc(arr) {
+  return [...arr].sort((a,b) => b - a);
+}
+
+module.exports = { sortDesc };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

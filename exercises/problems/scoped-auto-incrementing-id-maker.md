@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs scoped-auto-incrementing-id-maker starter` from the repository root.
 4. Review the [sample solution](../solution/scoped-auto-incrementing-id-maker.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Capture a private incrementing counter and return prefix plus incremented number per call.
+
+**Hinglish:** Closure mein n private state; next call ++n se prefix_1, prefix_2, etc. Separate factory independent.
+
+## Full sample solution
+
+```js
+function idMaker(prefix = 'id') {
+  let n=0; return () => prefix + '_' + (++n);
+}
+
+module.exports = { idMaker };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

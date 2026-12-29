@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-stoppable-counter-timer starter` from the repository root.
 4. Review the [sample solution](../solution/implement-stoppable-counter-timer.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Start an interval that accumulates tick numbers and clears itself at the requested limit.
+
+**Hinglish:** Timer har tick number push karta hai, count limit reach par clearInterval aur promise resolve result list.
+
+## Full sample solution
+
+```js
+async function startTick(limit, ms) {
+  return new Promise((resolve) => { const ticks = []; const id = setInterval(() => { ticks.push(ticks.length + 1); if (ticks.length >= limit) { clearInterval(id); resolve(ticks); } }, ms); });
+}
+
+module.exports = { startTick };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

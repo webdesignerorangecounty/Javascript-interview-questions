@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-target-value-occurrences starter` from the repository root.
 4. Review the [sample solution](../solution/count-target-value-occurrences.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count array values strictly matching the target.
+
+**Hinglish:** Every occurrence scan karke value===target par counter increment; nonmatches ignore.
+
+## Full sample solution
+
+```js
+function countVal(arr, target) {
+  return arr.reduce((c, x) => c + (Object.is(x, target) ? 1 : 0), 0);
+}
+
+module.exports = { countVal };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

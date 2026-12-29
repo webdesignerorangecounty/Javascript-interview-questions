@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-final-destination-city starter` from the repository root.
 4. Review the [sample solution](../solution/find-final-destination-city.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Collect cities with outgoing paths, then find destination that never appears as a source.
+
+**Hinglish:** All source cities Set banao, destination list mein absent source city terminal destination hai.
+
+## Full sample solution
+
+```js
+function destCity(paths) {
+  const from=new Set(paths.map(p=>p[0])); for(const [,to] of paths) if(!from.has(to)) return to; return '';
+}
+
+module.exports = { destCity };
+```
+
 ## Fixture contract
 
 - **Standard example case**

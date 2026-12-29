@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs crawler-log-folder-depth starter` from the repository root.
 4. Review the [sample solution](../solution/crawler-log-folder-depth.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track folder depth, parent navigation reducing depth but never below root, stay ignored.
+
+**Hinglish:** ../ par depth reduce but zero se neeche nahi, ./ same, child par increase. Root tak required operations current depth hai.
+
+## Full sample solution
+
+```js
+function minOperationsFolder(logs) {
+  let d=0; for(const l of logs){ if(l==='../') d=Math.max(0,d-1); else if(l!=='./') d++; } return d;
+}
+
+module.exports = { minOperationsFolder };
+```
+
 ## Fixture contract
 
 - **Standard example case**

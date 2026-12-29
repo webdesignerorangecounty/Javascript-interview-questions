@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs valid-perfect-square-check starter` from the repository root.
 4. Review the [sample solution](../solution/valid-perfect-square-check.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search positive integer candidates, comparing their square with n until equal or exhausted.
+
+**Hinglish:** Mid ka square compare karo; chhota toh higher candidate, bada toh lower. Exact match true, otherwise false.
+
+## Full sample solution
+
+```js
+function isPerfectSquare(n) {
+  let l=1,r=n; while(l<=r){ const m=Math.floor((l+r)/2), sq=m*m; if(sq===n) return true; if(sq<n) l=m+1; else r=m-1; } return false;
+}
+
+module.exports = { isPerfectSquare };
+```
+
 ## Fixture contract
 
 - **Standard example case**

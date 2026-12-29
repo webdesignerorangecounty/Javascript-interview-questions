@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs kth-smallest-value-in-bst starter` from the repository root.
 4. Review the [sample solution](../solution/kth-smallest-value-in-bst.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Inorder traverse BST in ascending order and identify kth visited node.
+
+**Hinglish:** Left-root-right BST sorted values deta hai. k-th visit par required smallest element.
+
+## Full sample solution
+
+```js
+function kthSmallestBST(root, k) {
+  const st=[]; let cur=root; while(cur||st.length){ while(cur){st.push(cur); cur=cur.left;} cur=st.pop(); if(--k===0) return cur.val; cur=cur.right; } return null;
+}
+
+module.exports = { kthSmallestBST };
+```
+
 ## Fixture contract
 
 - **Standard example case**

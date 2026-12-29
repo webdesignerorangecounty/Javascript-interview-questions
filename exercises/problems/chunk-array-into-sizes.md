@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs chunk-array-into-sizes starter` from the repository root.
 4. Review the [sample solution](../solution/chunk-array-into-sizes.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Advance by a positive chunk size and slice each consecutive segment.
+
+**Hinglish:** Index size-size badhao aur slice lo. Last chunk chhota ho sakta hai, nonpositive size par empty output.
+
+## Full sample solution
+
+```js
+function chunk(arr, size = 1) {
+  if (size <= 0) return []; const res = []; for (let i = 0; i < arr.length; i += size) res.push(arr.slice(i, i + size)); return res;
+}
+
+module.exports = { chunk };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

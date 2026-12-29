@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sliding-window-subarrays starter` from the repository root.
 4. Review the [sample solution](../solution/sliding-window-subarrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Enumerate each consecutive k-element slice; reject window sizes outside the array bounds.
+
+**Hinglish:** i=0..length-k tak k-length slices push. k<=0 ya k>length par [].
+
+## Full sample solution
+
+```js
+function windows(arr, k) {
+  if (k <= 0 || k > arr.length) return []; const out = []; for (let i=0;i<=arr.length-k;i++) out.push(arr.slice(i, i+k)); return out;
+}
+
+module.exports = { windows };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

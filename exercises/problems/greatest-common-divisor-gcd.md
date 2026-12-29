@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs greatest-common-divisor-gcd starter` from the repository root.
 4. Review the [sample solution](../solution/greatest-common-divisor-gcd.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Apply Euclid's algorithm, replacing the pair with divisor and remainder until remainder is zero.
+
+**Hinglish:** GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
+
+## Full sample solution
+
+```js
+function gcd(a, b) {
+  a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a;
+}
+
+module.exports = { gcd };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

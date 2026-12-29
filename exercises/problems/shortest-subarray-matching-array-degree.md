@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs shortest-subarray-matching-array-degree starter` from the repository root.
 4. Review the [sample solution](../solution/shortest-subarray-matching-array-degree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track first/last positions and occurrence count per value; choose smallest span among max-frequency values.
+
+**Hinglish:** Degree highest frequency. Same degree wale each value ke first-last span min select, shortest subarray ka length.
+
+## Full sample solution
+
+```js
+function findShortestSubArray(nums) {
+  const cnt=new Map(), first=new Map(); let deg=0, best=0; nums.forEach((n,i)=>{ if(!first.has(n)) first.set(n,i); const c=(cnt.get(n)||0)+1; cnt.set(n,c); if(c>deg){deg=c; best=i-first.get(n)+1;} else if(c===deg) best=Math.min(best, i-first.get(n)+1); }); return best;
+}
+
+module.exports = { findShortestSubArray };
+```
+
 ## Fixture contract
 
 - **Standard example case**

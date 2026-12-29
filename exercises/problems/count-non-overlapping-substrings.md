@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-non-overlapping-substrings starter` from the repository root.
 4. Review the [sample solution](../solution/count-non-overlapping-substrings.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Search substring from current cursor; after match advance by substring length to prevent overlap.
+
+**Hinglish:** indexOf match position; count++ aur cursor match+sub.length. Empty substring explicitly zero.
+
+## Full sample solution
+
+```js
+function countSubstr(str, sub) {
+  if (!sub) return 0; let c=0, i=0; while((i=str.indexOf(sub, i))!==-1){ c++; i+=sub.length; } return c;
+}
+
+module.exports = { countSubstr };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

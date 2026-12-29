@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-single-unique-element-xor starter` from the repository root.
 4. Review the [sample solution](../solution/find-single-unique-element-xor.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** XOR all integers; equal pairs cancel and remaining value survives.
+
+**Hinglish:** a XOR a =0 aur a XOR 0=a, isliye pair values cancel hoke unique 32-bit number bachta hai.
+
+## Full sample solution
+
+```js
+function singleNumber(nums) {
+  return nums.reduce((a,b)=>a^b, 0);
+}
+
+module.exports = { singleNumber };
+```
+
 ## Fixture contract
 
 - **Standard example case**

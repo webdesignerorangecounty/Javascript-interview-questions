@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs transform-object-keys starter` from the repository root.
 4. Review the [sample solution](../solution/transform-object-keys.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute a new key for each entry from its value and key, keeping the original value.
+
+**Hinglish:** Callback key map karta hai, value unchanged. Key conflict par later assignment overwrite kar sakta hai.
+
+## Full sample solution
+
+```js
+function mapKeys(obj, fn) {
+  const out = {}; for (const [k, v] of Object.entries(obj)) out[fn(v, k)] = v; return out;
+}
+
+module.exports = { mapKeys };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

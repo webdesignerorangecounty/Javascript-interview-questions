@@ -31,6 +31,31 @@ fn runs immediately with (1)
 3. Run `node scripts/check.mjs implement-throttle-utility starter` from the repository root.
 4. Review the [sample solution](../solution/implement-throttle-utility.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Run the first call, set a throttle flag, and reopen the gate after the interval.
+
+**Hinglish:** Pehli call immediately chalao, flag laga do. Timer khatam hone tak calls ignore karo; ye leading-only throttle hai.
+
+## Full sample solution
+
+```js
+function throttle(fn, limit = 100) {
+  let inThrottle = false;
+  return function (...args) {
+    if (!inThrottle) {
+      fn.apply(this, args);
+      inThrottle = true;
+      setTimeout(() => {
+        inThrottle = false;
+      }, limit);
+    }
+  };
+}
+
+module.exports = { throttle };
+```
+
 ## Fixture contract
 
 - **Executes leading call immediately and drops bursts**

@@ -32,6 +32,26 @@ Expected output:
 3. Run `node scripts/check.mjs concurrent-async-pool-limit starter` from the repository root.
 4. Review the [sample solution](../solution/concurrent-async-pool-limit.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Start a bounded number of workers sharing a next-task index; store each result at its original position.
+
+**Hinglish:** Concurrency positive integer validate; workers next index claim karte hain. Completion alag ho sakti hai, result position stable.
+
+## Full sample solution
+
+```js
+async function promisePool(tasks, concurrency=2) {
+  if(!Number.isInteger(concurrency)||concurrency<1)throw new RangeError('Positive integer concurrency required');
+  const results=new Array(tasks.length);let idx=0;
+  async function worker(){while(idx<tasks.length){const cur=idx++;results[cur]=await tasks[cur]();}}
+  await Promise.all(Array.from({length:Math.min(concurrency,tasks.length)},worker));
+  return results;
+}
+
+module.exports = { promisePool };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sign-of-the-product-of-an-array starter` from the repository root.
 4. Review the [sample solution](../solution/sign-of-the-product-of-an-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track sign through negatives and return zero immediately if any zero occurs.
+
+**Hinglish:** Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
+
+## Full sample solution
+
+```js
+function arraySign(nums) {
+  let s=1; for(const n of nums){ if(n===0) return 0; if(n<0) s=-s; } return s;
+}
+
+module.exports = { arraySign };
+```
+
 ## Fixture contract
 
 - **Standard example case**

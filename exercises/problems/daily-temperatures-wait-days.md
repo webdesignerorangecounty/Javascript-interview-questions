@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs daily-temperatures-wait-days starter` from the repository root.
 4. Review the [sample solution](../solution/daily-temperatures-wait-days.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Keep unresolved day indices in a decreasing stack; a warmer day resolves prior indices.
+
+**Hinglish:** Temperature higher aaye toh stack ke cooler days pop aur current-day difference answer mein store. Unresolved days zero.
+
+## Full sample solution
+
+```js
+function dailyTemperatures(temps) {
+  const res=new Array(temps.length).fill(0), st=[]; for(let i=0;i<temps.length;i++){ while(st.length && temps[i]>temps[st[st.length-1]]){ const idx=st.pop(); res[idx]=i-idx; } st.push(i); } return res;
+}
+
+module.exports = { dailyTemperatures };
+```
+
 ## Fixture contract
 
 - **Standard example case**

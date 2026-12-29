@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs relative-sort-array-by-reference-order starter` from the repository root.
 4. Review the [sample solution](../solution/relative-sort-array-by-reference-order.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use reference ordering for specified values and numeric ascending order for all remaining values.
+
+**Hinglish:** Second array rank Map; first array values known ranks par sort. Unlisted elements ascending last.
+
+## Full sample solution
+
+```js
+function relativeSortArray(a1, a2) {
+  const rank=new Map(a2.map((v,i)=>[v,i])); return [...a1].sort((a,b)=>{ const ra=rank.has(a)?rank.get(a):Infinity, rb=rank.has(b)?rank.get(b):Infinity; return ra!==rb ? ra-rb : a-b; });
+}
+
+module.exports = { relativeSortArray };
+```
+
 ## Fixture contract
 
 - **Standard example case**

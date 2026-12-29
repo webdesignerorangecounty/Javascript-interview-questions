@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs array-intersection-with-frequencies starter` from the repository root.
 4. Review the [sample solution](../solution/array-intersection-with-frequencies.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count frequencies of one array and consume a count for every match from the other.
+
+**Hinglish:** Duplicate common values min frequency tak retain. Match par count decrement, zero par skip.
+
+## Full sample solution
+
+```js
+function intersectMultiset(a, b) {
+  const m=new Map(), out=[]; for(const x of a) m.set(x,(m.get(x)||0)+1); for(const y of b) if(m.get(y)>0){out.push(y); m.set(y,m.get(y)-1);} return out;
+}
+
+module.exports = { intersectMultiset };
+```
+
 ## Fixture contract
 
 - **Standard example case**

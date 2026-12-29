@@ -32,6 +32,26 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-array-map-function starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-array-map-function.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Snapshot initial length and map only present indices into a fresh sparse array.
+
+**Hinglish:** arr length pehle save karo, holes skip aur corresponding output indices preserve. Callback result same position par.
+
+## Full sample solution
+
+```js
+function myMap(arr, cb) {
+  const length = arr.length;
+  const out = new Array(length);
+  if (typeof cb !== 'function') throw new TypeError('Callback required');
+  for (let i=0;i<length;i++) if (i in arr) out[i]=cb(arr[i],i,arr);
+  return out;
+}
+
+module.exports = { myMap };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

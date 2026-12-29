@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs subtract-sum-from-product-of-digits starter` from the repository root.
 4. Review the [sample solution](../solution/subtract-sum-from-product-of-digits.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Extract digits and calculate their product minus sum.
+
+**Hinglish:** Number decimal digits loop, product multiply each digit aur sum add. Output product-sum.
+
+## Full sample solution
+
+```js
+function subtractProductAndSum(n) {
+  let p=1,s=0; while(n>0){ const d=n%10; p*=d; s+=d; n=Math.floor(n/10); } return p-s;
+}
+
+module.exports = { subtractProductAndSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

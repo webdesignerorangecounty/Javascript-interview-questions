@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs check-if-path-exists-in-undirected-graph starter` from the repository root.
 4. Review the [sample solution](../solution/check-if-path-exists-in-undirected-graph.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build undirected adjacency and perform graph traversal from source to destination.
+
+**Hinglish:** Dono directions edges store, visited nodes mark karke BFS/DFS. Destination reachable true.
+
+## Full sample solution
+
+```js
+function validPath(n, edges, src, dst) {
+  const adj=Array.from({length:n},()=>[]); for(const [u,v] of edges){adj[u].push(v);adj[v].push(u);} const seen=new Set([src]), q=[src]; while(q.length){ const u=q.shift(); if(u===dst) return true; for(const v of adj[u]) if(!seen.has(v)){seen.add(v);q.push(v);} } return false;
+}
+
+module.exports = { validPath };
+```
+
 ## Fixture contract
 
 - **Standard example case**

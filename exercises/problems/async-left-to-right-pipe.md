@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs async-left-to-right-pipe starter` from the repository root.
 4. Review the [sample solution](../solution/async-left-to-right-pipe.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Pass resolved output from each asynchronous step into the next using await.
+
+**Hinglish:** Async pipe har fn(current) ko sequentially await karta hai. Previous step ka resolved result agle step ka input banta hai.
+
+## Full sample solution
+
+```js
+function pipeAsync(...fns) {
+  return async (init) => { let acc = init; for (const fn of fns) acc = await fn(acc); return acc; };
+}
+
+module.exports = { pipeAsync };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-absolute-difference-pairs starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-absolute-difference-pairs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort values, find minimum adjacent gap and return all adjacent pairs attaining it.
+
+**Hinglish:** Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
+
+## Full sample solution
+
+```js
+function minimumAbsDifference(arr) {
+  const s=[...arr].sort((a,b)=>a-b); let min=Infinity, out=[]; for(let i=1;i<s.length;i++){ const d=s[i]-s[i-1]; if(d<min){min=d; out=[[s[i-1],s[i]]];} else if(d===min) out.push([s[i-1],s[i]]); } return out;
+}
+
+module.exports = { minimumAbsDifference };
+```
+
 ## Fixture contract
 
 - **Standard example case**

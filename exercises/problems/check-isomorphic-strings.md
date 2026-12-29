@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-isomorphic-strings starter` from the repository root.
 4. Review the [sample solution](../solution/check-isomorphic-strings.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain character maps in both directions to ensure a one-to-one mapping between strings.
+
+**Hinglish:** s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
+
+## Full sample solution
+
+```js
+function isIsomorphic(s, t) {
+  if(s.length!==t.length) return false; const m1=new Map(), m2=new Map(); for(let i=0;i<s.length;i++){ if(m1.get(s[i])!==m2.get(t[i])) return false; m1.set(s[i],i); m2.set(t[i],i); } return true;
+}
+
+module.exports = { isIsomorphic };
+```
+
 ## Fixture contract
 
 - **Standard example case**

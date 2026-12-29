@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs unique-paths-in-m-n-grid starter` from the repository root.
 4. Review the [sample solution](../solution/unique-paths-in-m-n-grid.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use one row of DP initialized to one; each cell adds paths from above and left.
+
+**Hinglish:** Top/left boundaries one path. dp[c] purana upper count aur dp[c-1] current left count add karke total.
+
+## Full sample solution
+
+```js
+function uniquePaths(m, n) {
+  const dp=new Array(n).fill(1); for(let r=1;r<m;r++) for(let c=1;c<n;c++) dp[c]+=dp[c-1]; return dp[n-1];
+}
+
+module.exports = { uniquePaths };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs drop-first-n-elements starter` from the repository root.
 4. Review the [sample solution](../solution/drop-first-n-elements.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Slice from max(0,n) onward, preserving original array.
+
+**Hinglish:** Positive n first values drop; negative n ko zero clamp karke no drop. New slice result.
+
+## Full sample solution
+
+```js
+function drop(arr, n = 1) {
+  return arr.slice(Math.max(0, n));
+}
+
+module.exports = { drop };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

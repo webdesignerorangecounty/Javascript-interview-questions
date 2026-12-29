@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs retry-only-when-predicate-allows starter` from the repository root.
 4. Review the [sample solution](../solution/retry-only-when-predicate-allows.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Retry only while failure predicate approves and retry budget remains; otherwise throw.
+
+**Hinglish:** Catch mein shouldRetry(error) aur max attempts check. Dono allowed tab retry, nahi toh original error propagate.
+
+## Full sample solution
+
+```js
+function retryIf(fn, shouldRetry, max) {
+  return (async()=>{ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=max || !shouldRetry(e)) throw e; } } })();
+}
+
+module.exports = { retryIf };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

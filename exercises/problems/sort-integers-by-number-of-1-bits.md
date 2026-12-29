@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sort-integers-by-number-of-1-bits starter` from the repository root.
 4. Review the [sample solution](../solution/sort-integers-by-number-of-1-bits.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count each integer's set bits and sort by count, breaking ties numerically.
+
+**Hinglish:** Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
+
+## Full sample solution
+
+```js
+function sortByBits(arr) {
+  const bits=n=>{let c=0;while(n){c+=n&1;n>>>=1;}return c;}; return [...arr].sort((a,b)=>bits(a)-bits(b)||a-b);
+}
+
+module.exports = { sortByBits };
+```
+
 ## Fixture contract
 
 - **Standard example case**

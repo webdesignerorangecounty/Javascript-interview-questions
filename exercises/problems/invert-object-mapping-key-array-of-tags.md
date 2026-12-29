@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs invert-object-mapping-key-array-of-tags starter` from the repository root.
 4. Review the [sample solution](../solution/invert-object-mapping-key-array-of-tags.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For each original key and its tag list, append that key to the tag's output group.
+
+**Hinglish:** Reverse mapping: category->tags list ko tag->categories list mein convert. Shared tag multiple keys collect.
+
+## Full sample solution
+
+```js
+function invertGroups(obj) {
+  const out={}; for(const [k,list] of Object.entries(obj)) for(const tag of list) (out[tag]||=[]).push(k); return out;
+}
+
+module.exports = { invertGroups };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

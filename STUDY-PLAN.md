@@ -9,7 +9,7 @@
 | 13–15 | Chapters 10–12 | Event loops, modules, iterator lifecycles and async generators. |
 | 16–18 | Chapters 13–15 | Dates, DOM, events, network and storage; draw data flow. |
 | 19–21 | Chapters 16–18 | Security, performance and testing; build a correction checklist. |
-| 22–24 | Chapters 19–20 | Design scenarios, version-aware modern APIs, review browser compatibility. |
+| 22–24 | Chapters 19–21 | Design scenarios, version-aware modern APIs, review browser compatibility. |
 | 25–27 | Coding index | Choose one array/string, graph/tree and dynamic-programming problem daily. |
 | 28–30 | Mock interview | Explain two theory questions, predict one output and implement one task under time limit. Review failed tests. |
 

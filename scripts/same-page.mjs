@@ -9,7 +9,7 @@ export function blocks(groups){
   const rows=groups.flatMap(g=>g.rows); const ids=rows.map(r=>r.id.toLowerCase());
   if(new Set(ids).size!==ids.length||!ids.every(v=>/^[a-z]\d{3,}$/.test(v)))throw new Error('Nonunique or invalid question IDs');
   const index=[indexStart,'## Question index','',`**${rows.length.toLocaleString('en-US')} questions and practice items** · Select any question below to jump directly to its visible answer **on this README page**.`,'','[Jump to the answers section](#answers-on-this-page)',''];
-  const answers=[answersStart,'## Answers on this page','','Answers and sample solutions are expanded for direct navigation. Topic and exercise files remain available for focused study.','','[↑ Index](#question-index)',''];
+  const answers=[answersStart,'## Answers on this page','','English and Hinglish explanations are expanded for direct navigation. Code-tracing examples are included; each coding exercise links to its complete explanation, runnable solution and fixtures.','','[↑ Index](#question-index)',''];
   groups.forEach((group,i)=>{
     const number=String(i+1).padStart(2,'0');
     index.push(`### ${number}. ${group.title}`,'');
@@ -30,6 +30,7 @@ export function verify(readme,groups){
   const links=[...index.matchAll(/\]\(#([a-z]\d{3,})\)/g)].map(m=>m[1]);
   const headings=[...answers.matchAll(/^### ([A-Z]\d{3,})$/gm)].map(m=>m[1].toLowerCase());
   if(JSON.stringify(ids)!==JSON.stringify(links)||JSON.stringify(ids)!==JSON.stringify(headings))throw new Error('Missing, duplicate or reordered question links/headings');
+  if((answers.match(/\*\*English:\*\*/g)||[]).length!==rows.length||(answers.match(/\*\*Hinglish:\*\*/g)||[]).length!==rows.length)throw new Error('Bilingual answer coverage mismatch');
   if(answers.includes('<details>')||answers.includes('<summary>'))throw new Error('Answer disclosure not allowed');
   if(answers.split('[↑ Index](#question-index)').length!==rows.length+2)throw new Error('Missing back-to-index link');
   for(const r of rows){

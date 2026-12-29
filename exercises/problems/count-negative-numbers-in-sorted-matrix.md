@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-negative-numbers-in-sorted-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/count-negative-numbers-in-sorted-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scan from upper-right corner of a nonincreasing matrix; a negative cell means all cells below in that column are negative.
+
+**Hinglish:** Top-right se scan. Negative mila toh neeche remaining rows ka count add aur left move; nonnegative par down move.
+
+## Full sample solution
+
+```js
+function countNegatives(grid) {
+  let cnt=0, r=0, c=grid[0].length-1; while(r<grid.length&&c>=0){ if(grid[r][c]<0){ cnt+=grid.length-r; c--; } else r++; } return cnt;
+}
+
+module.exports = { countNegatives };
+```
+
 ## Fixture contract
 
 - **Standard example case**

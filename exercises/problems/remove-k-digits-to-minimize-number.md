@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs remove-k-digits-to-minimize-number starter` from the repository root.
 4. Review the [sample solution](../solution/remove-k-digits-to-minimize-number.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain increasing digit stack, removing larger previous digits while deletion budget remains; trim leading zeros.
+
+**Hinglish:** Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
+
+## Full sample solution
+
+```js
+function removeKdigits(num, k) {
+  const st=[]; for(const d of num){ while(k>0&&st.length&&st[st.length-1]>d){st.pop();k--;} st.push(d); } while(k-->0) st.pop(); return st.join('').replace(/^0+/, '') || '0';
+}
+
+module.exports = { removeKdigits };
+```
+
 ## Fixture contract
 
 - **Standard example case**

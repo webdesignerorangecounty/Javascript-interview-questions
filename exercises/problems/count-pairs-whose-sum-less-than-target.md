@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-pairs-whose-sum-less-than-target starter` from the repository root.
 4. Review the [sample solution](../solution/count-pairs-whose-sum-less-than-target.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort a copy, then use two pointers: when smallest plus largest is below target, all intermediate pairs with smallest also qualify.
+
+**Hinglish:** Sorted endpoints ka sum<target ho toh left ke saath right-left pairs valid, count add aur left++; otherwise right--.
+
+## Full sample solution
+
+```js
+function countPairsLess(nums, target) {
+  const s=[...nums].sort((a,b)=>a-b); let l=0,r=s.length-1,c=0; while(l<r){ if(s[l]+s[r]<target){ c+=r-l; l++; } else r--; } return c;
+}
+
+module.exports = { countPairsLess };
+```
+
 ## Fixture contract
 
 - **Standard example case**

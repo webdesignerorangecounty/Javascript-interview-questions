@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs run-length-string-decoding starter` from the repository root.
 4. Review the [sample solution](../solution/run-length-string-decoding.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Match letter-plus-decimal-count runs with a regex and repeat each matched letter by its count.
+
+**Hinglish:** Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
+
+## Full sample solution
+
+```js
+function rleDecode(str) {
+  return String(str).replace(/([a-zA-Z])(\d+)/g, (_, c, n) => c.repeat(Number(n)));
+}
+
+module.exports = { rleDecode };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

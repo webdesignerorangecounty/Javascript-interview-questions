@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs mini-reactive-observable-stream starter` from the repository root.
 4. Review the [sample solution](../solution/mini-reactive-observable-stream.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Construct chainable map/filter wrappers over arrays; subscribe iterates final values.
+
+**Hinglish:** map/filter transformed array se new wrapper return; subscribe final values callback ko deliver. Simplified eager Observable, async stream nahi.
+
+## Full sample solution
+
+```js
+function fromArray(arr) {
+  return { map(fn){ return fromArray(arr.map(fn)); }, filter(pred){ return fromArray(arr.filter(pred)); }, subscribe(cb){ arr.forEach(cb); } };
+}
+
+module.exports = { fromArray };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

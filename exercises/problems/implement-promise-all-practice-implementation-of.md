@@ -30,6 +30,34 @@ Expected output:
 3. Run `node scripts/check.mjs implement-promise-all-practice-implementation-of starter` from the repository root.
 4. Review the [sample solution](../solution/implement-promise-all-practice-implementation-of.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Resolve each input, write its result at original index, count completions, and reject on failure.
+
+**Hinglish:** Completion order alag ho sakti hai; index ke hisab se result rakho. Sab resolve par array return, ek reject par overall reject.
+
+## Full sample solution
+
+```js
+function myPromiseAll(promises) {
+  return new Promise((resolve, reject) => {
+    const items = Array.from(promises);
+    if (items.length === 0) return resolve([]);
+    const results = new Array(items.length);
+    let completed = 0;
+    items.forEach((p, index) => {
+      Promise.resolve(p).then((val) => {
+        results[index] = val;
+        completed += 1;
+        if (completed === items.length) resolve(results);
+      }).catch(reject);
+    });
+  });
+}
+
+module.exports = { myPromiseAll };
+```
+
 ## Fixture contract
 
 - **Resolves in input order even when delayed**

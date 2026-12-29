@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs filter-object-keys-by-predicate starter` from the repository root.
 4. Review the [sample solution](../solution/filter-object-keys-by-predicate.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use an entry predicate to copy matching object properties into a new record.
+
+**Hinglish:** Callback key/value decide kare retain ya skip. Matching properties output mein same values.
+
+## Full sample solution
+
+```js
+function filterObject(obj, pred) {
+  const out={}; for(const [k,v] of Object.entries(obj)) if(pred(v,k)) out[k]=v; return out;
+}
+
+module.exports = { filterObject };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

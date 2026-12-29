@@ -1,0 +1,448 @@
+1|ECMAScript language ke rules define karta hai, JavaScript un rules ko implement karti hai. DOM aur setTimeout jaise features browser ya runtime se aate hain.
+2|Primitive values undefined, null, boolean, number, bigint, string aur symbol hain. Function bhi object hai; string ko directly mutate nahi kar sakte.
+3|JS mein variable ka type permanently fix nahi hota. Jaise pehle x mein 5 aur baad mein 'hello' assign kar sakte hain.
+4|typeof null ka 'object' result purana compatibility behavior hai. Null actually primitive hai; usko check karne ke liye x === null use karo.
+5|Array.isArray(x) actual array ko identify karta hai, doosre iframe se aaye array ko bhi. instanceof Array doosre realm mein fail ho sakta hai.
+6|Callable object ke liye typeof 'function' deta hai. Fir bhi function ke properties ho sakte hain, kyunki woh object bhi hai.
+7|const sirf binding ko reassign hone se rokta hai; object ke andar ki property badal sakti hai. Freeze alag operation hai aur shallow hota hai.
+8|var ka scope nearest function ya script global environment hota hai, simple braces ka block nahi. Module mein top-level var module-scoped hai.
+9|Loop ke har iteration mein let ki nayi binding mil sakti hai, isliye closure sahi iteration value padhta hai. var ek hi binding share karta hai.
+10|let aur const block mein declare toh hote hain, lekin initialization se pehle access karoge toh ReferenceError milega. Isi interval ko TDZ kehte hain.
+11|var binding execution se pehle undefined se initialize hoti hai. Assignment se pehle use read karne par undefined milega, assigned value nahi.
+12|Code evaluate hone se pehle engine declarations ke liye bindings prepare karta hai. Function, var aur lexical declarations ka initialization behavior alag hai.
+13|Naam resolve nahi hua ya TDZ mein hai toh ReferenceError. Value mil gayi lekin operation invalid hai, jaise null.foo, toh TypeError.
+14|Undeclared identifier par typeof usually 'undefined' deta hai, lekin lexical binding TDZ mein ho toh ReferenceError aata hai.
+15|Strict mode silent mistakes ko error mein badal sakta hai aur accidental globals rokta hai. ES modules aur class bodies automatically strict hote hain.
+16|ES module ke top level par this undefined hota hai; classic script ka global this assume mat karo.
+17|ASI kuch jagah semicolon insert karti hai. return ke immediately baad newline ho toh expression return ki jagah undefined mil sakta hai.
+18|Braces ke andar statements ka group block hai. let aur const us block ke bahar accessible nahi hote.
+19|Switch ke cases ek lexical scope share karte hain. Case ke andar braces lagane se let declarations alag scope mein rehti hain aur redeclaration conflict nahi hota.
+20|null usually intentionally absent value hai, undefined default missing/uninitialized-style result. Strict equality mein ye alag values hain.
+21|Object ka reference-value copy pass hota hai. Function property badal sakta hai, lekin parameter ko naye object se assign karne par caller ki binding nahi badalti.
+22|?. chain mein receiver null ya undefined ho toh evaluation short-circuit karke undefined milta hai. False aur zero par chain rukti nahi.
+23|?? sirf null aur undefined ko fallback karta hai, jabki logical OR zero, false aur empty string ko bhi replace karta hai.
+24|AND pehli falsy value return karta hai, ya agar sab truthy hain toh aakhri operand. Result hamesha boolean nahi hota.
+25|1 < 2 < 3 mein pehla comparison boolean deta hai aur agla comparison us boolean ko number bana sakta hai. Range ke liye dono comparisons explicitly likho.
+26|Lexical environment bindings aur outer references rakhta hai; call stack active function calls rakhta hai. Closure call khatam hone ke baad bhi environment retain kar sakta hai.
+27|Comma operator operands ko left se right evaluate karta hai aur last expression ka value return karta hai.
+28|Label ke saath break nested loops se specified labeled statement ke bahar exit kar sakta hai; normal break nearest loop/switch se nikalta hai.
+29|Template literal backticks mein interpolation, multiline text aur tagged templates support karta hai. Expression ko interpolation syntax mein directly evaluate kar sakte ho.
+30|Import binding exporter ki live binding ko refer karti hai. Importer us naam ko reassign nahi kar sakta, lekin exporter ka update dekh sakta hai.
+31|Strict equality type coercion nahi karti. Same primitive value match karta hai, objects reference identity se compare hote hain; NaN khud se equal nahi.
+32|Object.is NaN ko NaN ke equal aur +0 ko -0 se different maanta hai. Normal strict comparison in dono cases mein ulta behavior deta hai.
+33|Set SameValueZero use karta hai: NaN duplicates aur signed zeros merge hote hain, par alag object references distinct rehte hain.
+34|false, null, undefined, numeric zero, 0n, NaN aur empty string falsy hain. Normal objects truthy hote hain; document.all legacy exception hai.
+35|Plus operator pehle primitive conversion karta hai. Koi operand string hai toh concatenation, otherwise numeric addition; BigInt aur Number mixing error deta hai.
+36|Number.isNaN sirf actual numeric NaN par true deta hai. Global isNaN pehle coercion karta hai, isliye text inputs ke results surprising ho sakte hain.
+37|parseInt valid numeric prefix 42 read karta hai. Number ko poori string valid number chahiye, isliye '42px' NaN hai.
+38|Radix parsing ka base explicitly batata hai. parseInt('10', 2) ka result 2 hai aur radix 10 decimal intention clear karta hai.
+39|Number empty ya whitespace-only string ko zero karta hai. parseFloat ko valid number prefix na mile toh NaN deta hai.
+40|Object primitive banate waqt Symbol.toPrimitive aur hint ke hisab se valueOf/toString use ho sakte hain. Custom method result primitive hona chahiye.
+41|Symbol ko implicit string concatenation mein convert karne par TypeError aa sakta hai. Explicit String(symbol) description-based representation deta hai.
+42|Do separately created objects same fields rakh sakte hain, fir bhi identity alag hoti hai. Structural equality ke liye properties compare karni padti hain.
+43|Loose equality null aur undefined ko equal maanta hai, jabki strict equality nahi. Is behavior ko intentional nullish check mein use kar sakte ho.
+44|BigInt exact integers represent karta hai, Number floating-point. Arithmetic mein dono ko direct mix nahi kar sakte; conversion precision ke saath choose karo.
+45|Empty array primitive conversion mein empty string ban sakta hai, jo numeric conversion mein zero hai. Isi wajah se subtraction jaise operations surprising lag sakte hain.
+46|Array object hai, aur empty object bhi truthy hota hai. Empty check ke liye length === 0 use karo.
+47|String, number jaise primitive values property access par temporary object-like wrapper behavior dikhate hain. Explicit new Boolean(false) object truthy hota hai.
+48|Untrusted object ka custom conversion hook code chala sakta hai. Implicit stringification aur comparison se pehle input ko trusted plain values tak restrict karo.
+49|Functions ko variable mein rakh sakte ho, argument bana sakte ho aur return bhi. Ye ordinary values ki tarah pass hote hain.
+50|Higher-order function koi function accept karta hai ya function return karta hai. Array.map aur debounce common examples hain.
+51|Pure function same input par same output deta hai aur external state mutate nahi karta. Isko independent test aur compose karna aasan hota hai.
+52|Closure apne lexical environment ki binding access karta hai, even outer function return ho gaya ho. Counter factory mein private count isi tarah retain hota hai.
+53|Attached listener closure ke through large objects reachable rakh sakta hai. Component teardown par listener remove ya AbortSignal se cleanup karo.
+54|Ordinary function ka this call-site se decide hota hai: method receiver, call/apply, new ya standalone invocation. Strict standalone call mein this undefined hota hai.
+55|const f = obj.method karne par obj receiver preserve nahi hota. f() standalone call hai; bind ya wrapper se receiver retain kar sakte ho.
+56|Arrow function apna this create nahi karta; surrounding lexical this capture karta hai. call/bind se arrow ka this change nahi hoga.
+57|Arrow constructable nahi hota aur constructor prototype provide nahi karta. new arrow() TypeError dega.
+58|fn.call(receiver, a, b) function abhi invoke karta hai aur explicit this/individual arguments deta hai.
+59|apply explicit receiver ke saath existing array-like arguments pass karne deta hai. call mein arguments individually dene padte hain.
+60|bind naya wrapper function return karta hai jo receiver aur optional starting arguments remember karta hai. Original function immediately execute nahi hota.
+61|Rest parameter actual array hai aur named parameters ke baad ke arguments leta hai. arguments array-like hai aur arrow ka apna arguments nahi.
+62|Default expressions har call mein evaluate hoti hain jab corresponding argument undefined hai. Isliye default object har invocation mein fresh ho sakta hai.
+63|Parameter defaults ka apna evaluation environment function body se pehle hota hai. Body ke local declarations default expression ko visible nahi hote.
+64|Currying multi-argument function ko chained single-argument calls mein badalti hai; partial application kuch arguments pehle fix karti hai.
+65|Compose functions right se left apply karta hai; pipe left se right. Har step ka output agle ka input hota hai.
+66|Memoization tab unsafe hai jab output external state, side effects ya badalne wale objects par depend kare. Cache keys aur eviction soch samajhkar choose karo.
+67|Recursion function ka khud ko smaller subproblem par call karna hai. Base case zaroori hai, warna stack overflow ho sakta hai.
+68|Spec ke proper tail calls har popular engine mein reliably supported nahi. Deep recursion ke liye iterative algorithm ya explicit stack consider karo.
+69|IIFE expression immediately call hota hai, useful temporary scope aur initialization ke liye. Aaj modules block isolation ka alternative bhi dete hain.
+70|Factory local variable ko closure methods se expose kar sakti hai bina direct field banaye. Har factory call ka state separate hota hai.
+71|Reentrant function ongoing call ke beech dobara safely call ho sakta hai. Shared mutable singleton state callbacks ke through corruption la sakta hai.
+72|Function.length pehle default parameter se pehle tak declared parameters count karta hai; rest parameter count nahi hota.
+73|Callback registration aur execution alag waqt par ho sakte hain, jaise timer ya event. Queue aur current task completion delay decide karte hain.
+74|Function expression function value banata hai, jise variable ya argument mein use kar sakte ho. Binding ki initialization declaration expression se alag hai.
+75|Closure live binding refer karta hai, snapshot automatically nahi. Snapshot chahiye toh separate immutable local copy create karo.
+76|Object.create(null) prototype-less dictionary banata hai. Isme inherited toString ya hasOwnProperty nahi, so Object.hasOwn use karo.
+77|Property pehle object ke own keys mein search hoti hai, phir prototype chain mein. Accessor ho toh receiver ka context relevant hota hai.
+78|Constructor.prototype object future instances ke internal prototype ke liye use hota hai. Constructor function ka khud ka prototype chain alag cheez hai.
+79|Object.hasOwn(obj,key) own property test karta hai, even property value undefined ho. Prototype se inherited key own nahi hai.
+80|in operator own aur inherited dono keys check karta hai. Object.hasOwn sirf directly stored property check karta hai.
+81|Data descriptor value, writable, enumerable aur configurable flags batata hai; ye decide karte hain property kaise read/write/enumerate ho sakti hai.
+82|Accessor descriptor getter/setter functions define karta hai; stored value ki jagah access par logic invoke ho sakta hai.
+83|Nayi Object.defineProperty descriptor mein omitted boolean flags false hote hain. Normal literal properties ke defaults in se alag hote hain.
+84|preventExtensions naye own properties add karne se rokta hai, lekin existing writable properties ko change aur configurable ko delete kar sakte ho.
+85|Seal additions/deletions rokta hai, existing writable fields update ho sakte hain. Freeze data properties ko bhi non-writable karta hai.
+86|Freeze direct object properties ko lock karta hai; nested object still mutable ho sakta hai. Deep freeze ko recursive traversal aur cycle handling chahiye.
+87|Unsafe object merging prototype chain ko change kar sakti hai aur unrelated lookups affect ho sakte hain. Allowed keys validate karo aur safe dictionary use karo.
+88|Object.assign source ke enumerable own string aur symbol keys read karke target par assign karta hai. Nested objects references hi rehte hain.
+89|Object spread fresh own properties create karta hai; assign existing target setter ko invoke kar sakta hai. Dono shallow aur source accessors read karte hain.
+90|JSON round trip BigInt/cycles par fail kar sakta hai aur Date, undefined, function, Map ki original semantics lose karta hai. General clone nahi hai.
+91|structuredClone supported object graphs ke cycles, arrays, Map, Set aur Date preserve kar sakta hai. Functions aur DOM nodes jaise unsupported types clone nahi hote.
+92|Transfer ArrayBuffer ka backing data destination ko move karta hai aur original buffer detached ho jata hai. Old views use karna safe nahi.
+93|Object.keys own enumerable string keys deta hai: array-index keys pehle numeric order mein, phir baaki strings insertion order mein.
+94|Object.getOwnPropertySymbols own symbol keys deta hai; Reflect.ownKeys strings aur symbols dono deta hai including non-enumerable.
+95|for-in keys iterate karta hai aur inherited enumerable keys bhi la sakta hai. Array values ke liye for-of ya appropriate array method use karo.
+96|Map arbitrary key types aur convenient size/iteration support karta hai. String-oriented records aur JSON interchange ke liye plain object simpler ho sakta hai.
+97|Proxy traps property reads, writes, calls aur doosre operations intercept karte hain. Handler ko target invariants respect karne padte hain.
+98|Reflect.get mein receiver specify karne se getter ka this control hota hai, even property prototype par ho. Proxy forwarding mein useful hai.
+99|Revocable proxy temporary access deta hai; revoke ke baad proxy operations throw karte hain. Target ko separately reference karne wala code still access kar sakta hai.
+100|WeakMap object ke saath metadata associate karta hai, bina key ko independently alive rakhne ke. Map private closure mein rakhna encapsulation de sakta hai.
+101|Class syntax constructors, methods, inheritance aur private fields organize karti hai; underlying delegation prototype-based hi hai.
+102|Derived constructor mein super base construction se this initialize karta hai. Usse pehle this access ReferenceError de sakta hai.
+103|Ordinary instance methods Class.prototype par shared hote hain, har object mein duplicate nahi. Arrow fields usually per-instance function banate hain.
+104|Static method class constructor par stored hota hai, instance par nahi. Factory aur utility behavior ke liye class name se call karo.
+105|#private field lexical class declaration se bound hai; outside code ordinary property names ki tarah access nahi kar sakta.
+106|Private field ka brand check proxy receiver par fail ho sakta hai, kyunki proxy itself original class instance ke private slots nahi rakhta.
+107|Subclass parent ka #private naam directly use nahi kar sakti. Parent ke exposed methods se controlled access lo.
+108|Public field instance ki own property ke roop mein initialize hota hai. Base fields constructor body se pehle; derived fields super return ke baad.
+109|Static initialization block class definition ke waqt run hota hai. Complex static setup aur private static fields ke liye useful hai.
+110|super.method lookup parent prototype se start karta hai, lekin current this receiver remain karta hai. Method ka home object lookup base decide karta hai.
+111|Override mein subclass same name ka method provide karti hai, jisse lookup derived method tak pahunchta hai. super se inherited behavior call kar sakte ho.
+112|Composition behavior ko collaborating objects/functions se assemble karti hai. Inheritance hierarchy ke tight coupling ko reduce kar sakti hai.
+113|Do iframes ke Array/Object constructors alag ho sakte hain. instanceof prototype identity test karta hai, isliye cross-realm brand checks prefer karo.
+114|Class lexical binding declaration se pehle TDZ mein hoti hai. Definition evaluate hone se pehle class access mat karo.
+115|new.target construction mein actual constructor identify karta hai; normal function call mein undefined. Base constructor subclass identify kar sakta hai.
+116|slice selected elements ki shallow copy return karta hai; splice original array se remove/insert karke removed elements return karta hai.
+117|map tab use karo jab har present element ko transformed result mein badalna hai. Original array structure directly change nahi hota.
+118|filter callback ke truthy result wale existing elements retain karta hai; output array mein original selected values aate hain.
+119|Empty array aur missing initial accumulator mein reduce start value nahi dhoondh sakta, so TypeError. Initial value dene se contract clear hota hai.
+120|forEach async callback ke promise ko await nahi karta. Sequential ke liye for-of + await, parallel controlled work ke liye Promise.all.
+121|find first matching element return karta hai. Match na ho toh undefined; agar undefined actual element ho sakta hai toh findIndex better.
+122|Default sort values ko strings ki tarah compare karta hai. Numeric array ke liye (a,b)=>a-b comparator use karo.
+123|Comparator consistent, antisymmetric aur transitive hona chahiye, same values par zero. Random comparator se results unpredictable ho sakte hain.
+124|Stable sort mein comparator zero dene par elements ka previous relative order preserve hota hai. Modern ECMAScript stable sort require karta hai.
+125|toSorted sorted fresh array return karta hai aur receiver intact rakhta hai. Nested objects references fir bhi shared ho sakte hain.
+126|toReversed opposite order ki new array deta hai, unlike reverse jo original mutate karta hai.
+127|toSpliced update ka copy result deta hai jab state mutation avoid karna ho. splice original ko edit karta hai.
+128|array.with(index,value) ek position replace karke new array deta hai. Negative index end se count aur invalid index RangeError.
+129|at(-1) array ke last element ko return karta hai. Empty array mein undefined; normal arr[-1] named property lookup hai.
+130|includes SameValueZero equality use karta hai. Isliye [NaN].includes(NaN) true aur signed zeros equal hote hain.
+131|Sparse hole actual absent property hai, undefined stored value nahi. map hole skip aur includes usse undefined read kar sakta hai.
+132|delete arr[i] index ki property hata deta hai lekin length same rehti hai. Compact removal chahiye toh splice.
+133|Array.from iterable consume karke values ki array banata hai. Optional mapper conversion ke waqt transform kar sakta hai.
+134|Array.of(4) single element 4 banata hai; new Array(4) length 4 with holes banata hai. Number input ambiguity avoid hoti hai.
+135|flatMap ek mapping ke baad one-level flatten karta hai; callback empty array return karke item omit bhi kar sakta hai.
+136|findLast end se reverse search karke last matching value return karta hai, array ko reverse/mutate nahi karta.
+137|Set primitive duplicates ko equality rules ke hisab se remove karta hai. Spread se unique values insertion order mein wapas array bana lo.
+138|Set object content compare nahi karta, reference compare karta hai. ID-based dedup ke liye Map ya explicit key derive karo.
+139|Map insertion order retain karta hai; existing key update position same rakhta hai, delete aur reinsert end mein append karta hai.
+140|WeakMap key reachability GC-dependent hai. Enumeration/size expose karna nondeterministic collection state reveal karega, isliye API nahi deta.
+141|Modern WeakMap object aur nonregistered symbols accept kar sakta hai; registered symbols, string/number keys nahi. Runtime support check karo.
+142|intersection dono sets mein common values ka new set deta hai, jaise selected users aur eligible users ka overlap.
+143|difference receiver set mein woh values rakhta hai jo doosre set mein nahi. Direction matters: A-B aur B-A alag hain.
+144|symmetricDifference values leta hai jo exactly ek set mein present hain. Common values exclude hoti hain, result new set hai.
+145|Object.groupBy keys property strings/symbols mein convert karta hai; Map.groupBy actual key identity preserve karta hai. Object result null-prototype hota hai.
+146|Array.fromAsync async iterable ko sequentially await karke array accumulate kar sakta hai. Large stream ke liye full collection memory cost samjho.
+147|Typed array fixed binary element representation use karta hai, numeric buffer work mein compact storage aur predictable layout milta hai. Har case faster ho zaroori nahi.
+148|DataView raw buffer par mixed binary types read/write karta hai; explicit endianness aur byte offsets binary protocol parsing mein useful hain.
+149|Uint8Array unsigned 8-bit conversion karti hai, so 256 zero aur -1 255 ban sakta hai. Clamped array ka behavior different hai.
+150|Typed array normal Array nahi, binary buffer view hai. Numeric elements ka fixed representation aur length semantics alag; push/splice available nahi.
+151|Number binary floating-point use karta hai, decimal 0.1 aur 0.2 exactly represent nahi hote. Addition mein chhota rounding difference aa sakta hai.
+152|Number.EPSILON 1 ke aas-paas representable numbers ka gap hai. Approx comparison mein magnitude ke hisab se tolerance choose karo.
+153|Safe integer Number range -(2^53-1) se +(2^53-1) tak hai, jahan integers ki exact representation distinguish hoti hai.
+154|Safe range ke bahar adjacent integer values same Number tak round ho sakti hain. Exact large integer ke liye BigInt use karo.
+155|Object.is(value,-0) negative zero detect karta hai, normal === nahi. 1/-0 negative Infinity bhi deta hai.
+156|Number.isFinite actual finite numbers accept karta hai, Infinity, NaN aur numeric strings reject; global isFinite coercion karta hai.
+157|BigInt division fractional part truncate karke integer deta hai; 5n/2n ka 2n. Zero divisor RangeError deta hai.
+158|Math methods BigInt accept nahi karte; explicit Number conversion precision lose kar sakti hai. Integer algorithm ya BigInt operations use karo.
+159|Floating-point currency totals rounding errors accumulate kar sakte hain. Smallest units jaise paise integers mein store karo aur rounding policy explicit rakho.
+160|JS % remainder ka sign dividend se aata hai. Positive m ke saath ((n % m)+m)%m mathematical nonnegative modulo deta hai.
+161|floor neeche integer ki taraf round karta hai, trunc zero ki taraf. Negative -2.7 par floor -3 aur trunc -2 hoga.
+162|Number bitwise operations operands ko 32-bit representation tak convert karte hain. Large integer bits lose ho sakte hain; BigInt operations suitable ho sakte hain.
+163|Unsigned right shift Number ko unsigned 32-bit representation mein shift karta hai aur left bits zero fill karta hai. BigInt ke liye >>> nahi.
+164|Math.random cryptographic unpredictability guarantee nahi karta. Secret tokens ke liye host secure random API jaise crypto.getRandomValues use karo.
+165|Inclusive integer range mein min aur max dono count karne ke liye floor(random*(max-min+1))+min, reasonable numeric bounds ke andar use karo.
+166|toFixed rounded text return karta hai, underlying binary representation aur earlier arithmetic errors fix nahi karta. Exact units/decimal arithmetic use karo.
+167|String immutable primitive hai. s[0] change karne se original string update nahi; replace ya slice se new string banti hai.
+168|length UTF-16 code units count karta hai, visual glyphs nahi. Emoji multiple units aur combining characters multiple code points ho sakte hain.
+169|for-of string ke Unicode code points iterate karta hai, har visible grapheme nahi. Grapheme segmentation ke liye Intl.Segmenter useful hai.
+170|charCodeAt ek UTF-16 code unit return karta hai; codePointAt valid surrogate pair se full code point read kar sakta hai.
+171|Visually same accented text different code point sequences mein ho sakta hai. normalize('NFC') comparison consistent bana sakta hai, case folding alag hai.
+172|localeCompare locale-specific ordering ke liye hai. Result ka sign relevant hai, exact -1 ya 1 assume nahi.
+173|Intl.Collator ek reusable comparator banata hai, jo large repeated sorting mein locale/options consistently apply karne ke liye convenient hai.
+174|startsWith, endsWith aur includes ordinarily case-sensitive string comparisons karte hain. Case-insensitive search ke liye appropriate normalization choose karo.
+175|String search ke saath replace sirf pehla match replace karta hai, replaceAll har match. Regex replaceAll ke liye global flag required hai.
+176|Replacement function match ke details le kar dynamic replacement string calculate karta hai. Dollar substitution syntax ki jagah actual callback result insert hota hai.
+177|split limit output pieces ki count cap karta hai aur leftover necessarily preserve nahi. Puri split karke slice ka allocation aur semantics differ kar sakte hain.
+178|padStart needed length tak padding repeat karta hai aur extra characters truncate karta hai. Original string immutable rehti hai.
+179|Global ya sticky RegExp test lastIndex update karta hai. Same string repeatedly test karne par matching starting position badalti hai.
+180|Sticky y flag exactly lastIndex position se match demand karta hai. Global g flag wahan se aage bhi valid match dhoondh sakta hai.
+181|u regex flag Unicode code-point semantics aur stricter escaping enable karta hai. Surrogate pairs ko ek code point maana ja sakta hai.
+182|v flag Unicode sets aur intersection/subtraction jaise richer character-class operations support karta hai. u aur v mutually exclusive hain.
+183|Named group match data ko readable label se access karne deta hai, jaise groups.year, instead numeric group positions ya fragile ordering.
+184|Nested ambiguous repetition regex engine ko bahut saare alternatives try karwa sakti hai. Long adversarial strings UI/server CPU block kar sakti hain.
+185|RegExp.escape user string ko pattern mein literal match ke liye escape karta hai. Har runtime mein available nahi, feature-detect karo.
+186|d flag match/capture ke start aur end offsets indices result mein provide karta hai, useful highlighting aur parsing without manually offset calculation.
+187|isWellFormed unpaired UTF-16 surrogates detect karne mein help karta hai; toWellFormed invalid units ko replacement character deta hai.
+188|URL encoding, JSON escaping aur HTML escaping contexts alag hain. HTML text display ke liye textContent prefer karo; encoding alone safe DOM injection nahi banata.
+189|Promise pending, fulfilled ya rejected state mein hota hai. Fulfilled/rejected collectively settled hain aur settlement once happens.
+190|Promise kisi pending thenable ke result se locked ho sakta hai. Resolve ho gaya, lekin underlying value settle hone tak state pending rahega.
+191|Promise constructor executor synchronously run karta hai. then reactions later microtask mein run hoti hain; creation automatically work defer nahi karti.
+192|then ka resulting promise callback result adopt karta hai, thrown exception ko rejection banata hai. Isliye chaining mein har step naya promise hai.
+193|catch rejection handler hai; preceding chain ki rejection ya thrown error handle karta hai. Handler return value se chain recover bhi ho sakti hai.
+194|finally cleanup run karta hai regardless settlement. Normal completion original state pass through, throw/reject original outcome replace kar sakta hai.
+195|Promise resolution thenable ka then method obtain/call karke uski eventual settlement adopt karti hai, multiple settlement attempts ignore hote hain.
+196|Promise.all input order mein values return karta hai, finishing order mein nahi. Kisi input ki rejection overall result reject karti hai.
+197|allSettled use karo jab har task ka success/failure status chahiye, even kuch fail ho jaaye. Result records input order mein aate hain.
+198|race first settle hone wale input ka value ya rejection leta hai. Empty iterable pending forever; remaining tasks cancel nahi hote.
+199|any first fulfilled promise leta hai. Sirf sab reject hone par AggregateError milta hai jisme errors input order mein hain.
+200|withResolvers ek object mein promise, resolve aur reject provide karta hai. External event ko future promise settlement se link karna simpler hota hai.
+201|Promise.try callback ki sync return, throw aur promise output ko uniform promise result mein wrap karta hai. Legacy runtime support check karo.
+202|Async function always promise return karti hai, even normal return value ho. Thrown error rejected promise ban jata hai.
+203|await operand ko promise resolution se process karta hai aur current async function suspend hota hai. Whole JS thread block nahi hota.
+204|Related awaited operations ko try/catch mein wrap karo aur expected failure handle karo. Catch mein meaningful recovery ya rethrow choose karo.
+205|Independent tasks ko ek-ek await karna total latency add kar sakta hai. Concurrent start karke await Promise.all useful hai unless dependency hai.
+206|Promise.all already-created promises ko observe karta hai; map se hazaar requests start karna server overload kar sakta hai. Bounded concurrency use karo.
+207|Cooperative cancellation mein operation regularly cancel signal inspect karke cleanly stop karta hai; signal arbitrary running code forcibly interrupt nahi karta.
+208|AbortController.abort signal aborted state aur reason communicate karta hai. Fetch jaise APIs signal respect karte hain, custom task ko implement karna padega.
+209|Request ID/version store karo ya previous request abort karo; response apply se pehle current version verify karne par old response newer state overwrite nahi karega.
+210|Retry infinite loop downstream overload kar sakta hai. Maximum attempts, delay/backoff aur retryable error classification rakho; non-idempotent actions carefully handle karo.
+211|Rejection handler timely attach na ho toh runtime unhandled rejection report kar sakta hai. Host policies differ; promise chains properly return/await karo.
+212|Deferred wrapper resolve/reject external code mein expose karta hai, jisse double-settle attempts ignored aur forgot settlement se hanging work ho sakta hai.
+213|Async generator multiple asynchronously produced values yield karta hai aur async iterator return karta hai. Async function single promise result return karti hai.
+214|JS engine language execution karta hai, browser host event loop tasks, rendering aur APIs coordinate karta hai. Dono layers identify karo.
+215|Ek running JS task apna stack complete karta hai before another queued task enters same agent. Callbacks synchronous invocation ke through reenter kar sakte hain.
+216|Promise reactions microtasks mein queue hoti hain; current JS stack complete hone par checkpoint mein normally run, next task se pehle.
+217|queueMicrotask callback ko microtask queue mein schedule karta hai. Promise bridge ke bina post-current synchronous work organize kar sakte ho.
+218|Microtask checkpoint queue empty hone tak run karta hai. Agar har microtask nayi microtask queue kare, rendering aur timers delay ho sakte hain.
+219|setTimeout delay minimum scheduling threshold hai, exact clock guarantee nahi. Busy stack, throttling aur host policies callback delay kar sakti hain.
+220|requestAnimationFrame rendering se pehle callback schedule karta hai. Animation progress timestamp se calculate karo, fixed frame interval assume mat karo.
+221|Dedicated worker CPU-heavy work separate agent mein chala sakta hai. Main DOM responsive rahe, messages ke through results exchange karo.
+222|Transferable buffers large copies avoid kar sakte hain, but source ownership relinquish hoti hai aur old buffer detached. Shared memory different tradeoff hai.
+223|SharedArrayBuffer agents ko same underlying bytes access karne deta hai. Data races avoid karne ke liye Atomics aur proper synchronization chahiye.
+224|Atomics.add jaise operation read aur update ko single indivisible step banata hai, jisse concurrent increments lost update nahi karte.
+225|Browser main thread blocking UI freeze karega; Atomics.wait wahan disallowed hai. Workers ya supported waitAsync API consider karo.
+226|terminate worker immediately stop karta hai, cleanup guaranteed nahi. Cooperative stop message worker ko state flush aur resource release ka chance deta hai.
+227|Node libuv event-loop phases, filesystem/network I/O aur nextTick queue use karta hai; browser rendering aur Web API tasks focus karta hai.
+228|nextTick recursive scheduling Node ke I/O phases ko starve kar sakti hai. Long work chunks ko appropriate yielding mechanism se break karo.
+229|CommonJS aur ESM evaluation contexts microtask scheduling differ kar sakte hain. nextTick vs promise ordering predict karne se pehle runtime/module format specify karo.
+230|Work small batches mein divide karo aur task scheduler/timer through yield karo, jisse browser render aur input process kar sake.
+231|Interval callback work period se lamba ho toh callbacks delay ya bunch ho sakte hain. Async overlap prevent karne ke liye recursive timeout/guard use karo.
+232|ES module reusable exports/imports, module scope, strict mode aur statically analyzable dependency declarations provide karta hai.
+233|Named exports multiple names provide karte hain, import name match ya alias hota hai. Default ek distinguished export hai jiska local import name choose kar sakte ho.
+234|import() asynchronous module loading karta hai. Optional feature, route ya expensive module ko user demand par load karna initial bundle reduce karta hai.
+235|ESM cycles allowed hain via live bindings, lekin initialization se pehle dependent binding access TDZ error de sakta hai. Cycle simplify karo.
+236|Top-level await async module evaluation banata hai; dependent modules ko completion tak wait karna pad sakta hai. Startup chain aur cycles watch karo.
+237|import.meta.url current module ka host-provided URL hai. Relative resource lookup mein new URL(path,import.meta.url) useful hai.
+238|Bare specifier package-style name hai jaise 'react', relative URL nahi. Node resolver, bundler ya browser import map isko resolve karta hai.
+239|CommonJS require historical synchronous module loader hai; ESM static imports, live bindings aur async graph rules use karta hai. Interop host-specific hai.
+240|Node .mjs ko ESM aur .cjs ko CommonJS treat karta hai; .js interpretation package type aur supported detection rules par depend kar sakti hai.
+241|Package exports allowed entry points/subpaths aur conditional targets declare karta hai. Internal paths unintentionally public expose hone se rokte hain.
+242|Tree shaking statically unused export code remove karne ka build optimization hai; dynamic references aur side effects elimination limit kar sakte hain.
+243|sideEffects false galat mark karoge toh bundler needed import initialization/CSS hata sakta hai. Metadata only accurate side-effect-free modules ke liye rakho.
+244|Code splitting bundle ko chunks mein todta hai, route/feature demand par load hota hai. Too many small chunks network overhead badha sakte hain.
+245|Transpilation unsupported syntax ko compatible code mein transform karta hai. Polyfill missing runtime method provide karta hai; dono different problems solve karte hain.
+246|Source maps transformed/minified stack line ko original source location se map karte hain. Production mein exposure aur privacy policy consider karo.
+247|npm ci existing lockfile ke exact dependency graph install karta hai aur mismatch fail karta hai. npm install lockfile update kar sakta hai.
+248|Build-time dependencies aur production runtime dependencies ki risk surface alag hai. CI scripts, deployment artifact aur dependency usage separately audit karo.
+249|Dependency confusion wrong registry se same package name install kara sakti hai. Scoped private packages aur trusted registry configuration maintain karo.
+250|Iterable object Symbol.iterator method provide karta hai jo iterator return karta hai. for-of isi protocol se values consume karta hai.
+251|next() object deta hai jisme value aur done boolean hota hai. done true exhaustion indicate karta hai; terminal value alag ho sakta hai.
+252|Generator function call iterator/generator object create karta hai, body execution first next par start hoti hai. yield par pause aur resume hota hai.
+253|Suspended yield expression ka result next(value) se supply kar sakte ho. First next ka argument generally ignored hota hai because no yield yet.
+254|yield* delegated iterator ki values forward karta hai, while yield iterator object ko single value ki tarah emit karta hai.
+255|generator.return() iteration early close karta hai aur finally cleanup trigger kar sakta hai; finally mein aur yields hon toh behavior inspect karo.
+256|for-of early break ya certain errors par iterator.return() invoke karke cleanup attempt karta hai. Resource-based iterator ko return implement karna useful hai.
+257|Generator values lazily one at a time produce karta hai, full result array store nahi karta. Consumer sab collect kare toh memory saving kam ho sakti hai.
+258|Iterator helpers lazy transformations combine karte hain; arrays generally eager result arrays allocate karte hain. Terminal consume operation par values evaluate hoti hain.
+259|Iterator.from compatible iterator/iterable ko helper methods access wale iterator mein wrap karta hai. Runtime support feature-detect karo.
+260|using declarations scope exit par registered disposable resources release karne ka structured mechanism hain; cleanup success aur exceptions mein handle hota hai.
+261|DisposableStack multiple cleanup operations register karke reverse order mein release kar sakta hai. Manual resource acquisition with consistent cleanup useful case hai.
+262|for-await-of sync iterable ko async iterator-compatible wrapper se consume kar sakta hai, promise-valued entries await hoti hain.
+263|Async iterator consumer next request tab bhejta hai jab ready ho, so producer-consumer pull-based flow express ho sakta hai. Internal buffering still possible hai.
+264|Date internally UTC epoch se milliseconds timestamp number store karta hai, timezone label nahi. Local getters runtime timezone apply karte hain.
+265|Nonstandard date strings engine/locale dependent parse ho sakti hain. Explicit ISO timestamps with offset ya calendar-only parser use karo.
+266|getFullYear local timezone ka year return karta hai; getUTCFullYear UTC interpretation. Midnight boundary ke aas-paas results differ ho sakte hain.
+267|DST transition par local calendar day 23 ya 25 hours ho sakta hai. Date-time API mein calendar addition aur fixed duration addition separate rakho.
+268|Invalid Date object bhi object hai, so instance check enough nahi. Number.isNaN(date.getTime()) use karke invalid timestamp detect karo.
+269|Temporal instant, calendar date, duration aur zoned date-time ko alag types se model karta hai. Date ki timezone ambiguity kam hoti hai; support check karo.
+270|Intl.DateTimeFormat locale, calendar, timezone aur requested date/time fields ke according display format create karta hai.
+271|Currency code, locale aur amount ke saath Intl.NumberFormat currency style use karo. Storage precision aur display rounding ko separate rakho.
+272|Intl.PluralRules numeric value ke locale-specific plural category return karta hai; translated sentence template select karne mein utility hai.
+273|RelativeTimeFormat localized phrasing deta hai jaise 'yesterday' ya 'in 3 days'. Caller time difference aur desired unit calculate karta hai.
+274|JSON mein BigInt type standard nahi, default JSON.stringify throws. Explicit conversion to decimal string ya supported raw JSON plus agreed schema use karo.
+275|Object mein undefined property omit hoti hai; array mein undefined null ban jata hai; standalone undefined ka stringify undefined return kar sakta hai.
+276|Replacer stringify ke dauran key/value transform ya omit karne deta hai. Root key empty string hoti hai; output valid JSON representable values hona chahiye.
+277|Reviver parsed JSON values ko bottom-up transform karta hai. undefined return property delete kar sakta hai; use schema-based restoration mein carefully karo.
+278|JSON.parse valid syntax check karta hai, application schema nahi. Fields, types, lengths aur allowed keys validate karke hi downstream logic use karo.
+279|JSON.stringify cyclic reference graph par TypeError throw karta hai, kyunki JSON tree representation mein reference cycles express nahi hote.
+280|DOM web document ko node tree ki tarah represent karta hai, jise APIs se read, traverse aur modify kar sakte ho.
+281|querySelector pehla CSS matching element ya null deta hai. querySelectorAll static NodeList of all matches deta hai.
+282|Live HTMLCollection DOM changes reflect karte hain; querySelectorAll ka static NodeList initial selection retain karta hai. Sab NodeLists static nahi.
+283|textContent text ko markup parsing ke bina set karta hai. User input ko innerHTML mein direct concatenate karne se injection risk hota hai.
+284|innerText rendered appearance, hidden content aur line breaks consider karta hai. textContent DOM text data direct collect karta hai.
+285|DocumentFragment detached container mein nodes assemble karo, phir insert par uske children target mein move ho jaate hain. Fragment wrapper insert nahi hota.
+286|appendChild existing node ko clone nahi karta; previous parent se remove karke naye parent mein move karta hai.
+287|cloneNode(true) descendant nodes/attributes copy karta hai, but addEventListener handlers aur arbitrary JS properties generally copy nahi hote.
+288|Capture event propagation root ancestors se target ki taraf hoti hai. addEventListener capture true se ancestor pre-target stage notice kar sakta hai.
+289|Bubble-enabled event target ke baad ancestors ki taraf propagate karta hai. Non-bubbling event ke liye capture ya direct listener use karo.
+290|event.target original/retargeted event source identify karta hai. currentTarget woh node hai jiska handler abhi execute ho raha hai.
+291|preventDefault cancelable event ki browser default action cancel karne ka request hai. Propagation automatic stop nahi hoti; passive listeners prevent nahi karte.
+292|stopImmediatePropagation current target par baaki listeners aur further propagation stop karta hai. Normal stopPropagation same-target baaki listeners stop nahi karta.
+293|Parent listener child events inspect karke dynamic items handle kar sakta hai. Har child par separate listener attach karne ki zarurat kam hoti hai.
+294|Passive listener browser ko batata hai default scrolling cancel nahi hogi, jisse scroll processing optimize ho sakti hai. preventDefault passive handler mein effective nahi.
+295|once option automatic one-call removal, AbortSignal explicit group cleanup, ya same callback/capture se removeEventListener use kar sakte ho.
+296|composed event ko shadow DOM boundary cross karne ki permission deta hai. Bubbling flag alag decide karta hai propagation behavior.
+297|composedPath actual propagation chain ke exposed nodes deta hai, shadow boundary retargeting mein target alone se zyada context. Closed root concealment rules apply.
+298|focusin bubbles karta hai, focus generally bubble nahi karta. Delegated form focus interactions ke liye focusin convenient hai.
+299|CustomEvent detail field ke saath app-defined events dispatch karne deta hai. Event name, bubbling aur composed options intentional choose karo.
+300|MutationObserver DOM changes observe karta hai aur records batch mein asynchronous callback mein milte hain. Use remove/cleanup when no longer needed.
+301|ResizeObserver element ke size changes observe karta hai, not just viewport resize. Responsive component layout react kar sakta hai; feedback loops avoid karo.
+302|IntersectionObserver element ka viewport/root se intersection async report karta hai. Lazy loading aur visibility threshold tracking ke liye useful, pixel-perfect continuous tracker nahi.
+303|dataset DOM element ke data-* attributes ko camelCase property names se expose karta hai. Values strings hote hain; numeric conversion explicit karo.
+304|classList individual classes add/remove/toggle karta hai without unrelated classes replace kiye. Direct className rewrite tab karo jab complete desired string known ho.
+305|getBoundingClientRect viewport-relative box bounds deta hai, scrolling offsets affect hote hain. Positioning aur visible area calculate karne mein convenient hai.
+306|DOM style write ke turant baad layout-dependent read browser ko pending layout synchronously calculate karwa sakta hai. Reads aur writes batch karo.
+307|Modal open par focus andar le jao, keyboard focus interaction contain karo, close par trigger restore karo. Screen reader aur keyboard users otherwise lose context.
+308|aria-live region updates assistive technology announce kar sakti hai, bina focus move kiye. Appropriate politeness aur concise text use karo.
+309|fetch Response ka promise return karta hai; body separately stream/read/parse hoti hai. Request complete and body fully consumed ek hi cheez nahi.
+310|404/500 HTTP response par fetch usually fulfill karta hai, reject nahi. response.ok/status inspect karo; network/cancellation errors reject kar sakte hain.
+311|Response body stream once consume ho jaati hai. Dobara json/text parse karne par already used error; clone before reading ya parsed value reuse karo.
+312|Response.clone body ko separate readers use karne deta hai, jaise cache aur UI. Large slow branch buffering memory consume kar sakti hai.
+313|URLSearchParams query parameter names/values encode aur parse karta hai, repeated keys support karta hai. Manual string concatenation se escaping bugs kam hote hain.
+314|new URL(relative, base) host URL resolution rules se absolute URL banata hai; invalid input throw ho sakta hai. Trusted origin policy separately verify karo.
+315|FormData form fields aur binary file parts represent karta hai, multipart upload ke liye. Browser-generated Content-Type boundary manually overwrite mat karo.
+316|Blob raw binary/text bytes with size/type represent karta hai; File blob ke saath filename aur lastModified metadata add karta hai.
+317|createObjectURL browser resource ko address assign karta hai. Use ke baad revokeObjectURL karna chahiye, warna backing data longer live reh sakta hai.
+318|localStorage same-origin synchronous string key-value store hai, sessions ke across persist ho sakta hai. Quota/security constraints aur sensitive data risk hai.
+319|sessionStorage origin aur top-level browsing context ke hisab se scoped hota hai. Tab reload survive kar sakta hai, normal close par session end.
+320|IndexedDB larger structured records, indexes aur transactions ke liye asynchronous store hai. Offline cache aur local datasets use cases hain.
+321|IndexedDB transaction unrelated promise await ke beech inactive/auto-commit ho sakti hai. Requests transaction lifetime mein sequence karo, unrelated network await outside rakho.
+322|storage event doosre compatible browsing context ko storage key/value change notify karta hai. Change karne wali same window par generally event nahi fire.
+323|BroadcastChannel same-origin/partition-compatible contexts ke beech structured messages pass karta hai. Delivery queue ko durable database ya reliable lock na samjho.
+324|postMessage mein exact targetOrigin choose karo; receiver event.origin, expected source aur data schema validate kare. Sensitive payload wildcard par mat bhejo.
+325|Service worker browser background event-driven worker hai jo applicable requests intercept, cache aur offline responses manage kar sakta hai; secure context required.
+326|New cache version prepare karo, activation par only owned stale caches clean karo. Existing clients ko mixed-version assets serve karne se breakage avoid karo.
+327|Cache Storage explicit request-response storage hai service worker/app code control karta hai. HTTP cache browser protocol headers aur freshness rules handle karta hai.
+328|Cached response immediately show karo, background refresh se next view update karo. Personalized/stale-sensitive data ke liye freshness and isolation policy essential hai.
+329|pushState URL/history entry modify karta hai without full navigation. App route render khud manage karta hai aur back/forward popstate handle karta hai.
+330|WebSocket long-lived bidirectional message channel hai, chat/live state updates ke liye. Reconnect, authorization aur message limits define karo.
+331|Server-only streaming text updates ke liye EventSource simple HTTP event stream aur reconnect behavior deta hai. Client bidirectional messages chahiye toh WebSocket.
+332|ReadableStream pieces mein data consume karta hai, full response memory mein collect karna compulsory nahi. Reader backpressure/cancellation respect karo.
+333|Multibyte code point chunk boundary par split ho sakta hai. TextDecoder streaming mode incomplete bytes retain karta hai aur final flush complete decoding karta hai.
+334|Fetch credentials option decide karta hai applicable cookies/auth info request mein include ho aur response cookies respect hon. CORS aur SameSite policies still apply.
+335|Same-origin policy malicious site ko doosre origin ki sensitive DOM/data read karne se restrict karti hai. Origin scheme, host aur port se determine hota hai.
+336|CORS server headers ke through selected cross-origin response reading allow karta hai. Ye authentication nahi aur non-browser clients ko restrict nahi karta.
+337|Non-simple method, non-safelisted headers/content-type etc browser OPTIONS preflight trigger kar sakte hain, jisse server permission check hoti hai.
+338|no-cors arbitrary response data access nahi deta; response opaque hota hai. Request bhi restricted methods/headers ke saath ja sakti hai.
+339|Reflected XSS mein untrusted request data unsafe output mein reflect hoke executable browser context banata hai. Contextual escaping aur safe templating use karo.
+340|DOM XSS client-side code untrusted input ko dangerous DOM sink mein daalne se hota hai. Safe text/API use aur sanitization protection hai.
+341|CSP allowed script/resource locations aur execution patterns restrict karke injection impact reduce karta hai. Input handling ka replacement nahi.
+342|Trusted Types supported browsers mein injection-sensitive sinks ko approved typed values require karne de sakta hai. Policies audited sanitization enforce karein.
+343|CSRF attacker-controlled site victim ke browser credentials ke saath unintended action trigger kara sakti hai. Anti-CSRF token/origin checks/SameSite layered protections hain.
+344|HttpOnly script APIs se cookie value read karna restrict karta hai. Browser eligible requests par still cookie bhej sakta hai; XSS actions fully prevent nahi.
+345|Secure cookies normally secure connection par hi transmit hoti hain. HttpOnly, SameSite aur server authorization separate security controls hain.
+346|SameSite cross-site requests mein cookie sending behavior control karta hai. Strict/Lax/None choice app flow aur CSRF mitigations se match karo.
+347|Frontend bundles users inspect/download kar sakte hain, so API secrets hidden nahi. Privileged secret server-side store karo.
+348|Client validation UX improve karti hai, but direct API request bypass kar sakti hai. Server validation authoritative aur authorization mandatory hai.
+349|Untrusted nested keys merge karne se prototype properties affect ho sakti hain. Schema allowlist, safe own-property handling aur bounded object creation use karo.
+350|URL encoding URL context ke liye hai, HTML/JS context ke liye sufficient nahi. Sink-specific escaping, safe DOM methods aur URL allowlist use karo.
+351|SRI resource bytes ko expected cryptographic hash se verify karta hai, modified CDN asset reject ho sakta hai. Correct crossorigin handling aur trusted hash management chahiye.
+352|Session IDs secure random generator se enough entropy ke saath banao, predictability remove karo. Rotation, expiry aur transport protection also important.
+353|Package install scripts local/CI permissions se code run kar sakti hain. Dependencies and lockfiles review, minimal privileges, registry integrity aur sandboxing consider karo.
+354|Analytics payload third-party processing aur long retention mein ja sakte hain. Sensitive values collect mat karo; data minimization and informed consent important.
+355|GC unreachable memory reclaim karta hai. Object still reachable ho toh automatically free nahi, chahe business logic usko unnecessary maan le.
+356|DOM se remove node JS closure, collection ya listener ke reference mein reachable ho sakta hai. Retaining references cleanup karke memory release allow karo.
+357|Cache without size/expiry continuously entries retain kar sakta hai. Eviction policy, memory bounds aur stale invalidation maintain karo.
+358|Debounce inactivity ke baad latest call run karta hai; throttle calls frequency restrict karta hai. Input search vs scroll handling alag choice hai.
+359|Memoization useful jab repeated expensive pure computation savings cache memory aur key lookup cost se zyada ho. Measure rather than assume.
+360|Large JSON.parse synchronous CPU work main thread occupy karta hai; parsing during interaction frame drops cause kar sakti hai. Chunked/server/worker options consider karo.
+361|Critical rendering path optimization initial visible render tak required markup, styles, scripts aur resources minimize/prioritize karta hai.
+362|Async external classic scripts download complete hone par execute kar sakti hain, order guaranteed nahi. Defer parsing ke baad ordered execution karta hai.
+363|Too many chunks requests, dependency waterfalls, scheduling aur metadata overhead create karte hain. Split boundaries actual usage aur performance measurements se tune karo.
+364|LRU cache capacity meet karne ke liye least recently accessed entry remove karta hai; access/insert par recency update hoti hai.
+365|performance.now monotonic timing measure deta hai, wall-clock adjustment se elapsed measurement suffer nahi karta. Date.now calendar timestamp ke liye hai.
+366|PerformanceObserver supported performance entries asynchronous observe karta hai. Metrics vary across browsers, entryType support check karo.
+367|Repeated layout read/write alternating forced layout cause kar sakta hai. Needed measurements pehle collect karo, updates batch karo.
+368|Engine implementation details, data sizes, access patterns aur optimization change hote hain. Algorithmic complexity aur actual representative benchmarks use karo.
+369|WeakRef target GC kab collect karega guarantee nahi. Essential state weak reference se depend karega toh unexpectedly unavailable ho sakta hai.
+370|FinalizationRegistry callbacks timing uncertain hai aur kabhi execute na bhi hon. Durable cleanup, persistence aur critical resource release is par depend nahi hona chahiye.
+371|Virtualization visible plus nearby list items render karti hai, thousands offscreen elements avoid. Scroll position, dynamic heights aur accessibility maintain karo.
+372|Concurrency cap CPU/memory/network spikes reduce karta hai aur server pressure control karta hai. User-critical requests prioritize aur cancellation implement karo.
+373|Unit test small function/component behavior isolated check karta hai, predictable inputs aur assertions ke saath. External dependencies controlled rakho.
+374|Integration test collaborating components ka actual interaction verify karta hai, jaise API aur persistence. Unit test pass hone se integration correctness guaranteed nahi.
+375|Boundary inputs empty collection, first/last index, invalid range aur max size bugs expose karte hain. Typical happy path alone enough nahi.
+376|Assertion expected behavior ko actual result se compare karti hai aur mismatch par test fail. Clear meaningful message debugging aasan banata hai.
+377|Mock calls aur expected interaction verify karta hai; fake alternate working simplified implementation provide karta hai. Terminology frameworks mein vary karti hai.
+378|Sab dependencies mock karne se real integration mismatches unnoticed rehte hain. Critical boundary mein real or realistic test bhi rakho.
+379|Deterministic test same input/context par repeatable result deta hai. Random/time/network variables controlled ya seeded rakho.
+380|Async test completion await karo, arbitrary sleeps ke bajay observable condition/fake timer use karo, timeout aur cleanup define karo.
+381|Breakpoint execution pause karke current variables, call stack aur scope inspect karne deta hai. Step-through se bug ka exact point samajh aata hai.
+382|Debugger pause-on-exceptions thrown point aur stack reveal kar sakta hai. Source maps original code locations dikhane mein help karte hain.
+383|Minimal reproducible example irrelevant code remove karke bug recreate karta hai. Exact input, expected/actual result aur runtime version report karo.
+384|Coverage sirf executed lines/branches ka indicator hai, correctness assertions ki quality nahi. Boundary, state, errors aur multi-step flows separately test karo.
+385|Property-based testing many generated inputs par invariant check karta hai, jaise sorting output nondecreasing. Failure shrink karke simpler counterexample mil sakta hai.
+386|Node strict deep comparison nested values aur type/prototype-relevant details check karta hai. Equality contracts built-in type behavior ke hisab se read karo.
+387|assert.throws ko function reference do jo expected error throw kare. Function pehle execute kar doge toh assertion exception observe nahi karegi.
+388|assert.rejects async promise rejection await karke check karta hai. assert.throws promise ke future rejection ko synchronous throw ki tarah nahi pakadta.
+389|Snapshot diffs inspect karo aur intentional changes only approve karo. Blind regeneration real regressions hide kar sakti hai.
+390|Lint static problematic code patterns identify karta hai; tests runtime behavior verify karte hain. Dono complementary hain, complete correctness guarantee nahi.
+391|TypeScript type checks compile-time assumptions enforce karta hai. JSON/network/user data runtime validate nahi hota automatically; schema checks required.
+392|Explicit states/events impossible combinations reduce karte hain aur transition tests easy banate hain. Loading/success/error/canceled flows clear rakho.
+393|Small public API consumers ko internals se decouple karta hai. Implementation refactor karna easy aur unintended usage surface kam hota hai.
+394|Pure reducer previous state aur action se next state produce karta hai without external side effects. Transition tests deterministic ho sakte hain.
+395|Optimistic UI server confirmation se pehle result show karti hai, faster feel. Failure/conflict par correct rollback or reconciliation required.
+396|Retryable action ke idempotency key se same logical request repeat hone par duplicate charge/order avoid ho sakta hai. Server atomicity enforce kare.
+397|Distributed components ka state immediately same nahi ho sakta, eventually converge hota hai. UI pending/stale indicator aur reconciliation design kare.
+398|Immutable updates old state reference preserve karte hain aur change detection predictable hoti hai. Nested mutation accidentally shared history change kar sakti hai.
+399|Feature flags temporary controlled rollout tools hain; defaults, testing, ownership aur expiry define karo. Authorization flag client-only trust mat karo.
+400|Progressive enhancement basic workflow broadly accessible rakhta hai, new API support milne par experience enhance karta hai. Fallback test karna zaroori hai.
+401|Bounded page size bandwidth, memory aur processing protect karta hai. Stable ordering aur cursor/offset contract user navigation predictable banate hain.
+402|Changing data mein offset pagination duplicate/missing items de sakti hai. Stable ordering cursor aur optional snapshot version consistency improve karte hain.
+403|Error contract stable code, clear user action aur safe context deta hai. Raw stack traces/private details expose nahi hone chahiye.
+404|Correlation ID related operations ke logs connect karta hai, debugging distributed calls easy hota hai. ID mein unnecessary personal data ya secrets mat embed karo.
+405|Unavailable dependency par essential UI/input preserve karo, clear retry/fallback do. Stale data ko fresh bolkar show mat karo.
+406|Contract stable hone se frontend/backend independently change aur test kar sakte hain. Breaking changes version/deprecation rules se manage karo.
+407|Meaningful unsaved edits lose hone se pehle warn karo. Draft persistence user-specific and privacy-aware rakho; sensitive fields automatically store na karo.
+408|Locale-dependent dates/numbers aur timezone parsing results change karte hain. Storage normalized format mein rakho aur display locale-specific karo.
+409|Async results different order mein finish hoke stale reads commit kar sakte hain, even one JS thread. Version check, queue ya transaction use karo.
+410|Authentication identity verify karta hai; authorization user ko specific data/action ki permission verify karta hai. Logged-in user automatically admin nahi.
+411|Web Locks supported contexts mein ownership coordinate kar sakta hai; shared server data ke liye authoritative system lock useful hai. localStorage flag alone race-safe nahi.
+412|ECMAScript 2026 annual specification edition ka naam hai, runtime package version nahi. Living draft next edition ke completed changes include kar sakta hai.
+413|TC39 proposal stage aur annual inclusion separate check karo. Stage 4 finalized proposal hai, but engine support independently verify karo.
+414|New API ke before typeof/capability check fallback choose karne deta hai. User-agent guessing aur published spec ko universal support mat samjho.
+415|Temporal.Instant exact timeline point hai; PlainDate date without timezone/instant represent karti hai, jaise birthday. Dono ko unnecessarily convert mat karo.
+416|Import attributes loader ko module type jaise JSON indicate karte hain. Host aur toolchain supported attributes determine karte hain.
+417|JSON import module graph/resolution/evaluation rules follow karta hai. fetch response stream se body read/parse karta hai aur caching semantics different hain.
+418|Symbol.dispose synchronous resource cleanup protocol ka method key hai. using declarations scope exit par supported disposer call kar sakti hain.
+419|await using async disposal completion ka wait karta hai, useful async resource close operations ke liye. Runtime syntax aur Symbol.asyncDispose support check karo.
+420|Resizable ArrayBuffer current byte length ko maximum bound tak adjust karne deta hai. Fixed-length aur length-tracking views resize par differently behave karte hain.
+421|Resizable/growable buffer view length aur bounds change kar sakta hai. Code fixed initial length assume na kare aur access checks maintain kare.
+422|Uint8Array hex/base64 methods binary bytes aur text encoding convert karte hain. Encoding encryption nahi, secret bytes conceal nahi karti.
+423|Error cause wrapped low-level error retain karta hai, high-level context ke saath debugging improving. Public response mein sensitive error details mat expose karo.
+424|Error.stack text format engines aur hosts mein differ karta hai. Programmatic error contract stack strings parse karne ki jagah explicit types/codes rakhe.
+425|Math.sumPrecise varying magnitudes wale Number values ka precision loss kam karta hai. Output still floating point; empty iterable negative zero aur support check karo.
+426|Iterator.concat iterables ko sequentially lazy consume karta hai, full concatenated array nahi banata. First infinite iterable baad wali sequence tak nahi pahunchne dega.
+427|Error.isError real Error object ko realm boundary ke across identify karta hai. instanceof constructor identity pe dependent hai; fake prototype Error brand nahi.
+428|Map.getOrInsert existing key present ho toh stored undefined bhi return karta hai. Missing key aur undefined value ko confuse nahi karta.
+429|Map.getOrInsertComputed default function sirf absent key par run karta hai. Expensive computation repeated existing lookup par skip ho sakti hai.
+430|WeakMap.getOrInsertComputed per-object metadata lazily initialize karta hai, bina independent key lifetime guarantee. Existing key par callback skip hota hai.
+431|JSON.parse reviver context.source primitive ka original JSON fragment deta hai. Large schema-known integer ko rounded Number ke bajay source se BigInt parse karo.
+432|JSON.rawJSON validated primitive JSON text directly stringify output mein insert karne deta hai. Receiving parser precision support still check karna padega.
+433|Float16Array har element 2 bytes mein store karta hai, memory efficient for coarse numeric data. Range aur precision Float32Array se lower hai.
+434|Inline regex modifier group limited portion mein flags enable/disable kar sakta hai, jaise (?i:abc). Entire pattern par global effect nahi.
+435|Temporal dates/durations/instants ko separate immutable concepts deta hai, but browser engines mein uniform support nahi. Feature detect ya suitable compatibility library choose karo.
+436|Math.f16round Number ko binary16 precision tak round karta hai without array allocate kiye. Half-precision data storage se pehle rounding preview useful hai.
+437|stopPropagation aage ke nodes block karta hai, same target ke other registered listeners still run kar sakte hain. stopImmediatePropagation same-target remaining bhi rokta hai.
+438|Document load ke baad document.write implicit document open karke old content replace kar sakta hai. Modern DOM methods use karo.
+439|Import map bare names ko URLs se map karta hai, jaise package alias in browser module. Module graph loading se pehle map process hona chahiye.
+440|Classic script global let/const globalThis properties nahi bante; ordinary top-level var common global property case hai. ESM declarations module scope mein hain.
+441|Promise.resolve CPU-heavy synchronous computation ko background thread mein move nahi karta. Work already same execution agent par CPU use karta hai; worker needed ho sakta hai.
+442|Custom element properties/methods/events API expose karta hai; shadow DOM internal structure/style encapsulate karta hai. Shadow DOM security boundary nahi.
+443|requestIdleCallback noncritical work idle periods mein chala sakta hai; deadline inspect karke chunks use karo. Delay indefinite ho sakta hai, timeout/support check karo.
+444|Transferred buffer source se detached hoke destination ownership mein jata hai; SharedArrayBuffer concurrently accessible hota hai. Shared writes synchronization require karti hain.
+445|Permissions API applicable descriptor ka granted/denied/prompt status report kar sakta hai. Permission grant khud nahi karta aur actual API policy still applies.
+446|Dedicated Web Worker page DOM ko direct access nahi karta. Main thread se messages exchange karke UI update karwana hota hai.
+447|file URLs ke origin restrictions aur module fetch MIME rules actual hosting se differ kar sakte hain. Local HTTP server par test karo.
+448|Realm apna global environment aur intrinsic constructors rakhta hai. Cross-realm object ka instanceof fail ho sakta hai, brand-preserving checks fir bhi work.

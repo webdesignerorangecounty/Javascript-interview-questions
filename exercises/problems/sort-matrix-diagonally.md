@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sort-matrix-diagonally starter` from the repository root.
 4. Review the [sample solution](../solution/sort-matrix-diagonally.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Collect values by row-minus-column diagonal, sort and write them back in traversal order.
+
+**Hinglish:** Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
+
+## Full sample solution
+
+```js
+function diagonalSort(mat) {
+  const R=mat.length, C=mat[0].length, m=new Map(); for(let r=0;r<R;r++) for(let c=0;c<C;c++){ if(!m.has(r-c)) m.set(r-c,[]); m.get(r-c).push(mat[r][c]); } for(const arr of m.values()) arr.sort((a,b)=>b-a); const out=mat.map(r=>[...r]); for(let r=0;r<R;r++) for(let c=0;c<C;c++) out[r][c]=m.get(r-c).pop(); return out;
+}
+
+module.exports = { diagonalSort };
+```
+
 ## Fixture contract
 
 - **Standard example case**

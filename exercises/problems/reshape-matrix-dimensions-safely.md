@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reshape-matrix-dimensions-safely starter` from the repository root.
 4. Review the [sample solution](../solution/reshape-matrix-dimensions-safely.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Check total element counts match, then map flattened elements into target row/column dimensions; otherwise return original.
+
+**Hinglish:** Old rows*cols equals required dimensions ho toh flatten and chunk; mismatch original matrix return.
+
+## Full sample solution
+
+```js
+function matrixReshape(m, r, c) {
+  const flat=m.flat(); if(flat.length!==r*c) return m; const out=[]; for(let i=0;i<flat.length;i+=c) out.push(flat.slice(i,i+c)); return out;
+}
+
+module.exports = { matrixReshape };
+```
+
 ## Fixture contract
 
 - **Standard example case**

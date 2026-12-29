@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs invert-binary-tree starter` from the repository root.
 4. Review the [sample solution](../solution/invert-binary-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively construct a new tree swapping left and right branches.
+
+**Hinglish:** Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
+
+## Full sample solution
+
+```js
+function invertTree(root) {
+  if(!root) return null; return { val: root.val, left: invertTree(root.right), right: invertTree(root.left) };
+}
+
+module.exports = { invertTree };
+```
+
 ## Fixture contract
 
 - **Standard example case**

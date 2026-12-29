@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs asteroid-collision-simulation starter` from the repository root.
 4. Review the [sample solution](../solution/asteroid-collision-simulation.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use a stack; only positive previous asteroid and negative current asteroid can collide, cancel smaller magnitudes.
+
+**Hinglish:** Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
+
+## Full sample solution
+
+```js
+function asteroidCollision(asts) {
+  const st=[]; for(const a of asts){ let alive=true; while(alive && a<0 && st.length && st[st.length-1]>0){ if(st[st.length-1]<-a) st.pop(); else if(st[st.length-1]===-a){ st.pop(); alive=false; } else alive=false; } if(alive) st.push(a); } return st;
+}
+
+module.exports = { asteroidCollision };
+```
+
 ## Fixture contract
 
 - **Standard example case**

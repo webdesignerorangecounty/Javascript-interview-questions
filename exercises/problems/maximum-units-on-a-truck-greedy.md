@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-units-on-a-truck-greedy starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-units-on-a-truck-greedy.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort box types by units per box descending and greedily fill remaining truck capacity.
+
+**Hinglish:** Per-box units highest first choose karo, remaining capacity tak boxes load. Greedy total units maximize karta hai.
+
+## Full sample solution
+
+```js
+function maximumUnits(boxTypes, truckSize) {
+  const s=[...boxTypes].sort((a,b)=>b[1]-a[1]); let units=0, rem=truckSize; for(const [b,u] of s){ const take=Math.min(b,rem); units+=take*u; rem-=take; if(!rem) break; } return units;
+}
+
+module.exports = { maximumUnits };
+```
+
 ## Fixture contract
 
 - **Standard example case**

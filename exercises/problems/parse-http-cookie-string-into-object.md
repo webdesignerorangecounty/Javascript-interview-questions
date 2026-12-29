@@ -32,6 +32,30 @@ Expected output:
 3. Run `node scripts/check.mjs parse-http-cookie-string-into-object starter` from the repository root.
 4. Review the [sample solution](../solution/parse-http-cookie-string-into-object.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split cookie pairs on semicolons and first equals, decode valid encoded values and preserve malformed encoding.
+
+**Hinglish:** Cookie key/value segments trim; decodeURIComponent try, invalid percent text retain. Null-prototype dictionary; auth parser nahi.
+
+## Full sample solution
+
+```js
+function parseCookies(header) {
+  const out=Object.create(null);
+  if (!header) return out;
+  for(const p of header.split(';')){
+    const idx=p.indexOf('=');if(idx===-1)continue;
+    const key=p.slice(0,idx).trim(), raw=p.slice(idx+1).trim();
+    if(!key)continue;
+    try{out[key]=decodeURIComponent(raw);}catch{out[key]=raw;}
+  }
+  return out;
+}
+
+module.exports = { parseCookies };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

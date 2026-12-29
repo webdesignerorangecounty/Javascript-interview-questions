@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs integer-square-root-binary-search starter` from the repository root.
 4. Review the [sample solution](../solution/integer-square-root-binary-search.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search largest integer whose square is no greater than the input.
+
+**Hinglish:** Mid squared ko n se compare karo. Feasible mid store karke higher search karo; otherwise lower. Integer floor root milega.
+
+## Full sample solution
+
+```js
+function mySqrt(x) {
+  if(x<2) return x; let l=1,r=Math.floor(x/2),ans=1; while(l<=r){ const m=Math.floor((l+r)/2); if(m*m<=x){ans=m;l=m+1;} else r=m-1; } return ans;
+}
+
+module.exports = { mySqrt };
+```
+
 ## Fixture contract
 
 - **Standard example case**

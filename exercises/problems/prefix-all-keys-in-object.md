@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs prefix-all-keys-in-object starter` from the repository root.
 4. Review the [sample solution](../solution/prefix-all-keys-in-object.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build a new shallow object with the supplied prefix prepended to each own enumerable string key.
+
+**Hinglish:** Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
+
+## Full sample solution
+
+```js
+function prefixKeys(obj, prefix) {
+  const out={}; for(const [k,v] of Object.entries(obj)) out[prefix+k]=v; return out;
+}
+
+module.exports = { prefixKeys };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

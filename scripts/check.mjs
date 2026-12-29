@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { blocks, verify } from './same-page.mjs';
 import { readmeGroups } from './readme-groups.mjs';
+import { attachBilingual, bilingual } from './bilingual.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +15,10 @@ const exercises=JSON.parse(read('exercises/catalog.json'));
 const label=s=>s.replace(/^\d+-/,'').split('-').map(w=>w==='dom'?'DOM':w==='intl'?'Intl':w==='regexp'?'RegExp':w[0].toUpperCase()+w.slice(1)).join(' ');
 const theoryReadme=concepts.map((r,i)=>({...r,id:'Q'+String(i+1).padStart(3,'0')}));
 const outputReadme=lines('content/outputs.txt').map((x,i)=>{const [title,level,body,expected,explanation]=x.split('~!~');return {id:'O'+String(i+1).padStart(3,'0'),title,level,body,expected,explanation}});
+const languageCoverage=attachBilingual(theoryReadme,outputReadme,exercises);
+for(const r of theoryReadme) assert.ok(read('questions/'+r.topic+'.md').includes(bilingual(r.answer,r.hinglish)),'Missing chapter bilingual answer '+r.id);
+for(const r of outputReadme) assert.ok(read('output-prediction/README.md').includes(bilingual(r.explanation,r.hinglish)),'Missing output bilingual answer '+r.id);
+for(const r of exercises){const doc=read('exercises/problems/'+r.slug+'.md');assert.ok(doc.includes(bilingual(r.explanation,r.hinglish))&&doc.includes(r.solutionCode),'Missing coding explanation or code '+r.slug);}
 const groups=readmeGroups(theoryReadme,outputReadme,exercises,label), same=blocks(groups), readme=read('README.md');
 assert.ok(readme.includes(same.index)&&readme.includes(same.answers),'README navigation drift: run npm run build');
 verify(readme,groups);
@@ -50,5 +55,5 @@ for(const x of selected){
   ePass++;
  }catch(err){fails.push(x.title+': '+err.message)}
 }
-console.log(JSON.stringify({runtime:process.version,concepts:concepts.length,outputCases:outputs.length,codingExercises:exercises.length,total:allConcepts,outputPassed:oPass,exercisePassed:ePass,fixtureAssertions:asserts,failures:fails},null,2));
+console.log(JSON.stringify({runtime:process.version,concepts:concepts.length,outputCases:outputs.length,codingExercises:exercises.length,total:allConcepts,outputPassed:oPass,exercisePassed:ePass,fixtureAssertions:asserts,bilingualCoverage:languageCoverage,readmeBytes:Buffer.byteLength(readme,'utf8'),failures:fails},null,2));
 if(fails.length)process.exitCode=1;

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-additions-to-make-parentheses-valid starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-additions-to-make-parentheses-valid.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track unmatched open parentheses and extra closing ones; their sum gives required insertions.
+
+**Hinglish:** ')' ke liye open available ho toh decrement, otherwise missing open count. End unmatched opens + missing opens.
+
+## Full sample solution
+
+```js
+function minAddToMakeValid(s) {
+  let open=0, add=0; for(const c of s){ if(c==='(') open++; else if(open>0) open--; else add++; } return open+add;
+}
+
+module.exports = { minAddToMakeValid };
+```
+
 ## Fixture contract
 
 - **Standard example case**

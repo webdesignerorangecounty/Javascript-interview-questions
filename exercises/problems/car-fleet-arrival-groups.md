@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs car-fleet-arrival-groups starter` from the repository root.
 4. Review the [sample solution](../solution/car-fleet-arrival-groups.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort cars by decreasing starting position and compare arrival times to the fleet in front.
+
+**Hinglish:** Target ke nearest se scan; current arrival time front fleet se late ho toh new fleet, else catch existing.
+
+## Full sample solution
+
+```js
+function carFleet(target, pos, speed) {
+  const cars=pos.map((p,i)=>[p,(target-p)/speed[i]]).sort((a,b)=>b[0]-a[0]); let fleets=0, slow=0; for(const [,t] of cars) if(t>slow){fleets++; slow=t;} return fleets;
+}
+
+module.exports = { carFleet };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs product-of-array-except-self starter` from the repository root.
 4. Review the [sample solution](../solution/product-of-array-except-self.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Write prefix products then multiply by suffix products, avoiding division.
+
+**Hinglish:** Har index par left ka product store aur right se suffix multiply. Zero values ke liye bhi division ki zarurat nahi.
+
+## Full sample solution
+
+```js
+function productExceptSelf(nums) {
+  const res=new Array(nums.length).fill(1); let pre=1; for(let i=0;i<nums.length;i++){ res[i]=pre; pre*=nums[i]; } let suf=1; for(let i=nums.length-1;i>=0;i--){ res[i]*=suf; suf*=nums[i]; } return res;
+}
+
+module.exports = { productExceptSelf };
+```
+
 ## Fixture contract
 
 - **Standard example case**

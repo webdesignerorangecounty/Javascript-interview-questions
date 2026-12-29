@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs fixed-size-circular-ring-buffer starter` from the repository root.
 4. Review the [sample solution](../solution/fixed-size-circular-ring-buffer.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Keep items in arrival order, evict oldest when full, and return copied contents.
+
+**Hinglish:** Capacity par shift oldest, new item push. items() snapshot copy deta hai; actual circular indices implementation nahi.
+
+## Full sample solution
+
+```js
+function createRingBuffer(cap) {
+  const buf = []; return { write(v){ if(buf.length>=cap) buf.shift(); buf.push(v); }, items: ()=>[...buf] };
+}
+
+module.exports = { createRingBuffer };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

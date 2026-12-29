@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs extract-all-numbers-from-string starter` from the repository root.
 4. Review the [sample solution](../solution/extract-all-numbers-from-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use a regex for optional minus and digits; convert each match to a Number.
+
+**Hinglish:** Text mein signed integer substrings regex se find karo, Number map return. Decimal/exponent parsing is simplified contract se alag.
+
+## Full sample solution
+
+```js
+function extractNumbers(str) {
+  return (String(str).match(/-?\d+/g) || []).map(Number);
+}
+
+module.exports = { extractNumbers };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

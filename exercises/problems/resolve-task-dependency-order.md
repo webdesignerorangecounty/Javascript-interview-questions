@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs resolve-task-dependency-order starter` from the repository root.
 4. Review the [sample solution](../solution/resolve-task-dependency-order.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Depth-first visit each dependency before its task using visited and visiting sets; throw on a back edge.
+
+**Hinglish:** DFS mein dependency pehle resolve karo. visiting Set mein current node dobara mila toh cycle error; visited task repeat mat karo.
+
+## Full sample solution
+
+```js
+function resolveOrder(deps) {
+  const res = [], visited = new Set(), visiting = new Set(); function dfs(n){ if(visiting.has(n)) throw new Error('Cycle'); if(visited.has(n)) return; visiting.add(n); for(const d of (deps[n]||[])) dfs(d); visiting.delete(n); visited.add(n); res.push(n); } for(const k of Object.keys(deps)) dfs(k); return res;
+}
+
+module.exports = { resolveOrder };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

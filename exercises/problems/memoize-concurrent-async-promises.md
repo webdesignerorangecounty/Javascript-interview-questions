@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs memoize-concurrent-async-promises starter` from the repository root.
 4. Review the [sample solution](../solution/memoize-concurrent-async-promises.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Cache in-flight promises keyed by serialized arguments and remove rejected entries for retry.
+
+**Hinglish:** Concurrent same args same promise share karte hain; failure par cache delete so future retry possible.
+
+## Full sample solution
+
+```js
+function memoizeAsync(fn) {
+  const cache = new Map(); return (...args) => { const k = JSON.stringify(args); if (!cache.has(k)) { const p = Promise.resolve().then(() => fn(...args)).catch((e) => { cache.delete(k); throw e; }); cache.set(k, p); } return cache.get(k); };
+}
+
+module.exports = { memoizeAsync };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

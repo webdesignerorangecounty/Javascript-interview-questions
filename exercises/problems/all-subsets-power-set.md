@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs all-subsets-power-set starter` from the repository root.
 4. Review the [sample solution](../solution/all-subsets-power-set.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Start with empty subset and duplicate existing subsets plus each new element.
+
+**Hinglish:** Har element ke liye previous subsets ka snapshot lo, each mein element add karke nayi subset list append.
+
+## Full sample solution
+
+```js
+function subsets(nums) {
+  const out=[[]]; for(const n of nums){ const len=out.length; for(let i=0;i<len;i++) out.push([...out[i], n]); } return out;
+}
+
+module.exports = { subsets };
+```
+
 ## Fixture contract
 
 - **Standard example case**

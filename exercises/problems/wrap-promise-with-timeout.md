@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs wrap-promise-with-timeout starter` from the repository root.
 4. Review the [sample solution](../solution/wrap-promise-with-timeout.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Race the source promise against a timer rejection; the winner controls the wrapper result.
+
+**Hinglish:** Timer elapsed par timeout reject, source pehle settle toh uska result. Race underlying operation ko automatically cancel nahi karta.
+
+## Full sample solution
+
+```js
+async function withTimeout(promise, ms) {
+  return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error('Timeout')), ms))]);
+}
+
+module.exports = { withTimeout };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

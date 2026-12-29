@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-object-entries starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-object-entries.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Collect pairs of each own enumerable string key and its value.
+
+**Hinglish:** Object.keys se enumerable own keys, har key ke value ko [key,value] array mein add.
+
+## Full sample solution
+
+```js
+function myEntries(obj) {
+  const out = []; for (const k of Object.keys(obj)) out.push([k, obj[k]]); return out;
+}
+
+module.exports = { myEntries };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

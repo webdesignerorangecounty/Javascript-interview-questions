@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs generate-n-n-spiral-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/generate-n-n-spiral-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Fill square cells in clockwise boundary order while incrementing the next number.
+
+**Hinglish:** 1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
+
+## Full sample solution
+
+```js
+function generateSpiral(n) {
+  const m=Array.from({length:n},()=>new Array(n).fill(0)); let top=0,bot=n-1,left=0,right=n-1,v=1; while(top<=bot&&left<=right){ for(let c=left;c<=right;c++) m[top][c]=v++; top++; for(let r=top;r<=bot;r++) m[r][right]=v++; right--; for(let c=right;c>=left;c--) m[bot][c]=v++; bot--; for(let r=bot;r>=top;r--) m[r][left]=v++; left++; } return m;
+}
+
+module.exports = { generateSpiral };
+```
+
 ## Fixture contract
 
 - **Standard example case**

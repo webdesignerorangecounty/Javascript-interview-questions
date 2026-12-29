@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-time-visiting-all-2d-points starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-time-visiting-all-2d-points.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sum Chebyshev distance max(abs(dx),abs(dy)) for each consecutive point.
+
+**Hinglish:** Diagonal movement x/y simultaneously cover karta hai, time max(dx,dy). Har adjacent points ka total add.
+
+## Full sample solution
+
+```js
+function minTimeToVisitAllPoints(pts) {
+  let t=0; for(let i=1;i<pts.length;i++) t+=Math.max(Math.abs(pts[i][0]-pts[i-1][0]), Math.abs(pts[i][1]-pts[i-1][1])); return t;
+}
+
+module.exports = { minTimeToVisitAllPoints };
+```
+
 ## Fixture contract
 
 - **Standard example case**

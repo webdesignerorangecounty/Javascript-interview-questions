@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs retry-async-operation-n-times starter` from the repository root.
 4. Review the [sample solution](../solution/retry-async-operation-n-times.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Attempt the operation initially and up to the configured retry count, throwing the last failure.
+
+**Hinglish:** fn await karo, throw par retry count ke andar dobara. Success immediately return; exhausted par last error.
+
+## Full sample solution
+
+```js
+async function retryAsync(fn, retries = 3) {
+  let lastErr; for (let i = 0; i <= retries; i++) { try { return await fn(); } catch (e) { lastErr = e; } } throw lastErr;
+}
+
+module.exports = { retryAsync };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

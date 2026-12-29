@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs array-difference starter` from the repository root.
 4. Review the [sample solution](../solution/array-difference.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Filter the first array against a membership Set of the second.
+
+**Hinglish:** B ka Set banao aur A mein jo B mein nahi unhe retain karo; A ke remaining duplicates preserve.
+
+## Full sample solution
+
+```js
+function difference(a, b) {
+  const setB = new Set(b); return a.filter((x) => !setB.has(x));
+}
+
+module.exports = { difference };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

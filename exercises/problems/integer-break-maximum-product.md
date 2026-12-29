@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs integer-break-maximum-product starter` from the repository root.
 4. Review the [sample solution](../solution/integer-break-maximum-product.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For n>3 repeatedly extract factor 3 until the remainder is 2, 3 or 4, then multiply; handle small n by n-1.
+
+**Hinglish:** Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
+
+## Full sample solution
+
+```js
+function integerBreak(n) {
+  if(n<=3) return n-1; let p=1; while(n>4){p*=3; n-=3;} return p*n;
+}
+
+module.exports = { integerBreak };
+```
+
 ## Fixture contract
 
 - **Standard example case**

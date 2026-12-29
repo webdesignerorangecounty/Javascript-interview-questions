@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-bounded-call-history-ring starter` from the repository root.
 4. Review the [sample solution](../solution/implement-bounded-call-history-ring.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Append call records and drop oldest when capacity exceeded; return a copy of recent history.
+
+**Hinglish:** Bounded history array mein log add, length>cap toh shift. recent() copy, older records discarded.
+
+## Full sample solution
+
+```js
+function createHistory(cap) {
+  const arr=[]; return { log(x){ arr.push(x); if(arr.length>cap) arr.shift(); }, recent:()=>[...arr] };
+}
+
+module.exports = { createHistory };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-first-non-repeating-character starter` from the repository root.
 4. Review the [sample solution](../solution/find-first-non-repeating-character.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count character frequencies, then scan original order for first character with count one.
+
+**Hinglish:** Pehle Map frequency banao, second scan original order mein count===1 first character return; none par null.
+
+## Full sample solution
+
+```js
+function firstUniqueChar(str) {
+  const m = new Map(); for (const c of str) m.set(c, (m.get(c)||0)+1); for (const c of str) if (m.get(c)===1) return c; return null;
+}
+
+module.exports = { firstUniqueChar };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

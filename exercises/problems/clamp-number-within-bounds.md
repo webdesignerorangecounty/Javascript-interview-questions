@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs clamp-number-within-bounds starter` from the repository root.
 4. Review the [sample solution](../solution/clamp-number-within-bounds.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Clamp from below with max and above with min.
+
+**Hinglish:** Math.max(n,min) lower bound ensure, Math.min(...,max) upper bound cap karta hai.
+
+## Full sample solution
+
+```js
+function clamp(n, min, max) {
+  return Math.min(Math.max(n, min), max);
+}
+
+module.exports = { clamp };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

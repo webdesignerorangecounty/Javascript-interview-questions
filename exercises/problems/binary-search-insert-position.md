@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs binary-search-insert-position starter` from the repository root.
 4. Review the [sample solution](../solution/binary-search-insert-position.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search lower bound and return the first index whose value is at least target.
+
+**Hinglish:** Sorted array mein left/right narrow karke pehla >=target index locate, missing target ka insertion point bhi wahi.
+
+## Full sample solution
+
+```js
+function searchInsert(nums, target) {
+  let l=0,r=nums.length; while(l<r){ const m=(l+r)>>1; if(nums[m]<target) l=m+1; else r=m; } return l;
+}
+
+module.exports = { searchInsert };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs iterative-factorial-calculator starter` from the repository root.
 4. Review the [sample solution](../solution/iterative-factorial-calculator.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Multiply successive integers from 2 to n with accumulator starting at one.
+
+**Hinglish:** 1 se accumulator, 2..n multiply. 0! aur 1! unit value 1.
+
+## Full sample solution
+
+```js
+function factorial(n) {
+  let res = 1; for (let i=2; i<=n; i++) res *= i; return res;
+}
+
+module.exports = { factorial };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

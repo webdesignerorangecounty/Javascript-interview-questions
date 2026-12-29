@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-primes-strictly-less-than-n starter` from the repository root.
 4. Review the [sample solution](../solution/count-primes-strictly-less-than-n.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use sieve marking multiples of primes below n, then count unmarked candidates.
+
+**Hinglish:** 2 se prime candidates, each prime multiples composite mark. n strictly exclude, remaining count primes.
+
+## Full sample solution
+
+```js
+function countPrimes(n) {
+  if(n<3) return 0; const isP=new Uint8Array(n).fill(1); isP[0]=isP[1]=0; for(let i=2;i*i<n;i++) if(isP[i]) for(let j=i*i;j<n;j+=i) isP[j]=0; let c=0; for(let i=2;i<n;i++) c+=isP[i]; return c;
+}
+
+module.exports = { countPrimes };
+```
+
 ## Fixture contract
 
 - **Standard example case**

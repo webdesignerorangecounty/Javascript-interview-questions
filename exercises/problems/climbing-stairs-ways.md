@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs climbing-stairs-ways starter` from the repository root.
 4. Review the [sample solution](../solution/climbing-stairs-ways.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute the number of ways using the previous one-step and two-step totals.
+
+**Hinglish:** n tak last move 1 ya 2 step ho sakta hai, so previous two counts add karo. Rolling variables enough.
+
+## Full sample solution
+
+```js
+function climbStairs(n) {
+  if(n<=2) return Math.max(0,n); let a=1,b=2; for(let i=3;i<=n;i++){ [a,b]=[b,a+b]; } return b;
+}
+
+module.exports = { climbStairs };
+```
+
 ## Fixture contract
 
 - **Standard example case**

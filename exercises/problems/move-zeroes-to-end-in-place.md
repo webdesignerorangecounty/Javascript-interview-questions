@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs move-zeroes-to-end-in-place starter` from the repository root.
 4. Review the [sample solution](../solution/move-zeroes-to-end-in-place.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compact nonzero elements forward in their original order; fill the remaining positions with zero.
+
+**Hinglish:** Write pointer se nonzero values aage copy karo, baaki positions zero. Original array mutate hota hai.
+
+## Full sample solution
+
+```js
+function moveZeroes(nums) {
+  let w=0; for(let i=0;i<nums.length;i++) if(nums[i]!==0) nums[w++]=nums[i]; while(w<nums.length) nums[w++]=0; return nums;
+}
+
+module.exports = { moveZeroes };
+```
+
 ## Fixture contract
 
 - **Standard example case**

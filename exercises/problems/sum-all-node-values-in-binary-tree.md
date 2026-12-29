@@ -30,6 +30,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-all-node-values-in-binary-tree starter` from the repository root.
 4. Review the [sample solution](../solution/sum-all-node-values-in-binary-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively add current node value and both child subtree sums.
+
+**Hinglish:** Null node contributes 0; root val + left sum + right sum se total tree values.
+
+## Full sample solution
+
+```js
+function sumTreeVals(root) {
+  if(!root)return 0; return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
+}
+
+module.exports = { sumTreeVals };
+```
+
 ## Fixture contract
 
 - **Standard example case**

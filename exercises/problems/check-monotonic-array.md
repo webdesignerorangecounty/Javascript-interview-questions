@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-monotonic-array starter` from the repository root.
 4. Review the [sample solution](../solution/check-monotonic-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track whether adjacent elements remain nondecreasing or nonincreasing; accept either.
+
+**Hinglish:** Increasing aur decreasing flags rakho; adjacent relation opposite ho toh flag false. Equal values dono directions allow.
+
+## Full sample solution
+
+```js
+function isMonotonic(nums) {
+  let inc=true, dec=true; for(let i=1;i<nums.length;i++){ if(nums[i]>nums[i-1]) dec=false; if(nums[i]<nums[i-1]) inc=false; } return inc||dec;
+}
+
+module.exports = { isMonotonic };
+```
+
 ## Fixture contract
 
 - **Standard example case**

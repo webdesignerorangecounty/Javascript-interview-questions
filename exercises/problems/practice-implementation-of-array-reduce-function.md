@@ -32,6 +32,31 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-array-reduce-function starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-array-reduce-function.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use explicit initial accumulator or first present element, then invoke callback over remaining present indices.
+
+**Hinglish:** Initial argument ho toh use lo; nahi toh first existing slot. Empty without initial error; holes skip karke accumulator update.
+
+## Full sample solution
+
+```js
+function myReduce(arr, cb, init) {
+  const length = arr.length;
+  if (typeof cb!=='function') throw new TypeError('Callback required');
+  let i=0, acc=init;
+  if (arguments.length<3) {
+    while(i<length && !(i in arr)) i++;
+    if(i===length) throw new TypeError('No initial or present element');
+    acc=arr[i++];
+  }
+  for(;i<length;i++) if(i in arr) acc=cb(acc,arr[i],i,arr);
+  return acc;
+}
+
+module.exports = { myReduce };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

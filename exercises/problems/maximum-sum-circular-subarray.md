@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-sum-circular-subarray starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-sum-circular-subarray.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute maximum and minimum linear subarray sums; wrapping candidate is total minus minimum, handling all-negative input.
+
+**Hinglish:** Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
+
+## Full sample solution
+
+```js
+function maxSubarraySumCircular(nums) {
+  let tot=0,curMax=0,maxS=-Infinity,curMin=0,minS=Infinity; for(const n of nums){ curMax=Math.max(curMax+n,n); maxS=Math.max(maxS,curMax); curMin=Math.min(curMin+n,n); minS=Math.min(minS,curMin); tot+=n; } return maxS>0 ? Math.max(maxS, tot-minS) : maxS;
+}
+
+module.exports = { maxSubarraySumCircular };
+```
+
 ## Fixture contract
 
 - **Standard example case**

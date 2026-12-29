@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs combine-keys-and-values-arrays starter` from the repository root.
 4. Review the [sample solution](../solution/combine-keys-and-values-arrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Pair keys with values by index, substituting null for missing or nullish values.
+
+**Hinglish:** Keys list iterate karo aur corresponding vals[i] assign karo. Missing/nullish value ki jagah null; duplicate key par last wins.
+
+## Full sample solution
+
+```js
+function zipObject(keys, vals) {
+  const out = {}; keys.forEach((k, i) => { out[k] = vals[i] ?? null; }); return out;
+}
+
+module.exports = { zipObject };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

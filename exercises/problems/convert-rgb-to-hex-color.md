@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-rgb-to-hex-color starter` from the repository root.
 4. Review the [sample solution](../solution/convert-rgb-to-hex-color.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Clamp integral channels to 0-255 and emit two hexadecimal digits per channel.
+
+**Hinglish:** RGB values valid range mein clamp, hex string ko length 2 pad aur '#' ke baad concatenate.
+
+## Full sample solution
+
+```js
+function rgbToHex(r, g, b) {
+  const toH = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0'); return '#' + toH(r) + toH(g) + toH(b);
+}
+
+module.exports = { rgbToHex };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

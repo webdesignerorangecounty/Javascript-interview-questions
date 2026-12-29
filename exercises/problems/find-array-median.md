@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-array-median starter` from the repository root.
 4. Review the [sample solution](../solution/find-array-median.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort values; choose center for odd length or mean of two centers for even.
+
+**Hinglish:** Sorted copy ke odd center directly, even middle pair average; empty contract null.
+
+## Full sample solution
+
+```js
+function median(arr) {
+  if (!arr.length) return null; const s = [...arr].sort((a,b)=>a-b); const m = Math.floor(s.length/2); return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
+}
+
+module.exports = { median };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

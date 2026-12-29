@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs union-of-multiple-arrays starter` from the repository root.
 4. Review the [sample solution](../solution/union-of-multiple-arrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Flatten the input arrays by one level into a Set, then return unique values in encounter order.
+
+**Hinglish:** All arrays concat-like flatten karke Set banate hain; duplicates remove aur encounter order se result.
+
+## Full sample solution
+
+```js
+function union(...arrays) {
+  return Array.from(new Set(arrays.flat()));
+}
+
+module.exports = { union };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

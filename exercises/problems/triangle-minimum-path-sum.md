@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs triangle-minimum-path-sum starter` from the repository root.
 4. Review the [sample solution](../solution/triangle-minimum-path-sum.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Run DP from bottom row upward, adding each cell to smaller of its two child path totals.
+
+**Hinglish:** Triangle bottom row base lo, upper parent value + min(child1,child2) se update karo. Top cell lowest path sum hai.
+
+## Full sample solution
+
+```js
+function minimumTotalTriangle(tri) {
+  const dp=[...tri[tri.length-1]]; for(let r=tri.length-2;r>=0;r--) for(let c=0;c<=r;c++) dp[c]=tri[r][c]+Math.min(dp[c], dp[c+1]); return dp[0];
+}
+
+module.exports = { minimumTotalTriangle };
+```
+
 ## Fixture contract
 
 - **Standard example case**

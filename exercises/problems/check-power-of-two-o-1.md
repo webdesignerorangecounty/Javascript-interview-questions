@@ -30,6 +30,24 @@ Expected output:
 3. Run `node scripts/check.mjs check-power-of-two-o-1 starter` from the repository root.
 4. Review the [sample solution](../solution/check-power-of-two-o-1.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Convert a positive safe integer to BigInt and test whether clearing the lowest set bit leaves zero.
+
+**Hinglish:** Power-of-two mein exactly ek set bit. BigInt x & (x-1n) zero test 32-bit Number truncation avoid karta hai.
+
+## Full sample solution
+
+```js
+function isPowerOfTwo(n) {
+  if (!Number.isSafeInteger(n) || n<=0) return false;
+  const x=BigInt(n);
+  return (x & (x-1n))===0n;
+}
+
+module.exports = { isPowerOfTwo };
+```
+
 ## Fixture contract
 
 - **Standard example case**

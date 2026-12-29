@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs single-element-in-a-sorted-array starter` from the repository root.
 4. Review the [sample solution](../solution/single-element-in-a-sorted-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search sorted paired values where pairs shift after singleton.
+
+**Hinglish:** Mid even index ko pair boundary banao; matching pair toh singleton right, nahi toh left incl mid.
+
+## Full sample solution
+
+```js
+function singleNonDuplicate(nums) {
+  let l=0,r=nums.length-1; while(l<r){ let m=(l+r)>>1; if(m%2) m--; if(nums[m]===nums[m+1]) l=m+2; else r=m; } return nums[l];
+}
+
+module.exports = { singleNonDuplicate };
+```
+
 ## Fixture contract
 
 - **Standard example case**

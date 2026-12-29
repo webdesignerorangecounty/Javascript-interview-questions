@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs counting-bits-0-n-popcount starter` from the repository root.
 4. Review the [sample solution](../solution/counting-bits-0-n-popcount.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Reuse dp[i>>1] and add the least significant bit (i & 1) to obtain the popcount for i.
+
+**Hinglish:** i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
+
+## Full sample solution
+
+```js
+function countBits(n) {
+  const dp=new Array(n+1).fill(0); for(let i=1;i<=n;i++) dp[i]=dp[i>>1]+(i&1); return dp;
+}
+
+module.exports = { countBits };
+```
+
 ## Fixture contract
 
 - **Standard example case**

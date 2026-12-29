@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs safe-json-validator starter` from the repository root.
 4. Review the [sample solution](../solution/safe-json-validator.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Try JSON.parse and return false if syntax parsing throws.
+
+**Hinglish:** Valid JSON syntax parse success true; invalid JSON catch false. Application data schema separately validate karo.
+
+## Full sample solution
+
+```js
+function isValidJson(str) {
+  try { JSON.parse(str); return true; } catch { return false; }
+}
+
+module.exports = { isValidJson };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

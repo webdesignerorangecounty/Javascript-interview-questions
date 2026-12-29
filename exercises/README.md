@@ -87,6 +87,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Create Numeric Range Array](problems/create-numeric-range-array.md) | Beginner | Arrays, Math | 3 |
 | [Decode XORed Array](problems/decode-xored-array.md) | Beginner | Bit Manipulation | 3 |
 | [Defang IPv4 Address Safely](problems/defang-ipv4-address-safely.md) | Beginner | Strings | 3 |
+| [Delete Row Maxima and Sum Round Maximums](problems/maximum-nesting-number-grid-row-max.md) | Beginner | Matrix, Sorting | 3 |
 | [Detect Capital Usage Validity](problems/detect-capital-usage-validity.md) | Beginner | Strings | 3 |
 | [Diameter of Binary Tree](problems/diameter-of-binary-tree.md) | Beginner | Trees, Recursion | 3 |
 | [Digital Root (Repeated Digit Sum)](problems/digital-root-repeated-digit-sum.md) | Beginner | Math, Recursion | 3 |
@@ -109,7 +110,6 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Find First Non-Repeating Character](problems/find-first-non-repeating-character.md) | Beginner | Strings, Map | 3 |
 | [Find First Palindromic String in Array](problems/find-first-palindromic-string-in-array.md) | Beginner | Strings, Two Pointers | 3 |
 | [Find Highest Altitude Prefix Max](problems/find-highest-altitude-prefix-max.md) | Beginner | Prefix Sum, Arrays | 3 |
-| [Find Kth Largest Distinct String Integer](problems/find-kth-largest-distinct-string-integer.md) | Beginner | Arrays, Sorting | 3 |
 | [Find Largest Lucky Integer in Array](problems/find-largest-lucky-integer-in-array.md) | Beginner | Hashing, Arrays | 3 |
 | [Find Longest Word in Sentence](problems/find-longest-word-in-sentence.md) | Beginner | Strings | 3 |
 | [Find Middle of Linked List](problems/find-middle-of-linked-list.md) | Beginner | Linked List, Two Pointers | 3 |
@@ -174,9 +174,9 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Maximum 69 Number Flip One Digit](problems/maximum-69-number-flip-one-digit.md) | Beginner | Greedy, Math | 3 |
 | [Maximum Average Subarray of Length K](problems/maximum-average-subarray-of-length-k.md) | Beginner | Sliding Window, Arrays | 3 |
 | [Maximum Depth of Binary Tree](problems/maximum-depth-of-binary-tree.md) | Beginner | Trees, Recursion | 3 |
+| [Maximum Difference Between Observed Frequencies](problems/find-kth-largest-distinct-string-integer.md) | Beginner | Arrays, Sorting | 3 |
 | [Maximum Distance Between Adjacent 1 Bits](problems/maximum-distance-between-adjacent-1-bits.md) | Beginner | Bit Manipulation | 3 |
 | [Maximum Nesting Depth of Parentheses](problems/maximum-nesting-depth-of-parentheses.md) | Beginner | Stacks, Strings | 3 |
-| [Maximum Nesting Number Grid Row Max](problems/maximum-nesting-number-grid-row-max.md) | Beginner | Matrix, Sorting | 3 |
 | [Maximum Product of Two Elements](problems/maximum-product-of-two-elements.md) | Beginner | Arrays, Sorting | 3 |
 | [Maximum Units on a Truck (Greedy)](problems/maximum-units-on-a-truck-greedy.md) | Beginner | Greedy, Sorting | 3 |
 | [Maximum Words Found in Sentences](problems/maximum-words-found-in-sentences.md) | Beginner | Strings, Arrays | 3 |
@@ -288,7 +288,7 @@ These are educational, bounded contracts—not certified general-purpose polyfil
 | [Asteroid Collision Simulation](problems/asteroid-collision-simulation.md) | Intermediate | Stacks, Arrays | 3 |
 | [Async Left-to-Right Pipe](problems/async-left-to-right-pipe.md) | Intermediate | Promises, Functions | 3 |
 | [Async Map With Order Preservation](problems/async-map-with-order-preservation.md) | Intermediate | Promises, Async/Await | 3 |
-| [Async Retry With Delay Backoff](problems/async-retry-with-delay-backoff.md) | Intermediate | Promises, Timers | 3 |
+| [Async Retry With Fixed Delay](problems/async-retry-with-delay-backoff.md) | Intermediate | Promises, Timers | 3 |
 | [Binary Tree Level Order Traversal (BFS)](problems/binary-tree-level-order-traversal-bfs.md) | Intermediate | Trees, BFS | 3 |
 | [Binary Tree Right Side View](problems/binary-tree-right-side-view.md) | Intermediate | Trees, BFS | 3 |
 | [Boats to Save People (Weight Limit)](problems/boats-to-save-people-weight-limit.md) | Intermediate | Greedy, Two Pointers | 3 |

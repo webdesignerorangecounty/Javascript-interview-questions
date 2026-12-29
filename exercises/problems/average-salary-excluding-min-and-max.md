@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs average-salary-excluding-min-and-max starter` from the repository root.
 4. Review the [sample solution](../solution/average-salary-excluding-min-and-max.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Exclude minimum and maximum salary from sum, then divide by remaining count.
+
+**Hinglish:** Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
+
+## Full sample solution
+
+```js
+function averageSalary(sal) {
+  const min=Math.min(...sal), max=Math.max(...sal), sum=sal.reduce((a,b)=>a+b,0); return (sum-min-max)/(sal.length-2);
+}
+
+module.exports = { averageSalary };
+```
+
 ## Fixture contract
 
 - **Standard example case**

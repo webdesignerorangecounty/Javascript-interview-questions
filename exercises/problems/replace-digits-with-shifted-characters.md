@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs replace-digits-with-shifted-characters starter` from the repository root.
 4. Review the [sample solution](../solution/replace-digits-with-shifted-characters.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Copy even-position letters and replace each following digit with previous letter shifted by that digit.
+
+**Hinglish:** 'a1' mein a retain, digit 1 ko a+1=b se replace. Character code arithmetic pair-based contract.
+
+## Full sample solution
+
+```js
+function replaceDigits(s) {
+  let out=''; for(let i=0;i<s.length;i++) out += i%2 ? String.fromCharCode(s.charCodeAt(i-1)+Number(s[i])) : s[i]; return out;
+}
+
+module.exports = { replaceDigits };
+```
+
 ## Fixture contract
 
 - **Standard example case**

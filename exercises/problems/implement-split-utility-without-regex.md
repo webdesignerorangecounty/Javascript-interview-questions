@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-split-utility-without-regex starter` from the repository root.
 4. Review the [sample solution](../solution/implement-split-utility-without-regex.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Find successive separator positions with indexOf and slice segments, handling empty separator separately.
+
+**Hinglish:** Regex ke bina separator search, previous index se match tak substring push. Match missing par remainder; empty separator spread.
+
+## Full sample solution
+
+```js
+function splitBy(str, sep) {
+  if (sep==='') return [...str]; const out=[]; let idx=0; while(true){ const found=str.indexOf(sep, idx); if(found===-1){ out.push(str.slice(idx)); break; } out.push(str.slice(idx, found)); idx=found+sep.length; } return out;
+}
+
+module.exports = { splitBy };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs recursively-remove-undefined-keys starter` from the repository root.
 4. Review the [sample solution](../solution/recursively-remove-undefined-keys.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Walk arrays and records recursively, omitting undefined record properties while retaining other values.
+
+**Hinglish:** Undefined object fields drop, nested object/array recursively transform. Array positions remove karne ki claim nahi.
+
+## Full sample solution
+
+```js
+function stripUndefinedDeep(obj) {
+  if (Array.isArray(obj)) return obj.map(stripUndefinedDeep); if (!obj || typeof obj !== 'object') return obj; const out = {}; for (const [k, v] of Object.entries(obj)) if (v !== undefined) out[k] = stripUndefinedDeep(v); return out;
+}
+
+module.exports = { stripUndefinedDeep };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

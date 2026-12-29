@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs flood-fill-2d-pixel-grid starter` from the repository root.
 4. Review the [sample solution](../solution/flood-fill-2d-pixel-grid.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Flood-fill connected cells of the original color using traversal, marking them new color.
+
+**Hinglish:** Starting color save karo; matching four-neighbor cells nayi color se recolor. Old aur new same hon toh repeat traversal avoid.
+
+## Full sample solution
+
+```js
+function floodFill(img, sr, sc, color) {
+  const g=img.map(r=>[...r]), orig=g[sr][sc]; if(orig===color) return g; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!==orig) return; g[r][c]=color; dfs(r+1,c);dfs(r-1,c);dfs(r,c+1);dfs(r,c-1); } dfs(sr,sc); return g;
+}
+
+module.exports = { floodFill };
+```
+
 ## Fixture contract
 
 - **Standard example case**

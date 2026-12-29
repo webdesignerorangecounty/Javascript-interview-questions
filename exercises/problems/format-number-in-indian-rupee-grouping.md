@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs format-number-in-indian-rupee-grouping starter` from the repository root.
 4. Review the [sample solution](../solution/format-number-in-indian-rupee-grouping.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use Indian English number grouping and prepend rupee symbol.
+
+**Hinglish:** Intl.NumberFormat('en-IN') lakhs/crores grouping apply, '₹' prepend. Ye display formatter, currency conversion nahi.
+
+## Full sample solution
+
+```js
+function formatInr(num) {
+  return '₹' + new Intl.NumberFormat('en-IN').format(num);
+}
+
+module.exports = { formatInr };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

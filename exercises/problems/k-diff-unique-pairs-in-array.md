@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs k-diff-unique-pairs-in-array starter` from the repository root.
 4. Review the [sample solution](../solution/k-diff-unique-pairs-in-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use frequency or membership counts to count unique pairs with absolute difference k; handle k=0 duplicates separately.
+
+**Hinglish:** k>0 par x+k exists toh unique pair, k=0 par frequency>=2. Negative k invalid under contract.
+
+## Full sample solution
+
+```js
+function findPairs(nums, k) {
+  if(k<0) return 0; const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); let cnt=0; for(const [n,v] of m){ if(k===0){ if(v>1) cnt++; } else if(m.has(n+k)) cnt++; } return cnt;
+}
+
+module.exports = { findPairs };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs build-numeric-frequency-histogram-by-bucket-size starter` from the repository root.
 4. Review the [sample solution](../solution/build-numeric-frequency-histogram-by-bucket-size.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Map every value to bucket lower bound floor(value/size)*size and increment count.
+
+**Hinglish:** Bucket boundaries fixed size; negative numbers floor correctly lower range. Every count bucket key mein.
+
+## Full sample solution
+
+```js
+function bucketHistogram(nums, size) {
+  const out={}; for(const n of nums){ const b=Math.floor(n/size)*size; out[b]=(out[b]||0)+1; } return out;
+}
+
+module.exports = { bucketHistogram };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

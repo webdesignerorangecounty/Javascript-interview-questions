@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs max-balloon-instances-from-text starter` from the repository root.
 4. Review the [sample solution](../solution/max-balloon-instances-from-text.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count text letters and calculate minimum available quotient for required balloon character counts.
+
+**Hinglish:** b,a,n single; l,o double required. Frequencies se min(b,a,n,floor(l/2),floor(o/2)) word count.
+
+## Full sample solution
+
+```js
+function maxNumberOfBalloons(text) {
+  const c={}; for(const ch of text) c[ch]=(c[ch]||0)+1; return Math.min(c.b||0, c.a||0, Math.floor((c.l||0)/2), Math.floor((c.o||0)/2), c.n||0);
+}
+
+module.exports = { maxNumberOfBalloons };
+```
+
 ## Fixture contract
 
 - **Standard example case**

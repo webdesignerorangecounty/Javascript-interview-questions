@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs arranging-coins-complete-staircase-rows starter` from the repository root.
 4. Review the [sample solution](../solution/arranging-coins-complete-staircase-rows.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Determine the largest k with triangular coin count k(k+1)/2 not exceeding available coins.
+
+**Hinglish:** Row lengths 1..k ka sum triangular number. Coins enough hone wale maximum complete rows calculate.
+
+## Full sample solution
+
+```js
+function arrangeCoins(n) {
+  let l=0,r=n; while(l<=r){ const m=Math.floor((l+r)/2), need=(m*(m+1))/2; if(need===n) return m; if(need<n) l=m+1; else r=m-1; } return r;
+}
+
+module.exports = { arrangeCoins };
+```
+
 ## Fixture contract
 
 - **Standard example case**

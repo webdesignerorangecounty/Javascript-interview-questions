@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs combination-sum-reuse-allowed starter` from the repository root.
 4. Review the [sample solution](../solution/combination-sum-reuse-allowed.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Backtrack from the current candidate index, allowing reuse while remaining target stays nonnegative.
+
+**Hinglish:** Current candidate subtract karke same index reuse possible. Remaining zero par combination save, negative par stop.
+
+## Full sample solution
+
+```js
+function combinationSum(cands, target) {
+  const out=[]; function dfs(idx, rem, cur){ if(rem===0) return out.push([...cur]); if(rem<0) return; for(let i=idx;i<cands.length;i++){ cur.push(cands[i]); dfs(i, rem-cands[i], cur); cur.pop(); } } dfs(0, target, []); return out;
+}
+
+module.exports = { combinationSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

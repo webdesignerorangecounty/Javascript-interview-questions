@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs compact-array-strip-falsy starter` from the repository root.
 4. Review the [sample solution](../solution/compact-array-strip-falsy.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use Boolean truthiness as the filter predicate.
+
+**Hinglish:** Boolean false wale 0, false, null, undefined, NaN aur empty string remove; baaki values preserve.
+
+## Full sample solution
+
+```js
+function compact(arr) {
+  return arr.filter(Boolean);
+}
+
+module.exports = { compact };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

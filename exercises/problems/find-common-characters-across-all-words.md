@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-common-characters-across-all-words starter` from the repository root.
 4. Review the [sample solution](../solution/find-common-characters-across-all-words.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build frequency counts for each word and retain minimum frequency of each character across all words.
+
+**Hinglish:** Har letter ka min count all words mein common occurrences decide. min times char append.
+
+## Full sample solution
+
+```js
+function commonChars(words) {
+  let base=[...words[0]]; for(let i=1;i<words.length;i++){ const pool=[...words[i]], next=[]; for(const ch of base){ const idx=pool.indexOf(ch); if(idx!==-1){next.push(ch); pool.splice(idx,1);} } base=next; } return base;
+}
+
+module.exports = { commonChars };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs ransom-note-letter-budget starter` from the repository root.
 4. Review the [sample solution](../solution/ransom-note-letter-budget.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count available characters and decrement when constructing the requested note; fail on insufficient supply.
+
+**Hinglish:** Magazine letters ki frequency count karo, note ke each letter par available count decrease. Missing count zero ho toh false.
+
+## Full sample solution
+
+```js
+function canConstruct(note, mag) {
+  const cnt={}; for(const c of mag) cnt[c]=(cnt[c]||0)+1; for(const c of note){ if(!cnt[c]) return false; cnt[c]--; } return true;
+}
+
+module.exports = { canConstruct };
+```
+
 ## Fixture contract
 
 - **Standard example case**

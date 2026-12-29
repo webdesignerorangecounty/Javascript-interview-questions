@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-nearest-valid-point-sharing-x-or-y starter` from the repository root.
 4. Review the [sample solution](../solution/find-nearest-valid-point-sharing-x-or-y.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For each point sharing x or y with target, minimize Manhattan distance, preserving earliest tie index.
+
+**Hinglish:** Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
+
+## Full sample solution
+
+```js
+function nearestValidPoint(x, y, pts) {
+  let best=Infinity, idx=-1; pts.forEach(([px,py],i)=>{ if(px===x||py===y){ const d=Math.abs(px-x)+Math.abs(py-y); if(d<best){best=d;idx=i;} } }); return idx;
+}
+
+module.exports = { nearestValidPoint };
+```
+
 ## Fixture contract
 
 - **Standard example case**

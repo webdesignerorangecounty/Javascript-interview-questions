@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-ugly-number-only-factors-2-3-5 starter` from the repository root.
 4. Review the [sample solution](../solution/check-ugly-number-only-factors-2-3-5.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Repeatedly divide positive number by 2,3,5 until no such factor remains; check for one.
+
+**Hinglish:** Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
+
+## Full sample solution
+
+```js
+function isUgly(n) {
+  if(n<=0) return false; for(const p of [2,3,5]) while(n%p===0) n/=p; return n===1;
+}
+
+module.exports = { isUgly };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs build-url-query-string starter` from the repository root.
 4. Review the [sample solution](../solution/build-url-query-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Filter nullish values and URL-encode each key/value pair before joining with separators.
+
+**Hinglish:** Null/undefined ignore, key aur value encodeURIComponent se encode karke name=value format mein & se join.
+
+## Full sample solution
+
+```js
+function buildQuery(obj) {
+  return Object.entries(obj).filter(([,v]) => v !== undefined && v !== null).map(([k,v]) => encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
+}
+
+module.exports = { buildQuery };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

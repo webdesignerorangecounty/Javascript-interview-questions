@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs binary-tree-level-order-traversal-bfs starter` from the repository root.
 4. Review the [sample solution](../solution/binary-tree-level-order-traversal-bfs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use BFS queue, consuming one level's node count before appending its child nodes.
+
+**Hinglish:** Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
+
+## Full sample solution
+
+```js
+function levelOrder(root) {
+  if(!root) return []; const q=[root], out=[]; while(q.length){ const sz=q.length, lvl=[]; for(let i=0;i<sz;i++){ const n=q.shift(); lvl.push(n.val); if(n.left) q.push(n.left); if(n.right) q.push(n.right); } out.push(lvl); } return out;
+}
+
+module.exports = { levelOrder };
+```
+
 ## Fixture contract
 
 - **Standard example case**

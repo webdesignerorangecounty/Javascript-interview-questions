@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs lucky-numbers-in-matrix-min-row-max-col starter` from the repository root.
 4. Review the [sample solution](../solution/lucky-numbers-in-matrix-min-row-max-col.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Calculate each row minimum and each column maximum; return values satisfying both in the defined distinct-value domain.
+
+**Hinglish:** Row mins nikalo aur column maxima check. Dono sets common value lucky number (distinct input assumption).
+
+## Full sample solution
+
+```js
+function luckyNumbers(m) {
+  const rowMins=m.map(r=>Math.min(...r)); const out=[]; for(let c=0;c<m[0].length;c++){ let colMax=-Infinity; for(let r=0;r<m.length;r++) colMax=Math.max(colMax,m[r][c]); if(rowMins.includes(colMax)) out.push(colMax); } return out;
+}
+
+module.exports = { luckyNumbers };
+```
+
 ## Fixture contract
 
 - **Standard example case**

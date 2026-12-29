@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs remove-all-adjacent-duplicate-chars starter` from the repository root.
 4. Review the [sample solution](../solution/remove-all-adjacent-duplicate-chars.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use stack to cancel adjacent equal characters, including new adjacency formed after removals.
+
+**Hinglish:** Current char top equal ho toh pop pair; otherwise push. End stack join after all cascading removals.
+
+## Full sample solution
+
+```js
+function removeAdjDups(s) {
+  const st=[]; for(const c of s){ if(st[st.length-1]===c) st.pop(); else st.push(c); } return st.join('');
+}
+
+module.exports = { removeAdjDups };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

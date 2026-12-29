@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs running-prefix-sum-of-1d-array starter` from the repository root.
 4. Review the [sample solution](../solution/running-prefix-sum-of-1d-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain running total and append it for every encountered element.
+
+**Hinglish:** Har number accumulator mein add aur current sum output; i-th result first i+1 numbers ka prefix total.
+
+## Full sample solution
+
+```js
+function runningSum(nums) {
+  let s=0; return nums.map(x=>(s+=x));
+}
+
+module.exports = { runningSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

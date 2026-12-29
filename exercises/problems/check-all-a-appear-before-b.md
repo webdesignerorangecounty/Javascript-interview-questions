@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-all-a-appear-before-b starter` from the repository root.
 4. Review the [sample solution](../solution/check-all-a-appear-before-b.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For strings consisting only of a and b, reject any adjacent ba transition.
+
+**Hinglish:** Agar 'ba' substring hai toh b ke baad a aaya, order invalid. Sirf a/b input mein ba absent means all a before b.
+
+## Full sample solution
+
+```js
+function checkABeforeB(s) {
+  return !s.includes('ba');
+}
+
+module.exports = { checkABeforeB };
+```
+
 ## Fixture contract
 
 - **Standard example case**

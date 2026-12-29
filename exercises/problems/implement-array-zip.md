@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-array-zip starter` from the repository root.
 4. Review the [sample solution](../solution/implement-array-zip.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Pair aligned positions until the longer input ends, filling missing/nullish entries with null.
+
+**Hinglish:** Dono arrays max length tak index-wise pair; missing ya undefined/null ke liye null placeholder.
+
+## Full sample solution
+
+```js
+function zip(a, b) {
+  const len = Math.max(a.length, b.length); const out = []; for (let i = 0; i < len; i++) out.push([a[i] ?? null, b[i] ?? null]); return out;
+}
+
+module.exports = { zip };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

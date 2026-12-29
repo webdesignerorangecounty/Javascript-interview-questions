@@ -31,7 +31,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-It limits cross-origin access to documents and responses based on scheme, host and port. It is a browser security boundary rather than a server authorization mechanism.
+**English:** It limits cross-origin access to documents and responses based on scheme, host and port. It is a browser security boundary rather than a server authorization mechanism.
+
+**Hinglish:** Same-origin policy malicious site ko doosre origin ki sensitive DOM/data read karne se restrict karti hai. Origin scheme, host aur port se determine hota hai.
 
 </details>
 
@@ -47,7 +49,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Servers use response headers to tell browsers which origins may read certain cross-origin responses. Nonbrowser clients aren't blocked in the same way, so enforce server-side authentication.
+**English:** Servers use response headers to tell browsers which origins may read certain cross-origin responses. Nonbrowser clients aren't blocked in the same way, so enforce server-side authentication.
+
+**Hinglish:** CORS server headers ke through selected cross-origin response reading allow karta hai. Ye authentication nahi aur non-browser clients ko restrict nahi karta.
 
 </details>
 
@@ -63,7 +67,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-When method or headers/content type fall outside CORS-safelisted conditions. The browser sends an OPTIONS request to check permission before the intended request.
+**English:** When method or headers/content type fall outside CORS-safelisted conditions. The browser sends an OPTIONS request to check permission before the intended request.
+
+**Hinglish:** Non-simple method, non-safelisted headers/content-type etc browser OPTIONS preflight trigger kar sakte hain, jisse server permission check hoti hai.
 
 </details>
 
@@ -79,7 +85,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It restricts request characteristics and generally yields an opaque response whose status/body aren't available to script. It does not bypass CORS.
+**English:** It restricts request characteristics and generally yields an opaque response whose status/body aren't available to script. It does not bypass CORS.
+
+**Hinglish:** no-cors arbitrary response data access nahi deta; response opaque hota hai. Request bhi restricted methods/headers ke saath ja sakti hai.
 
 </details>
 
@@ -95,7 +103,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Untrusted request input is included in a response and interpreted as executable content. Contextual escaping and safe templates prevent code interpretation.
+**English:** Untrusted request input is included in a response and interpreted as executable content. Contextual escaping and safe templates prevent code interpretation.
+
+**Hinglish:** Reflected XSS mein untrusted request data unsafe output mein reflect hoke executable browser context banata hai. Contextual escaping aur safe templating use karo.
 
 </details>
 
@@ -111,7 +121,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Client code sends attacker-controlled data from a source such as location into a dangerous DOM sink. Use safe APIs and avoid unsafe sinks or rigorously sanitize HTML.
+**English:** Client code sends attacker-controlled data from a source such as location into a dangerous DOM sink. Use safe APIs and avoid unsafe sinks or rigorously sanitize HTML.
+
+**Hinglish:** DOM XSS client-side code untrusted input ko dangerous DOM sink mein daalne se hota hai. Safe text/API use aur sanitization protection hai.
 
 </details>
 
@@ -127,7 +139,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It can constrain script sources, inline execution and other resource loads, reducing exploit impact. It is defense in depth, not a substitute for input handling.
+**English:** It can constrain script sources, inline execution and other resource loads, reducing exploit impact. It is defense in depth, not a substitute for input handling.
+
+**Hinglish:** CSP allowed script/resource locations aur execution patterns restrict karke injection impact reduce karta hai. Input handling ka replacement nahi.
 
 </details>
 
@@ -143,7 +157,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-It helps restrict assignment to dangerous DOM injection sinks to values created by vetted policies where supported. Policies must be carefully designed to avoid merely blessing unsafe strings.
+**English:** It helps restrict assignment to dangerous DOM injection sinks to values created by vetted policies where supported. Policies must be carefully designed to avoid merely blessing unsafe strings.
+
+**Hinglish:** Trusted Types supported browsers mein injection-sensitive sinks ko approved typed values require karne de sakta hai. Policies audited sanitization enforce karein.
 
 </details>
 
@@ -159,7 +175,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A malicious site causes a victim's browser to send an authenticated action request to another site. SameSite policies and validated anti-CSRF tokens or origin checks can reduce risk.
+**English:** A malicious site causes a victim's browser to send an authenticated action request to another site. SameSite policies and validated anti-CSRF tokens or origin checks can reduce risk.
+
+**Hinglish:** CSRF attacker-controlled site victim ke browser credentials ke saath unintended action trigger kara sakti hai. Anti-CSRF token/origin checks/SameSite layered protections hain.
 
 </details>
 
@@ -175,7 +193,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It prevents ordinary JavaScript from directly reading that cookie through document.cookie. It does not stop a compromised same-origin script from issuing authorized requests.
+**English:** It prevents ordinary JavaScript from directly reading that cookie through document.cookie. It does not stop a compromised same-origin script from issuing authorized requests.
+
+**Hinglish:** HttpOnly script APIs se cookie value read karna restrict karta hai. Browser eligible requests par still cookie bhej sakta hai; XSS actions fully prevent nahi.
 
 </details>
 
@@ -191,7 +211,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The browser should send the cookie over secure transport under applicable rules. It doesn't encrypt application data at rest or make arbitrary endpoints trustworthy.
+**English:** The browser should send the cookie over secure transport under applicable rules. It doesn't encrypt application data at rest or make arbitrary endpoints trustworthy.
+
+**Hinglish:** Secure cookies normally secure connection par hi transmit hoti hain. HttpOnly, SameSite aur server authorization separate security controls hain.
 
 </details>
 
@@ -207,7 +229,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It controls cookie sending in cross-site contexts according to Strict, Lax or None behavior and browser rules. It does not replace explicit authorization checks.
+**English:** It controls cookie sending in cross-site contexts according to Strict, Lax or None behavior and browser rules. It does not replace explicit authorization checks.
+
+**Hinglish:** SameSite cross-site requests mein cookie sending behavior control karta hai. Strict/Lax/None choice app flow aur CSRF mitigations se match karo.
 
 </details>
 
@@ -223,7 +247,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Bundled code and browser-visible runtime configuration are delivered to users. Move privileged operations to authenticated server endpoints and expose only public configuration.
+**English:** Bundled code and browser-visible runtime configuration are delivered to users. Move privileged operations to authenticated server endpoints and expose only public configuration.
+
+**Hinglish:** Frontend bundles users inspect/download kar sakte hain, so API secrets hidden nahi. Privileged secret server-side store karo.
 
 </details>
 
@@ -239,7 +265,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Client validation improves feedback but users can bypass it. Server-side validation and authorization enforce security and data integrity independently.
+**English:** Client validation improves feedback but users can bypass it. Server-side validation and authorization enforce security and data integrity independently.
+
+**Hinglish:** Client validation UX improve karti hai, but direct API request bypass kar sakti hai. Server validation authoritative aur authorization mandatory hai.
 
 </details>
 
@@ -255,7 +283,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Attacker-controlled keys can reach prototypes or alter unexpected application state. Restrict paths and keys against an explicit schema rather than accepting arbitrary deep merges.
+**English:** Attacker-controlled keys can reach prototypes or alter unexpected application state. Restrict paths and keys against an explicit schema rather than accepting arbitrary deep merges.
+
+**Hinglish:** Untrusted nested keys merge karne se prototype properties affect ho sakti hain. Schema allowlist, safe own-property handling aur bounded object creation use karo.
 
 </details>
 
@@ -271,7 +301,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Encoding rules depend on the sink. A string encoded for URLs can still become executable in HTML or script contexts; use appropriate context-specific protection.
+**English:** Encoding rules depend on the sink. A string encoded for URLs can still become executable in HTML or script contexts; use appropriate context-specific protection.
+
+**Hinglish:** URL encoding URL context ke liye hai, HTML/JS context ke liye sufficient nahi. Sink-specific escaping, safe DOM methods aur URL allowlist use karo.
 
 </details>
 
@@ -287,7 +319,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-A declared cryptographic digest allows the browser to reject mismatched externally loaded resources. It helps detect content changes but doesn't establish trust in a deliberately chosen malicious resource.
+**English:** A declared cryptographic digest allows the browser to reject mismatched externally loaded resources. It helps detect content changes but doesn't establish trust in a deliberately chosen malicious resource.
+
+**Hinglish:** SRI resource bytes ko expected cryptographic hash se verify karta hai, modified CDN asset reject ho sakta hai. Correct crossorigin handling aur trusted hash management chahiye.
 
 </details>
 
@@ -303,7 +337,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Use a secure random generator and appropriate entropy on the server, or Web Crypto for applicable browser tokens. Never derive secrets from timestamps or Math.random alone.
+**English:** Use a secure random generator and appropriate entropy on the server, or Web Crypto for applicable browser tokens. Never derive secrets from timestamps or Math.random alone.
+
+**Hinglish:** Session IDs secure random generator se enough entropy ke saath banao, predictability remove karo. Rotation, expiry aur transport protection also important.
 
 </details>
 
@@ -319,7 +355,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Installation may run dependency or project scripts with access to the build environment. Review dependencies and lockfiles, minimize privileges and choose trusted registries and packages.
+**English:** Installation may run dependency or project scripts with access to the build environment. Review dependencies and lockfiles, minimize privileges and choose trusted registries and packages.
+
+**Hinglish:** Package install scripts local/CI permissions se code run kar sakti hain. Dependencies and lockfiles review, minimal privileges, registry integrity aur sandboxing consider karo.
 
 </details>
 
@@ -335,7 +373,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Third-party scripts, logs and side channels may retain the data beyond intended use. Collect only necessary fields and redact identifiers according to consent and policy.
+**English:** Third-party scripts, logs and side channels may retain the data beyond intended use. Collect only necessary fields and redact identifiers according to consent and policy.
+
+**Hinglish:** Analytics payload third-party processing aur long retention mein ja sakte hain. Sensitive values collect mat karo; data minimization and informed consent important.
 
 </details>
 

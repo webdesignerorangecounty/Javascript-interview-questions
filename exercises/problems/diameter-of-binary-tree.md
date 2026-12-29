@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs diameter-of-binary-tree starter` from the repository root.
 4. Review the [sample solution](../solution/diameter-of-binary-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute subtree heights and maximize left-height plus right-height across every node.
+
+**Hinglish:** Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
+
+## Full sample solution
+
+```js
+function diameterOfTree(root) {
+  let best=0; function h(n){ if(!n) return 0; const l=h(n.left), r=h(n.right); best=Math.max(best, l+r); return 1+Math.max(l,r); } h(root); return best;
+}
+
+module.exports = { diameterOfTree };
+```
+
 ## Fixture contract
 
 - **Standard example case**

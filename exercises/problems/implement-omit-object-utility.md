@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-omit-object-utility starter` from the repository root.
 4. Review the [sample solution](../solution/implement-omit-object-utility.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Make a Set of omitted keys and copy all remaining own enumerable entries.
+
+**Hinglish:** Remove list Set mein rakho, Object.entries se usme nahi aane wali properties new object mein copy.
+
+## Full sample solution
+
+```js
+function omit(obj, keys) {
+  const drop = new Set(keys); const out = {}; for (const [k, v] of Object.entries(obj)) if (!drop.has(k)) out[k] = v; return out;
+}
+
+module.exports = { omit };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

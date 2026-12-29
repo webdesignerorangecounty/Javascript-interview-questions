@@ -30,6 +30,29 @@ Expected output:
 3. Run `node scripts/check.mjs implement-once-wrapper starter` from the repository root.
 4. Review the [sample solution](../solution/implement-once-wrapper.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Close over a called flag and saved result; invoke the wrapped function only initially.
+
+**Hinglish:** Closure flag first call mark karta hai aur result cache hota hai. Baad ke calls original function dobara execute nahi karte.
+
+## Full sample solution
+
+```js
+function once(fn) {
+  let called = false;
+  let result;
+  return function (...args) {
+    if (!called) {
+      called = true;
+      result = fn.apply(this, args);
+    }
+    return result;
+  };
+}
+module.exports = { once };
+```
+
 ## Fixture contract
 
 - **Executes only once and returns cached value**

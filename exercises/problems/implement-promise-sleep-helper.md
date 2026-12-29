@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-promise-sleep-helper starter` from the repository root.
 4. Review the [sample solution](../solution/implement-promise-sleep-helper.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Wrap setTimeout in a promise resolving after the given delay.
+
+**Hinglish:** Promise executor timer set karta hai; await sleep se current async function pause, thread block nahi.
+
+## Full sample solution
+
+```js
+async function sleep(ms) {
+  return new Promise(r => setTimeout(() => r(ms), ms));
+}
+
+module.exports = { sleep };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

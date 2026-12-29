@@ -32,6 +32,25 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-array-filter-function starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-array-filter-function.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Visit present indices, capture original value before callback, and append accepted items.
+
+**Hinglish:** Array hole skip, value callback se pehle save. Predicate true ho toh wahi captured value result mein push.
+
+## Full sample solution
+
+```js
+function myFilter(arr, cb) {
+  const length=arr.length, out=[];
+  if (typeof cb!=='function') throw new TypeError('Callback required');
+  for(let i=0;i<length;i++) if(i in arr) { const v=arr[i]; if(cb(v,i,arr))out.push(v); }
+  return out;
+}
+
+module.exports = { myFilter };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

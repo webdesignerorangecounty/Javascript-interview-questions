@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs best-time-to-buy-and-sell-stock starter` from the repository root.
 4. Review the [sample solution](../solution/best-time-to-buy-and-sell-stock.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scan prices once, retaining the lowest prior purchase price and best profit so far.
+
+**Hinglish:** Har din minimum buying price update karo aur current-min ka maximum track karo. Loss hi mile toh profit zero.
+
+## Full sample solution
+
+```js
+function maxProfit(prices) {
+  let min=Infinity, best=0; for(const p of prices){ min=Math.min(min,p); best=Math.max(best, p-min); } return best;
+}
+
+module.exports = { maxProfit };
+```
+
 ## Fixture contract
 
 - **Standard example case**

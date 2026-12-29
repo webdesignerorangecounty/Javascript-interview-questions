@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-highest-altitude-prefix-max starter` from the repository root.
 4. Review the [sample solution](../solution/find-highest-altitude-prefix-max.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Accumulate altitude gains from zero and track maximum altitude reached.
+
+**Hinglish:** Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
+
+## Full sample solution
+
+```js
+function largestAltitude(gain) {
+  let cur=0, best=0; for(const g of gain){ cur+=g; best=Math.max(best,cur); } return best;
+}
+
+module.exports = { largestAltitude };
+```
+
 ## Fixture contract
 
 - **Standard example case**

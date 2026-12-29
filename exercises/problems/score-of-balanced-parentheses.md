@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs score-of-balanced-parentheses starter` from the repository root.
 4. Review the [sample solution](../solution/score-of-balanced-parentheses.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Evaluate matched parenthesis score where empty pair scores one and nesting doubles inner score.
+
+**Hinglish:** () ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
+
+## Full sample solution
+
+```js
+function scoreOfParentheses(s) {
+  const st=[0]; for(const c of s){ if(c==='(') st.push(0); else { const v=st.pop(); st[st.length-1]+=Math.max(2*v, 1); } } return st[0];
+}
+
+module.exports = { scoreOfParentheses };
+```
+
 ## Fixture contract
 
 - **Standard example case**

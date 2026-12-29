@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-left-to-right-pipe starter` from the repository root.
 4. Review the [sample solution](../solution/implement-left-to-right-pipe.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Reduce through supplied functions from left to right.
+
+**Hinglish:** Input first function ko, output second ko. reduce accumulator chain se next transform milta hai.
+
+## Full sample solution
+
+```js
+function pipe(...fns) {
+  return (val) => fns.reduce((acc, fn) => fn(acc), val);
+}
+
+module.exports = { pipe };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

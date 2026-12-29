@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs top-k-frequent-elements starter` from the repository root.
 4. Review the [sample solution](../solution/top-k-frequent-elements.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count each number, sort frequency entries descending, and take the first k keys.
+
+**Hinglish:** Map frequencies count karke highest counts sort karo. First k numbers answer, equal frequency ka tie order contract par.
+
+## Full sample solution
+
+```js
+function topKFrequent(nums, k) {
+  const freq=new Map(); for(const n of nums) freq.set(n,(freq.get(n)||0)+1); return [...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,k).map(e=>e[0]);
+}
+
+module.exports = { topKFrequent };
+```
+
 ## Fixture contract
 
 - **Standard example case**

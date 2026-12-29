@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-practice-implementation-of-mybind starter` from the repository root.
 4. Review the [sample solution](../solution/implement-practice-implementation-of-mybind.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Return a wrapper applying the original function with fixed receiver and preset arguments.
+
+**Hinglish:** Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
+
+## Full sample solution
+
+```js
+function myBind(fn, ctx, ...preset) {
+  return (...later) => fn.apply(ctx, [...preset, ...later]);
+}
+
+module.exports = { myBind };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

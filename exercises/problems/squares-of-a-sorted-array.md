@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs squares-of-a-sorted-array starter` from the repository root.
 4. Review the [sample solution](../solution/squares-of-a-sorted-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compare absolute values at both ends and fill largest squared values from the end.
+
+**Hinglish:** Negative side ka square bada ho sakta hai. Dono absolute compare, bigger square last unused position mein.
+
+## Full sample solution
+
+```js
+function sortedSquares(nums) {
+  const res=new Array(nums.length); let l=0,r=nums.length-1,p=r; while(l<=r){ if(Math.abs(nums[l])>Math.abs(nums[r])) res[p--]=nums[l]*nums[l++]; else res[p--]=nums[r]*nums[r--]; } return res;
+}
+
+module.exports = { sortedSquares };
+```
+
 ## Fixture contract
 
 - **Standard example case**

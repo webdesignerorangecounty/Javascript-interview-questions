@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-vowel-strings-in-range starter` from the repository root.
 4. Review the [sample solution](../solution/count-vowel-strings-in-range.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count selected-range words whose first and last letter both belong to lowercase vowel set.
+
+**Hinglish:** Indices l..r inclusive, w[0] aur last char vowels hon toh count++. Middle letters irrelevant.
+
+## Full sample solution
+
+```js
+function vowelStrings(words, l, r) {
+  const v=new Set('aeiou'); let c=0; for(let i=l;i<=r;i++){ const w=words[i]; if(v.has(w[0])&&v.has(w[w.length-1])) c++; } return c;
+}
+
+module.exports = { vowelStrings };
+```
+
 ## Fixture contract
 
 - **Standard example case**

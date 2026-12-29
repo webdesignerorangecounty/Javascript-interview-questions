@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs resolve-object-values-async starter` from the repository root.
 4. Review the [sample solution](../solution/resolve-object-values-async.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Await every property value through parallel entries and rebuild object from resolved pairs.
+
+**Hinglish:** Object.entries map async [key,await value], Promise.all complete par fromEntries. Key-value association preserved.
+
+## Full sample solution
+
+```js
+async function resolveObjectPromises(obj) {
+  return Promise.all(Object.entries(obj).map(async ([k, v]) => [k, await v])).then(Object.fromEntries);
+}
+
+module.exports = { resolveObjectPromises };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

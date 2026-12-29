@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs distribute-candies-max-variety starter` from the repository root.
 4. Review the [sample solution](../solution/distribute-candies-max-variety.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maximize distinct candy types subject to half-total share, using Set cardinality.
+
+**Hinglish:** Unique candy types count aur maximum n/2 candies allowed; smaller value max variety.
+
+## Full sample solution
+
+```js
+function distributeCandies(candyType) {
+  return Math.min(new Set(candyType).size, candyType.length / 2);
+}
+
+module.exports = { distributeCandies };
+```
+
 ## Fixture contract
 
 - **Standard example case**

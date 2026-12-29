@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs debounce-with-manual-flush-method starter` from the repository root.
 4. Review the [sample solution](../solution/debounce-with-manual-flush-method.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Save latest arguments with debounce timeout; flush cancels pending timer and invokes immediately.
+
+**Hinglish:** Calls timer reset aur args save. flush pending ho toh clear timeout, latest fn ek baar immediately run.
+
+## Full sample solution
+
+```js
+function flushDebounce(fn, ms) {
+  let t, lastArgs; const d = (...args) => { lastArgs = args; clearTimeout(t); t = setTimeout(() => { t = null; fn(...lastArgs); }, ms); }; d.flush = () => { if (t) { clearTimeout(t); t = null; fn(...lastArgs); } }; return d;
+}
+
+module.exports = { flushDebounce };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

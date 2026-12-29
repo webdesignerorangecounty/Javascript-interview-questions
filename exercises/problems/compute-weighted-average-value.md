@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs compute-weighted-average-value starter` from the repository root.
 4. Review the [sample solution](../solution/compute-weighted-average-value.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute weighted value sum divided by total weight, returning zero for zero total weight and two-decimal rounding.
+
+**Hinglish:** Sum(v*w)/sum(w) se weighted measure calculate karo. Total weight zero ho toh zero; otherwise 2 decimal rounding.
+
+## Full sample solution
+
+```js
+function weightedAvg(items) {
+  const tw=items.reduce((s,x)=>s+x.w,0); if(!tw) return 0; const sum=items.reduce((s,x)=>s+x.v*x.w,0); return Number((sum/tw).toFixed(2));
+}
+
+module.exports = { weightedAvg };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

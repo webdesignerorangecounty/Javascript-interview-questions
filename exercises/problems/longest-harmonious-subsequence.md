@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs longest-harmonious-subsequence starter` from the repository root.
 4. Review the [sample solution](../solution/longest-harmonious-subsequence.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count frequencies and maximize combined count for value v and v+1 when both exist.
+
+**Hinglish:** Harmonious subsequence max-min exactly 1. Frequency Map mein adjacent values ke counts sum ka maximum.
+
+## Full sample solution
+
+```js
+function findLHS(nums) {
+  const m=new Map(); for(const x of nums) m.set(x,(m.get(x)||0)+1); let best=0; for(const [k,v] of m) if(m.has(k+1)) best=Math.max(best, v+m.get(k+1)); return best;
+}
+
+module.exports = { findLHS };
+```
+
 ## Fixture contract
 
 - **Standard example case**

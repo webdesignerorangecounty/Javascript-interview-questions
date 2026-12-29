@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs remove-specified-values-from-array starter` from the repository root.
 4. Review the [sample solution](../solution/remove-specified-values-from-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build a Set of values to remove and filter all matching occurrences.
+
+**Hinglish:** Drop values Set mein, arr filter se matching values ke saare occurrences hatao, baaki order preserve.
+
+## Full sample solution
+
+```js
+function without(arr, ...drop) {
+  const s = new Set(drop); return arr.filter(x => !s.has(x));
+}
+
+module.exports = { without };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

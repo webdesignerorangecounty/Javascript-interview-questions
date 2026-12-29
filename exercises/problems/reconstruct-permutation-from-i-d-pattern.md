@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reconstruct-permutation-from-i-d-pattern starter` from the repository root.
 4. Review the [sample solution](../solution/reconstruct-permutation-from-i-d-pattern.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Consume smallest available value for I and largest for D; append the remaining number.
+
+**Hinglish:** Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
+
+## Full sample solution
+
+```js
+function diStringMatch(s) {
+  let l=0, r=s.length, out=[]; for(const c of s) out.push(c==='I'?l++:r--); out.push(l); return out;
+}
+
+module.exports = { diStringMatch };
+```
+
 ## Fixture contract
 
 - **Standard example case**

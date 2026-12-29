@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs eventbus-supporting-namespace-prefix starter` from the repository root.
 4. Review the [sample solution](../solution/eventbus-supporting-namespace-prefix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Store subscriptions and invoke exact or trailing-wildcard prefix matches when emitting events.
+
+**Hinglish:** Event name exact match ya prefix ending '*' ho toh callback deliver. Simple prefix matching, arbitrary glob support nahi.
+
+## Full sample solution
+
+```js
+function createBus() {
+  const subs = []; return { on:(p, cb)=>subs.push({p,cb}), emit:(ev, data)=>subs.forEach(s=>{ if(s.p===ev || (s.p.endsWith('*') && ev.startsWith(s.p.slice(0,-1)))) s.cb(ev, data); }) };
+}
+
+module.exports = { createBus };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

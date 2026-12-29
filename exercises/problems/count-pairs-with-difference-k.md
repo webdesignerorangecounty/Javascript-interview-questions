@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-pairs-with-difference-k starter` from the repository root.
 4. Review the [sample solution](../solution/count-pairs-with-difference-k.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Inspect every distinct index pair i<j and count absolute differences equal to k.
+
+**Hinglish:** Nested loop har pair once visit karta hai; abs(nums[i]-nums[j])===k par count++. Quadratic sample solution.
+
+## Full sample solution
+
+```js
+function countKDifference(nums, k) {
+  let c=0; for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) if(Math.abs(nums[i]-nums[j])===k) c++; return c;
+}
+
+module.exports = { countKDifference };
+```
+
 ## Fixture contract
 
 - **Standard example case**

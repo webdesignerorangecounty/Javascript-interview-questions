@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-array-objects-by-key starter` from the repository root.
 4. Review the [sample solution](../solution/sum-array-objects-by-key.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Add property or callback values across items, using the exercise's missing-property fallback.
+
+**Hinglish:** Object key ya callback se numeric measure nikalo aur reduce total. Missing property zero behavior defined hai.
+
+## Full sample solution
+
+```js
+function sumBy(arr, key) {
+  return arr.reduce((s, item) => s + (typeof key === 'function' ? key(item) : item[key] || 0), 0);
+}
+
+module.exports = { sumBy };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

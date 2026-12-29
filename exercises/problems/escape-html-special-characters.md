@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs escape-html-special-characters starter` from the repository root.
 4. Review the [sample solution](../solution/escape-html-special-characters.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Replace HTML-sensitive characters with their corresponding entity references for text-oriented escaping.
+
+**Hinglish:** & < > quotes ko entities mein convert karo taaki text markup jaise interpret na ho; every sink ke liye generic security solution nahi.
+
+## Full sample solution
+
+```js
+function escapeHtml(str) {
+  const map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}; return String(str).replace(/[&<>"']/g, (m)=>map[m]);
+}
+
+module.exports = { escapeHtml };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

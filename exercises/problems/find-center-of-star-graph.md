@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-center-of-star-graph starter` from the repository root.
 4. Review the [sample solution](../solution/find-center-of-star-graph.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Inspect the shared endpoint in first two edges of a valid star graph.
+
+**Hinglish:** Star graph ki har edge center share karti hai; first two edges ka common vertex center.
+
+## Full sample solution
+
+```js
+function findCenter(edges) {
+  return edges[0][0]===edges[1][0]||edges[0][0]===edges[1][1] ? edges[0][0] : edges[0][1];
+}
+
+module.exports = { findCenter };
+```
+
 ## Fixture contract
 
 - **Standard example case**

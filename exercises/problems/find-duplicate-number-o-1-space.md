@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-duplicate-number-o-1-space starter` from the repository root.
 4. Review the [sample solution](../solution/find-duplicate-number-o-1-space.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Treat array values as next pointers and use Floyd cycle detection to find the duplicate entry.
+
+**Hinglish:** Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
+
+## Full sample solution
+
+```js
+function findDuplicate(nums) {
+  let s=nums[0], f=nums[0]; do{ s=nums[s]; f=nums[nums[f]]; }while(s!==f); s=nums[0]; while(s!==f){ s=nums[s]; f=nums[f]; } return s;
+}
+
+module.exports = { findDuplicate };
+```
+
 ## Fixture contract
 
 - **Standard example case**

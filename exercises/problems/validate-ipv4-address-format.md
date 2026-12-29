@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs validate-ipv4-address-format starter` from the repository root.
 4. Review the [sample solution](../solution/validate-ipv4-address-format.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Require four decimal parts, reject leading zeros except zero, and validate 0–255 range.
+
+**Hinglish:** IPv4 dot split exactly 4; digit syntax no extra leading zeros, each <=255. Network ownership validation nahi.
+
+## Full sample solution
+
+```js
+function isValidIPv4(ip) {
+  const parts=String(ip).split('.'); if(parts.length!==4) return false; return parts.every(p=>/^(0|[1-9]\d*)$/.test(p)&&Number(p)<=255);
+}
+
+module.exports = { isValidIPv4 };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

@@ -1,10 +1,10 @@
-# Maximum Nesting Number Grid Row Max
+# Delete Row Maxima and Sum Round Maximums
 
 **Level:** Beginner · **Topics:** Matrix, Sorting
 
 ## Task
 
-Repeatedly delete largest element from each row and add maximum deleted per round. Implement `deleteGreatestValue(grid)` and export `{ deleteGreatestValue }`.
+Repeatedly delete each row’s greatest remaining value, and add the maximum of those deleted values per round. Implement deleteGreatestValue(grid).
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
@@ -25,6 +25,22 @@ Expected output:
 2. Implement the exported function.
 3. Run `node scripts/check.mjs maximum-nesting-number-grid-row-max starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-nesting-number-grid-row-max.cjs) and compare approaches.
+
+## Solution explained
+
+**English:** Sort each row and sum the maximum across rows at every corresponding removal round.
+
+**Hinglish:** Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
+
+## Full sample solution
+
+```js
+function deleteGreatestValue(grid) {
+  const rows=grid.map(r=>[...r].sort((a,b)=>a-b)); let ans=0; for(let c=0;c<rows[0].length;c++) ans+=Math.max(...rows.map(r=>r[c])); return ans;
+}
+
+module.exports = { deleteGreatestValue };
+```
 
 ## Fixture contract
 

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs insert-and-merge-new-interval starter` from the repository root.
 4. Review the [sample solution](../solution/insert-and-merge-new-interval.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Copy intervals ending before new one; merge overlapping intervals and append remaining ones.
+
+**Hinglish:** New interval se pehle disjoint copy, overlap start/end expand, phir merged aur later intervals append.
+
+## Full sample solution
+
+```js
+function insertInterval(intervals, iv) {
+  const out=[]; let i=0, [s,e]=iv; while(i<intervals.length&&intervals[i][1]<s) out.push(intervals[i++]); while(i<intervals.length&&intervals[i][0]<=e){ s=Math.min(s,intervals[i][0]); e=Math.max(e,intervals[i][1]); i++; } out.push([s,e]); while(i<intervals.length) out.push(intervals[i++]); return out;
+}
+
+module.exports = { insertInterval };
+```
+
 ## Fixture contract
 
 - **Standard example case**

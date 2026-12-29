@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs validate-binary-search-tree starter` from the repository root.
 4. Review the [sample solution](../solution/validate-binary-search-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Carry valid lower/upper bounds down the tree; each node must be strictly inside its inherited range.
+
+**Hinglish:** BST sirf parent compare nahi; ancestors ki min/max range maintain. Left upper=node val, right lower=node val.
+
+## Full sample solution
+
+```js
+function isValidBST(root, min=-Infinity, max=Infinity) {
+  if(!root) return true; if(root.val<=min||root.val>=max) return false; return isValidBST(root.left, min, root.val) && isValidBST(root.right, root.val, max);
+}
+
+module.exports = { isValidBST };
+```
+
 ## Fixture contract
 
 - **Standard example case**

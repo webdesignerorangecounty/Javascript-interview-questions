@@ -32,6 +32,26 @@ Expected output:
 3. Run `node scripts/check.mjs format-bytes-to-human-size starter` from the repository root.
 4. Review the [sample solution](../solution/format-bytes-to-human-size.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scale a finite nonnegative byte count by powers of 1024 and format it with a bounded unit.
+
+**Hinglish:** 1024 se repeatedly divide jab tak suitable unit na aaye; B integer aur larger unit decimal precision, invalid value error.
+
+## Full sample solution
+
+```js
+function formatBytes(bytes) {
+  if(!Number.isFinite(bytes)||bytes<0)throw new RangeError('Expected nonnegative finite bytes');
+  const units=['B','KB','MB','GB','TB','PB','EB','ZB','YB'];
+  let n=bytes,i=0;
+  while(n>=1024&&i<units.length-1){n/=1024;i++;}
+  return n.toFixed(i===0?0:1)+' '+units[i];
+}
+
+module.exports = { formatBytes };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

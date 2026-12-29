@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-vowels-in-string starter` from the repository root.
 4. Review the [sample solution](../solution/count-vowels-in-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Match case-insensitive English vowel characters and return match count.
+
+**Hinglish:** Regex a,e,i,o,u uppercase-lowercase count karta hai; no matches toh zero.
+
+## Full sample solution
+
+```js
+function countVowels(str) {
+  return (String(str).match(/[aeiou]/gi) || []).length;
+}
+
+module.exports = { countVowels };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

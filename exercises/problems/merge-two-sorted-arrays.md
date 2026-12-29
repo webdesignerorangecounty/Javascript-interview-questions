@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs merge-two-sorted-arrays starter` from the repository root.
 4. Review the [sample solution](../solution/merge-two-sorted-arrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use two indices to choose smaller next element from sorted arrays and append remaining values.
+
+**Hinglish:** Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
+
+## Full sample solution
+
+```js
+function mergeSorted(a, b) {
+  const out = []; let i=0, j=0; while(i<a.length && j<b.length) out.push(a[i]<=b[j] ? a[i++] : b[j++]); while(i<a.length) out.push(a[i++]); while(j<b.length) out.push(b[j++]); return out;
+}
+
+module.exports = { mergeSorted };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

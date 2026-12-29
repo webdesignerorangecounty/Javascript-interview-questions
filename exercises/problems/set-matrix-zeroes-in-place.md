@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs set-matrix-zeroes-in-place starter` from the repository root.
 4. Review the [sample solution](../solution/set-matrix-zeroes-in-place.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Collect zero rows/columns before editing; then zero cells whose row or column is marked.
+
+**Hinglish:** Pehle original zeros ki rows/cols Set mein store. Second pass marked row/col zero karo; new zeros propagation issue avoid.
+
+## Full sample solution
+
+```js
+function setZeroes(m) {
+  const rows=new Set(), cols=new Set(); for(let r=0;r<m.length;r++) for(let c=0;c<m[0].length;c++) if(m[r][c]===0){rows.add(r);cols.add(c);} for(let r=0;r<m.length;r++) for(let c=0;c<m[0].length;c++) if(rows.has(r)||cols.has(c)) m[r][c]=0; return m;
+}
+
+module.exports = { setZeroes };
+```
+
 ## Fixture contract
 
 - **Standard example case**

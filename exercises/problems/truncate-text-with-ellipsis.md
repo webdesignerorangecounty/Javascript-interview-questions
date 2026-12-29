@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs truncate-text-with-ellipsis starter` from the repository root.
 4. Review the [sample solution](../solution/truncate-text-with-ellipsis.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Return original short text or the specified leading characters followed by ellipsis.
+
+**Hinglish:** Length maxLen cross kare toh first maxLen characters + '...'; total returned length maxLen+3 ho sakti hai.
+
+## Full sample solution
+
+```js
+function truncate(str, maxLen) {
+  return str.length > maxLen ? str.slice(0, maxLen) + '...' : str;
+}
+
+module.exports = { truncate };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs most-common-non-banned-word starter` from the repository root.
 4. Review the [sample solution](../solution/most-common-non-banned-word.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Tokenize and normalize paragraph, exclude banned words and choose most frequent allowed word.
+
+**Hinglish:** Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
+
+## Full sample solution
+
+```js
+function mostCommonWord(p, banned) {
+  const ban=new Set(banned.map(w=>w.toLowerCase())), m=new Map(); let best='', max=0; for(const w of p.toLowerCase().match(/[a-z]+/g)||[]){ if(!ban.has(w)){ const c=(m.get(w)||0)+1; m.set(w,c); if(c>max){max=c;best=w;} } } return best;
+}
+
+module.exports = { mostCommonWord };
+```
+
 ## Fixture contract
 
 - **Standard example case**

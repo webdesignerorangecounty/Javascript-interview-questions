@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-integer-to-roman-numeral starter` from the repository root.
 4. Review the [sample solution](../solution/convert-integer-to-roman-numeral.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Greedily emit descending Roman denominations including subtractive pairs.
+
+**Hinglish:** Largest possible Roman unit repeatedly append aur remainder subtract; 900 CM jaise special pairs list mein included.
+
+## Full sample solution
+
+```js
+function intToRoman(num) {
+  const pairs=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let out=''; for(const [v,sym] of pairs) while(num>=v){ out+=sym; num-=v; } return out;
+}
+
+module.exports = { intToRoman };
+```
+
 ## Fixture contract
 
 - **Standard example case**

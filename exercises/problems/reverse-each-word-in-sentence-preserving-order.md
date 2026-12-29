@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reverse-each-word-in-sentence-preserving-order starter` from the repository root.
 4. Review the [sample solution](../solution/reverse-each-word-in-sentence-preserving-order.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Reverse characters within each word and keep the original word sequence.
+
+**Hinglish:** Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
+
+## Full sample solution
+
+```js
+function reverseWordsChars(s) {
+  return s.split(' ').map(w=>w.split('').reverse().join('')).join(' ');
+}
+
+module.exports = { reverseWordsChars };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs fruit-into-baskets-at-most-2-types starter` from the repository root.
 4. Review the [sample solution](../solution/fruit-into-baskets-at-most-2-types.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Keep a sliding window with counts of at most two value types, removing from left on third type.
+
+**Hinglish:** Fruit types frequency Map; third unique aaye toh left shrink until only two. Largest valid length.
+
+## Full sample solution
+
+```js
+function totalFruit(fruits) {
+  const map=new Map(); let l=0,best=0; for(let r=0;r<fruits.length;r++){ map.set(fruits[r],(map.get(fruits[r])||0)+1); while(map.size>2){ const v=fruits[l++]; map.set(v,map.get(v)-1); if(!map.get(v)) map.delete(v); } best=Math.max(best,r-l+1); } return best;
+}
+
+module.exports = { totalFruit };
+```
+
 ## Fixture contract
 
 - **Standard example case**

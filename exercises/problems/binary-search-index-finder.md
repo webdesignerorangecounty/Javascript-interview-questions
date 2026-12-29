@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs binary-search-index-finder starter` from the repository root.
 4. Review the [sample solution](../solution/binary-search-index-finder.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search sorted values, narrowing left or right until target is found or bounds cross.
+
+**Hinglish:** Mid compare, smaller target left aur bigger right. Match index, no match -1.
+
+## Full sample solution
+
+```js
+function binarySearch(arr, target) {
+  let l=0, r=arr.length-1; while(l<=r){ const m=(l+r)>>1; if(arr[m]===target) return m; if(arr[m]<target) l=m+1; else r=m-1; } return -1;
+}
+
+module.exports = { binarySearch };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

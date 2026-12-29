@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs assign-cookies-maximize-content-children starter` from the repository root.
 4. Review the [sample solution](../solution/assign-cookies-maximize-content-children.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort appetites and cookies ascending; match the smallest satisfying cookie to each child.
+
+**Hinglish:** Smallest acceptable cookie se child satisfy karo; too-small cookies skip. Har satisfied child ka count badhao, greedy maximum milega.
+
+## Full sample solution
+
+```js
+function findContentChildren(g, s) {
+  const sg=[...g].sort((a,b)=>a-b), ss=[...s].sort((a,b)=>a-b); let i=0,j=0; while(i<sg.length&&j<ss.length){ if(ss[j]>=sg[i]) i++; j++; } return i;
+}
+
+module.exports = { findContentChildren };
+```
+
 ## Fixture contract
 
 - **Standard example case**

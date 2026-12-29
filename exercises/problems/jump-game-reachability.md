@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs jump-game-reachability starter` from the repository root.
 4. Review the [sample solution](../solution/jump-game-reachability.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain farthest reachable index; fail if a position exceeds it.
+
+**Hinglish:** Har reachable i se i+nums[i] max update karo. i reach se aage hua toh gap cross nahi kar sakte.
+
+## Full sample solution
+
+```js
+function canJump(nums) {
+  let reach=0; for(let i=0;i<nums.length;i++){ if(i>reach) return false; reach=Math.max(reach, i+nums[i]); } return true;
+}
+
+module.exports = { canJump };
+```
+
 ## Fixture contract
 
 - **Standard example case**

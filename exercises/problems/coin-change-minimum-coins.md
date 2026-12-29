@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs coin-change-minimum-coins starter` from the repository root.
 4. Review the [sample solution](../solution/coin-change-minimum-coins.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Initialize dp[0]=0, minimize each reachable amount using one extra coin, and return -1 if unreachable.
+
+**Hinglish:** Har amount ke liye dp[amount-coin]+1 compare karo. Infinity remain kare toh exact amount possible nahi.
+
+## Full sample solution
+
+```js
+function coinChange(coins, amount) {
+  const dp=new Array(amount+1).fill(Infinity); dp[0]=0; for(let a=1;a<=amount;a++) for(const c of coins) if(a>=c) dp[a]=Math.min(dp[a], dp[a-c]+1); return dp[amount]===Infinity ? -1 : dp[amount];
+}
+
+module.exports = { coinChange };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs symmetric-difference-between-arrays starter` from the repository root.
 4. Review the [sample solution](../solution/symmetric-difference-between-arrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Return unique values that occur in one input but not the other.
+
+**Hinglish:** A aur B ke Set differences concatenate; dono mein common items exclude, unique result order stable by implementation.
+
+## Full sample solution
+
+```js
+function symDiff(a, b) {
+  const sa=new Set(a), sb=new Set(b); return [...a.filter(x=>!sb.has(x)), ...b.filter(x=>!sa.has(x))];
+}
+
+module.exports = { symDiff };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

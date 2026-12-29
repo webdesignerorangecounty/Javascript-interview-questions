@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs special-array-with-x-elements-x starter` from the repository root.
 4. Review the [sample solution](../solution/special-array-with-x-elements-x.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort input and test candidate x from one to length against the number of values at least x.
+
+**Hinglish:** Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
+
+## Full sample solution
+
+```js
+function specialArray(nums) {
+  const s=[...nums].sort((a,b)=>a-b), n=s.length; for(let x=1;x<=n;x++){ const idx=s.findIndex(v=>v>=x); if(idx!==-1 && n-idx===x) return x; } return -1;
+}
+
+module.exports = { specialArray };
+```
+
 ## Fixture contract
 
 - **Standard example case**

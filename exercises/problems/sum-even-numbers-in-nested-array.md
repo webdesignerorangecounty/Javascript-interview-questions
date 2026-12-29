@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-even-numbers-in-nested-array starter` from the repository root.
 4. Review the [sample solution](../solution/sum-even-numbers-in-nested-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively traverse nested arrays, accumulating only even numeric leaves.
+
+**Hinglish:** Array nested ho toh values recursively process; number divisible by 2 sum mein, others ignore.
+
+## Full sample solution
+
+```js
+function sumNestedEvens(arr) {
+  let s=0; for(const x of arr) s += Array.isArray(x) ? sumNestedEvens(x) : (typeof x==='number' && x%2===0 ? x : 0); return s;
+}
+
+module.exports = { sumNestedEvens };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

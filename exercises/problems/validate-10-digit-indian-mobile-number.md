@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs validate-10-digit-indian-mobile-number starter` from the repository root.
 4. Review the [sample solution](../solution/validate-10-digit-indian-mobile-number.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Strip non-digits and accepted prefix, then test ten digits beginning 6–9; format validation only.
+
+**Hinglish:** Phone text normalize karke 91/0 prefix eligible case remove. Ten-digit pattern check; actual ownership/delivery verification nahi.
+
+## Full sample solution
+
+```js
+function isValidIndianMobile(phone) {
+  const digits = String(phone).replace(/[^\d]/g, '').replace(/^91(?=[6-9]\d{9}$)/, '').replace(/^0(?=[6-9]\d{9}$)/, ''); return /^[6-9]\d{9}$/.test(digits);
+}
+
+module.exports = { isValidIndianMobile };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

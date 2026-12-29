@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs array-partition-maximizing-pair-minimums starter` from the repository root.
 4. Review the [sample solution](../solution/array-partition-maximizing-pair-minimums.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort array and sum smaller value of each adjacent pair to maximize total pair minima.
+
+**Hinglish:** Ascending sort ke positions 0,2,4,... pair min. Adjacent pairing greedy maximum min sum.
+
+## Full sample solution
+
+```js
+function arrayPairSum(nums) {
+  const s=[...nums].sort((a,b)=>a-b); let sum=0; for(let i=0;i<s.length;i+=2) sum+=s[i]; return sum;
+}
+
+module.exports = { arrayPairSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

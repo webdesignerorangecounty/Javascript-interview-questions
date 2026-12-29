@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sort-colors-dutch-national-flag starter` from the repository root.
 4. Review the [sample solution](../solution/sort-colors-dutch-national-flag.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use three pointers to partition 0s to front, 2s to back, and scan 1s.
+
+**Hinglish:** Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
+
+## Full sample solution
+
+```js
+function sortColors(nums) {
+  let l=0,m=0,h=nums.length-1; while(m<=h){ if(nums[m]===0){ [nums[l],nums[m]]=[nums[m],nums[l]]; l++; m++; } else if(nums[m]===1) m++; else { [nums[m],nums[h]]=[nums[h],nums[m]]; h--; } } return nums;
+}
+
+module.exports = { sortColors };
+```
+
 ## Fixture contract
 
 - **Standard example case**

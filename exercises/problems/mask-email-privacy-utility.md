@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs mask-email-privacy-utility starter` from the repository root.
 4. Review the [sample solution](../solution/mask-email-privacy-utility.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split local part and domain, preserve selected edge characters, replace remaining local characters with asterisks.
+
+**Hinglish:** Email username ke edges visible aur beech stars; domain retained. Ye display masking hai, anonymization guarantee nahi.
+
+## Full sample solution
+
+```js
+function maskEmail(email) {
+  const [user, domain] = String(email).split('@'); if (!domain) return email; if (user.length <= 2) return user[0] + '*@' + domain; return user[0] + '*'.repeat(user.length - 2) + user[user.length - 1] + '@' + domain;
+}
+
+module.exports = { maskEmail };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

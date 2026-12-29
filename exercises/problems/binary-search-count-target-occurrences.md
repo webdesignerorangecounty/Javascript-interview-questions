@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs binary-search-count-target-occurrences starter` from the repository root.
 4. Review the [sample solution](../solution/binary-search-count-target-occurrences.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Perform first and last binary searches for equal target, then calculate last-first+1.
+
+**Hinglish:** First occurrence left search, last right search; both boundaries se count. Absent target zero.
+
+## Full sample solution
+
+```js
+function countOccurrencesSorted(nums, target) {
+  const b=f=>{let l=0,r=nums.length-1,ans=-1;while(l<=r){const m=(l+r)>>1;if(nums[m]===target){ans=m;if(f)r=m-1;else l=m+1;}else if(nums[m]<target)l=m+1;else r=m-1;}return ans;}; const first=b(true); return first===-1?0:b(false)-first+1;
+}
+
+module.exports = { countOccurrencesSorted };
+```
+
 ## Fixture contract
 
 - **Standard example case**

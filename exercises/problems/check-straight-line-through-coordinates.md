@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-straight-line-through-coordinates starter` from the repository root.
 4. Review the [sample solution](../solution/check-straight-line-through-coordinates.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compare cross products relative to first segment for all remaining points, avoiding division by slope.
+
+**Hinglish:** Vertical line bhi handle: dx*dy2===dy*dx2. Koi point relation mismatch toh not straight.
+
+## Full sample solution
+
+```js
+function checkStraightLine(c) {
+  const [x0,y0]=c[0], [x1,y1]=c[1]; for(let i=2;i<c.length;i++) if((y1-y0)*(c[i][0]-x0)!==(c[i][1]-y0)*(x1-x0)) return false; return true;
+}
+
+module.exports = { checkStraightLine };
+```
+
 ## Fixture contract
 
 - **Standard example case**

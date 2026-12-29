@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sort-array-by-even-odd-parity starter` from the repository root.
 4. Review the [sample solution](../solution/sort-array-by-even-odd-parity.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Group evens and odds so evens appear first, retaining appropriate group-order contract.
+
+**Hinglish:** Parity check n%2===0. Evens first, odds afterward; sorting by value required nahi.
+
+## Full sample solution
+
+```js
+function sortArrayByParity(nums) {
+  return [...nums.filter(x=>x%2===0), ...nums.filter(x=>x%2!==0)];
+}
+
+module.exports = { sortArrayByParity };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,7 +26,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-A class declaration defines a constructor and associated prototype methods using specific syntax and strict semantics, built on prototype delegation.
+**English:** A class declaration defines a constructor and associated prototype methods using specific syntax and strict semantics, built on prototype delegation.
+
+**Hinglish:** Class syntax constructors, methods, inheritance aur private fields organize karti hai; underlying delegation prototype-based hi hai.
 
 </details>
 
@@ -42,7 +44,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Super constructs and initializes the derived instance's this binding. Accessing this before initialization throws ReferenceError.
+**English:** Super constructs and initializes the derived instance's this binding. Accessing this before initialization throws ReferenceError.
+
+**Hinglish:** Derived constructor mein super base construction se this initialize karta hai. Usse pehle this access ReferenceError de sakta hai.
 
 </details>
 
@@ -58,7 +62,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Methods declared in a class body normally reside on the prototype, so instances share the function. Public field functions are initialized individually on each instance.
+**English:** Methods declared in a class body normally reside on the prototype, so instances share the function. Public field functions are initialized individually on each instance.
+
+**Hinglish:** Ordinary instance methods Class.prototype par shared hote hain, har object mein duplicate nahi. Arrow fields usually per-instance function banate hain.
 
 </details>
 
@@ -74,7 +80,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A static method is a property of the class constructor, not the instance prototype. It often supplies factory or utility operations related to the class.
+**English:** A static method is a property of the class constructor, not the instance prototype. It often supplies factory or utility operations related to the class.
+
+**Hinglish:** Static method class constructor par stored hota hai, instance par nahi. Factory aur utility behavior ke liye class name se call karo.
 
 </details>
 
@@ -90,7 +98,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Names beginning with # are lexically scoped private elements enforced by language operations. They aren't ordinary string properties and cannot be reached with obj['#x'].
+**English:** Names beginning with # are lexically scoped private elements enforced by language operations. They aren't ordinary string properties and cannot be reached with obj['#x'].
+
+**Hinglish:** #private field lexical class declaration se bound hai; outside code ordinary property names ki tarah access nahi kar sakta.
+
+**Runnable illustration — Private fields inherited methods**
+
+```js
+class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
+```
+
+**Expected JSON:**
+
+```json
+7
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o029)
 
 </details>
 
@@ -106,7 +130,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-The private access checks the actual object's class brand; a proxy wrapping an instance generally lacks the target's private brand. Avoid transparent proxy assumptions for private fields.
+**English:** The private access checks the actual object's class brand; a proxy wrapping an instance generally lacks the target's private brand. Avoid transparent proxy assumptions for private fields.
+
+**Hinglish:** Private field ka brand check proxy receiver par fail ho sakta hai, kyunki proxy itself original class instance ke private slots nahi rakhta.
 
 </details>
 
@@ -122,7 +148,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-No, a private name is lexically limited to its declaring class. The parent can expose a controlled method to access its private state.
+**English:** No, a private name is lexically limited to its declaring class. The parent can expose a controlled method to access its private state.
+
+**Hinglish:** Subclass parent ka #private naam directly use nahi kar sakti. Parent ke exposed methods se controlled access lo.
 
 </details>
 
@@ -138,7 +166,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Fields initialize on each instance; a base class initializes them before its constructor body, a derived class after super returns. Initializers execute for each constructed instance.
+**English:** Fields initialize on each instance; a base class initializes them before its constructor body, a derived class after super returns. Initializers execute for each constructed instance.
+
+**Hinglish:** Public field instance ki own property ke roop mein initialize hota hai. Base fields constructor body se pehle; derived fields super return ke baad.
 
 </details>
 
@@ -154,7 +184,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It runs during class evaluation and can initialize static state while accessing private static elements. It cannot use await in an ordinary static block.
+**English:** It runs during class evaluation and can initialize static state while accessing private static elements. It cannot use await in an ordinary static block.
+
+**Hinglish:** Static initialization block class definition ke waqt run hota hai. Complex static setup aur private static fields ke liye useful hai.
+
+**Runnable illustration — Static field initialization count**
+
+```js
+let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
+```
+
+**Expected JSON:**
+
+```json
+[1,2,3]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o030)
 
 </details>
 
@@ -170,7 +216,23 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-It starts lookup at the prototype of the method's home object but invokes the method with the current this. It is not equivalent to simply calling a method on the parent constructor.
+**English:** It starts lookup at the prototype of the method's home object but invokes the method with the current this. It is not equivalent to simply calling a method on the parent constructor.
+
+**Hinglish:** super.method lookup parent prototype se start karta hai, lekin current this receiver remain karta hai. Method ka home object lookup base decide karta hai.
+
+**Runnable illustration — Subclass method receiver**
+
+```js
+class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
+```
+
+**Expected JSON:**
+
+```json
+"B!"
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o031)
 
 </details>
 
@@ -186,7 +248,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A subclass's prototype defines the same key; ordinary lookup finds that method first. The method can delegate via super where appropriate.
+**English:** A subclass's prototype defines the same key; ordinary lookup finds that method first. The method can delegate via super where appropriate.
+
+**Hinglish:** Override mein subclass same name ka method provide karti hai, jisse lookup derived method tak pahunchta hai. super se inherited behavior call kar sakte ho.
 
 </details>
 
@@ -202,7 +266,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Build behavior from collaborating objects or functions instead of relying on a single inheritance tree. It often improves substitutability and limits coupling.
+**English:** Build behavior from collaborating objects or functions instead of relying on a single inheritance tree. It often improves substitutability and limits coupling.
+
+**Hinglish:** Composition behavior ko collaborating objects/functions se assemble karti hai. Inheritance hierarchy ke tight coupling ko reduce kar sakti hai.
 
 </details>
 
@@ -218,7 +284,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Default instanceof checks whether the constructor's prototype appears in an object's prototype chain, so cross-realm values may fail checks. Built-in brand checks or explicit interfaces can be better.
+**English:** Default instanceof checks whether the constructor's prototype appears in an object's prototype chain, so cross-realm values may fail checks. Built-in brand checks or explicit interfaces can be better.
+
+**Hinglish:** Do iframes ke Array/Object constructors alag ho sakte hain. instanceof prototype identity test karta hai, isliye cross-realm brand checks prefer karo.
 
 </details>
 
@@ -234,7 +302,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Its lexical binding is in the temporal dead zone until class evaluation completes. Unlike many function declarations, the class constructor isn't available earlier.
+**English:** Its lexical binding is in the temporal dead zone until class evaluation completes. Unlike many function declarations, the class constructor isn't available earlier.
+
+**Hinglish:** Class lexical binding declaration se pehle TDZ mein hoti hai. Definition evaluate hone se pehle class access mat karo.
 
 </details>
 
@@ -250,7 +320,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Inside construction it identifies the constructor originally targeted by new or Reflect.construct. It is undefined for ordinary calls.
+**English:** Inside construction it identifies the constructor originally targeted by new or Reflect.construct. It is undefined for ordinary calls.
+
+**Hinglish:** new.target construction mein actual constructor identify karta hai; normal function call mein undefined. Base constructor subclass identify kar sakta hai.
 
 </details>
 

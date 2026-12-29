@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-the-town-judge-graph-in-out-degree starter` from the repository root.
 4. Review the [sample solution](../solution/find-the-town-judge-graph-in-out-degree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count incoming and outgoing trust edges; find a person trusted by all others who trusts nobody.
+
+**Hinglish:** Judge indegree n-1 aur outdegree 0 hona chahiye. Aisa candidate mile toh label, nahi toh -1.
+
+## Full sample solution
+
+```js
+function findJudge(n, trust) {
+  const score=new Array(n+1).fill(0); for(const [a,b] of trust){score[a]--; score[b]++;} for(let i=1;i<=n;i++) if(score[i]===n-1) return i; return -1;
+}
+
+module.exports = { findJudge };
+```
+
 ## Fixture contract
 
 - **Standard example case**

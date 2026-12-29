@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs diff-changed-keys-between-objects starter` from the repository root.
 4. Review the [sample solution](../solution/diff-changed-keys-between-objects.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Union both key sets and report the next value for each strict inequality.
+
+**Hinglish:** Previous aur new object keys combine; differing values ka new value diff mein store, deleted key undefined ho sakta hai.
+
+## Full sample solution
+
+```js
+function diffObjects(prev, next) {
+  const keys = new Set([...Object.keys(prev), ...Object.keys(next)]); const diff = {}; for (const k of keys) if (prev[k] !== next[k]) diff[k] = next[k]; return diff;
+}
+
+module.exports = { diffObjects };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-promise-race starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-promise-race.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Attach resolve/reject handlers to every normalized promise; first settlement wins.
+
+**Hinglish:** Har promise ko Promise.resolve se normalize aur same resolver attach. First settle output decide; losers continue.
+
+## Full sample solution
+
+```js
+async function myPromiseRace(promises) {
+  return new Promise((resolve, reject) => { for (const p of promises) Promise.resolve(p).then(resolve, reject); });
+}
+
+module.exports = { myPromiseRace };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -30,6 +30,22 @@ Expected output:
 3. Run `node scripts/check.mjs binary-tree-right-side-view starter` from the repository root.
 4. Review the [sample solution](../solution/binary-tree-right-side-view.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Traverse tree level by level and record the final node value of each breadth-first layer.
+
+**Hinglish:** BFS mein har level ka size pehle save karo; us level ke last visited node ki value right-side view mein add.
+
+## Full sample solution
+
+```js
+function rightSideView(root) {
+  if(!root)return []; const q=[root],out=[]; while(q.length){ const sz=q.length; for(let i=0;i<sz;i++){ const n=q.shift(); if(i===sz-1)out.push(n.val); if(n.left)q.push(n.left); if(n.right)q.push(n.right); } } return out;
+}
+
+module.exports = { rightSideView };
+```
+
 ## Fixture contract
 
 - **Standard example case**

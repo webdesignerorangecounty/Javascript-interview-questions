@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs max-score-splitting-binary-string starter` from the repository root.
 4. Review the [sample solution](../solution/max-score-splitting-binary-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For each valid split between characters, maximize left zero count plus right one count.
+
+**Hinglish:** Split both nonempty. Left move par zero count add, right se removed one subtract, best score.
+
+## Full sample solution
+
+```js
+function maxScoreSplit(s) {
+  let ones=0; for(const c of s) if(c==='1') ones++; let zeros=0, best=0; for(let i=0;i<s.length-1;i++){ if(s[i]==='0') zeros++; else ones--; best=Math.max(best, zeros+ones); } return best;
+}
+
+module.exports = { maxScoreSplit };
+```
+
 ## Fixture contract
 
 - **Standard example case**

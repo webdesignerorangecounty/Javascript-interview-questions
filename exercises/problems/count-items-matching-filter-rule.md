@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-items-matching-filter-rule starter` from the repository root.
 4. Review the [sample solution](../solution/count-items-matching-filter-rule.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Resolve the selected field according to the exercise's rule key and count matching values.
+
+**Hinglish:** Each item ka requested property compare ruleValue se; exactly match par count++. Other properties don't affect.
+
+## Full sample solution
+
+```js
+function countMatches(items, key, val) {
+  const idx={type:0,color:1,name:2}[key]; return items.filter(x=>x[idx]===val).length;
+}
+
+module.exports = { countMatches };
+```
+
 ## Fixture contract
 
 - **Standard example case**

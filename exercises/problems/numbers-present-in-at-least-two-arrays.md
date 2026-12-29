@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs numbers-present-in-at-least-two-arrays starter` from the repository root.
 4. Review the [sample solution](../solution/numbers-present-in-at-least-two-arrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Deduplicate each input, count array membership per value, and keep numbers present in at least two arrays.
+
+**Hinglish:** Har array ke within duplicates ignore; cross-array membership count>=2 value output.
+
+## Full sample solution
+
+```js
+function twoOutOfThree(a, b, c) {
+  const s1=new Set(a),s2=new Set(b),s3=new Set(c), all=new Set([...s1,...s2,...s3]); return [...all].filter(x=>(s1.has(x)+s2.has(x)+s3.has(x))>=2);
+}
+
+module.exports = { twoOutOfThree };
+```
+
 ## Fixture contract
 
 - **Standard example case**

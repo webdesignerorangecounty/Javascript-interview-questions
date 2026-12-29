@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-distance-value-between-two-arrays starter` from the repository root.
 4. Review the [sample solution](../solution/find-distance-value-between-two-arrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For each value in first array, ensure all second-array distances exceed d, then count successes.
+
+**Hinglish:** Every x in A ke liye abs(x-y)>d for all B. Ek close y milte hi x exclude.
+
+## Full sample solution
+
+```js
+function findTheDistanceValue(a, b, d) {
+  return a.filter(x => b.every(y => Math.abs(x - y) > d)).length;
+}
+
+module.exports = { findTheDistanceValue };
+```
+
 ## Fixture contract
 
 - **Standard example case**

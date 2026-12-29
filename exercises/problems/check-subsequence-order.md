@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-subsequence-order starter` from the repository root.
 4. Review the [sample solution](../solution/check-subsequence-order.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Advance subsequence pointer only when a matching character is encountered in the larger string.
+
+**Hinglish:** Main string scan, desired next char match toh pointer++. All target chars order mein mile toh true.
+
+## Full sample solution
+
+```js
+function isSubsequence(s, t) {
+  let i=0,j=0; while(i<s.length&&j<t.length){ if(s[i]===t[j]) i++; j++; } return i===s.length;
+}
+
+module.exports = { isSubsequence };
+```
+
 ## Fixture contract
 
 - **Standard example case**

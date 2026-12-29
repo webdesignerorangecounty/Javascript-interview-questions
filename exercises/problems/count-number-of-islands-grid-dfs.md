@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-number-of-islands-grid-dfs starter` from the repository root.
 4. Review the [sample solution](../solution/count-number-of-islands-grid-dfs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scan the grid; each unseen land cell starts DFS that marks its connected four-neighbor island.
+
+**Hinglish:** Grid copy par '1' mile toh count++, DFS four directions se connected land '0' mark. Ek island ek count.
+
+## Full sample solution
+
+```js
+function numIslands(grid) {
+  const g=grid.map(r=>[...r]); let cnt=0; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!=='1') return; g[r][c]='0'; dfs(r+1,c);dfs(r-1,c);dfs(r,c+1);dfs(r,c-1); } for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]==='1'){cnt++; dfs(r,c);} return cnt;
+}
+
+module.exports = { numIslands };
+```
+
 ## Fixture contract
 
 - **Standard example case**

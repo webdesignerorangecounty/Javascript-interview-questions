@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-odd-numbers-in-interval-range starter` from the repository root.
 4. Review the [sample solution](../solution/count-odd-numbers-in-interval-range.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count integers in inclusive interval whose remainder parity is odd, via boundary-aware arithmetic.
+
+**Hinglish:** Odd values har second integer par hote hain. Low/high bounds include karke odd count calculate.
+
+## Full sample solution
+
+```js
+function countOdds(low, high) {
+  return Math.floor((high + 1) / 2) - Math.floor(low / 2);
+}
+
+module.exports = { countOdds };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -36,7 +36,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Object.create(null) makes an object with null prototype, so inherited methods such as toString are absent. Use Object.hasOwn for property membership.
+**English:** Object.create(null) makes an object with null prototype, so inherited methods such as toString are absent. Use Object.hasOwn for property membership.
+
+**Hinglish:** Object.create(null) prototype-less dictionary banata hai. Isme inherited toString ya hasOwnProperty nahi, so Object.hasOwn use karo.
 
 </details>
 
@@ -52,7 +54,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Lookup tries the object's own property, then walks the prototype links until it finds a matching descriptor or reaches null.
+**English:** Lookup tries the object's own property, then walks the prototype links until it finds a matching descriptor or reaches null.
+
+**Hinglish:** Property pehle object ke own keys mein search hoti hai, phir prototype chain mein. Accessor ho toh receiver ka context relevant hota hai.
 
 </details>
 
@@ -68,7 +72,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A constructible function's prototype property often supplies the internal prototype of newly constructed instances. It is not the internal prototype of the constructor function itself.
+**English:** A constructible function's prototype property often supplies the internal prototype of newly constructed instances. It is not the internal prototype of the constructor function itself.
+
+**Hinglish:** Constructor.prototype object future instances ke internal prototype ke liye use hota hai. Constructor function ka khud ka prototype chain alag cheez hai.
 
 </details>
 
@@ -84,7 +90,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Object.hasOwn(obj, key) ignores inherited properties and works even for objects without Object.prototype methods.
+**English:** Object.hasOwn(obj, key) ignores inherited properties and works even for objects without Object.prototype methods.
+
+**Hinglish:** Object.hasOwn(obj,key) own property test karta hai, even property value undefined ho. Prototype se inherited key own nahi hai.
+
+**Runnable illustration — Own keys versus inherited keys**
+
+```js
+const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+```
+
+**Expected JSON:**
+
+```json
+[["y"],true,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o022)
 
 </details>
 
@@ -100,7 +122,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The in operator finds own or inherited properties. Object.hasOwn reports only keys directly present on the object.
+**English:** The in operator finds own or inherited properties. Object.hasOwn reports only keys directly present on the object.
+
+**Hinglish:** in operator own aur inherited dono keys check karta hai. Object.hasOwn sirf directly stored property check karta hai.
+
+**Runnable illustration — Own keys versus inherited keys**
+
+```js
+const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+```
+
+**Expected JSON:**
+
+```json
+[["y"],true,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o022)
 
 </details>
 
@@ -116,7 +154,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It has a stored value and flags for writable, enumerable and configurable. These flags govern assignment, enumeration and descriptor changes.
+**English:** It has a stored value and flags for writable, enumerable and configurable. These flags govern assignment, enumeration and descriptor changes.
+
+**Hinglish:** Data descriptor value, writable, enumerable aur configurable flags batata hai; ye decide karte hain property kaise read/write/enumerate ho sakti hai.
 
 </details>
 
@@ -132,7 +172,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A descriptor with getter and/or setter functions instead of a stored value. Access can execute arbitrary logic and cause side effects.
+**English:** A descriptor with getter and/or setter functions instead of a stored value. Access can execute arbitrary logic and cause side effects.
+
+**Hinglish:** Accessor descriptor getter/setter functions define karta hai; stored value ki jagah access par logic invoke ho sakta hai.
 
 </details>
 
@@ -148,7 +190,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-When defining a new property without specifying writable, enumerable and configurable, the flags default to false. Assignment-created properties usually have all three true.
+**English:** When defining a new property without specifying writable, enumerable and configurable, the flags default to false. Assignment-created properties usually have all three true.
+
+**Hinglish:** Nayi Object.defineProperty descriptor mein omitted boolean flags false hote hain. Normal literal properties ke defaults in se alag hote hain.
+
+**Runnable illustration — Object property descriptor flags**
+
+```js
+const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
+```
+
+**Expected JSON:**
+
+```json
+[[],false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o023)
 
 </details>
 
@@ -164,7 +222,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It prevents adding own properties and changing the prototype to a different value. Existing writable properties can still change, and configurable ones may be deleted.
+**English:** It prevents adding own properties and changing the prototype to a different value. Existing writable properties can still change, and configurable ones may be deleted.
+
+**Hinglish:** preventExtensions naye own properties add karne se rokta hai, lekin existing writable properties ko change aur configurable ko delete kar sakte ho.
 
 </details>
 
@@ -180,7 +240,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Seal prevents extensions and makes existing properties nonconfigurable. Freeze additionally makes data properties nonwritable; accessors and nested objects may still perform mutation.
+**English:** Seal prevents extensions and makes existing properties nonconfigurable. Freeze additionally makes data properties nonwritable; accessors and nested objects may still perform mutation.
+
+**Hinglish:** Seal additions/deletions rokta hai, existing writable fields update ho sakte hain. Freeze data properties ko bhi non-writable karta hai.
 
 </details>
 
@@ -196,7 +258,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It operates on the object's own descriptors but does not recursively freeze referenced objects. A nested array or object can remain mutable.
+**English:** It operates on the object's own descriptors but does not recursively freeze referenced objects. A nested array or object can remain mutable.
+
+**Hinglish:** Freeze direct object properties ko lock karta hai; nested object still mutable ho sakta hai. Deep freeze ko recursive traversal aur cycle handling chahiye.
+
+**Runnable illustration — Freeze shallow mutation**
+
+```js
+const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+```
+
+**Expected JSON:**
+
+```json
+[true,9]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o027)
 
 </details>
 
@@ -212,7 +290,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Untrusted input is used to write to dangerous inherited paths, modifying shared prototype behavior. Validate keys, use Map or null-prototype dictionaries and avoid unsafe generic path assignment.
+**English:** Untrusted input is used to write to dangerous inherited paths, modifying shared prototype behavior. Validate keys, use Map or null-prototype dictionaries and avoid unsafe generic path assignment.
+
+**Hinglish:** Unsafe object merging prototype chain ko change kar sakti hai aur unrelated lookups affect ho sakte hain. Allowed keys validate karo aur safe dictionary use karo.
 
 </details>
 
@@ -228,7 +308,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Own enumerable string and symbol properties are read from sources and assigned to a target. It is shallow and may invoke source getters or target setters.
+**English:** Own enumerable string and symbol properties are read from sources and assigned to a target. It is shallow and may invoke source getters or target setters.
+
+**Hinglish:** Object.assign source ke enumerable own string aur symbol keys read karke target par assign karta hai. Nested objects references hi rehte hain.
+
+**Runnable illustration — Assign invokes a setter**
+
+```js
+let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
+```
+
+**Expected JSON:**
+
+```json
+[6]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o025)
 
 </details>
 
@@ -244,7 +340,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Both copy own enumerable properties shallowly. Spread defines data properties in a new object literal rather than invoking target setters as assign can.
+**English:** Both copy own enumerable properties shallowly. Spread defines data properties in a new object literal rather than invoking target setters as assign can.
+
+**Hinglish:** Object spread fresh own properties create karta hai; assign existing target setter ko invoke kar sakta hai. Dono shallow aur source accessors read karte hain.
+
+**Runnable illustration — Spread converts getter to data property**
+
+```js
+let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
+```
+
+**Expected JSON:**
+
+```json
+[1,1,1]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o026)
 
 </details>
 
@@ -260,7 +372,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It cannot preserve functions, undefined, symbols, cyclic graphs, BigInt or custom prototypes. Dates become strings and some values are dropped or replaced.
+**English:** It cannot preserve functions, undefined, symbols, cyclic graphs, BigInt or custom prototypes. Dates become strings and some values are dropped or replaced.
+
+**Hinglish:** JSON round trip BigInt/cycles par fail kar sakta hai aur Date, undefined, function, Map ki original semantics lose karta hai. General clone nahi hai.
 
 </details>
 
@@ -276,7 +390,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It handles cyclic graph references and many structured built-in types such as Date, Map and typed arrays. Functions and DOM nodes generally are not cloneable; it is not a custom prototype copier.
+**English:** It handles cyclic graph references and many structured built-in types such as Date, Map and typed arrays. Functions and DOM nodes generally are not cloneable; it is not a custom prototype copier.
+
+**Hinglish:** structuredClone supported object graphs ke cycles, arrays, Map, Set aur Date preserve kar sakta hai. Functions aur DOM nodes jaise unsupported types clone nahi hote.
+
+**Runnable illustration — Structured graph clone**
+
+```js
+const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
+```
+
+**Expected JSON:**
+
+```json
+[true,true,1]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o028)
 
 </details>
 
@@ -292,7 +422,23 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-A supported structured clone transfer moves ownership of its memory into the result. The original buffer is detached and should no longer be used.
+**English:** A supported structured clone transfer moves ownership of its memory into the result. The original buffer is detached and should no longer be used.
+
+**Hinglish:** Transfer ArrayBuffer ka backing data destination ko move karta hai aur original buffer detached ho jata hai. Old views use karna safe nahi.
+
+**Runnable illustration — ArrayBuffer transfer detaches**
+
+```js
+const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
+```
+
+**Expected JSON:**
+
+```json
+[0,4]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o077)
 
 </details>
 
@@ -308,7 +454,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Own enumerable string keys are reported in the specified property order: array-index keys numerically first, other string keys by creation order. Symbols are excluded.
+**English:** Own enumerable string keys are reported in the specified property order: array-index keys numerically first, other string keys by creation order. Symbols are excluded.
+
+**Hinglish:** Object.keys own enumerable string keys deta hai: array-index keys pehle numeric order mein, phir baaki strings insertion order mein.
+
+**Runnable illustration — Object integer-like key ordering**
+
+```js
+const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
+```
+
+**Expected JSON:**
+
+```json
+["2","10","z","a"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o021)
 
 </details>
 
@@ -324,7 +486,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Object.getOwnPropertySymbols returns own symbol keys regardless of enumerability. Reflect.ownKeys combines all own string and symbol keys.
+**English:** Object.getOwnPropertySymbols returns own symbol keys regardless of enumerability. Reflect.ownKeys combines all own string and symbol keys.
+
+**Hinglish:** Object.getOwnPropertySymbols own symbol keys deta hai; Reflect.ownKeys strings aur symbols dono deta hai including non-enumerable.
+
+**Runnable illustration — Symbol property enumeration**
+
+```js
+const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
+```
+
+**Expected JSON:**
+
+```json
+[["a"],2,1]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o024)
 
 </details>
 
@@ -340,7 +518,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It enumerates enumerable property names, potentially inherited and nonindex keys. Use for-of for iterable values or a dedicated indexed loop for index control.
+**English:** It enumerates enumerable property names, potentially inherited and nonindex keys. Use for-of for iterable values or a dedicated indexed loop for index control.
+
+**Hinglish:** for-in keys iterate karta hai aur inherited enumerable keys bhi la sakta hai. Array values ke liye for-of ya appropriate array method use karo.
 
 </details>
 
@@ -356,7 +536,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Map supports arbitrary key identity and has explicit size, iteration and mutation operations. Objects are valuable for fixed named records and JSON serialization.
+**English:** Map supports arbitrary key identity and has explicit size, iteration and mutation operations. Objects are valuable for fixed named records and JSON serialization.
+
+**Hinglish:** Map arbitrary key types aur convenient size/iteration support karta hai. String-oriented records aur JSON interchange ke liye plain object simpler ho sakta hai.
 
 </details>
 
@@ -372,7 +554,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-A proxy wraps a target and handler; traps can customize operations such as get, set or ownKeys. The engine enforces invariants for some target descriptors.
+**English:** A proxy wraps a target and handler; traps can customize operations such as get, set or ownKeys. The engine enforces invariants for some target descriptors.
+
+**Hinglish:** Proxy traps property reads, writes, calls aur doosre operations intercept karte hain. Handler ko target invariants respect karne padte hain.
 
 </details>
 
@@ -388,7 +572,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-It specifies this for a getter and participates in normal property lookup behavior. A proxy get trap can pass the receiver through to preserve delegation semantics.
+**English:** It specifies this for a getter and participates in normal property lookup behavior. A proxy get trap can pass the receiver through to preserve delegation semantics.
+
+**Hinglish:** Reflect.get mein receiver specify karne se getter ka this control hota hai, even property prototype par ho. Proxy forwarding mein useful hai.
 
 </details>
 
@@ -404,7 +590,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Proxy.revocable returns a proxy and a revoke function. After revocation, operations on that proxy throw, enabling controlled termination of access.
+**English:** Proxy.revocable returns a proxy and a revoke function. After revocation, operations on that proxy throw, enabling controlled termination of access.
+
+**Hinglish:** Revocable proxy temporary access deta hai; revoke ke baad proxy operations throw karte hain. Target ko separately reference karne wala code still access kar sakta hai.
 
 </details>
 
@@ -420,7 +608,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Store metadata keyed by object identity in a WeakMap inaccessible to unrelated code. The map does not keep an otherwise unreachable object key alive.
+**English:** Store metadata keyed by object identity in a WeakMap inaccessible to unrelated code. The map does not keep an otherwise unreachable object key alive.
+
+**Hinglish:** WeakMap object ke saath metadata associate karta hai, bina key ko independently alive rakhne ke. Map private closure mein rakhna encapsulation de sakta hai.
 
 </details>
 

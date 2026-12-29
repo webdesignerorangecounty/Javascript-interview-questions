@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs same-binary-tree-check starter` from the repository root.
 4. Review the [sample solution](../solution/same-binary-tree-check.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compare paired nodes recursively, requiring identical structure and values.
+
+**Hinglish:** Dono null true, ek null false; val aur left-left/right-right recursively equal check.
+
+## Full sample solution
+
+```js
+function isSameTree(a, b) {
+  if(!a&&!b) return true; if(!a||!b||a.val!==b.val) return false; return isSameTree(a.left,b.left) && isSameTree(a.right,b.right);
+}
+
+module.exports = { isSameTree };
+```
+
 ## Fixture contract
 
 - **Standard example case**

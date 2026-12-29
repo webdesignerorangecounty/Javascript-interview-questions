@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs gas-station-circular-tour starter` from the repository root.
 4. Review the [sample solution](../solution/gas-station-circular-tour.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track total net gas and current suffix tank; reset candidate after deficit, return start if total nonnegative.
+
+**Hinglish:** Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
+
+## Full sample solution
+
+```js
+function canCompleteCircuit(gas, cost) {
+  let tot=0, cur=0, start=0; for(let i=0;i<gas.length;i++){ const diff=gas[i]-cost[i]; tot+=diff; cur+=diff; if(cur<0){start=i+1; cur=0;} } return tot>=0 ? start : -1;
+}
+
+module.exports = { canCompleteCircuit };
+```
+
 ## Fixture contract
 
 - **Standard example case**

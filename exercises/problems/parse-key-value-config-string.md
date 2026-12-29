@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs parse-key-value-config-string starter` from the repository root.
 4. Review the [sample solution](../solution/parse-key-value-config-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split text into lines, ignore blank/comments, parse first equals into key and value.
+
+**Hinglish:** Line trim; '#' comment skip. First '=' se key aur remaining value split, whitespace trim. Trusted simple config parser.
+
+## Full sample solution
+
+```js
+function parseEnvText(txt) {
+  const out={}; for(const raw of txt.split(/\r?\n/)){ const line=raw.trim(); if(!line||line.startsWith('#')) continue; const idx=line.indexOf('='); if(idx!==-1) out[line.slice(0,idx).trim()]=line.slice(idx+1).trim(); } return out;
+}
+
+module.exports = { parseEnvText };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

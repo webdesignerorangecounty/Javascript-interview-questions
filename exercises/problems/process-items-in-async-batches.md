@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs process-items-in-async-batches starter` from the repository root.
 4. Review the [sample solution](../solution/process-items-in-async-batches.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split items into fixed-size groups, await parallel results within each group, and append in order.
+
+**Hinglish:** Batch slice par Promise.all simultaneous mapping; next batch tab start jab current complete, output original order.
+
+## Full sample solution
+
+```js
+async function batchAsync(items, size, fn) {
+  const out = []; for (let i=0;i<items.length;i+=size) { const part = await Promise.all(items.slice(i,i+size).map(fn)); out.push(...part); } return out;
+}
+
+module.exports = { batchAsync };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

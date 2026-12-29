@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs n-th-tribonacci-number starter` from the repository root.
 4. Review the [sample solution](../solution/n-th-tribonacci-number.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track previous three Tribonacci values and replace them with next total.
+
+**Hinglish:** T(n)=T(n-1)+T(n-2)+T(n-3); fixed three variables se nth result.
+
+## Full sample solution
+
+```js
+function tribonacci(n) {
+  if(n===0) return 0; if(n<=2) return 1; let a=0,b=1,c=1; for(let i=3;i<=n;i++){ const d=a+b+c; a=b; b=c; c=d; } return c;
+}
+
+module.exports = { tribonacci };
+```
+
 ## Fixture contract
 
 - **Standard example case**

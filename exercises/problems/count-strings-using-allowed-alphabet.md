@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-strings-using-allowed-alphabet starter` from the repository root.
 4. Review the [sample solution](../solution/count-strings-using-allowed-alphabet.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build Set of allowed characters and count words whose every character belongs to it.
+
+**Hinglish:** Each word ke har letter allowed Set mein hona chahiye. Ek disallowed letter word reject.
+
+## Full sample solution
+
+```js
+function countConsistentStrings(allowed, words) {
+  const set=new Set(allowed); return words.filter(w=>[...w].every(c=>set.has(c))).length;
+}
+
+module.exports = { countConsistentStrings };
+```
+
 ## Fixture contract
 
 - **Standard example case**

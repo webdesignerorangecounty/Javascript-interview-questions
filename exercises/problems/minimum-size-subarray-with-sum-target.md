@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-size-subarray-with-sum-target starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-size-subarray-with-sum-target.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Expand positive-number window until sum reaches target, then shrink to minimize length.
+
+**Hinglish:** Right add; sum >=target par left remove karte hue shortest length save. No valid window contract 0.
+
+## Full sample solution
+
+```js
+function minSubArrayLen(target, nums) {
+  let l=0,sum=0,best=Infinity; for(let r=0;r<nums.length;r++){ sum+=nums[r]; while(sum>=target){ best=Math.min(best,r-l+1); sum-=nums[l++]; } } return best===Infinity?0:best;
+}
+
+module.exports = { minSubArrayLen };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-practice-implementation-of-trimstring starter` from the repository root.
 4. Review the [sample solution](../solution/implement-practice-implementation-of-trimstring.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Remove leading and trailing whitespace with anchored regex replacements.
+
+**Hinglish:** Regex start/end whitespace remove; beech ke spaces preserved. String conversion se input contract.
+
+## Full sample solution
+
+```js
+function trimStr(s) {
+  return String(s).replace(/^\s+|\s+$/g, '');
+}
+
+module.exports = { trimStr };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

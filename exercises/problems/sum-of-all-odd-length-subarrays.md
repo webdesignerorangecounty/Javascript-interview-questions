@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-of-all-odd-length-subarrays starter` from the repository root.
 4. Review the [sample solution](../solution/sum-of-all-odd-length-subarrays.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For index i, (i+1)*(n-i) subarrays contain it; ceil(half) of those have odd length, so multiply by the contribution.
+
+**Hinglish:** Har element kitne subarrays mein present hai count=(i+1)*(n-i). Odd length contribution ceil(count/2)*value, sab add karo.
+
+## Full sample solution
+
+```js
+function sumOddLengthSubarrays(arr) {
+  const n=arr.length; let ans=0; for(let i=0;i<n;i++) ans += Math.ceil(((i+1)*(n-i))/2) * arr[i]; return ans;
+}
+
+module.exports = { sumOddLengthSubarrays };
+```
+
 ## Fixture contract
 
 - **Standard example case**

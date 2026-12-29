@@ -29,7 +29,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Explicit import/export bindings, module scope and strict semantics. The host handles module loading and resolution according to its environment.
+**English:** Explicit import/export bindings, module scope and strict semantics. The host handles module loading and resolution according to its environment.
+
+**Hinglish:** ES module reusable exports/imports, module scope, strict mode aur statically analyzable dependency declarations provide karta hai.
 
 </details>
 
@@ -45,7 +47,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Named exports use exported identifiers selected by importers; a default export uses the default export name and permits arbitrary local naming in imports.
+**English:** Named exports use exported identifiers selected by importers; a default export uses the default export name and permits arbitrary local naming in imports.
+
+**Hinglish:** Named exports multiple names provide karte hain, import name match ya alias hota hai. Default ek distinguished export hai jiska local import name choose kar sakte ho.
 
 </details>
 
@@ -61,7 +65,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-When a module should load on demand or based on a runtime expression. It returns a promise for a module namespace; failures must be handled.
+**English:** When a module should load on demand or based on a runtime expression. It returns a promise for a module namespace; failures must be handled.
+
+**Hinglish:** import() asynchronous module loading karta hai. Optional feature, route ya expensive module ko user demand par load karna initial bundle reduce karta hai.
 
 </details>
 
@@ -77,7 +83,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Modules are linked before evaluation, allowing live references. Reading a dependency's lexical binding before initialization can throw; restructure cycles when initialization order matters.
+**English:** Modules are linked before evaluation, allowing live references. Reading a dependency's lexical binding before initialization can throw; restructure cycles when initialization order matters.
+
+**Hinglish:** ESM cycles allowed hain via live bindings, lekin initialization se pehle dependent binding access TDZ error de sakta hai. Cycle simplify karo.
 
 </details>
 
@@ -93,7 +101,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-A dependent module's evaluation waits for required asynchronous dependency initialization. Cyclic asynchronous dependencies can complicate startup and may deadlock or fail.
+**English:** A dependent module's evaluation waits for required asynchronous dependency initialization. Cyclic asynchronous dependencies can complicate startup and may deadlock or fail.
+
+**Hinglish:** Top-level await async module evaluation banata hai; dependent modules ko completion tak wait karna pad sakta hai. Startup chain aur cycles watch karo.
 
 </details>
 
@@ -109,7 +119,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A host-provided URL identifying the module in common environments. It can help resolve module-relative resources without assuming the process working directory.
+**English:** A host-provided URL identifying the module in common environments. It can help resolve module-relative resources without assuming the process working directory.
+
+**Hinglish:** import.meta.url current module ka host-provided URL hai. Relative resource lookup mein new URL(path,import.meta.url) useful hai.
 
 </details>
 
@@ -125,7 +137,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A specifier like a package name rather than a relative path or URL. Browsers usually require import-map resolution; Node and bundlers have their own resolution systems.
+**English:** A specifier like a package name rather than a relative path or URL. Browsers usually require import-map resolution; Node and bundlers have their own resolution systems.
+
+**Hinglish:** Bare specifier package-style name hai jaise 'react', relative URL nahi. Node resolver, bundler ya browser import map isko resolve karta hai.
 
 </details>
 
@@ -141,7 +155,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Require is generally a synchronous runtime loader returning exports; static ESM imports are linked and expose live bindings. Interoperability depends on host and module format.
+**English:** Require is generally a synchronous runtime loader returning exports; static ESM imports are linked and expose live bindings. Interoperability depends on host and module format.
+
+**Hinglish:** CommonJS require historical synchronous module loader hai; ESM static imports, live bindings aur async graph rules use karta hai. Interop host-specific hai.
 
 </details>
 
@@ -157,7 +173,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-They affect how Node interprets JavaScript files as ESM or CommonJS. Explicit .mjs is ESM, .cjs is CommonJS, and .js interpretation depends on package context and current Node rules.
+**English:** They affect how Node interprets JavaScript files as ESM or CommonJS. Explicit .mjs is ESM, .cjs is CommonJS, and .js interpretation depends on package context and current Node rules.
+
+**Hinglish:** Node .mjs ko ESM aur .cjs ko CommonJS treat karta hai; .js interpretation package type aur supported detection rules par depend kar sakti hai.
 
 </details>
 
@@ -173,7 +191,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It defines supported public package entry points and can provide condition-specific mappings. Consumers should avoid undeclared internal paths.
+**English:** It defines supported public package entry points and can provide condition-specific mappings. Consumers should avoid undeclared internal paths.
+
+**Hinglish:** Package exports allowed entry points/subpaths aur conditional targets declare karta hai. Internal paths unintentionally public expose hone se rokte hain.
 
 </details>
 
@@ -189,7 +209,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Build-time analysis removes unused parts of modules when safe. Dynamic patterns and side effects can limit removal.
+**English:** Build-time analysis removes unused parts of modules when safe. Dynamic patterns and side effects can limit removal.
+
+**Hinglish:** Tree shaking statically unused export code remove karne ka build optimization hai; dynamic references aur side effects elimination limit kar sakte hain.
 
 </details>
 
@@ -205,7 +227,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Bundlers may remove modules treated as side-effect free. Incorrect metadata can accidentally drop style imports, global registrations or polyfills.
+**English:** Bundlers may remove modules treated as side-effect free. Incorrect metadata can accidentally drop style imports, global registrations or polyfills.
+
+**Hinglish:** sideEffects false galat mark karoge toh bundler needed import initialization/CSS hata sakta hai. Metadata only accurate side-effect-free modules ke liye rakho.
 
 </details>
 
@@ -221,7 +245,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Producing separate bundles or chunks that can load when required. It reduces initial transfer but adds loading boundaries and possible network waterfalls.
+**English:** Producing separate bundles or chunks that can load when required. It reduces initial transfer but adds loading boundaries and possible network waterfalls.
+
+**Hinglish:** Code splitting bundle ko chunks mein todta hai, route/feature demand par load hota hai. Too many small chunks network overhead badha sakte hain.
 
 </details>
 
@@ -237,7 +263,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Transpilation rewrites source syntax for target engines. Polyfills supply missing runtime features; transformed syntax alone cannot implement every absent API.
+**English:** Transpilation rewrites source syntax for target engines. Polyfills supply missing runtime features; transformed syntax alone cannot implement every absent API.
+
+**Hinglish:** Transpilation unsupported syntax ko compatible code mein transform karta hai. Polyfill missing runtime method provide karta hai; dono different problems solve karte hain.
 
 </details>
 
@@ -253,7 +281,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-They map transformed code locations back to original sources for debugging. Publishing them can expose original source, so choose an appropriate error-reporting and deployment policy.
+**English:** They map transformed code locations back to original sources for debugging. Publishing them can expose original source, so choose an appropriate error-reporting and deployment policy.
+
+**Hinglish:** Source maps transformed/minified stack line ko original source location se map karte hain. Production mein exposure aur privacy policy consider karo.
 
 </details>
 
@@ -269,7 +299,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Npm ci expects a synchronized lockfile and installs the locked dependency tree for clean environments. Npm install may update dependency selections or lockfile metadata.
+**English:** Npm ci expects a synchronized lockfile and installs the locked dependency tree for clean environments. Npm install may update dependency selections or lockfile metadata.
+
+**Hinglish:** npm ci existing lockfile ke exact dependency graph install karta hai aur mismatch fail karta hai. npm install lockfile update kar sakta hai.
 
 </details>
 
@@ -285,7 +317,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Development, CI, browser bundles and server runtime can have different reachable dependency sets. Review actual exposure and update vulnerable packages without blindly applying breaking automatic fixes.
+**English:** Development, CI, browser bundles and server runtime can have different reachable dependency sets. Review actual exposure and update vulnerable packages without blindly applying breaking automatic fixes.
+
+**Hinglish:** Build-time dependencies aur production runtime dependencies ki risk surface alag hai. CI scripts, deployment artifact aur dependency usage separately audit karo.
 
 </details>
 
@@ -301,7 +335,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-A package manager may select a malicious public package with a name meant for a private registry. Use scoped names, configured registries and explicit trust controls.
+**English:** A package manager may select a malicious public package with a name meant for a private registry. Use scoped names, configured registries and explicit trust controls.
+
+**Hinglish:** Dependency confusion wrong registry se same package name install kara sakti hai. Scoped private packages aur trusted registry configuration maintain karo.
 
 </details>
 

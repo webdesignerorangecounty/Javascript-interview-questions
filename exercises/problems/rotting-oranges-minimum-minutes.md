@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs rotting-oranges-minimum-minutes starter` from the repository root.
 4. Review the [sample solution](../solution/rotting-oranges-minimum-minutes.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Multi-source BFS from all rotten cells; each layer consumes one minute and infects fresh neighbors.
+
+**Hinglish:** Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
+
+## Full sample solution
+
+```js
+function orangesRotting(grid) {
+  const g=grid.map(r=>[...r]), q=[]; let fresh=0, mins=0; for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++){ if(g[r][c]===2) q.push([r,c]); else if(g[r][c]===1) fresh++; } while(q.length&&fresh>0){ mins++; const sz=q.length; for(let k=0;k<sz;k++){ const [r,c]=q.shift(); for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nr=r+dr,nc=c+dc; if(nr>=0&&nc>=0&&nr<g.length&&nc<g[0].length&&g[nr][nc]===1){ g[nr][nc]=2; fresh--; q.push([nr,nc]); } } } } return fresh===0?mins:-1;
+}
+
+module.exports = { orangesRotting };
+```
+
 ## Fixture contract
 
 - **Standard example case**

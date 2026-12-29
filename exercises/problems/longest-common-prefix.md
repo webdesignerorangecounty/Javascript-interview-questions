@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs longest-common-prefix starter` from the repository root.
 4. Review the [sample solution](../solution/longest-common-prefix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Shrink the initial word's prefix until every subsequent word starts with it.
+
+**Hinglish:** First string prefix maan kar next words test karo; mismatch par last character hatao until common.
+
+## Full sample solution
+
+```js
+function longestCommonPrefix(strs) {
+  if(!strs.length) return ''; let pre=strs[0]; for(let i=1;i<strs.length;i++) while(!strs[i].startsWith(pre)) pre=pre.slice(0,-1); return pre;
+}
+
+module.exports = { longestCommonPrefix };
+```
+
 ## Fixture contract
 
 - **Standard example case**

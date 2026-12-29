@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-palindromic-substrings starter` from the repository root.
 4. Review the [sample solution](../solution/count-palindromic-substrings.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Expand around all potential odd and even centers, counting each matching palindrome.
+
+**Hinglish:** Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
+
+## Full sample solution
+
+```js
+function countSubstrings(s) {
+  let cnt=0; const exp=(l,r)=>{ while(l>=0&&r<s.length&&s[l]===s[r]){cnt++;l--;r++;} }; for(let i=0;i<s.length;i++){exp(i,i);exp(i,i+1);} return cnt;
+}
+
+module.exports = { countSubstrings };
+```
+
 ## Fixture contract
 
 - **Standard example case**

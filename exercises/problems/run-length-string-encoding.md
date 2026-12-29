@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs run-length-string-encoding starter` from the repository root.
 4. Review the [sample solution](../solution/run-length-string-encoding.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count consecutive runs of the same character and append character plus run length.
+
+**Hinglish:** String scan mein same char streak increment; next different aaye toh previous char/count emit. Runs only, global frequency nahi.
+
+## Full sample solution
+
+```js
+function rleEncode(str) {
+  if (!str) return ''; let out='', count=1; for (let i=1;i<=str.length;i++) { if (str[i]===str[i-1]) count++; else { out += str[i-1]+count; count=1; } } return out;
+}
+
+module.exports = { rleEncode };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

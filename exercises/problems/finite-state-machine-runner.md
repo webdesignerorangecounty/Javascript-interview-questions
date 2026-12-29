@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs finite-state-machine-runner starter` from the repository root.
 4. Review the [sample solution](../solution/finite-state-machine-runner.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Store current state and lookup an allowed next-state transition for each event.
+
+**Hinglish:** Machine initial state closure mein, event send par config[state].on[event] valid ho toh update; unknown event state same.
+
+## Full sample solution
+
+```js
+function createMachine(config) {
+  let state = config.initial; return { get: ()=>state, send: (ev)=>{ const next = config.states[state]?.on?.[ev]; if (next) state = next; return state; } };
+}
+
+module.exports = { createMachine };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

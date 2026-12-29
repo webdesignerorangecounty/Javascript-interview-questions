@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs dominant-index-twice-every-other starter` from the repository root.
 4. Review the [sample solution](../solution/dominant-index-twice-every-other.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Identify maximum and check whether it is at least twice every other element; return its index or -1.
+
+**Hinglish:** Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
+
+## Full sample solution
+
+```js
+function dominantIndex(nums) {
+  let max=-Infinity, idx=-1, sec=-Infinity; nums.forEach((n,i)=>{ if(n>max){sec=max; max=n; idx=i;} else if(n>sec) sec=n; }); return max >= 2 * sec ? idx : -1;
+}
+
+module.exports = { dominantIndex };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs max-length-equal-0s-and-1s-subarray starter` from the repository root.
 4. Review the [sample solution](../solution/max-length-equal-0s-and-1s-subarray.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Treat zero as minus one and one as plus one; equal prefix sums imply balanced subarray, track earliest index.
+
+**Hinglish:** Zeros/ones count balance prefix; same balance repeat toh interval equal counts. First occurrence se longest gap.
+
+## Full sample solution
+
+```js
+function findMaxLengthBinary(nums) {
+  const first=new Map([[0,-1]]); let bal=0, best=0; nums.forEach((n,i)=>{ bal+=n===1?1:-1; if(first.has(bal)) best=Math.max(best, i-first.get(bal)); else first.set(bal,i); }); return best;
+}
+
+module.exports = { findMaxLengthBinary };
+```
+
 ## Fixture contract
 
 - **Standard example case**

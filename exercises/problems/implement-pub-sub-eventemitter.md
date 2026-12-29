@@ -30,6 +30,41 @@ Expected output:
 3. Run `node scripts/check.mjs implement-pub-sub-eventemitter starter` from the repository root.
 4. Review the [sample solution](../solution/implement-pub-sub-eventemitter.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Map event names to listener sets; snapshot on emit and unregister once-listeners before running.
+
+**Hinglish:** Event ke hisab se callback Set rakho; emit snapshot call karta hai. once callback apne aap remove hota hai.
+
+## Full sample solution
+
+```js
+function createEmitter() {
+  const map = new Map();
+  function on(event, cb) {
+    if (!map.has(event)) map.set(event, new Set());
+    map.get(event).add(cb);
+    return () => off(event, cb);
+  }
+  function off(event, cb) {
+    map.get(event)?.delete(cb);
+  }
+  function once(event, cb) {
+    const wrapper = (...args) => {
+      off(event, wrapper);
+      cb(...args);
+    };
+    on(event, wrapper);
+  }
+  function emit(event, ...args) {
+    const listeners = Array.from(map.get(event) || []);
+    listeners.forEach((cb) => cb(...args));
+  }
+  return { on, off, once, emit };
+}
+module.exports = { createEmitter };
+```
+
 ## Fixture contract
 
 - **Triggers subscribers and supports `off`**

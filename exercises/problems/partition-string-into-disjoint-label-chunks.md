@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs partition-string-into-disjoint-label-chunks starter` from the repository root.
 4. Review the [sample solution](../solution/partition-string-into-disjoint-label-chunks.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Record final occurrence of every character; expand current partition boundary to cover them all.
+
+**Hinglish:** Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
+
+## Full sample solution
+
+```js
+function partitionLabels(s) {
+  const last={}; for(let i=0;i<s.length;i++) last[s[i]]=i; const out=[]; let start=0, end=0; for(let i=0;i<s.length;i++){ end=Math.max(end, last[s[i]]); if(i===end){ out.push(end-start+1); start=i+1; } } return out;
+}
+
+module.exports = { partitionLabels };
+```
+
 ## Fixture contract
 
 - **Standard example case**

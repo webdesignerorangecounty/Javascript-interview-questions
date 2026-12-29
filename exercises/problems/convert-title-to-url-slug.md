@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-title-to-url-slug starter` from the repository root.
 4. Review the [sample solution](../solution/convert-title-to-url-slug.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Lowercase, trim and collapse non-ASCII-alphanumeric runs into hyphens, then remove edge hyphens.
+
+**Hinglish:** Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
+
+## Full sample solution
+
+```js
+function slugify(str) {
+  return String(str).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+module.exports = { slugify };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

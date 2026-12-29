@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs koko-eating-bananas-binary-search-answer starter` from the repository root.
 4. Review the [sample solution](../solution/koko-eating-bananas-binary-search-answer.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search eating speed; calculate total hours with ceiling division at each candidate.
+
+**Hinglish:** Speed m par har pile ceil(pile/m) hour. Sum <=h feasible, smaller speed search; otherwise speed badhao.
+
+## Full sample solution
+
+```js
+function minEatingSpeed(piles, h) {
+  let l=1, r=Math.max(...piles); while(l<r){ const m=(l+r)>>1; let hrs=0; for(const p of piles) hrs+=Math.ceil(p/m); if(hrs<=h) r=m; else l=m+1; } return l;
+}
+
+module.exports = { minEatingSpeed };
+```
+
 ## Fixture contract
 
 - **Standard example case**

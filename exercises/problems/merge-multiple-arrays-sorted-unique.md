@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs merge-multiple-arrays-sorted-unique starter` from the repository root.
 4. Review the [sample solution](../solution/merge-multiple-arrays-sorted-unique.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Combine values across arrays, remove duplicates and numeric-sort ascending.
+
+**Hinglish:** Arrays flatten karke Set mein unique values lo aur a-b sort karo. Source arrays unchanged, output sorted hai.
+
+## Full sample solution
+
+```js
+function mergeUniqueSorted(...arrays) {
+  return Array.from(new Set(arrays.flat())).sort((a,b)=>a-b);
+}
+
+module.exports = { mergeUniqueSorted };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

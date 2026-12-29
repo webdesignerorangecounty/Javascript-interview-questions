@@ -1,0 +1,125 @@
+1|choose() ko undefined milne par default 7 use hota hai; null aur 0 explicitly pass hue hain, isliye waise hi remain hote hain.
+2|Index 0 absent hai, isliye hasOwn aur in false. includes hole ko undefined samajhta hai, indexOf hole skip karke -1 deta hai.
+3|Spread array container ka copy banata hai but nested object share hai; b[0].n change se a mein 8, push sirf b ki length badhata hai.
+4|Default sort numbers ko text jaise order karta hai; '1', '12', '22', '3' ka lexical order numeric ascending nahi.
+5|Key 1 wala b pehle aata hai, key 2 wale a aur c pehle se relative order mein rehte hain: stable sort ka result b,a,c.
+6|toSorted new sorted copy [1,3,4] banata hai; a apni original order [4,1,3] retain karta hai.
+7|toSpliced b se index 1 ka element hata ke x,y insert karta hai; a unchanged rehta hai. Result copied array mein a,x,y,c.
+8|Index -2 yani second-last element 8 ki jagah 5. with fresh array return karta hai; original [7,8,9] same.
+9|flat(2) sirf do nesting levels remove karta hai; sabse andar [4] abhi array rehta hai.
+10|2 aur 4 even hain toh empty arrays emit aur flatten ho jaati hain. Odd 3 se [3,30] output milta hai.
+11|Accumulator shuruaat mein 10 hai, phir 2+3+5 add hoke 20. Initial value sum ka part hai.
+12|Pehla present value 5 accumulator hai, holes skip ho jaate hain, last 2 subtract karke 3.
+13|Array.from length 4 se indices 0,1,2,3 banata hai; 2*i+1 se odd sequence 1,3,5,7.
+14|new Array(4) chaar holes banata hai, Array.of(4) actual single element. Pehle array ka index 0 own property nahi.
+15|Number('x') NaN hai; Map SameValueZero se existing NaN key update karta hai. Ek hi entry updated value rakhti hai.
+16|a aur b alag objects hain, a repeat ignore; signed zeros ek value aur NaN ek value, dono sets size 2.
+17|Existing p update se order same, delete/reinsert par p last mein aata hai. Ab q=2 then p=4.
+18|Object.groupBy parity keys 0,1 property strings bante hain, result null-prototype; even [2], odd [1,3].
+19|Map.groupBy keyA aur keyB actual object identities use karta hai. Odd [1,3] keyA par, even [2] keyB par.
+20|Intersection common 2, difference 1,3; dono methods new sets dete hain so a unchanged [1,2,3].
+21|Integer-like keys numeric order 2,10 pehle, phir z,a insertion order mein.
+22|y own enumerable key hai, x prototype se inherited hai; in true aur hasOwn false.
+23|defineProperty omitted flags false karta hai, n non-enumerable aur non-writable; keys empty.
+24|Object.keys symbol ignore karke sirf a deta hai; Reflect.ownKeys dono aur getOwnPropertySymbols ek symbol.
+25|Object.assign target ke n setter se assignment karta hai; setter seen mein 6 push karta hai.
+26|Spread getter ek baar read karke plain data property banata hai. Dono reads 1 aur count bhi 1.
+27|Outer object frozen hai, nested x object frozen nahi; 9 update ho jata hai.
+28|Clone naya object hai, but self cycle naye clone ko point karti hai; x ka 1 preserve hai.
+29|B construction A ka private slot initialize karta hai; inherited get correctly this.#x se 7 deta hai.
+30|Static total class create par 1; first instance value 2 aur second value 3. Counter har instance initialization par increment.
+31|super.show parent method select karta hai but this B instance hai. label B aur suffix !, result B!.
+32|Constructor this.n=1 assign karta hai, but explicit returned object {n:2} actual result replace karta hai.
+33|new Bound bound receiver other ko ignore karta hai; name Asha bound argument se milta hai, new instance User ka hai.
+34|a aur b separate closure counters hain: a 1,2; b first 1; a again 3.
+35|Closure score binding ko live read karta hai, initial snapshot 1 nahi; assignment ke baad 9 return.
+36|var callbacks ek i binding share karte hain jo loop end par 3. let callbacks har j binding se 0,1,2.
+37|Inner recur name recursion mein visible hai; fib(6)=8. Outer scope mein recur undeclared hai, typeof undefined.
+38|f initial base 10 aur a=2 retain karta hai; f(4)=16. g additional b=3 bind karta hai, new receiver ignored; 15.
+39|Arrow this original obj.make call se capture karta hai. fn.call({n:9}) receiver change nahi karta, output 4.
+40|Function.length first default se pehle sirf a count karta hai. b default 2, rest [3,4].
+41|Default a=x evaluate hone par body ka let x=8 visible nahi; outer x=4 use hota hai.
+42|x null explicitly available hai, default skip. y absent hai toh hits ek baar increment, y=1.
+43|Destructuring a separate 1 leta hai aur rest remaining enumerable {b:2,c:3} collect karta hai.
+44|Set duplicate 2 remove karta hai. Spread 2,4,5 arguments banata hai aur reduce total 11.
+45|a=0 nullish nahi, increment skip. b=null ke liye ++n evaluate hokar b=1, n=1.
+46|OR 0 ko falsy maan kar 8; ?? 0 preserve. 'ok' truthy toh AND 6, false par false hi.
+47|o null hone se computed key ++n evaluate nahi hota. v undefined aur n=0.
+48|Addition default hint se primitive 3 lekar 5, String string hint se '3'. seen dono hints capture karta hai.
+49|Loose equality empty string ko 0 bana deti hai; strict coercion nahi. null==undefined special true, null==0 false.
+50|Strict equality signed zeros same aur NaN unequal; Object.is exact opposite in dono corner cases.
+51|new Boolean(false) object truthy hai. valueOf false primitive deta hai, object itself false primitive ke strict equal nahi.
+52|Safe limit ke baad n+1 aur n+2 same representable Number ho sakte hain; n safe, n+1 unsafe.
+53|-11n/4n truncate toward zero se -2n, remainder -3n. String conversion n suffix hata kar text output deta hai.
+54|Number spaces ko 0; parseInt 16px prefix 16; Number invalid whole syntax NaN; binary 101 =5.
+55|-13 remainder 5 se -3. Positive modulo correction ((-3+5)%5) se 2.
+56|Signed right shift negative sign extend karta hai -1; unsigned zero-fill se 2147483647 ka positive 32-bit result.
+57|0.1+0.2 binary rounded Number 0.3 ke strictly equal nahi. toFixed(2) sirf text '0.30' format karta hai.
+58|'A' ek UTF-16 unit aur emoji do units; length 3, spread do code points, emoji 128512.
+59|Combining e+accent aur precomposed é binary strings different. NFC normalization equivalent canonical form banati hai.
+60|Lone high surrogate valid pair mein nahi, isWellFormed false. toWellFormed replacement character plus x deta hai.
+61|Global regex pehla a match karke lastIndex=1, next search fail aur reset 0.
+62|Sticky match exactly index 1 par b ko x se match nahi kar sakta; index 2 par x match true.
+63|'iced tea' mein tea index 5 se shuru, exclusive end 8. d flag named group offset directly deta hai.
+64|Digit 2 ko callback 3 aur 9 ko 10 banata hai; replacements independently, resulting x3 y10.
+65|split limit 2 sirf first do pieces a,b deta hai; c:d remainder retained nahi.
+66|Segmenter e aur combining accent ko ek grapheme, smile emoji ko doosra grapheme rakhta hai.
+67|Object undefined key a omit, NaN b null. Array mein undefined position null aur NaN bhi null.
+68|Replacer token key par undefined return karta hai, property omit; id aur active preserved.
+69|Reviver x par undefined return karne se x delete hota hai; y=4 remain.
+70|Date.toJSON ISO UTC string deta hai. JSON.parse usko plain string banata hai, automatically Date constructor nahi.
+71|-02:00 offset wala 23:30 UTC mein next day 01:30 hai, so year 2027, month zero-based 0, day 1.
+72|Invalid date ka getTime NaN hota hai, Number.isNaN true.
+73|Uint8 260 ko modulo 256 se 4, -1 ko 255, 2.9 truncate 2. Clamped array boundaries 255,0 aur round 3.
+74|Bytes 0x12,0x34 hain. Big endian mein 0x1234=4660; little endian reverse byte significance se 0x3412=13330.
+75|subarray same buffer share karta hai; b[0] original a[1] ko 9 banata hai.
+76|slice new copied buffer deta hai, b[0] update a ke [4,5,6] ko affect nahi.
+77|Transfer source buffer detach karta hai, byteLength 0; destination bytes length 4.
+78|First next(100) generator start karke yield 2; 100 ignored. Next(5) suspended yield ko 5 deta hai, return 15 done true.
+79|for-of break generator close invoke karta hai, finally closed=true run kar deta hai.
+80|yield* a se 1 outer yield hota hai; inner return 9 expression result n ban kar outer generator 9 bhi yield karta hai.
+81|Map helper lazy hai; next se pehle visits=0. Pehla next 1*2=2 aur visits=1.
+82|Async generator 2 aur resolved 3 yield karta hai, for-await dono awaited values sequence mein collect karta hai.
+83|Executor sync push hota hai, phir sync; then reaction stack ke baad 7 push karti hai.
+84|Resolved 3 pehla then 7 produce, next double 14. Return value downstream promise fulfillment banta hai.
+85|Reject 'missing' catch mein string length 7 ban jata hai, subsequent then +1 se 8.
+86|Finally callback 99 return karta hai but normal cleanup original fulfillment 4 preserve karta hai.
+87|Finally throw cleanup downstream rejection bana deta hai; catch message 'cleanup' return karta hai.
+88|Slow promise baad mein complete ho, result input positions mein slow,fast,7 hi aate hain.
+89|allSettled failure ko reject nahi karta; fulfilled value 2 aur rejected reason bad records deta hai.
+90|Any pehli rejection no ignore karta hai, kyunki yes fulfill hota hai. Result yes.
+91|Empty any mein koi fulfill nahi kar sakta; AggregateError reject hota hai jiske errors empty.
+92|Empty race mein settle karne wala input nahi, microtask checkpoint ke baad settled flag false.
+93|Resolver pehli resolve(4) se fixed; later reject aur resolve attempts ignored, output 4.
+94|Async function apna promise q create karti hai, p ki settlement adopt karti hai, q===p false while await=3.
+95|return await rejection ko local try ke andar throw jaisa karta hai; catch 'caught fail' return.
+96|Direct return rejected promise local try se exit ke baad adoption karta hai; local catch nahi, outer catch 'fail'.
+97|First reaction pehle nested microtask queue karti hai, lekin second already queued hai; order first,second,nested.
+98|Synchronous push pehle, microtask checkpoint next aur timer task last: sync,micro,timer.
+99|abort first reason done set karke event ek baar fire; subsequent abort('again') ignored.
+100|Base /a/b/ se ../ parent /a/ tak, x append; resulting absolute https://example.com/a/x.
+101|URLSearchParams get pehla js deta hai; append api ke baad getAll original js,web aur api return karta hai.
+102|Form encoding space ko + aur literal plus ko %2B banata hai; q=a+b%2Bc.
+103|404 status se ok false, but Response body read valid hai. Text missing milta hai.
+104|First text body consume karti hai, bodyUsed true. Second text read rejects, catch second=true.
+105|Pehla byte incomplete UTF-8 sequence hai, streaming decode empty string deta hai; next byte complete é banata hai.
+106|Outer error message save failed aur cause inner disk error retain karta hai. Context aur source failure dono available.
+107|catch error binding optional hai; thrown 7 discard, done true; finally true maintain karta hai.
+108|Finally ka explicit return 2 earlier try return 1 override karta hai, result 2.
+109|Readonly x assign Reflect.set false return karta hai; value 1 unchanged without assignment syntax throw.
+110|Reflect.get getter ka receiver proxy rakhta hai, this.x trap 5 deta hai; proxy total 15, target 6.
+111|Revocation se pehle proxy.x 1; revoke ke baad lookup TypeError, caught flag true.
+112|Symbol('x') calls different identities; Symbol.for registry same symbol; keyFor se x.
+113|Spread custom Symbol.iterator generator se 4,9 consume karta hai, ordinary object properties iterate nahi.
+114|Custom hasInstance even numbers accept karta hai. 4 true aur 3 false, actual constructed instance hona required nahi.
+115|WeakMap key a identity se found, structurally equal-looking b different object; get(a)=6.
+116|Right array [5,2] pehle evaluate hota hai, then assignments simultaneous-style swap karte hain.
+117|Computed key score value 8 store karta hai. Missing default 1; rest mein score 8 retained.
+118|'x' Number conversion NaN hai; sort comparator se pehle detect karo. NaN flags false,true,false.
+119|Own x=7 delete karne par prototype x=4 visible ho jata hai; own property false.
+120|Frozen x strict assignment throw karta hai; x=1 intact aur threw=true.
+121|map index as radix 0,1,2 pass hota hai; '10' decimal 10, invalid base 1 NaN, binary 2.
+122|Same function body mein second declaration f return 2 effective binding hai, scope()=2.
+123|n lexical binding TDZ mein hai, typeof bhi ReferenceError, caught error name wahi.
+124|obj.self cycle JSON tree mein represent nahi ho sakti; stringify TypeError throw.
+125|5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.

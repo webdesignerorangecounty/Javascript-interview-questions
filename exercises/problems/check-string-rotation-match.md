@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-string-rotation-match starter` from the repository root.
 4. Review the [sample solution](../solution/check-string-rotation-match.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Require equal lengths and check if goal occurs as substring inside s+s.
+
+**Hinglish:** Rotation cut-and-join ko doubled string mein substring represent kar sakte hain. Length same required.
+
+## Full sample solution
+
+```js
+function rotateString(s, goal) {
+  return s.length === goal.length && (s + s).includes(goal);
+}
+
+module.exports = { rotateString };
+```
+
 ## Fixture contract
 
 - **Standard example case**

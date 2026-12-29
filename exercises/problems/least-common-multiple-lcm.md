@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs least-common-multiple-lcm starter` from the repository root.
 4. Review the [sample solution](../solution/least-common-multiple-lcm.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use absolute product divided by greatest common divisor, respecting zero input.
+
+**Hinglish:** LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
+
+## Full sample solution
+
+```js
+function lcm(a, b) {
+  if (!a || !b) return 0; let x=Math.abs(a), y=Math.abs(b); while(y){ [x,y]=[y,x%y]; } return Math.abs(a*b)/x;
+}
+
+module.exports = { lcm };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

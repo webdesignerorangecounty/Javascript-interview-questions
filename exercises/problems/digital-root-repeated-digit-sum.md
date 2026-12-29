@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs digital-root-repeated-digit-sum starter` from the repository root.
 4. Review the [sample solution](../solution/digital-root-repeated-digit-sum.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use the arithmetic digital-root identity 1+((n-1)%9) for positive integers, with zero handled separately.
+
+**Hinglish:** Digits repeated sum ka equivalent remainder-9 formula hai. n=0 par 0; positive n ke liye 1+((n-1)%9).
+
+## Full sample solution
+
+```js
+function digitalRoot(n) {
+  if (n === 0) return 0; return 1 + ((n - 1) % 9);
+}
+
+module.exports = { digitalRoot };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

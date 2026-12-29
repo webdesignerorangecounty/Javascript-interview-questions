@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reverse-32-bit-signed-integer starter` from the repository root.
 4. Review the [sample solution](../solution/reverse-32-bit-signed-integer.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Reverse signed integer digits, reapply sign and reject results outside the 32-bit signed range.
+
+**Hinglish:** Absolute digits reverse aur sign restore; -2^31..2^31-1 ke outside result 0 contract.
+
+## Full sample solution
+
+```js
+function reverseInt(x) {
+  const sign=x<0?-1:1; const r=Number(String(Math.abs(x)).split('').reverse().join(''))*sign; return (r < -2147483648 || r > 2147483647) ? 0 : r;
+}
+
+module.exports = { reverseInt };
+```
+
 ## Fixture contract
 
 - **Standard example case**

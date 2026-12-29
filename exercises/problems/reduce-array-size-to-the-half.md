@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reduce-array-size-to-the-half starter` from the repository root.
 4. Review the [sample solution](../solution/reduce-array-size-to-the-half.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count frequencies, choose values by descending frequency until at least half of array positions removed.
+
+**Hinglish:** Highest frequencies ke numbers pehle remove karo, taaki fewer distinct values se half array remove ho. Cumulative removed threshold track.
+
+## Full sample solution
+
+```js
+function minSetSize(arr) {
+  const m=new Map(); for(const x of arr) m.set(x,(m.get(x)||0)+1); const freqs=[...m.values()].sort((a,b)=>b-a); let removed=0, cnt=0; for(const f of freqs){ removed+=f; cnt++; if(removed>=arr.length/2) return cnt; } return cnt;
+}
+
+module.exports = { minSetSize };
+```
+
 ## Fixture contract
 
 - **Standard example case**

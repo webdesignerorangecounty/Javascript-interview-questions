@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-snake-case-to-camelcase starter` from the repository root.
 4. Review the [sample solution](../solution/convert-snake-case-to-camelcase.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Replace underscore followed by a lowercase letter/digit with its uppercase form.
+
+**Hinglish:** Regex underscore-next character match karta hai; underscore remove aur character uppercase, snake_case -> snakeCase.
+
+## Full sample solution
+
+```js
+function toCamelCase(str) {
+  return String(str).replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
+}
+
+module.exports = { toCamelCase };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

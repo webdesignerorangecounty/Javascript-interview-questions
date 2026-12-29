@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs subarray-sum-equals-k-count starter` from the repository root.
 4. Review the [sample solution](../solution/subarray-sum-equals-k-count.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Accumulate prefix sums; each previously seen sum-k contributes a target-sum subarray.
+
+**Hinglish:** Current prefix minus k agar pehle mila tha toh uske baad ka subarray sum k hai. Map count se sab matches add.
+
+## Full sample solution
+
+```js
+function subarraySum(nums, k) {
+  const map=new Map([[0,1]]); let sum=0, count=0; for(const n of nums){ sum+=n; count+=map.get(sum-k)||0; map.set(sum,(map.get(sum)||0)+1); } return count;
+}
+
+module.exports = { subarraySum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

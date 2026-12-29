@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs closures-countdown-stepper starter` from the repository root.
 4. Review the [sample solution](../solution/closures-countdown-stepper.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Close over the current counter; return and decrement until zero, then remain zero.
+
+**Hinglish:** Factory n capture karti hai; each call current number return aur decrement. Zero reach ke baad zero hi.
+
+## Full sample solution
+
+```js
+function countdownFrom(n) {
+  let cur = n; return () => cur > 0 ? cur-- : 0;
+}
+
+module.exports = { countdownFrom };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

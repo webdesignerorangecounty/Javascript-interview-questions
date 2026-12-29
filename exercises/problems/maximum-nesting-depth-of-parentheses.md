@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-nesting-depth-of-parentheses starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-nesting-depth-of-parentheses.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Increase depth on opening parenthesis, decrease on closing, retain deepest count.
+
+**Hinglish:** Opening bracket '(' par depth+1, ')' par depth-1. Maximum depth track karo; valid syntax assumption separately defined hai.
+
+## Full sample solution
+
+```js
+function maxDepthParens(s) {
+  let d=0, best=0; for(const c of s){ if(c==='('){d++; best=Math.max(best,d);} else if(c===')') d--; } return best;
+}
+
+module.exports = { maxDepthParens };
+```
+
 ## Fixture contract
 
 - **Standard example case**

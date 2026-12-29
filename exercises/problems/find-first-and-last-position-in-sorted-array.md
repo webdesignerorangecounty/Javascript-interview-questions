@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-first-and-last-position-in-sorted-array starter` from the repository root.
 4. Review the [sample solution](../solution/find-first-and-last-position-in-sorted-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Find target's first and last positions using two binary-search boundary scans.
+
+**Hinglish:** Lower/upper bound search se first >=target aur last <=target. Target absent [-1,-1].
+
+## Full sample solution
+
+```js
+function searchRange(nums, target) {
+  const find=first=>{ let l=0,r=nums.length-1,ans=-1; while(l<=r){ const m=(l+r)>>1; if(nums[m]===target){ ans=m; if(first) r=m-1; else l=m+1; } else if(nums[m]<target) l=m+1; else r=m-1; } return ans; }; return [find(true), find(false)];
+}
+
+module.exports = { searchRange };
+```
+
 ## Fixture contract
 
 - **Standard example case**

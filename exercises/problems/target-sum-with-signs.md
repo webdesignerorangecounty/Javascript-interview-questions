@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs target-sum-with-signs starter` from the repository root.
 4. Review the [sample solution](../solution/target-sum-with-signs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count reachable signed sums by extending each prior sum with both +n and -n.
+
+**Hinglish:** DP Map sum->ways. Har number se plus aur minus new sums, same sum ke ways accumulate; target count.
+
+## Full sample solution
+
+```js
+function findTargetSumWays(nums, target) {
+  let dp=new Map([[0,1]]); for(const n of nums){ const next=new Map(); for(const [s,cnt] of dp){ next.set(s+n,(next.get(s+n)||0)+cnt); next.set(s-n,(next.get(s-n)||0)+cnt); } dp=next; } return dp.get(target)||0;
+}
+
+module.exports = { findTargetSumWays };
+```
+
 ## Fixture contract
 
 - **Standard example case**

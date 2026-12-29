@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs transpose-2d-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/transpose-2d-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build columns as rows by reading matrix[row][column] for every coordinate.
+
+**Hinglish:** Transpose mein positions swap: new row corresponding original column. Rectangular dimension reverse ho jati hai.
+
+## Full sample solution
+
+```js
+function transpose(m) {
+  const R=m.length, C=m[0].length, out=Array.from({length:C},()=>new Array(R)); for(let r=0;r<R;r++) for(let c=0;c<C;c++) out[c][r]=m[r][c]; return out;
+}
+
+module.exports = { transpose };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-pick-object-utility starter` from the repository root.
 4. Review the [sample solution](../solution/implement-pick-object-utility.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Copy only requested own keys into a new object.
+
+**Hinglish:** Keys list iterate karke hasOwn true wali property copy karo. Missing/inherited keys skip.
+
+## Full sample solution
+
+```js
+function pick(obj, keys) {
+  const out = {}; for (const k of keys) if (Object.prototype.hasOwnProperty.call(obj, k)) out[k] = obj[k]; return out;
+}
+
+module.exports = { pick };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

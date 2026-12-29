@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs fibonacci-number-o-1-space starter` from the repository root.
 4. Review the [sample solution](../solution/fibonacci-number-o-1-space.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Start with the two base Fibonacci values and roll the pair n times.
+
+**Hinglish:** Previous a,b se next a+b; pair update se O(1) variables mein nth Fibonacci.
+
+## Full sample solution
+
+```js
+function fib(n) {
+  if(n<=1) return n; let a=0,b=1; for(let i=2;i<=n;i++) [a,b]=[b,a+b]; return b;
+}
+
+module.exports = { fib };
+```
+
 ## Fixture contract
 
 - **Standard example case**

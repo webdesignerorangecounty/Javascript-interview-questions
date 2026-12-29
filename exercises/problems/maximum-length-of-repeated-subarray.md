@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-length-of-repeated-subarray starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-length-of-repeated-subarray.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Dynamic programming tracks matching suffix lengths for pairs of positions, retaining the maximum contiguous match.
+
+**Hinglish:** A[i]===B[j] toh diagonal previous length+1, else zero. Maximum contiguous repeated subarray length.
+
+## Full sample solution
+
+```js
+function findLengthSubarray(a, b) {
+  let dp=new Array(b.length+1).fill(0), best=0; for(let i=1;i<=a.length;i++){ const ndp=new Array(b.length+1).fill(0); for(let j=1;j<=b.length;j++) if(a[i-1]===b[j-1]){ndp[j]=dp[j-1]+1; best=Math.max(best,ndp[j]);} dp=ndp; } return best;
+}
+
+module.exports = { findLengthSubarray };
+```
+
 ## Fixture contract
 
 - **Standard example case**

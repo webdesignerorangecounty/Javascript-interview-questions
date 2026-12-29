@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs apply-operations-to-array-merge-shift-zeroes starter` from the repository root.
 4. Review the [sample solution](../solution/apply-operations-to-array-merge-shift-zeroes.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Merge adjacent equal values by doubling the first and zeroing the second, then move nonzeros forward.
+
+**Hinglish:** Left-to-right equal neighbors par x*=2 and next=0; phir all zeros end mein compact stable nonzero order.
+
+## Full sample solution
+
+```js
+function applyArrayOps(nums) {
+  const a=[...nums]; for(let i=0;i<a.length-1;i++) if(a[i]===a[i+1]&&a[i]!==0){a[i]*=2;a[i+1]=0;} const non=a.filter(Boolean); return [...non, ...new Array(a.length-non.length).fill(0)];
+}
+
+module.exports = { applyArrayOps };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs recursively-freeze-object-tree starter` from the repository root.
 4. Review the [sample solution](../solution/recursively-freeze-object-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively freeze each object and nested enumerable child under the acyclic plain-tree contract.
+
+**Hinglish:** Outer freeze alone shallow hai; children recurse karke freeze karo. Cycles is simplified implementation mein supported nahi.
+
+## Full sample solution
+
+```js
+function deepFreeze(obj) {
+  if (obj && typeof obj === 'object') { Object.freeze(obj); for (const v of Object.values(obj)) deepFreeze(v); } return obj;
+}
+
+module.exports = { deepFreeze };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

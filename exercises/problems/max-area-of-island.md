@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs max-area-of-island starter` from the repository root.
 4. Review the [sample solution](../solution/max-area-of-island.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Traverse each unseen land component, count its cells and retain maximum area.
+
+**Hinglish:** Four-neighbor connected 1s ko visit mark karo aur size count. Har island ka largest count area answer hai.
+
+## Full sample solution
+
+```js
+function maxAreaOfIsland(grid) {
+  const g=grid.map(r=>[...r]); let best=0; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!==1) return 0; g[r][c]=0; return 1+dfs(r+1,c)+dfs(r-1,c)+dfs(r,c+1)+dfs(r,c-1); } for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]===1) best=Math.max(best,dfs(r,c)); return best;
+}
+
+module.exports = { maxAreaOfIsland };
+```
+
 ## Fixture contract
 
 - **Standard example case**

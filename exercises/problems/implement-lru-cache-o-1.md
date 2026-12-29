@@ -30,6 +30,38 @@ Expected output:
 3. Run `node scripts/check.mjs implement-lru-cache-o-1 starter` from the repository root.
 4. Review the [sample solution](../solution/implement-lru-cache-o-1.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use Map insertion order for recency; refresh accessed entries and remove the oldest on overflow.
+
+**Hinglish:** get/put existing key delete-reinsert karke recent banata hai; capacity cross ho toh first Map key evict.
+
+## Full sample solution
+
+```js
+function createLRUCache(capacity) {
+  const cache = new Map();
+  return {
+    get(key) {
+      if (!cache.has(key)) return -1;
+      const val = cache.get(key);
+      cache.delete(key);
+      cache.set(key, val);
+      return val;
+    },
+    put(key, value) {
+      if (cache.has(key)) cache.delete(key);
+      cache.set(key, value);
+      if (cache.size > capacity) {
+        const oldest = cache.keys().next().value;
+        cache.delete(oldest);
+      }
+    },
+  };
+}
+module.exports = { createLRUCache };
+```
+
 ## Fixture contract
 
 - **Evicts least recently used item cleanly**

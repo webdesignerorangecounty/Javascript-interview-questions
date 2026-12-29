@@ -1,0 +1,470 @@
+1|Reset the timer on every call; capture the last receiver and arguments and invoke after inactivity.|Har call purana timer cancel karti hai. Latest args aur this save karke delay ke baad fn call karo, jaise search typing rukne par.
+2|Store previous values and indices in a Map; find target minus current value before inserting it.|Har number ke liye target-current Map mein dhoondho. Pehle mila index aur current index answer hain, same element reuse nahi.
+3|Run the first call, set a throttle flag, and reopen the gate after the interval.|Pehli call immediately chalao, flag laga do. Timer khatam hone tak calls ignore karo; ye leading-only throttle hai.
+4|Track best subarray ending here as max(current, previous plus current); track global maximum.|Har index par decide karo naya subarray shuru ya existing continue. Sabse bada running sum answer hai, negative-only input bhi handle.
+5|Recursively expand nested arrays until the requested depth is exhausted; preserve other elements.|Array item nested ho toh depth decrement karke recursively flatten karo; depth zero par remaining nesting preserve.
+6|Push opening brackets; pop and match the expected opening for each closer, then ensure stack empty.|Opening brackets stack mein push; closing bracket top se match hona chahiye. Aakhir mein stack empty ho toh balanced.
+7|Resolve each input, write its result at original index, count completions, and reject on failure.|Completion order alag ho sakti hai; index ke hisab se result rakho. Sab resolve par array return, ek reject par overall reject.
+8|Scan prices once, retaining the lowest prior purchase price and best profit so far.|Har din minimum buying price update karo aur current-min ka maximum track karo. Loss hi mile toh profit zero.
+9|Use WeakMap to preserve cycles/shared references; recreate arrays, Dates and plain object properties.|Nested objects recurse se copy karo; WeakMap pehle se cloned reference reuse karti hai, cycle infinite recursion nahi banegi.
+10|Compare unique Set size with original length.|Set duplicates hata deta hai. Agar size length se kam hai toh repeated element mila.
+11|Accumulate arguments through successive calls until the function's declared arity is met.|Har partial call arguments jodti hai. Jab fn.length jitne args ho jayein toh original function invoke karo.
+12|Write prefix products then multiply by suffix products, avoiding division.|Har index par left ka product store aur right se suffix multiply. Zero values ke liye bhi division ki zarurat nahi.
+13|Serialize arguments into a Map key and cache computed results for supported input contracts.|Arguments ka JSON key banao, pehle computed result reuse karo. Nonserializable args aur differing receivers ke limitations samjho.
+14|Compact nonzero elements forward in their original order; fill the remaining positions with zero.|Write pointer se nonzero values aage copy karo, baaki positions zero. Original array mutate hota hai.
+15|Close over a called flag and saved result; invoke the wrapped function only initially.|Closure flag first call mark karta hai aur result cache hota hai. Baad ke calls original function dobara execute nahi karte.
+16|Use a sliding window and last-seen indices to move its start past repeated characters.|Duplicate character mile toh left pointer last occurrence ke aage. Har valid window ki length ka maximum track karo.
+17|Map event names to listener sets; snapshot on emit and unregister once-listeners before running.|Event ke hisab se callback Set rakho; emit snapshot call karta hai. once callback apne aap remove hota hai.
+18|Evaluate the two-endpoint area, then move the smaller height inward because it limits capacity.|Left-right height ka minimum times width area hai. Chhoti height wala pointer move karke maximum search karo.
+19|Use Map insertion order for recency; refresh accessed entries and remove the oldest on overflow.|get/put existing key delete-reinsert karke recent banata hai; capacity cross ho toh first Map key evict.
+20|Advance the smaller boundary while tracking maximum walls on either side and accumulating trapped depth.|Left/right boundary max track karo; chhoti side par max-height difference water hai, pointer aage badhao.
+21|Derive a key for each item and append to a bucket in a null-prototype dictionary.|Property ya callback se group key nikalo, corresponding array mein item push. Null prototype special keys safely store karta hai.
+22|Sort by interval start; merge into the last result if overlapping, otherwise append.|Start time sort karo. Current start last end tak hai toh end maximum se extend, nahi toh naya interval.
+23|Advance by a positive chunk size and slice each consecutive segment.|Index size-size badhao aur slice lo. Last chunk chhota ho sakta hai, nonpositive size par empty output.
+24|Sort, fix one element, and scan remaining pair with two pointers while skipping duplicates.|Ek number fix, left/right se zero sum search. Sorted duplicate values skip karo taaki unique triplets milen.
+25|Reduce through supplied functions from left to right.|Input first function ko, output second ko. reduce accumulator chain se next transform milta hai.
+26|Compute the number of ways using the previous one-step and two-step totals.|n tak last move 1 ya 2 step ho sakta hai, so previous two counts add karo. Rolling variables enough.
+27|Evaluate the function sequence with reduceRight to compose right-to-left.|Last function input pe apply, phir uska output left wale function ko; isi order mein compose execute hota hai.
+28|Initialize dp[0]=0, minimize each reachable amount using one extra coin, and return -1 if unreachable.|Har amount ke liye dp[amount-coin]+1 compare karo. Infinity remain kare toh exact amount possible nahi.
+29|Compare types, own keys and recursively paired values; track object pairs for cycles and alias relationships.|Nested objects ki keys/values compare; WeakMaps repeated pair aur cycle match karte hain. Array holes/length aur Date timestamp alag check.
+30|Maintain maximum loot with and without the previous house; never pick adjacent houses.|Har house par skip ka total vs current+two-back ka total maximum lo. Adjacent house select nahi hoga.
+31|Traverse nested plain records, joining parent and child key with dots; keep leaves as values.|Object andar object ho toh dot path extend karte jao. Primitive ya array leaf ko path key par store karo.
+32|Use modified binary search: one half remains sorted, so decide whether target lies in that half.|Rotated array mein at least ek half sorted hai; target range check se wrong half discard, result index ya -1.
+33|Compare midpoint with right endpoint to locate the rotation minimum.|Mid value right se bada toh minimum right half mein; otherwise mid include left half. Final index minimum.
+34|Keep unresolved day indices in a decreasing stack; a warmer day resolves prior indices.|Temperature higher aaye toh stack ke cooler days pop aur current-day difference answer mein store. Unresolved days zero.
+35|Copy only requested own keys into a new object.|Keys list iterate karke hasOwn true wali property copy karo. Missing/inherited keys skip.
+36|Sort letters of each word to form a canonical signature, then group by signature.|Anagram ke letters sort hone par same key milti hai; Map mein same key ke words collect karo.
+37|Make a Set of omitted keys and copy all remaining own enumerable entries.|Remove list Set mein rakho, Object.entries se usme nahi aane wali properties new object mein copy.
+38|Count each number, sort frequency entries descending, and take the first k keys.|Map frequencies count karke highest counts sort karo. First k numbers answer, equal frequency ka tie order contract par.
+39|Build membership Set for second array, then emit each common first-array item once.|Second array Set se membership check karo. Seen Set duplicate common values skip karta hai, first-array order preserve.
+40|Accumulate prefix sums; each previously seen sum-k contributes a target-sum subarray.|Current prefix minus k agar pehle mila tha toh uske baad ka subarray sum k hai. Map count se sab matches add.
+41|Filter the first array against a membership Set of the second.|B ka Set banao aur A mein jo B mein nahi unhe retain karo; A ke remaining duplicates preserve.
+42|Shrink the initial word's prefix until every subsequent word starts with it.|First string prefix maan kar next words test karo; mismatch par last character hatao until common.
+43|Derive a deduplication key for each value; retain the first occurrence of each key.|Callback/property se unique key banao. Seen Set mein absent key ki first item output mein push.
+44|Compute sum of integers 0 through n, subtract every input, and return the difference.|Expected n*(n+1)/2 se array ka actual sum subtract karne par missing number milta hai.
+45|Snapshot initial length and map only present indices into a fresh sparse array.|arr length pehle save karo, holes skip aur corresponding output indices preserve. Callback result same position par.
+46|XOR all integers; equal pairs cancel and remaining value survives.|a XOR a =0 aur a XOR 0=a, isliye pair values cancel hoke unique 32-bit number bachta hai.
+47|Visit present indices, capture original value before callback, and append accepted items.|Array hole skip, value callback se pehle save. Predicate true ho toh wahi captured value result mein push.
+48|Use Boyer-Moore cancellation to retain a majority candidate under the guaranteed-majority contract.|Different value par count decrement, zero count par naya candidate. Guaranteed majority cancellation ke baad candidate hi bachta hai.
+49|Use explicit initial accumulator or first present element, then invoke callback over remaining present indices.|Initial argument ho toh use lo; nahi toh first existing slot. Empty without initial error; holes skip karke accumulator update.
+50|Keep a write pointer for distinct values in sorted array and return the new logical length.|Sorted adjacent duplicates skip karo; unique value write index par overwrite aur final write count return.
+51|Use two pointers on sorted input, adjusting based on sum; convert zero-based indices to one-based.|Sum chhota toh left badhao, bada toh right ghatao. Match par indices mein 1 add karke return.
+52|Filter nullish values and URL-encode each key/value pair before joining with separators.|Null/undefined ignore, key aur value encodeURIComponent se encode karke name=value format mein & se join.
+53|Compare absolute values at both ends and fill largest squared values from the end.|Negative side ka square bada ho sakta hai. Dono absolute compare, bigger square last unused position mein.
+54|Insert underscores between lowercase/digit and uppercase transitions, then lowercase.|Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
+55|Push operands; for operators pop right then left, perform arithmetic, truncating integer division.|Numbers stack mein push. Operator mile toh b phir a pop, a op b push. Division zero ki taraf truncate.
+56|Replace underscore followed by a lowercase letter/digit with its uppercase form.|Regex underscore-next character match karta hai; underscore remove aur character uppercase, snake_case -> snakeCase.
+57|Maintain farthest reachable index; fail if a position exceeds it.|Har reachable i se i+nums[i] max update karo. i reach se aage hua toh gap cross nahi kar sakte.
+58|Use Boolean truthiness as the filter predicate.|Boolean false wale 0, false, null, undefined, NaN aur empty string remove; baaki values preserve.
+59|Traverse matrix boundaries clockwise and shrink top/right/bottom/left until they cross.|Top row, right column, bottom reverse, left reverse visit karo; boundaries update se duplicate traversal avoid.
+60|Pair aligned positions until the longer input ends, filling missing/nullish entries with null.|Dono arrays max length tak index-wise pair; missing ya undefined/null ke liye null placeholder.
+61|Transpose square matrix across diagonal, then reverse each row for clockwise rotation.|m[i][j] aur m[j][i] swap transpose; har row reverse se 90-degree clockwise rotation in-place.
+62|Evaluate each element once and append to pass or fail array in order.|Har element ka predicate check karo; true ho toh first bucket mein, false toh second. Dono mein original relative order same rahega.
+63|Collect zero rows/columns before editing; then zero cells whose row or column is marked.|Pehle original zeros ki rows/cols Set mein store. Second pass marked row/col zero karo; new zeros propagation issue avoid.
+64|Clamp from below with max and above with min.|Math.max(n,min) lower bound ensure, Math.min(...,max) upper bound cap karta hai.
+65|Scan the grid; each unseen land cell starts DFS that marks its connected four-neighbor island.|Grid copy par '1' mile toh count++, DFS four directions se connected land '0' mark. Ek island ek count.
+66|Derive the group key per item and increment its frequency in a prototype-less record.|Property/callback se key nikaal kar count +1. Null prototype constructor jaise names ko normal keys rakhta hai.
+67|Put values in a Set; explore runs only from numbers without a predecessor.|Jiska n-1 absent hai wahi sequence start hai. n+1 consecutive check until missing; longest length track.
+68|Swap enumerable object values and keys in a new record, with later collisions overwriting.|Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
+69|Map Roman symbols to values; subtract a symbol when its successor is larger, otherwise add.|IV mein I smaller before V hai toh -1+5; general scan next value bada ho toh subtract, otherwise add.
+70|Apply the mapper to each own enumerable value while retaining its key.|Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
+71|Greedily emit descending Roman denominations including subtractive pairs.|Largest possible Roman unit repeatedly append aur remainder subtract; 900 CM jaise special pairs list mein included.
+72|Compute a new key for each entry from its value and key, keeping the original value.|Callback key map karta hai, value unchanged. Key conflict par later assignment overwrite kar sakta hai.
+73|Sort a copy descending and select index k-1.|Original mutate na ho isliye copy sort descending, k-th item zero-based k-1 par milta hai.
+74|Replace HTML-sensitive characters with their corresponding entity references for text-oriented escaping.|& < > quotes ko entities mein convert karo taaki text markup jaise interpret na ho; every sink ke liye generic security solution nahi.
+75|Binary-search lower bound and return the first index whose value is at least target.|Sorted array mein left/right narrow karke pehla >=target index locate, missing target ka insertion point bhi wahi.
+76|Scale a finite nonnegative byte count by powers of 1024 and format it with a bounded unit.|1024 se repeatedly divide jab tak suitable unit na aaye; B integer aur larger unit decimal precision, invalid value error.
+77|Compare midpoint to next element and move toward the uphill side until pointers meet.|m aur m+1 compare, upward slope toh right, downward toh left include mid. Final peak index milta hai.
+78|Split local part and domain, preserve selected edge characters, replace remaining local characters with asterisks.|Email username ke edges visible aur beech stars; domain retained. Ye display masking hai, anonymization guarantee nahi.
+79|Expand around every odd and even center; retain the longest valid slice.|Har index se odd center aur adjacent pair even center expand karo while chars equal. Max length/start track karke substring return.
+80|Parse numeric core and prerelease identifiers; compare precedence using integer-safe comparison, ignore build metadata.|Version ke main numbers BigInt se compare, prerelease release se lower aur numeric identifiers lexicographic nahi numeric. Build metadata precedence affect nahi.
+81|Mark dp[i] true if a prior reachable prefix ends before a dictionary word spanning to i.|String prefix segmentation DP: agar dp[j] true aur s[j:i] dictionary word hai toh dp[i] true. End reachable answer.
+82|Expand 3-digit shorthand, parse hex, and extract red, green, blue bytes with shifts/masks.|#abc ko aabbcc bana kar integer parse; right shift aur 255 mask se teen channel values.
+83|Use one row of DP initialized to one; each cell adds paths from above and left.|Top/left boundaries one path. dp[c] purana upper count aur dp[c-1] current left count add karke total.
+84|Clamp integral channels to 0-255 and emit two hexadecimal digits per channel.|RGB values valid range mein clamp, hex string ko length 2 pad aur '#' ke baad concatenate.
+85|Accumulate the smallest path total from top or left in a one-dimensional rolling row.|First row aur column ka cumulative sum banao. Har next cell mein weight+min(up,left) store karo; aakhri dp lowest path cost hai.
+86|Calculate page count, clamp page, slice requested segment and report metadata.|Array length/pageSize ceiling se total pages; requested page 1..total bound. Offset se items slice aur page stats.
+87|Compute insertion, deletion, and replacement choices with rolling rows of edit-distance DP.|Matching char par diagonal value unchanged; mismatch par 1+min(delete,insert,replace). Last cell minimum edits.
+88|Treat primitive/null as one leaf; recursively total children of each nested container.|Object/array values recursively visit karo. Non-object ya null ek leaf, empty container no leaves.
+89|Backtrack with opening and closing counts, allowing closes only when an unmatched opening exists.|Open n tak add; close tab possible jab close<open. Length 2n complete par valid string collect.
+90|Union both key sets and report the next value for each strict inequality.|Previous aur new object keys combine; differing values ka new value diff mein store, deleted key undefined ho sakta hai.
+91|Start with empty subset and duplicate existing subsets plus each new element.|Har element ke liye previous subsets ka snapshot lo, each mein element add karke nayi subset list append.
+92|Await task functions one by one, storing results in invocation order.|for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
+93|Backtrack over unused indices, snapshotting complete arrangements and undoing choices.|Har recursion level unused index choose, push, recurse, pop, mark unused. Full length par permutation copy.
+94|Attach resolve/reject handlers to every normalized promise; first settlement wins.|Har promise ko Promise.resolve se normalize aur same resolver attach. First settle output decide; losers continue.
+95|Backtrack from the current candidate index, allowing reuse while remaining target stays nonnegative.|Current candidate subtract karke same index reuse possible. Remaining zero par combination save, negative par stop.
+96|Resolve on first fulfillment; retain rejection reasons by input index and reject when all fail.|Fulfillment immediately success; rejected errors index mein store aur failures count. Sab fail par AggregateError.
+97|Track minimum and maximum products ending at each index because negative multiplication can swap them.|Negative value min ko max bana sakti hai. Current, current*prevMax, current*prevMin compare aur global maximum.
+98|Convert each result into a fulfilled/rejected record, then aggregate the records in order.|Har input ke success/error ko status object bana ke Promise.all combine karta hai, individual rejection outer failure nahi.
+99|Solve two linear robber ranges, excluding the first or last house, then take maximum.|Circular first aur last adjacent hain, dono together nahi. Two DP passes first exclude aur last exclude.
+100|Race the source promise against a timer rejection; the winner controls the wrapper result.|Timer elapsed par timeout reject, source pehle settle toh uska result. Race underlying operation ko automatically cancel nahi karta.
+101|Use binary search over minimum tails for each subsequence length, replacing or extending tails.|tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
+102|Attempt the operation initially and up to the configured retry count, throwing the last failure.|fn await karo, throw par retry count ke andar dobara. Success immediately return; exhausted par last error.
+103|Binary-search eating speed; calculate total hours with ceiling division at each candidate.|Speed m par har pile ceil(pile/m) hour. Sum <=h feasible, smaller speed search; otherwise speed badhao.
+104|Start a bounded number of workers sharing a next-task index; store each result at its original position.|Concurrency positive integer validate; workers next index claim karte hain. Completion alag ho sakti hai, result position stable.
+105|Binary-search ship capacity; greedily pack ordered weights and count required days.|Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
+106|Maintain a deque of indices with decreasing values; expire old indices and report front maximum.|Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
+107|Return numeric leaves directly; recursively sum children in arrays and objects, ignoring other primitives.|Number leaf sum mein include, arrays/object children recurse; non-numeric value zero contribute.
+108|Maintain increasing heights stack; when a shorter bar arrives, pop and calculate maximal width.|Shorter bar par higher bars pop karo; current aur new stack top ke gap se width. End sentinel all remaining pop.
+109|Copy intervals ending before new one; merge overlapping intervals and append remaining ones.|New interval se pehle disjoint copy, overlap start/end expand, phir merged aur later intervals append.
+110|Return a wrapper applying the original function with fixed receiver and preset arguments.|Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
+111|Choose intervals by earliest end; count those overlapping the current selected end.|End time sort se maximum nonoverlapping intervals keep karte hain. Start<last end ho toh remove count++.
+112|Sort meetings by start and check each adjacent pair for overlapping end/start times.|Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
+113|Sort a copied array using the specified property as comparator key.|Copy sort mein a[key],b[key] compare karke -1,0,1 return. Original sequence untouched.
+114|Sort start/end times separately; reuse an ended room or allocate another when starts overlap.|Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
+115|Split into words, uppercase initial letter, lowercase remainder, then rejoin.|Whitespace normalize karke har word ka first capital aur baaki small, space se join.
+116|Multi-source BFS from all rotten cells; each layer consumes one minute and infects fresh neighbors.|Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
+117|Return original short text or the specified leading characters followed by ellipsis.|Length maxLen cross kare toh first maxLen characters + '...'; total returned length maxLen+3 ho sakti hai.
+118|Topologically process zero-indegree courses and compare processed count with total.|Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
+119|Match case-insensitive English vowel characters and return match count.|Regex a,e,i,o,u uppercase-lowercase count karta hai; no matches toh zero.
+120|BFS from begin word through one-letter dictionary mutations; remove enqueued words to avoid revisits.|Har word ke ek character ko a-z replace karo, dictionary valid neighbor queue. Level count shortest transformation.
+121|Trim, split on whitespace, reverse word order, and join with a single space.|Words mein split aur array reverse; letters ka order same, extra spaces normalize hote hain.
+122|Treat array values as next pointers and use Floyd cycle detection to find the duplicate entry.|Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
+123|Count character frequencies, then scan original order for first character with count one.|Pehle Map frequency banao, second scan original order mein count===1 first character return; none par null.
+124|Use three pointers to partition 0s to front, 2s to back, and scan 1s.|Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
+125|Slice the string into consecutive size-length pieces, including a shorter final piece.|Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
+126|Find rightmost increasing pivot, swap with next larger suffix element, then reverse suffix.|Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
+127|Try JSON.parse and return false if syntax parsing throws.|Valid JSON syntax parse success true; invalid JSON catch false. Application data schema separately validate karo.
+128|Place each positive n-range value at index value-1, then scan for the first mismatched position.|In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
+129|Use a regex for optional minus and digits; convert each match to a Number.|Text mein signed integer substrings regex se find karo, Number map return. Decimal/exponent parsing is simplified contract se alag.
+130|Use required character frequencies and a shrinking window; save shortest window satisfying all counts.|Right expand jab tak t ke counts covered, left shrink karke minimal length track; missing char badhe toh expand again.
+131|Lowercase, trim and collapse non-ASCII-alphanumeric runs into hyphens, then remove edge hyphens.|Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
+132|Maintain window counts and maximum frequency; shrink when window size minus major count exceeds k.|Longest same-letter window ke liye replacements=windowLength-maxFreq. Budget k exceed ho toh left move.
+133|Flatten the input arrays by one level into a Set, then return unique values in encounter order.|All arrays concat-like flatten karke Set banate hain; duplicates remove aur encounter order se result.
+134|Count valid one-digit and two-digit decodings using two rolling DP states.|Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
+135|Build a Set of values to remove and filter all matching occurrences.|Drop values Set mein, arr filter se matching values ke saare occurrences hatao, baaki order preserve.
+136|If total is even, incrementally build reachable subset sums up to half the total.|Total odd toh impossible; Set of reachable sums mein current number add karke target half check.
+137|Return empty for nonpositive n, otherwise use slice with negative offset.|Last n elements slice(-n) se milte hain; n<=0 explicitly empty, input untouched.
+138|Binary-search partition of the shorter array until left-side maxima do not exceed right-side minima.|Shorter sorted array partition search aur combined half size se second partition. Odd max-left, even average boundary values.
+139|Slice from max(0,n) onward, preserving original array.|Positive n first values drop; negative n ko zero clamp karke no drop. New slice result.
+140|Binary-search the conceptual flattened matrix using index-to-row/column conversion.|Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
+141|Expand array-valued elements exactly once, leaving deeper arrays nested.|Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
+142|Flatten matrix, numeric-sort all entries, and return index k-1.|Matrix values flat aur sort ascending; k-th smallest position k-1. Simpler solution memory/sort cost leta hai.
+143|Sum values and divide by length; empty input follows zero contract.|Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
+144|Recursively return one plus larger depth of left/right subtree, null depth zero.|Leaf node ki depth 1 aur null ki 0 hai. Har parent par deeper child ki depth+1 se root ka maximum depth milta hai.
+145|Sort values; choose center for odd length or mean of two centers for even.|Sorted copy ke odd center directly, even middle pair average; empty contract null.
+146|Recursively construct a new tree swapping left and right branches.|Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
+147|Advance by step toward exclusive end, supporting descending ranges and rejecting zero step with empty output.|Positive step i<end, negative i>end tak values push. End included nahi, zero step empty.
+148|Use BFS queue, consuming one level's node count before appending its child nodes.|Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
+149|Add property or callback values across items, using the exercise's missing-property fallback.|Object key ya callback se numeric measure nikalo aur reduce total. Missing property zero behavior defined hai.
+150|Carry valid lower/upper bounds down the tree; each node must be strictly inside its inherited range.|BST sirf parent compare nahi; ancestors ki min/max range maintain. Left upper=node val, right lower=node val.
+151|Walk down the BST while both targets lie on the same side; otherwise current node splits their paths.|Dono target values root se chhoti toh left, dono badi toh right. Split ya root match par common ancestor.
+152|Compute subtree heights and maximize left-height plus right-height across every node.|Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
+153|Build a null-prototype lookup using derived keys, with later duplicates replacing earlier entries.|Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
+154|Compare paired nodes recursively, requiring identical structure and values.|Dono null true, ek null false; val aur left-left/right-right recursively equal check.
+155|Convert [key,value] pairs to properties in an object, with duplicate keys overwritten.|Pairs destructure k,v aur object mein assign; duplicate key ka last value final.
+156|Reverse each link while retaining the next node, then return the new head.|Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
+157|Use the contract-specific length/size/key count for containers and nullish values as empty.|Nullish true; array/string length, Map/Set size aur object keys count zero check karo. Numbers/boolean empty nahi.
+158|Merge ordered linked-list nodes through a tail pointer, appending the remaining tail after one ends.|Dono heads compare aur smaller node link karo. Ek list exhaust par doosri remainder attach.
+159|Copy only own entries whose values are neither null nor undefined.|Nullish property skip; false, 0 aur empty string preserve because meaningful values hain.
+160|Advance slow pointer once and fast pointer twice until fast reaches end.|Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
+161|Recursively freeze each object and nested enumerable child under the acyclic plain-tree contract.|Outer freeze alone shallow hai; children recurse karke freeze karo. Cycles is simplified implementation mein supported nahi.
+162|Expand around all potential odd and even centers, counting each matching palindrome.|Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
+163|Use two indices to choose smaller next element from sorted arrays and append remaining values.|Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
+164|Reuse dp[i>>1] and add the least significant bit (i & 1) to obtain the popcount for i.|i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
+165|Binary-search sorted values, narrowing left or right until target is found or bounds cross.|Mid compare, smaller target left aur bigger right. Match index, no match -1.
+166|Multiply successive integers from 2 to n with accumulator starting at one.|1 se accumulator, 2..n multiply. 0! aur 1! unit value 1.
+167|Repeatedly sum squares of digits and detect repeated intermediate values to rule out cycles.|Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
+168|Check candidate divisibility only up to its square root after rejecting numbers below two.|n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
+169|Carry one from the last digit toward the front; prepend one if all digits overflow.|Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
+170|Apply Euclid's algorithm, replacing the pair with divisor and remainder until remainder is zero.|GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
+171|Convert a positive safe integer to BigInt and test whether clearing the lowest set bit leaves zero.|Power-of-two mein exactly ek set bit. BigInt x & (x-1n) zero test 32-bit Number truncation avoid karta hai.
+172|Use absolute product divided by greatest common divisor, respecting zero input.|LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
+173|Fill square cells in clockwise boundary order while incrementing the next number.|1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
+174|Convert Celsius to Fahrenheit using c*9/5+32, rounded to two decimal places.|Celsius ko 9/5 se multiply aur 32 add karo. Result ko two decimal round karke Number return.
+175|Use prefix DP; matching letters extend diagonal LCS, otherwise take max of excluding either last character.|Characters match par 1+diagonal, mismatch par max(top,left). DP final cell longest common subsequence length.
+176|Count consecutive runs of the same character and append character plus run length.|String scan mein same char streak increment; next different aaye toh previous char/count emit. Runs only, global frequency nahi.
+177|Track total net gas and current suffix tank; reset candidate after deficit, return start if total nonnegative.|Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
+178|Match letter-plus-decimal-count runs with a regex and repeat each matched letter by its count.|Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
+179|Greedily track reachable frontier per jump; return -1 when unable to extend it.|Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
+180|Maintain left sum while deriving right sum from total minus current and left; return matching index.|Total sum calculate, har i par right=total-left-current. Equal left/right par pivot return.
+181|Invoke mapper per index and expand array results by one level; append scalar results directly.|Callback output array ho toh spread push, scalar normal push. Ye simplified dense-array implementation hai, sparse native fidelity claim nahi.
+182|Maintain rolling sum of k consecutive elements and maximize sum/k.|First k ka sum; next window mein entering add aur leaving subtract. Maximum sum divided by k answer.
+183|Snapshot length, skip absent indices, and terminate on first false predicate result.|Har present element test karo; predicate false mila toh immediately false. Empty ya only holes hain toh true.
+184|Snapshot length, skip holes, and return true as soon as an element satisfies predicate.|Present elements mein koi predicate true toh return true; empty ya all false par false.
+185|Use a stack; only positive previous asteroid and negative current asteroid can collide, cancel smaller magnitudes.|Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
+186|Scan initial length and return the index of the first predicate success, or -1.|Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
+187|Map each relevant number to its next greater value using a monotonic stack over reference array.|Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
+188|Collect pairs of each own enumerable string key and its value.|Object.keys se enumerable own keys, har key ke value ko [key,value] array mein add.
+189|Maintain nested count/string stack and expand bracketed segment on closing bracket.|Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
+190|Iterate entry objects and create own enumerable data properties using defineProperty, including special keys.|Pairs se key/value read aur defineProperty se write; '__proto__' setter invoke kiye bina normal own key create.
+191|Maintain character maps in both directions to ensure a one-to-one mapping between strings.|s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
+192|Return a wrapper that calls a supplied predicate and negates its truthiness.|Higher-order negate callback ke args forward karta hai aur predicate result ka boolean opposite return.
+193|Split words and map pattern symbols to words bijectively, rejecting conflicts in either direction.|Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
+194|Capture initial arguments and return a wrapper appending the later arguments when called.|Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
+195|Normalize rotation count and reverse entire array and the two segments to rotate right.|k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
+196|Invoke a callback n times with successive indices and collect its return values.|Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
+197|Compute maximum and minimum linear subarray sums; wrapping candidate is total minus minimum, handling all-negative input.|Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
+198|Pair keys with values by index, substituting null for missing or nullish values.|Keys list iterate karo aur corresponding vals[i] assign karo. Missing/nullish value ki jagah null; duplicate key par last wins.
+199|Count characters in one string and consume counts while scanning the other; lengths must match.|Frequency count characters add, second string subtract. Extra/missing char par anagram false.
+200|Find target's first and last positions using two binary-search boundary scans.|Lower/upper bound search se first >=target aur last <=target. Target absent [-1,-1].
+201|Binary-search largest integer whose square is no greater than the input.|Mid squared ko n se compare karo. Feasible mid store karke higher search karo; otherwise lower. Integer floor root milega.
+202|Use some over prefixes with startsWith, testing whether any candidate matches the beginning.|Prefixes list mein at least ek str.startsWith(prefix) true ho toh success; empty list false.
+203|Binary-search positive integer candidates, comparing their square with n until equal or exhausted.|Mid ka square compare karo; chhota toh higher candidate, bada toh lower. Exact match true, otherwise false.
+204|Match alphanumeric word tokens and retain the first strictly longest one.|Regex letters/digits wale words nikalti hai, reduce mein strict longer word hi replace karta hai. Tie pe pehla word.
+205|Reverse signed integer digits, reapply sign and reject results outside the 32-bit signed range.|Absolute digits reverse aur sign restore; -2^31..2^31-1 ke outside result 0 contract.
+206|Lowercase text, tokenize alphanumeric words, and count occurrences by word.|Text lowercase aur regex words extract; frequency dictionary each word +1. Punctuation separate hota hai.
+207|Start with the two base Fibonacci values and roll the pair n times.|Previous a,b se next a+b; pair update se O(1) variables mein nth Fibonacci.
+208|Normalize to lowercase alphanumeric characters and compare from both ends.|Punctuation/spaces hatao aur case normalize karo. Left/right se chars match till center; dono match hon toh palindrome.
+209|Track previous three Tribonacci values and replace them with next total.|T(n)=T(n-1)+T(n-2)+T(n-3); fixed three variables se nth result.
+210|For each stair endpoint, choose the cheaper arrival from previous one or two paid stairs.|DP mein cost to reach step previous two path costs plus respective step fee ka min. Top tak min cost.
+211|Walk arrays and records recursively, omitting undefined record properties while retaining other values.|Undefined object fields drop, nested object/array recursively transform. Array positions remove karne ki claim nahi.
+212|Count reachable signed sums by extending each prior sum with both +n and -n.|DP Map sum->ways. Har number se plus aur minus new sums, same sum ke ways accumulate; target count.
+213|Wrap setTimeout in a promise resolving after the given delay.|Promise executor timer set karta hai; await sleep se current async function pause, thread block nahi.
+214|Search board with DFS from candidate first-letter cells, remembering visited cells and backtracking.|Word char match par four neighbors recurse without reusing cell. Fail par visited undo; full word matched true.
+215|Cache in-flight promises keyed by serialized arguments and remove rejected entries for retry.|Concurrent same args same promise share karte hain; failure par cache delete so future retry possible.
+216|Build each Pascal row from adjacent values in the previous row, keeping edge ones.|First/last 1; interior previous row ke do adjacent terms sum. Requested rows collect.
+217|Pass resolved output from each asynchronous step into the next using await.|Async pipe har fn(current) ko sequentially await karta hai. Previous step ka resolved result agle step ka input banta hai.
+218|Use values in 1..n as indices; negate their indexed markers, reporting a value when its marker is already negative.|Absolute value se index=value-1 nikalo. Marker pehle negative ho toh repeated value, warna negate karo. Input in-place mutate hota hai.
+219|Split items into fixed-size groups, await parallel results within each group, and append in order.|Batch slice par Promise.all simultaneous mapping; next batch tab start jab current complete, output original order.
+220|Identify expected numbers in 1..n not present in input using membership or marked positions.|Input presence track karo; 1 se n tak absent values output list. Duplicate visits missing count alter nahi.
+221|Insert characters along nested trie nodes and mark word ends; prefix queries stop after traversed prefix.|Har char child node, complete word terminal marker. Prefix exists means traversal success, exact word ke liye marker.
+222|Use a fixed k-length rolling window to maintain maximum sum.|First k sum, next value add aur outgoing subtract; har window ka largest sum compare.
+223|Expand positive-number window until sum reaches target, then shrink to minimize length.|Right add; sum >=target par left remove karte hue shortest length save. No valid window contract 0.
+224|Maintain recent timestamps per ID; discard expired ones and reject calls at the limit.|Har key ke timestamps window se purane filter; count limit reach toh false, allowed par current time store.
+225|Keep a sliding window with counts of at most two value types, removing from left on third type.|Fruit types frequency Map; third unique aaye toh left shrink until only two. Largest valid length.
+226|Depth-first visit each dependency before its task using visited and visiting sets; throw on a back edge.|DFS mein dependency pehle resolve karo. visiting Set mein current node dobara mila toh cycle error; visited task repeat mat karo.
+227|Count zeroes in a moving window, shrink whenever more than k zeroes require flipping.|Ones streak with up to k zero flips: right expand, zeros>k par left remove, max valid window.
+228|Compose middleware through recursive dispatch with a guarded next callback.|Middleware ctx aur next accept karta hai; await next se downstream run, repeated next same dispatch index error.
+229|Advance subsequence pointer only when a matching character is encountered in the larger string.|Main string scan, desired next char match toh pointer++. All target chars order mein mile toh true.
+230|Store current state and lookup an allowed next-state transition for each event.|Machine initial state closure mein, event send par config[state].on[event] valid ho toh update; unknown event state same.
+231|Scan inward and at first mismatch test whether skipping either offending character leaves a palindrome.|Two pointers match. Ek mismatch par left+1 ya right-1 substring palindrome check; at most one deletion.
+232|Register factories in a Map and lazily cache their resolved instances.|resolve key missing instance par registered factory run, result cache. Missing registration error; singleton-style simplified container.
+233|Process each string using a stack where backspace removes previous surviving character, then compare results.|'#' aate hi stack pop; normal char push. End strings compare toh same edited text check.
+234|Split path and pattern into segments; static segments must match and colon segments capture params.|Segments ki count same chahiye; :id se parameter value capture karo. Static segment mismatch ho toh null, otherwise params object.
+235|Use a stack of path components, ignoring dot/empty and popping for dot-dot.|Unix path split '/'; '.' ignore, '..' previous directory pop, others push. Root slash se rebuild normalized path.
+236|Simulate pushes and pop matching desired sequence items as soon as stack top agrees.|Each pushed value stack par, while top equals next popped value pop. Entire sequence processed toh valid.
+237|Enumerate each consecutive k-element slice; reject window sizes outside the array bounds.|i=0..length-k tak k-length slices push. k<=0 ya k>length par [].
+238|Track five- and ten-dollar bills; make change for each payment greedily with available denominations.|Queue payment order maintain. 10 ke liye 5 return; 20 par 10+5 prefer else 3 five; unavailable false.
+239|Add binary digits from right to left with carry, building reversed result then correcting order.|Last bits plus carry sum, sum%2 output bit aur floor(sum/2) carry. Dono strings aur carry finish tak.
+240|Sort appetites and cookies ascending; match the smallest satisfying cookie to each child.|Smallest acceptable cookie se child satisfy karo; too-small cookies skip. Har satisfied child ka count badhao, greedy maximum milega.
+241|Remove leading and trailing whitespace with anchored regex replacements.|Regex start/end whitespace remove; beech ke spaces preserved. String conversion se input contract.
+242|Scan flowerbed, planting only if current and adjacent positions free; count possible placements.|Empty spot aur neighbors 0/out-of-bound hon toh plant mark. Immediate adjacent future placement prevented.
+243|Repeat-string implementation concatenates the original text count times.|Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
+244|Sort cars by decreasing starting position and compare arrival times to the fleet in front.|Target ke nearest se scan; current arrival time front fleet se late ho toh new fleet, else catch existing.
+245|Build enough repeated fill text, slice exact required prefix, prepend to original string.|TargetLen-currentLen pad length; fill repeat until sufficient aur exact prefix slice. Nonempty fill contract.
+246|Build columns as rows by reading matrix[row][column] for every coordinate.|Transpose mein positions swap: new row corresponding original column. Rectangular dimension reverse ho jati hai.
+247|Swap symmetric array positions with two pointers until they meet.|Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
+248|Sum both diagonal index positions while ensuring odd center contributes only once.|Primary [i][i], secondary [i][n-1-i]. Same center index ho toh once add.
+249|Recursively traverse nested arrays, accumulating only even numeric leaves.|Array nested ho toh values recursively process; number divisible by 2 sum mein, others ignore.
+250|Flood-fill connected cells of the original color using traversal, marking them new color.|Starting color save karo; matching four-neighbor cells nayi color se recolor. Old aur new same hon toh repeat traversal avoid.
+251|Count array values strictly matching the target.|Every occurrence scan karke value===target par counter increment; nonmatches ignore.
+252|Traverse each unseen land component, count its cells and retain maximum area.|Four-neighbor connected 1s ko visit mark karo aur size count. Har island ka largest count area answer hai.
+253|Build a new shallow object with the supplied prefix prepended to each own enumerable string key.|Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
+254|Walk the binary tree, adding a leaf value only when it is reached as a left child.|Left child leaf check (no child). Root/rightness ke leaves add nahi, remaining subtrees traverse.
+255|Use an entry predicate to copy matching object properties into a new record.|Callback key/value decide kare retain ya skip. Matching properties output mein same values.
+256|Check two subtrees as mirrors: left-left against right-right and left-right against right-left.|Symmetry ke liye roots same value aur opposite sides mirrored; null shapes bhi match.
+257|Count keys of plain records recursively; return zero for arrays and primitive values under this contract.|Object keys count mein 1 add per entry aur record-valued child recurse. Arrays aur primitives ko skip karta hai.
+258|Subtract node value from remaining target and accept only at a leaf with zero remainder.|Root-to-leaf path mein node values target se subtract; leaf par balance zero toh true. Intermediate zero enough nahi.
+259|Retry after a fixed timer delay until attempts are exhausted; propagate final rejection.|fn fail ho toh configured delay await, phir next try. Ye fixed delay implementation hai, exponential backoff nahi.
+260|Inorder traverse BST in ascending order and identify kth visited node.|Left-root-right BST sorted values deta hai. k-th visit par required smallest element.
+261|Map tasks to promises and collect with Promise.all, retaining input order.|Async callback operations parallel start, Promise.all result input indices maintain karta hai, not completion order.
+262|Compute height while detecting any subtree height difference beyond one.|Recursive left/right heights compare karo. Difference ek se bada ho toh subtree unbalanced hai, failure parent tak propagate karo.
+263|Debounce asynchronous invocations and settle all waiters for the burst with the latest call result.|Each call promise waiter register aur timer reset. Latest args se fn run, burst ke all promises same value/error receive.
+264|Dynamic programming tracks matching suffix lengths for pairs of positions, retaining the maximum contiguous match.|A[i]===B[j] toh diagonal previous length+1, else zero. Maximum contiguous repeated subarray length.
+265|Start an interval that accumulates tick numbers and clears itself at the requested limit.|Timer har tick number push karta hai, count limit reach par clearInterval aur promise resolve result list.
+266|Aggregate points by value, then apply nonadjacent-value dynamic programming to choose maximum earnings.|Same values total points combine; value n pick se n-1,n+1 conflict, house robber jaisa select/skip.
+267|Memoize initializer result separately per key; future calls for that key return stored value.|Map key missing par fn(key,rest) execute, stored result later reuse. Different keys independent initialize.
+268|Use dp[i] as minimum square count and minimize over subtracting each square not exceeding i.|Perfect squares 1,4,9... candidate subtract; dp[i-square]+1 ka minimum. Base dp[0]=0.
+269|Store subscriptions and invoke exact or trailing-wildcard prefix matches when emitting events.|Event name exact match ya prefix ending '*' ho toh callback deliver. Simple prefix matching, arbitrary glob support nahi.
+270|Maintain listener sets per event and return a closure removing the subscriber.|Subscription Set mein callback add; returned unsubscribe callback delete karta hai. Publish registered listeners ko notification.
+271|Count number frequencies and subtract the minimum observed frequency from the maximum.|Map mein frequencies count karo, highest count minus lowest observed count return. Empty array par zero.
+272|If present remove matching items; otherwise append value to a new array.|Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
+273|Count incoming and outgoing trust edges; find a person trusted by all others who trusts nobody.|Judge indegree n-1 aur outdegree 0 hona chahiye. Aisa candidate mile toh label, nahi toh -1.
+274|Copy array, remove element at source index, insert it at target index with splice.|Original copy karo, from index se item extract, to index par insert. Remaining values relative order retain.
+275|Inspect the shared endpoint in first two edges of a valid star graph.|Star graph ki har edge center share karti hai; first two edges ka common vertex center.
+276|Accumulate adjacent equal values into consecutive groups, starting a new bucket when value changes.|Current group ke last value se compare, equal toh same group; different toh new group. Global grouping nahi.
+277|Build undirected adjacency and perform graph traversal from source to destination.|Dono directions edges store, visited nodes mark karke BFS/DFS. Destination reachable true.
+278|Traverse each unseen node in adjacency matrix; increment component count at each starting point.|Unvisited city par traversal connected cities mark, one new province count. Repeat all nodes until visited.
+279|BFS through open grid cells with permitted eight-direction neighbors to find shortest path length.|Open start aur end validate karo, phir BFS level-wise eight neighbors visit. Destination pehli baar mile toh shortest path; impossible par -1.
+280|Binary-search the rising and falling sides to locate mountain peak.|Mid value next se smaller toh uphill -> right. Else downhill -> left incl mid. Meet at maximum.
+281|Trim and split name; use first two letters of single word or first and last initials.|Single name first 2 uppercase; multi-word first word aur last word ka initial uppercase, empty returns ''.
+282|Binary-search sorted paired values where pairs shift after singleton.|Mid even index ko pair boundary banao; matching pair toh singleton right, nahi toh left incl mid.
+283|Use Indian English number grouping and prepend rupee symbol.|Intl.NumberFormat('en-IN') lakhs/crores grouping apply, '₹' prepend. Ye display formatter, currency conversion nahi.
+284|Determine the largest k with triangular coin count k(k+1)/2 not exceeding available coins.|Row lengths 1..k ka sum triangular number. Coins enough hone wale maximum complete rows calculate.
+285|Recursively visit nested records and arrays, gathering each property value with the target key.|Object entries mein target key equality par value collect, child objects/arrays recurse. Multiple matches output.
+286|Use membership tracking to find two distinct positions whose values are double/half of each other.|Current x ke liye prior 2*x ya x/2 check, then current add. Two zeroes special valid pair.
+287|Sort a copied numeric array with descending comparator.|b-a comparator se high-to-low numerical order; copy use karke source untouched.
+288|Count frequencies of one array and consume a count for every match from the other.|Duplicate common values min frequency tak retain. Match par count decrement, zero par skip.
+289|Deduplicate numbers, sort descending and return the requested distinct rank.|Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
+290|Count available characters and decrement when constructing the requested note; fail on insufficient supply.|Magazine letters ki frequency count karo, note ke each letter par available count decrease. Missing count zero ho toh false.
+291|Use the arithmetic digital-root identity 1+((n-1)%9) for positive integers, with zero handled separately.|Digits repeated sum ka equivalent remainder-9 formula hai. n=0 par 0; positive n ke liye 1+((n-1)%9).
+292|Build Set of jewel symbols and count each matching stone occurrence.|Jewel types ko Set mein rakho, stones scan karo. Har matching stone par count increment, duplicate occurrences included hain.
+293|Exponentiation by squaring halves exponent and multiplies selected powers; invert for negative exponent.|Power binary decomposition se repeatedly square base; odd exponent par product multiply. Negative power reciprocal.
+294|Generate integers 1 through n, preferring divisibility by both 3 and 5, then individual rules.|15 ke multiples FizzBuzz, 3 ke Fizz, 5 ke Buzz; warna numeric string. Combined check pehle karna zaroori hai.
+295|Use sieve marking multiples of primes below n, then count unmarked candidates.|2 se prime candidates, each prime multiples composite mark. n strictly exclude, remaining count primes.
+296|Use stack to cancel adjacent equal characters, including new adjacency formed after removals.|Current char top equal ho toh pop pair; otherwise push. End stack join after all cascading removals.
+297|Repeatedly divide positive number by 2,3,5 until no such factor remains; check for one.|Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
+298|Find successive separator positions with indexOf and slice segments, handling empty separator separately.|Regex ke bina separator search, previous index se match tak substring push. Match missing par remainder; empty separator spread.
+299|Divide positive integer repeatedly by three while divisible; accept final one.|n>0 and divisible by 3 toh n/=3 repeat. Remaining 1 power of three, other false.
+300|Create all ID-indexed nodes first, then attach children to parents and collect root objects.|Pehle har id ke liye node aur empty children banao; parentId se child attach karo. Null parentId root list mein jata hai.
+301|Inspect every distinct index pair i<j and count absolute differences equal to k.|Nested loop har pair once visit karta hai; abs(nums[i]-nums[j])===k par count++. Quadratic sample solution.
+302|Recursively visit each node before its children and append its value in preorder.|Parent pehle output, phir children recursive order. Tree flatten se traversal sequence milti hai.
+303|Track whether adjacent elements remain nondecreasing or nonincreasing; accept either.|Increasing aur decreasing flags rakho; adjacent relation opposite ho toh flag false. Equal values dono directions allow.
+304|Count integer frequencies, and select the largest value equal to its own count.|Frequency Map mein n ka count n ho toh lucky; largest such number track, no match -1.
+305|Close over the current counter; return and decrement until zero, then remain zero.|Factory n capture karti hai; each call current number return aur decrement. Zero reach ke baad zero hi.
+306|Sort box types by units per box descending and greedily fill remaining truck capacity.|Per-box units highest first choose karo, remaining capacity tak boxes load. Greedy total units maximize karta hai.
+307|Capture a private incrementing counter and return prefix plus incremented number per call.|Closure mein n private state; next call ++n se prefix_1, prefix_2, etc. Separate factory independent.
+308|Sum Chebyshev distance max(abs(dx),abs(dy)) for each consecutive point.|Diagonal movement x/y simultaneously cover karta hai, time max(dx,dy). Har adjacent points ka total add.
+309|Test current value first, then recursively search nested values until a predicate match appears.|DFS mein current object pred satisfy toh return; otherwise children search. No match null (null sentinel contract).
+310|Maintain running total and append it for every encountered element.|Har number accumulator mein add aur current sum output; i-th result first i+1 numbers ka prefix total.
+311|Convert milliseconds to whole seconds, split minutes and seconds, and zero-pad both fields.|ms/1000 floor, totalSeconds/60 floor minutes aur %60 seconds. Dono 2-digit minimum padding.
+312|Find highest initial candy count and compare every child's candies plus extra against it.|Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
+313|Return unique values that occur in one input but not the other.|A aur B ke Set differences concatenate; dono mein common items exclude, unique result order stable by implementation.
+314|Interleave corresponding elements of first and second halves.|i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
+315|Map each own top-level boolean property to its negation; copy other values unchanged.|Config entries iterate; typeof boolean ho toh !v. Baaki values same, deep traversal is implementation mein nahi.
+316|Sum each customer's account row and keep highest row total.|2D accounts mein each row wealth sum, maximum compare. Input row components total one customer.
+317|Count equal-value index pairs, either directly or from frequency contributions.|Same value ke prior occurrences jitne naye equal pairs current index se bante hain. Count unordered i<j pairs.
+318|Split cookie pairs on semicolons and first equals, decode valid encoded values and preserve malformed encoding.|Cookie key/value segments trim; decodeURIComponent try, invalid percent text retain. Null-prototype dictionary; auth parser nahi.
+319|Collect lowercase English alphabet characters and test whether all 26 occur.|Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
+320|Use two pointers to swap only alphabetic characters while keeping other positions fixed.|Left/right non-letter skip; letters swap. Digits/punctuation original indices par unchanged.
+321|Buffer incoming items, emit a saved batch on reaching capacity, and flush any remainder.|Push buffer mein add; size limit par flushed list mein chunk save aur reset. flush leftover partial batch bhi collect.
+322|Require equal lengths and check if goal occurs as substring inside s+s.|Rotation cut-and-join ko doubled string mein substring represent kar sakte hain. Length same required.
+323|Keep parallel value and running-minimum stacks so min reads last running minimum.|Push value aur min(previousMin,v) store; pop dono. min current stack ka smallest O(1).
+324|Validate capitalization as all uppercase, all lowercase, or only first letter uppercase.|Word ke teen valid patterns check; mixed uppercase in middle invalid.
+325|Count integers in inclusive interval whose remainder parity is odd, via boundary-aware arithmetic.|Odd values har second integer par hote hain. Low/high bounds include karke odd count calculate.
+326|Keep items in arrival order, evict oldest when full, and return copied contents.|Capacity par shift oldest, new item push. items() snapshot copy deta hai; actual circular indices implementation nahi.
+327|Interpret uppercase column letters as base-26 digits A=1 through Z=26.|Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
+328|Construct chainable map/filter wrappers over arrays; subscribe iterates final values.|map/filter transformed array se new wrapper return; subscribe final values callback ko deliver. Simplified eager Observable, async stream nahi.
+329|XOR two bounded integers, then count set bits representing differing positions.|Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
+330|Split or match delimiters and convert following character to uppercase for camel case.|Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
+331|Group evens and odds so evens appear first, retaining appropriate group-order contract.|Parity check n%2===0. Evens first, odds afterward; sorting by value required nahi.
+332|Insert separators at camel transitions and spaces, lowercase, and normalize into kebab case.|Camel boundary aur whitespace ko hyphens mein convert, lower-case se URL-style words.
+333|Sort a copy and count positions whose original values differ from sorted arrangement.|Expected sorted copy; i par original !== sorted toh mismatch count. Source order intact.
+334|Identify two largest elements and compute product after subtracting one from each under positive-value contract.|Largest two values choose karke (max1-1)*(max2-1) calculate; sorted or scan approach.
+335|Strip non-digits and accepted prefix, then test ten digits beginning 6–9; format validation only.|Phone text normalize karke 91/0 prefix eligible case remove. Ten-digit pattern check; actual ownership/delivery verification nahi.
+336|Accumulate altitude gains from zero and track maximum altitude reached.|Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
+337|Search substring from current cursor; after match advance by substring length to prevent overlap.|indexOf match position; count++ aur cursor match+sub.length. Empty substring explicitly zero.
+338|For index i, (i+1)*(n-i) subarrays contain it; ceil(half) of those have odd length, so multiply by the contribution.|Har element kitne subarrays mein present hai count=(i+1)*(n-i). Odd length contribution ceil(count/2)*value, sab add karo.
+339|Normalize endpoints and use arithmetic-series formula for inclusive integer range.|lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
+340|Ensure each next value is at least previous+1; add required increments and track adjusted value.|Strict increasing means current>previous. Nahi toh current ko prev+1 tak badhao, difference operations count.
+341|Combine values across arrays, remove duplicates and numeric-sort ascending.|Arrays flatten karke Set mein unique values lo aur a-b sort karo. Source arrays unchanged, output sorted hai.
+342|Increase depth on opening parenthesis, decrease on closing, retain deepest count.|Opening bracket '(' par depth+1, ')' par depth-1. Maximum depth track karo; valid syntax assumption separately defined hai.
+343|Await every property value through parallel entries and rebuild object from resolved pairs.|Object.entries map async [key,await value], Promise.all complete par fromEntries. Key-value association preserved.
+344|Resolve the selected field according to the exercise's rule key and count matching values.|Each item ka requested property compare ruleValue se; exactly match par count++. Other properties don't affect.
+345|Join the array segments into strings and compare the concatenated values.|Segment boundaries matter nahi: ['ab','c'] aur ['a','bc'] dono 'abc', equality true.
+346|Recursively copy JSON-like arrays/objects and substitute matching leaf values.|Target primitive match par replacement, arrays/records recurse. Original tree mutate nahi, unmatched values remain.
+347|Split sentence into words and take first k, joining as one space-separated string.|Words split, slice(0,k) aur join. Sentence suffix discard; character-length truncation different hai.
+348|Capture current value and return an iterator-like record per call until exclusive end.|Closure cur start se increment step. cur>=end par done true/value null, otherwise current emit. Positive step assumed.
+349|Sort tokens by their final single-digit position, strip each trailing digit, then join in sorted order.|Each word ka last digit index compare karke sort; suffix hatao aur join. Single-digit positions ka contract hai.
+350|Walk nested records building dot-separated prefixes; treat arrays and primitive values as terminal leaves.|Each property path parent.key bana kar recurse. Leaf ya array reached toh path output, empty record no leaf.
+351|Copy even-position letters and replace each following digit with previous letter shifted by that digit.|'a1' mein a retain, digit 1 ko a+1=b se replace. Character code arithmetic pair-based contract.
+352|Save latest arguments with debounce timeout; flush cancels pending timer and invokes immediately.|Calls timer reset aur args save. flush pending ho toh clear timeout, latest fn ek baar immediately run.
+353|Use a stack to cancel adjacent same-letter pairs with opposite case, then join survivors.|Top aur current same lowercase but different original case ho toh pop; cascading pairs bhi remove.
+354|Retry only while failure predicate approves and retry budget remains; otherwise throw.|Catch mein shouldRetry(error) aur max attempts check. Dono allowed tab retry, nahi toh original error propagate.
+355|Build Set of allowed characters and count words whose every character belongs to it.|Each word ke har letter allowed Set mein hona chahiye. Ek disallowed letter word reject.
+356|Invoke leading call immediately; while throttled retain latest trailing arguments and replay on next slot.|Gate busy par latest args overwrite; timer tick queued call run kar sakta hai and gate next interval extend. Idle par release.
+357|Collect cities with outgoing paths, then find destination that never appears as a source.|All source cities Set banao, destination list mein absent source city terminal destination hai.
+358|Count text letters and calculate minimum available quotient for required balloon character counts.|b,a,n single; l,o double required. Frequencies se min(b,a,n,floor(l/2),floor(o/2)) word count.
+359|Apply Luhn alternating doubling from the right, subtract nine from doubled digits over nine, test sum modulo ten.|Rightmost se alternate digits double, >9 toh -9. Sum divisible by 10 checksum passes, actual card validity/payment nahi.
+360|Compute cross product of vectors between three points; nonzero implies noncollinearity.|Cross product (x2-x1)*(y3-y1)-(y2-y1)*(x3-x1) zero ho toh straight line. Nonzero par three points collinear nahi.
+361|Extract digits and calculate their product minus sum.|Number decimal digits loop, product multiply each digit aur sum add. Output product-sum.
+362|Inspect positions of set bits and retain largest distance between consecutive ones.|Binary representation scan; previous 1 index remember, next 1 par gap calculate. Largest adjacent set-bit distance.
+363|Parse comma-separated fields with a quoted-state flag, treating doubled quotes as escapes.|Quoted segment mein comma literal; doubled quote single quote character. Closing quote/invalid syntax verify, trailing empty field retain.
+364|Maximize distinct candy types subject to half-total share, using Set cardinality.|Unique candy types count aur maximum n/2 candies allowed; smaller value max variety.
+365|Split text into lines, ignore blank/comments, parse first equals into key and value.|Line trim; '#' comment skip. First '=' se key aur remaining value split, whitespace trim. Trusted simple config parser.
+366|Count frequencies and maximize combined count for value v and v+1 when both exist.|Harmonious subsequence max-min exactly 1. Frequency Map mein adjacent values ke counts sum ka maximum.
+367|Require four decimal parts, reject leading zeros except zero, and validate 0–255 range.|IPv4 dot split exactly 4; digit syntax no extra leading zeros, each <=255. Network ownership validation nahi.
+368|Track first/last positions and occurrence count per value; choose smallest span among max-frequency values.|Degree highest frequency. Same degree wale each value ke first-last span min select, shortest subarray ka length.
+369|Match leading hash with exactly three or six hexadecimal characters under the specified color format.|Hash ke baad exactly 3 ya 6 hex digits regex se verify karo. CSS named colors aur alpha variants is contract mein nahi.
+370|Sort array and sum smaller value of each adjacent pair to maximize total pair minima.|Ascending sort ke positions 0,2,4,... pair min. Adjacent pairing greedy maximum min sum.
+371|Scale counts at thousand/million thresholds and round to one decimal, otherwise output original number text.|1000 se upar K aur million se upar M unit choose karo. One decimal tak rounded display hai, exact raw count nahi.
+372|Simulate score operations: numeric push, plus last two sum, double last, cancel last; sum stack.|Baseball record history stack use karo. C pop, D top double, '+' last two add, final valid scores sum.
+373|Track folder depth, parent navigation reducing depth but never below root, stay ignored.|../ par depth reduce but zero se neeche nahi, ./ same, child par increase. Root tak required operations current depth hai.
+374|For each valid split between characters, maximize left zero count plus right one count.|Split both nonempty. Left move par zero count add, right se removed one subtract, best score.
+375|Compare with alternating 0101 and 1010 patterns and take smaller mismatch count.|Binary string ko 0101 aur 1010 patterns se compare karo. Har mismatch ek flip; dono counts ka minimum answer.
+376|Count selected-range words whose first and last letter both belong to lowercase vowel set.|Indices l..r inclusive, w[0] aur last char vowels hon toh count++. Middle letters irrelevant.
+377|Maintain array-backed min heap using bubble-up on push and sift-down on pop.|New item end aur parent se swap until heap valid. Pop root minimum, last root par move aur smaller child se sift.
+378|Count frequencies, then sum values occurring exactly once.|Frequency Map banao, count===1 wale numbers add; duplicate group total omit.
+379|Append call records and drop oldest when capacity exceeded; return a copy of recent history.|Bounded history array mein log add, length>cap toh shift. recent() copy, older records discarded.
+380|Sum original array values and total of their decimal digits, then return absolute difference.|Element sum alag; each number ke digits add karke digit sum. Dono difference absolute.
+381|Maintain prefix total and derive suffix total, storing absolute left/right sum difference per index.|Total sum available; right=total-left-current. abs(left-right) output aur left update.
+382|For each original key and its tag list, append that key to the tag's output group.|Reverse mapping: category->tags list ko tag->categories list mein convert. Shared tag multiple keys collect.
+383|Find two smallest prices; buy if their sum fits money, otherwise retain all money.|Cheapest two chocolates choose, total<=money toh remaining money-total; warna full amount return.
+384|Count soldiers per row and sort row indices by count then original index.|Rows ki 1s count, weakness ascending and tie smaller row index. First k indices output.
+385|Map every value to bucket lower bound floor(value/size)*size and increment count.|Bucket boundaries fixed size; negative numbers floor correctly lower range. Every count bucket key mein.
+386|Scan from upper-right corner of a nonincreasing matrix; a negative cell means all cells below in that column are negative.|Top-right se scan. Negative mila toh neeche remaining rows ka count add aur left move; nonnegative par down move.
+387|Compute weighted value sum divided by total weight, returning zero for zero total weight and two-decimal rounding.|Sum(v*w)/sum(w) se weighted measure calculate karo. Total weight zero ho toh zero; otherwise 2 decimal rounding.
+388|Compare each nonfirst-row/nonfirst-column element to its upper-left diagonal neighbor.|Toeplitz mein down-right diagonals same value hote hain. m[r][c] !== m[r-1][c-1] toh false.
+389|Calculate each row minimum and each column maximum; return values satisfying both in the defined distinct-value domain.|Row mins nikalo aur column maxima check. Dono sets common value lucky number (distinct input assumption).
+390|Maintain rolling sum of last k numbers and report rounded average for each complete window.|Right element add aur index>=k par outgoing subtract; full k window sum/k ko two decimal round.
+391|Count four boundary edges per land cell minus shared interior edges.|Har land cell chaar edges deta hai; neighboring land ke shared edges remove karo. Water ya boundary wali sides perimeter mein.
+392|Check total element counts match, then map flattened elements into target row/column dimensions; otherwise return original.|Old rows*cols equals required dimensions ho toh flatten and chunk; mismatch original matrix return.
+393|Split each sentence into words and retain maximum count.|Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
+394|Replace '()' with o and '(al)' with al, leaving G tokens untouched.|Goal command encoded forms fixed replacements se decode: G same, ()->o, (al)->al.
+395|Replace every dot in IPv4 text with bracketed dot.|String '.' ko '[.]' replace; ye defanged display hai, address validity validate nahi.
+396|For strings consisting only of a and b, reject any adjacent ba transition.|Agar 'ba' substring hai toh b ke baad a aaya, order invalid. Sirf a/b input mein ba absent means all a before b.
+397|Sort a copy, then use two pointers: when smallest plus largest is below target, all intermediate pairs with smallest also qualify.|Sorted endpoints ka sum<target ho toh left ke saath right-left pairs valid, count add aur left++; otherwise right--.
+398|Alternate available characters from both strings and append any remaining tail.|i se first char, second char push; shorter exhausted hone par longer remainder continue.
+399|Swap vowels at left/right positions while skipping consonants and preserving their indices.|Left/right vowel positions find karo aur swap. Non-vowels skip hote hain, so consonants apni positions par remain.
+400|Merge adjacent equal values by doubling the first and zeroing the second, then move nonzeros forward.|Left-to-right equal neighbors par x*=2 and next=0; phir all zeros end mein compact stable nonzero order.
+401|Scan words in order and return the first that equals its reversed text.|Har word palindrome check; pehla matching return. None ho toh empty string.
+402|Sort scores and minimize s[i+k-1]-s[i] over every k-sized sorted window.|Sorted array ke k consecutive scores lo aur highest-lowest gap calculate karo. Sab windows mein minimum difference answer.
+403|Track previous occurrence indices or maintain recent-window membership, accepting repeats within k positions.|Same value ki last index se current distance <=k toh true; older repeats enough nahi.
+404|Binary-search using arr[i]-(i+1) as the number of missing integers before that index; return lower bound plus k.|Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
+405|Sort input and test candidate x from one to length against the number of values at least x.|Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
+406|For each value in first array, ensure all second-array distances exceed d, then count successes.|Every x in A ke liye abs(x-y)>d for all B. Ek close y milte hi x exclude.
+407|Count odd/even positions and choose smaller group to move at unit cost.|Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
+408|Replace first occurrence of digit 6 with 9 to maximize the resulting number.|Most significant 6 ko 9 karne se largest increase milta hai; none ho toh same number.
+409|Track L/R balance, increment split count whenever it resets to zero.|L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
+410|Consume smallest available value for I and largest for D; append the remaining number.|Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
+411|Select k largest indexed values, then sort selected indices to restore original subsequence order.|Value sort descending se top k choose, indices sort ascending. Subsequence order preserved, sum maximum.
+412|Count each integer's set bits and sort by count, breaking ties numerically.|Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
+413|Use reference ordering for specified values and numeric ascending order for all remaining values.|Second array rank Map; first array values known ranks par sort. Unlisted elements ascending last.
+414|Sort values, find minimum adjacent gap and return all adjacent pairs attaining it.|Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
+415|Sort and compare product of largest pair with product of smallest pair.|Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
+416|Filter numbers divisible by both two and three, then compute integer average per contract.|n%6===0 condition. Count aur sum se floor average; no valid element zero.
+417|Build frequency counts for each word and retain minimum frequency of each character across all words.|Har letter ka min count all words mein common occurrences decide. min times char append.
+418|Tokenize and normalize paragraph, exclude banned words and choose most frequent allowed word.|Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
+419|Check each normalized word against keyboard row membership and include only single-row words.|QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
+420|Reverse characters within each word and keep the original word sequence.|Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
+421|Identify maximum and check whether it is at least twice every other element; return its index or -1.|Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
+422|Deduplicate and sort values descending; return third rank if present, otherwise maximum.|Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
+423|Count current consecutive ones, reset on zero and retain maximum streak.|1 par running count++, non-one par reset, largest count returned.
+424|Group runs of adjacent integers and express singleton or start-to-end strings.|Sorted unique ints mein current previous+1 ho toh range continue. Gap par range format 'a->b' ya single number.
+425|Perform first and last binary searches for equal target, then calculate last-first+1.|First occurrence left search, last right search; both boundaries se count. Absent target zero.
+426|For n>3 repeatedly extract factor 3 until the remainder is 2, 3 or 4, then multiply; handle small n by n-1.|Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
+427|Use signed 32-bit XOR sign bit under the exercise's integer domain.|a XOR b nonnegative means sign bits same. Ye 32-bit signed convention hai, arbitrary large Numbers/fraction sign test nahi.
+428|Require a strictly ascending prefix followed by strictly descending suffix with an interior peak.|Pehle increase until peak; peak endpoints valid nahi. Phir strict decrease to end. Plateau fail.
+429|Represent each row and column as an ordered sequence and count equal row-column pairs.|Rows sequence keys count karo, har column sequence matching row frequency add. Order equality required.
+430|Recover original sequence by XORing previous recovered value with next encoded element.|Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
+431|Apply XOR across n values generated by start+2*i.|Sequence arithmetic formula se each value, running XOR acc starting zero. n items process.
+432|Find distinct increasing sequence values x, x+diff, x+2*diff using membership checks.|Set mein x plus diff aur double diff present ho toh valid arithmetic triplet count.
+433|Deduplicate each input, count array membership per value, and keep numbers present in at least two arrays.|Har array ke within duplicates ignore; cross-array membership count>=2 value output.
+434|Count character occurrences and verify all nonzero frequency values are equal.|Map counts values compare against first frequency. Different count ho toh false, otherwise equal-frequency condition.
+435|Compute digit sum for each number in inclusive interval, group balls by that sum and track maximum bucket size.|Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
+436|For each point sharing x or y with target, minimize Manhattan distance, preserving earliest tie index.|Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
+437|Track sign through negatives and return zero immediately if any zero occurs.|Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
+438|Exclude minimum and maximum salary from sum, then divide by remaining count.|Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
+439|Sort values and check if all adjacent differences equal the first difference.|Ascending sort possible progression order; consecutive gap same ho toh true.
+440|Collect values by row-minus-column diagonal, sort and write them back in traversal order.|Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
+441|Sort ice-cream costs ascending and buy greedily until next exceeds remaining coins.|Cheapest first purchase maximum count allow. Coins subtract per item, insufficient par stop.
+442|Count frequencies, choose values by descending frequency until at least half of array positions removed.|Highest frequencies ke numbers pehle remove karo, taaki fewer distinct values se half array remove ho. Cumulative removed threshold track.
+443|Record final occurrence of every character; expand current partition boundary to cover them all.|Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
+444|Sort weights; pair lightest with heaviest if they fit, otherwise seat heaviest alone.|Heaviest boat required; lightest allowed ho toh pair and consume both. Every iteration one boat count.
+445|Maintain increasing digit stack, removing larger previous digits while deletion budget remains; trim leading zeros.|Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
+446|Evaluate matched parenthesis score where empty pair scores one and nesting doubles inner score.|() ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
+447|Track unmatched open parentheses and extra closing ones; their sum gives required insertions.|')' ke liye open available ho toh decrement, otherwise missing open count. End unmatched opens + missing opens.
+448|Push characters and remove suffix abc whenever formed; accept empty residual stack.|Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
+449|Trim whitespace, read optional sign and contiguous digits, then clamp result to signed 32-bit bounds.|Atoi mein leading spaces skip, optional sign read, digits non-digit tak parse karo. Signed 32-bit bounds ke outside clamp.
+450|Multiply individual digit pairs into positional result array and propagate carries, removing leading zeros.|Long multiplication har digit pair contribution positions i+j ke aas-paas add. Carry normalize aur zero formatting.
+451|Sort side lengths descending and find first triple satisfying triangle inequality; return its perimeter.|Largest sides se try karo; smaller two sum > largest ho toh valid triangle. First valid descending triple ka sum maximum perimeter.
+452|Use frequency or membership counts to count unique pairs with absolute difference k; handle k=0 duplicates separately.|k>0 par x+k exists toh unique pair, k=0 par frequency>=2. Negative k invalid under contract.
+453|Maintain normalized prefix remainders; equal remainders indicate subarray sum divisible by k.|Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
+454|Treat zero as minus one and one as plus one; equal prefix sums imply balanced subarray, track earliest index.|Zeros/ones count balance prefix; same balance repeat toh interval equal counts. First occurrence se longest gap.
+455|Maintain a fixed-length character frequency window matching the pattern counts; return matching starts.|Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
+456|Slide pattern-length window over text and check whether any window's character counts match target.|Permutation contiguous substring ke letter counts same hote hain. Fixed-size window match milte hi true.
+457|Compare cross products relative to first segment for all remaining points, avoiding division by slope.|Vertical line bhi handle: dx*dy2===dy*dx2. Koi point relation mismatch toh not straight.
+458|Find strictly rising then strictly falling contiguous segments and retain longest mountain with both sides.|Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
+459|Sort each row and sum the maximum across rows at every corresponding removal round.|Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
+460|Run DP from bottom row upward, adding each cell to smaller of its two child path totals.|Triangle bottom row base lo, upper parent value + min(child1,child2) se update karo. Top cell lowest path sum hai.
+461|Compute grid path counts from top/left, resetting blocked cells to zero.|Blocked grid cell par dp zero karo. Free cell ke liye above+left counts add, last cell total paths.
+462|Generate ugly numbers in increasing order using pointers for previously generated values times 2, 3 and 5.|Next min(2*a,3*b,5*c) generate karo; equal minimum dene wale pointers advance to avoid duplicates. nth sequence value answer.
+463|DP tracks largest square ending at each 1 cell using minimum of top, left and diagonal plus one.|1 cell par min(upper,left,diagonal)+1 side length, zero resets. Max side squared area.
+464|Use interval DP: matching endpoints extend inside palindrome, otherwise drop one endpoint optimally.|s[l]===s[r] then 2+inner LPS; mismatch max LPS(l+1,r),LPS(l,r-1). Longest subsequence contiguous nahi.
+465|Backtrack by choosing each keypad letter for each digit, collecting completed combinations.|Digit->letters mapping. Har position available char choose, next recurse; all digits processed par string save.
+466|Initialize one way for amount zero, loop coins outside amounts to count combinations without ordering duplicates.|dp[0]=1. Har coin outer loop mein process karo aur amount ascending update. Combination counting mein order duplicates avoid hote hain.
+467|Build graph adjacency and traverse from each unvisited vertex to count connected components.|Undirected edges dono sides; unvisited vertex par DFS/BFS and count++. Isolated nodes bhi component.
+468|Two-color each connected component; reject an edge joining vertices assigned identical colors.|Graph ko 0/1 colors alternately assign karo. Already colored neighbor same color ho toh odd-cycle conflict, bipartite nahi.
+469|Recursively add current node value and both child subtree sums.|Null node contributes 0; root val + left sum + right sum se total tree values.
+470|Traverse tree level by level and record the final node value of each breadth-first layer.|BFS mein har level ka size pehle save karo; us level ke last visited node ki value right-side view mein add.

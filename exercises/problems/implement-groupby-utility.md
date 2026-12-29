@@ -32,6 +32,27 @@ Expected output:
 3. Run `node scripts/check.mjs implement-groupby-utility starter` from the repository root.
 4. Review the [sample solution](../solution/implement-groupby-utility.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Derive a key for each item and append to a bucket in a null-prototype dictionary.
+
+**Hinglish:** Property ya callback se group key nikalo, corresponding array mein item push. Null prototype special keys safely store karta hai.
+
+## Full sample solution
+
+```js
+function groupBy(arr, key) {
+  const out = Object.create(null);
+  for (const item of arr) {
+    const k = typeof key === 'function' ? key(item) : item[key];
+    (out[k] ??= []).push(item);
+  }
+  return out;
+}
+
+module.exports = { groupBy };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

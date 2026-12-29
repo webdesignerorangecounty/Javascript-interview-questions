@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-key-value-pairs-to-object starter` from the repository root.
 4. Review the [sample solution](../solution/convert-key-value-pairs-to-object.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Convert [key,value] pairs to properties in an object, with duplicate keys overwritten.
+
+**Hinglish:** Pairs destructure k,v aur object mein assign; duplicate key ka last value final.
+
+## Full sample solution
+
+```js
+function fromPairs(pairs) {
+  const out = {}; for (const [k, v] of pairs) out[k] = v; return out;
+}
+
+module.exports = { fromPairs };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

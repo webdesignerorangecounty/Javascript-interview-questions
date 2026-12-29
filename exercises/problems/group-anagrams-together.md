@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs group-anagrams-together starter` from the repository root.
 4. Review the [sample solution](../solution/group-anagrams-together.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort letters of each word to form a canonical signature, then group by signature.
+
+**Hinglish:** Anagram ke letters sort hone par same key milti hai; Map mein same key ke words collect karo.
+
+## Full sample solution
+
+```js
+function groupAnagrams(strs) {
+  const map=new Map(); for(const s of strs){ const k=s.split('').sort().join(''); if(!map.has(k)) map.set(k,[]); map.get(k).push(s); } return Array.from(map.values());
+}
+
+module.exports = { groupAnagrams };
+```
+
 ## Fixture contract
 
 - **Standard example case**

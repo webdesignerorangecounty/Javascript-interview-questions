@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs compute-island-perimeter-in-grid starter` from the repository root.
 4. Review the [sample solution](../solution/compute-island-perimeter-in-grid.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count four boundary edges per land cell minus shared interior edges.
+
+**Hinglish:** Har land cell chaar edges deta hai; neighboring land ke shared edges remove karo. Water ya boundary wali sides perimeter mein.
+
+## Full sample solution
+
+```js
+function islandPerimeter(g) {
+  let p=0; for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]===1){ p+=4; if(r>0&&g[r-1][c]) p-=2; if(c>0&&g[r][c-1]) p-=2; } return p;
+}
+
+module.exports = { islandPerimeter };
+```
+
 ## Fixture contract
 
 - **Standard example case**

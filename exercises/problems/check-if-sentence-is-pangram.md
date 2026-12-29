@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs check-if-sentence-is-pangram starter` from the repository root.
 4. Review the [sample solution](../solution/check-if-sentence-is-pangram.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Collect lowercase English alphabet characters and test whether all 26 occur.
+
+**Hinglish:** Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
+
+## Full sample solution
+
+```js
+function checkIfPangram(s) {
+  return new Set(s.toLowerCase().replace(/[^a-z]/g,'')).size === 26;
+}
+
+module.exports = { checkIfPangram };
+```
+
 ## Fixture contract
 
 - **Standard example case**

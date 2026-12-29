@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs left-and-right-sum-differences starter` from the repository root.
 4. Review the [sample solution](../solution/left-and-right-sum-differences.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain prefix total and derive suffix total, storing absolute left/right sum difference per index.
+
+**Hinglish:** Total sum available; right=total-left-current. abs(left-right) output aur left update.
+
+## Full sample solution
+
+```js
+function leftRightDifference(nums) {
+  const tot=nums.reduce((a,b)=>a+b,0); let l=0; return nums.map(x=>{ const r=tot-l-x; const d=Math.abs(l-r); l+=x; return d; });
+}
+
+module.exports = { leftRightDifference };
+```
+
 ## Fixture contract
 
 - **Standard example case**

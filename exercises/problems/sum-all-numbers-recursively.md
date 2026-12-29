@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-all-numbers-recursively starter` from the repository root.
 4. Review the [sample solution](../solution/sum-all-numbers-recursively.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Return numeric leaves directly; recursively sum children in arrays and objects, ignoring other primitives.
+
+**Hinglish:** Number leaf sum mein include, arrays/object children recurse; non-numeric value zero contribute.
+
+## Full sample solution
+
+```js
+function sumNested(val) {
+  if (typeof val === 'number') return val; if (!val || typeof val !== 'object') return 0; const items = Array.isArray(val) ? val : Object.values(val); return items.reduce((s, x) => s + sumNested(x), 0);
+}
+
+module.exports = { sumNested };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

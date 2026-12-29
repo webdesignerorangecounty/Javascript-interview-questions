@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs negate-higher-order-predicate starter` from the repository root.
 4. Review the [sample solution](../solution/negate-higher-order-predicate.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Return a wrapper that calls a supplied predicate and negates its truthiness.
+
+**Hinglish:** Higher-order negate callback ke args forward karta hai aur predicate result ka boolean opposite return.
+
+## Full sample solution
+
+```js
+function negate(pred) {
+  return function(...args){ return !pred.apply(this, args); };
+}
+
+module.exports = { negate };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

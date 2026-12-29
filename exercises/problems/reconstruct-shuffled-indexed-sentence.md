@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reconstruct-shuffled-indexed-sentence starter` from the repository root.
 4. Review the [sample solution](../solution/reconstruct-shuffled-indexed-sentence.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort tokens by their final single-digit position, strip each trailing digit, then join in sorted order.
+
+**Hinglish:** Each word ka last digit index compare karke sort; suffix hatao aur join. Single-digit positions ka contract hai.
+
+## Full sample solution
+
+```js
+function sortSentence(s) {
+  return s.split(' ').sort((a,b)=>a.slice(-1)-b.slice(-1)).map(w=>w.slice(0,-1)).join(' ');
+}
+
+module.exports = { sortSentence };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs max-sum-of-subarray-size-k starter` from the repository root.
 4. Review the [sample solution](../solution/max-sum-of-subarray-size-k.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use a fixed k-length rolling window to maintain maximum sum.
+
+**Hinglish:** First k sum, next value add aur outgoing subtract; har window ka largest sum compare.
+
+## Full sample solution
+
+```js
+function maxSumSubarrayK(nums, k) {
+  if(nums.length<k) return 0; let s=0; for(let i=0;i<k;i++) s+=nums[i]; let best=s; for(let i=k;i<nums.length;i++){ s+=nums[i]-nums[i-k]; best=Math.max(best,s); } return best;
+}
+
+module.exports = { maxSumSubarrayK };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-jewels-inside-stones starter` from the repository root.
 4. Review the [sample solution](../solution/count-jewels-inside-stones.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build Set of jewel symbols and count each matching stone occurrence.
+
+**Hinglish:** Jewel types ko Set mein rakho, stones scan karo. Har matching stone par count increment, duplicate occurrences included hain.
+
+## Full sample solution
+
+```js
+function numJewelsInStones(jewels, stones) {
+  const s=new Set(jewels); let c=0; for(const ch of stones) if(s.has(ch)) c++; return c;
+}
+
+module.exports = { numJewelsInStones };
+```
+
 ## Fixture contract
 
 - **Standard example case**

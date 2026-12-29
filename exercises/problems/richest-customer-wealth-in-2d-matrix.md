@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs richest-customer-wealth-in-2d-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/richest-customer-wealth-in-2d-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sum each customer's account row and keep highest row total.
+
+**Hinglish:** 2D accounts mein each row wealth sum, maximum compare. Input row components total one customer.
+
+## Full sample solution
+
+```js
+function maximumWealth(accounts) {
+  return Math.max(0, ...accounts.map(r=>r.reduce((a,b)=>a+b,0)));
+}
+
+module.exports = { maximumWealth };
+```
+
 ## Fixture contract
 
 - **Standard example case**

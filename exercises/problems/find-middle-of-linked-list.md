@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-middle-of-linked-list starter` from the repository root.
 4. Review the [sample solution](../solution/find-middle-of-linked-list.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Advance slow pointer once and fast pointer twice until fast reaches end.
+
+**Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
+
+## Full sample solution
+
+```js
+function middleNodeVal(head) {
+  let s=head, f=head; while(f&&f.next){ s=s.next; f=f.next.next; } return s?s.val:null;
+}
+
+module.exports = { middleNodeVal };
+```
+
 ## Fixture contract
 
 - **Standard example case**

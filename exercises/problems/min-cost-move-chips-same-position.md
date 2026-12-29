@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs min-cost-move-chips-same-position starter` from the repository root.
 4. Review the [sample solution](../solution/min-cost-move-chips-same-position.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count odd/even positions and choose smaller group to move at unit cost.
+
+**Hinglish:** Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
+
+## Full sample solution
+
+```js
+function minCostToMoveChips(pos) {
+  let odd=0,even=0; for(const p of pos) if(p%2) odd++; else even++; return Math.min(odd,even);
+}
+
+module.exports = { minCostToMoveChips };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-three-points-are-non-collinear starter` from the repository root.
 4. Review the [sample solution](../solution/check-three-points-are-non-collinear.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute cross product of vectors between three points; nonzero implies noncollinearity.
+
+**Hinglish:** Cross product (x2-x1)*(y3-y1)-(y2-y1)*(x3-x1) zero ho toh straight line. Nonzero par three points collinear nahi.
+
+## Full sample solution
+
+```js
+function isBoomerang(p) {
+  return (p[1][0]-p[0][0])*(p[2][1]-p[0][1]) !== (p[2][0]-p[0][0])*(p[1][1]-p[0][1]);
+}
+
+module.exports = { isBoomerang };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-connected-components-provinces starter` from the repository root.
 4. Review the [sample solution](../solution/count-connected-components-provinces.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Traverse each unseen node in adjacency matrix; increment component count at each starting point.
+
+**Hinglish:** Unvisited city par traversal connected cities mark, one new province count. Repeat all nodes until visited.
+
+## Full sample solution
+
+```js
+function findProvinces(mat) {
+  const n=mat.length, seen=new Set(); let cnt=0; function dfs(i){ seen.add(i); for(let j=0;j<n;j++) if(mat[i][j]&&!seen.has(j)) dfs(j); } for(let i=0;i<n;i++) if(!seen.has(i)){cnt++; dfs(i);} return cnt;
+}
+
+module.exports = { findProvinces };
+```
+
 ## Fixture contract
 
 - **Standard example case**

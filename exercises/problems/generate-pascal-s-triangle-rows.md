@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs generate-pascal-s-triangle-rows starter` from the repository root.
 4. Review the [sample solution](../solution/generate-pascal-s-triangle-rows.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build each Pascal row from adjacent values in the previous row, keeping edge ones.
+
+**Hinglish:** First/last 1; interior previous row ke do adjacent terms sum. Requested rows collect.
+
+## Full sample solution
+
+```js
+function generatePascal(rows) {
+  const out=[]; for(let i=0;i<rows;i++){ const r=new Array(i+1).fill(1); for(let j=1;j<i;j++) r[j]=out[i-1][j-1]+out[i-1][j]; out.push(r); } return out;
+}
+
+module.exports = { generatePascal };
+```
+
 ## Fixture contract
 
 - **Standard example case**

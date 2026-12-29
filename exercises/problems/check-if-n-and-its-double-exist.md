@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-if-n-and-its-double-exist starter` from the repository root.
 4. Review the [sample solution](../solution/check-if-n-and-its-double-exist.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use membership tracking to find two distinct positions whose values are double/half of each other.
+
+**Hinglish:** Current x ke liye prior 2*x ya x/2 check, then current add. Two zeroes special valid pair.
+
+## Full sample solution
+
+```js
+function checkIfDoubleExist(arr) {
+  const seen=new Set(); for(const x of arr){ if(seen.has(x*2)||(x%2===0&&seen.has(x/2))) return true; seen.add(x); } return false;
+}
+
+module.exports = { checkIfDoubleExist };
+```
+
 ## Fixture contract
 
 - **Standard example case**

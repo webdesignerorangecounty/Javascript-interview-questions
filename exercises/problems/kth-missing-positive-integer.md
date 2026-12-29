@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs kth-missing-positive-integer starter` from the repository root.
 4. Review the [sample solution](../solution/kth-missing-positive-integer.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search using arr[i]-(i+1) as the number of missing integers before that index; return lower bound plus k.
+
+**Hinglish:** Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
+
+## Full sample solution
+
+```js
+function findKthPositive(arr, k) {
+  let l=0,r=arr.length-1; while(l<=r){ const m=(l+r)>>1; if(arr[m]-(m+1)<k) l=m+1; else r=m-1; } return l+k;
+}
+
+module.exports = { findKthPositive };
+```
+
 ## Fixture contract
 
 - **Standard example case**

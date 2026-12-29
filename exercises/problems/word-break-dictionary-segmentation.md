@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs word-break-dictionary-segmentation starter` from the repository root.
 4. Review the [sample solution](../solution/word-break-dictionary-segmentation.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Mark dp[i] true if a prior reachable prefix ends before a dictionary word spanning to i.
+
+**Hinglish:** String prefix segmentation DP: agar dp[j] true aur s[j:i] dictionary word hai toh dp[i] true. End reachable answer.
+
+## Full sample solution
+
+```js
+function wordBreak(s, wordDict) {
+  const set=new Set(wordDict), dp=new Array(s.length+1).fill(false); dp[0]=true; for(let i=1;i<=s.length;i++) for(let j=0;j<i;j++) if(dp[j]&&set.has(s.slice(j,i))){dp[i]=true; break;} return dp[s.length];
+}
+
+module.exports = { wordBreak };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs next-greater-element-in-subset starter` from the repository root.
 4. Review the [sample solution](../solution/next-greater-element-in-subset.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Map each relevant number to its next greater value using a monotonic stack over reference array.
+
+**Hinglish:** Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
+
+## Full sample solution
+
+```js
+function nextGreaterElement(sub, nums) {
+  const map=new Map(), st=[]; for(const n of nums){ while(st.length&&st[st.length-1]<n) map.set(st.pop(), n); st.push(n); } return sub.map(x=>map.get(x)??-1);
+}
+
+module.exports = { nextGreaterElement };
+```
+
 ## Fixture contract
 
 - **Standard example case**

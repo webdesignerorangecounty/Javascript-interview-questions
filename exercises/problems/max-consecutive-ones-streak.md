@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs max-consecutive-ones-streak starter` from the repository root.
 4. Review the [sample solution](../solution/max-consecutive-ones-streak.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count current consecutive ones, reset on zero and retain maximum streak.
+
+**Hinglish:** 1 par running count++, non-one par reset, largest count returned.
+
+## Full sample solution
+
+```js
+function findMaxConsecutiveOnes(nums) {
+  let c=0, best=0; for(const n of nums){ c = n===1 ? c+1 : 0; best=Math.max(best,c); } return best;
+}
+
+module.exports = { findMaxConsecutiveOnes };
+```
+
 ## Fixture contract
 
 - **Standard example case**

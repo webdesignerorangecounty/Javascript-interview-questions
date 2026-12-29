@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-leaf-values-in-nested-object starter` from the repository root.
 4. Review the [sample solution](../solution/count-leaf-values-in-nested-object.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Treat primitive/null as one leaf; recursively total children of each nested container.
+
+**Hinglish:** Object/array values recursively visit karo. Non-object ya null ek leaf, empty container no leaves.
+
+## Full sample solution
+
+```js
+function countLeaves(obj) {
+  if (obj === null || typeof obj !== 'object') return 1; let sum = 0; for (const v of Object.values(obj)) sum += countLeaves(v); return sum;
+}
+
+module.exports = { countLeaves };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

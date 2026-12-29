@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs check-symmetric-mirror-tree starter` from the repository root.
 4. Review the [sample solution](../solution/check-symmetric-mirror-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Check two subtrees as mirrors: left-left against right-right and left-right against right-left.
+
+**Hinglish:** Symmetry ke liye roots same value aur opposite sides mirrored; null shapes bhi match.
+
+## Full sample solution
+
+```js
+function isSymmetric(root) {
+  const mir=(a,b)=>{ if(!a&&!b) return true; if(!a||!b||a.val!==b.val) return false; return mir(a.left,b.right)&&mir(a.right,b.left); }; return !root || mir(root.left, root.right);
+}
+
+module.exports = { isSymmetric };
+```
+
 ## Fixture contract
 
 - **Standard example case**

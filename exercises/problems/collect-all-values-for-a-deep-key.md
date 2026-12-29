@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs collect-all-values-for-a-deep-key starter` from the repository root.
 4. Review the [sample solution](../solution/collect-all-values-for-a-deep-key.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively visit nested records and arrays, gathering each property value with the target key.
+
+**Hinglish:** Object entries mein target key equality par value collect, child objects/arrays recurse. Multiple matches output.
+
+## Full sample solution
+
+```js
+function collectKey(obj, targetKey) {
+  const out=[]; function walk(x){ if(!x||typeof x!=='object') return; if(Array.isArray(x)) return x.forEach(walk); for(const [k,v] of Object.entries(x)){ if(k===targetKey) out.push(v); walk(v); } } walk(obj); return out;
+}
+
+module.exports = { collectKey };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

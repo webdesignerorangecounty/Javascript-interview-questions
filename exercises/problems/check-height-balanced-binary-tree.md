@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs check-height-balanced-binary-tree starter` from the repository root.
 4. Review the [sample solution](../solution/check-height-balanced-binary-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute height while detecting any subtree height difference beyond one.
+
+**Hinglish:** Recursive left/right heights compare karo. Difference ek se bada ho toh subtree unbalanced hai, failure parent tak propagate karo.
+
+## Full sample solution
+
+```js
+function isBalancedTree(root) {
+  function h(n){ if(!n) return 0; const l=h(n.left); if(l===-1) return -1; const r=h(n.right); if(r===-1||Math.abs(l-r)>1) return -1; return 1+Math.max(l,r); } return h(root)!==-1;
+}
+
+module.exports = { isBalancedTree };
+```
+
 ## Fixture contract
 
 - **Standard example case**

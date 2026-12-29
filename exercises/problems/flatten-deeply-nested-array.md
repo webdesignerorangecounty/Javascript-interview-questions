@@ -40,6 +40,31 @@ Expected output:
 3. Run `node scripts/check.mjs flatten-deeply-nested-array starter` from the repository root.
 4. Review the [sample solution](../solution/flatten-deeply-nested-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively expand nested arrays until the requested depth is exhausted; preserve other elements.
+
+**Hinglish:** Array item nested ho toh depth decrement karke recursively flatten karo; depth zero par remaining nesting preserve.
+
+## Full sample solution
+
+```js
+function flattenArray(arr, depth = Infinity) {
+  if (!Array.isArray(arr) || depth <= 0) return Array.isArray(arr) ? arr.slice() : [arr];
+  const result = [];
+  for (const item of arr) {
+    if (Array.isArray(item)) {
+      result.push(...flattenArray(item, depth - 1));
+    } else {
+      result.push(item);
+    }
+  }
+  return result;
+}
+
+module.exports = { flattenArray };
+```
+
 ## Fixture contract
 
 - **Deeply flattens arbitrary nesting**

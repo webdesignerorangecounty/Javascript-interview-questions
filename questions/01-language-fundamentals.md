@@ -41,7 +41,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-ECMAScript is the language specification; JavaScript is an implementation that may also expose host capabilities. DOM and timers belong to host APIs rather than the core specification.
+**English:** ECMAScript is the language specification; JavaScript is an implementation that may also expose host capabilities. DOM and timers belong to host APIs rather than the core specification.
+
+**Hinglish:** ECMAScript language ke rules define karta hai, JavaScript un rules ko implement karti hai. DOM aur setTimeout jaise features browser ya runtime se aate hain.
 
 </details>
 
@@ -57,7 +59,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Undefined, null, boolean, number, bigint, string and symbol are primitive values. All remaining language values are objects, including functions; primitive strings are immutable.
+**English:** Undefined, null, boolean, number, bigint, string and symbol are primitive values. All remaining language values are objects, including functions; primitive strings are immutable.
+
+**Hinglish:** Primitive values undefined, null, boolean, number, bigint, string aur symbol hain. Function bhi object hai; string ko directly mutate nahi kar sakte.
 
 </details>
 
@@ -73,7 +77,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-A binding does not declare a fixed runtime type. It can refer to a number on one assignment and an object on the next; operations inspect runtime value types.
+**English:** A binding does not declare a fixed runtime type. It can refer to a number on one assignment and an object on the next; operations inspect runtime value types.
+
+**Hinglish:** JS mein variable ka type permanently fix nahi hota. Jaise pehle x mein 5 aur baad mein 'hello' assign kar sakte hain.
 
 </details>
 
@@ -89,7 +95,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-It is a retained legacy behavior. Null has its own primitive type in the language; use value === null for a null test.
+**English:** It is a retained legacy behavior. Null has its own primitive type in the language; use value === null for a null test.
+
+**Hinglish:** typeof null ka 'object' result purana compatibility behavior hai. Null actually primitive hai; usko check karne ke liye x === null use karo.
 
 </details>
 
@@ -105,7 +113,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Array.isArray(value) checks the array brand and works across realms. instanceof Array can fail when an array originated in another window or iframe.
+**English:** Array.isArray(value) checks the array brand and works across realms. instanceof Array can fail when an array originated in another window or iframe.
+
+**Hinglish:** Array.isArray(x) actual array ko identify karta hai, doosre iframe se aaye array ko bhi. instanceof Array doosre realm mein fail ho sakta hai.
 
 </details>
 
@@ -121,7 +131,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-It returns the string function for callable objects. Functions are nevertheless objects and may have own properties and prototypes.
+**English:** It returns the string function for callable objects. Functions are nevertheless objects and may have own properties and prototypes.
+
+**Hinglish:** Callable object ke liye typeof 'function' deta hai. Fir bhi function ke properties ho sakte hain, kyunki woh object bhi hai.
 
 </details>
 
@@ -137,7 +149,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Const restricts reassignment of the binding, not mutation of the referenced object. Object.freeze is a separate, shallow protection.
+**English:** Const restricts reassignment of the binding, not mutation of the referenced object. Object.freeze is a separate, shallow protection.
+
+**Hinglish:** const sirf binding ko reassign hone se rokta hai; object ke andar ki property badal sakti hai. Freeze alag operation hai aur shallow hota hai.
+
+**Runnable illustration — Freeze shallow mutation**
+
+```js
+const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+```
+
+**Expected JSON:**
+
+```json
+[true,9]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o027)
 
 </details>
 
@@ -153,7 +181,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-In a function it belongs to the whole function; an ordinary block does not constrain it. At script top level, global environment rules apply, unlike module top level.
+**English:** In a function it belongs to the whole function; an ordinary block does not constrain it. At script top level, global environment rules apply, unlike module top level.
+
+**Hinglish:** var ka scope nearest function ya script global environment hota hai, simple braces ka block nahi. Module mein top-level var module-scoped hai.
 
 </details>
 
@@ -169,7 +199,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Let scoped to a loop can create a distinct binding per iteration, so callbacks capture individual values. Var has one shared function-scoped binding.
+**English:** Let scoped to a loop can create a distinct binding per iteration, so callbacks capture individual values. Var has one shared function-scoped binding.
+
+**Hinglish:** Loop ke har iteration mein let ki nayi binding mil sakti hai, isliye closure sahi iteration value padhta hai. var ek hi binding share karta hai.
+
+**Runnable illustration — Loop lexical bindings**
+
+```js
+const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
+```
+
+**Expected JSON:**
+
+```json
+[[3,3,3],[0,1,2]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o036)
 
 </details>
 
@@ -185,7 +231,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A lexical binding exists once its scope starts but is inaccessible until its declaration initializes it. Access before initialization throws ReferenceError, even with typeof on that binding.
+**English:** A lexical binding exists once its scope starts but is inaccessible until its declaration initializes it. Access before initialization throws ReferenceError, even with typeof on that binding.
+
+**Hinglish:** let aur const block mein declare toh hote hain, lekin initialization se pehle access karoge toh ReferenceError milega. Isi interval ko TDZ kehte hain.
+
+**Runnable illustration — TDZ under typeof**
+
+```js
+let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+```
+
+**Expected JSON:**
+
+```json
+"ReferenceError"
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o123)
 
 </details>
 
@@ -201,7 +263,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The declaration is initialized with undefined before statements execute, but the assignment still occurs where written.
+**English:** The declaration is initialized with undefined before statements execute, but the assignment still occurs where written.
+
+**Hinglish:** var binding execution se pehle undefined se initialize hoti hai. Assignment se pehle use read karne par undefined milega, assigned value nahi.
 
 </details>
 
@@ -217,7 +281,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The engine establishes bindings before evaluating the corresponding statement sequence. Different declaration forms initialize those bindings at different moments; it is not a source-code rewrite.
+**English:** The engine establishes bindings before evaluating the corresponding statement sequence. Different declaration forms initialize those bindings at different moments; it is not a source-code rewrite.
+
+**Hinglish:** Code evaluate hone se pehle engine declarations ke liye bindings prepare karta hai. Function, var aur lexical declarations ka initialization behavior alag hai.
 
 </details>
 
@@ -233,7 +299,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-An unresolved or uninitialized binding causes ReferenceError. Applying an operation to an unsuitable value, such as calling a number, usually causes TypeError.
+**English:** An unresolved or uninitialized binding causes ReferenceError. Applying an operation to an unsuitable value, such as calling a number, usually causes TypeError.
+
+**Hinglish:** Naam resolve nahi hua ya TDZ mein hai toh ReferenceError. Value mil gayi lekin operation invalid hai, jaise null.foo, toh TypeError.
 
 </details>
 
@@ -249,7 +317,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The operator returns undefined for a reference that cannot be resolved. It still throws for a lexical declaration in its temporal dead zone.
+**English:** The operator returns undefined for a reference that cannot be resolved. It still throws for a lexical declaration in its temporal dead zone.
+
+**Hinglish:** Undeclared identifier par typeof usually 'undefined' deta hai, lekin lexical binding TDZ mein ho toh ReferenceError aata hai.
+
+**Runnable illustration — TDZ under typeof**
+
+```js
+let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+```
+
+**Expected JSON:**
+
+```json
+"ReferenceError"
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o123)
 
 </details>
 
@@ -265,7 +349,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-It makes some silent mistakes throw, such as assigning to an undeclared identifier. Modules and class bodies are strict automatically.
+**English:** It makes some silent mistakes throw, such as assigning to an undeclared identifier. Modules and class bodies are strict automatically.
+
+**Hinglish:** Strict mode silent mistakes ko error mein badal sakta hai aur accidental globals rokta hai. ES modules aur class bodies automatically strict hote hain.
 
 </details>
 
@@ -281,7 +367,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Module top-level this is undefined. Classic scripts have different global-this behavior; don't use top-level this as a portable global object reference.
+**English:** Module top-level this is undefined. Classic scripts have different global-this behavior; don't use top-level this as a portable global object reference.
+
+**Hinglish:** ES module ke top level par this undefined hota hai; classic script ka global this assume mat karo.
 
 </details>
 
@@ -297,7 +385,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Automatic semicolon insertion can terminate return when a line break follows it. Put the expression on the same line or use an opening parenthesis immediately after return.
+**English:** Automatic semicolon insertion can terminate return when a line break follows it. Put the expression on the same line or use an opening parenthesis immediately after return.
+
+**Hinglish:** ASI kuch jagah semicolon insert karti hai. return ke immediately baad newline ho toh expression return ki jagah undefined mil sakta hai.
 
 </details>
 
@@ -313,7 +403,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Braces group statements and establish lexical scope for let, const and class declarations. They do not by themselves define a separate var scope.
+**English:** Braces group statements and establish lexical scope for let, const and class declarations. They do not by themselves define a separate var scope.
+
+**Hinglish:** Braces ke andar statements ka group block hai. let aur const us block ke bahar accessible nahi hote.
 
 </details>
 
@@ -329,7 +421,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Cases share a single switch lexical scope unless you introduce nested blocks. Repeated lexical names across cases otherwise cause a syntax error.
+**English:** Cases share a single switch lexical scope unless you introduce nested blocks. Repeated lexical names across cases otherwise cause a syntax error.
+
+**Hinglish:** Switch ke cases ek lexical scope share karte hain. Case ke andar braces lagane se let declarations alag scope mein rehti hain aur redeclaration conflict nahi hota.
 
 </details>
 
@@ -345,7 +439,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-No. Undefined often denotes a missing initialization or value; null is an explicit primitive commonly used to represent deliberate absence.
+**English:** No. Undefined often denotes a missing initialization or value; null is an explicit primitive commonly used to represent deliberate absence.
+
+**Hinglish:** null usually intentionally absent value hai, undefined default missing/uninitialized-style result. Strict equality mein ye alag values hain.
 
 </details>
 
@@ -361,7 +457,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-The argument value is copied, which may refer to the same object. Mutating that object is visible to the caller; reassigning the parameter is not.
+**English:** The argument value is copied, which may refer to the same object. Mutating that object is visible to the caller; reassigning the parameter is not.
+
+**Hinglish:** Object ka reference-value copy pass hota hai. Function property badal sakta hai, lekin parameter ko naye object se assign karne par caller ki binding nahi badalti.
+
+**Runnable illustration — Array reference replacement**
+
+```js
+const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
+```
+
+**Expected JSON:**
+
+```json
+[8,1,2]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o003)
 
 </details>
 
@@ -377,7 +489,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A null or undefined base causes the optional access to yield undefined rather than throw. It does not suppress exceptions from existing getters or arbitrary nested expressions.
+**English:** A null or undefined base causes the optional access to yield undefined rather than throw. It does not suppress exceptions from existing getters or arbitrary nested expressions.
+
+**Hinglish:** ?. chain mein receiver null ya undefined ho toh evaluation short-circuit karke undefined milta hai. False aur zero par chain rukti nahi.
+
+**Runnable illustration — Optional chaining side effects**
+
+```js
+let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
+```
+
+**Expected JSON:**
+
+```json
+[true,0]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o047)
 
 </details>
 
@@ -393,7 +521,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Use ?? when only null and undefined mean missing. Logical OR also replaces falsy values such as zero, false and an empty string.
+**English:** Use ?? when only null and undefined mean missing. Logical OR also replaces falsy values such as zero, false and an empty string.
+
+**Hinglish:** ?? sirf null aur undefined ko fallback karta hai, jabki logical OR zero, false aur empty string ko bhi replace karta hai.
+
+**Runnable illustration — Short-circuit with truthy data**
+
+```js
+return [0||8,0??8,'ok'&&6,false&&6];
+```
+
+**Expected JSON:**
+
+```json
+[8,0,6,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o046)
 
 </details>
 
@@ -409,7 +553,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It returns the first falsy operand, or the final operand if none is falsy. It short-circuits and does not necessarily return a boolean.
+**English:** It returns the first falsy operand, or the final operand if none is falsy. It short-circuits and does not necessarily return a boolean.
+
+**Hinglish:** AND pehli falsy value return karta hai, ya agar sab truthy hain toh aakhri operand. Result hamesha boolean nahi hota.
+
+**Runnable illustration — Short-circuit with truthy data**
+
+```js
+return [0||8,0??8,'ok'&&6,false&&6];
+```
+
+**Expected JSON:**
+
+```json
+[8,0,6,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o046)
 
 </details>
 
@@ -425,7 +585,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The first comparison produces a boolean that participates in the next comparison. Use two comparisons joined with && to express a bounded range.
+**English:** The first comparison produces a boolean that participates in the next comparison. Use two comparisons joined with && to express a bounded range.
+
+**Hinglish:** 1 < 2 < 3 mein pehla comparison boolean deta hai aur agla comparison us boolean ko number bana sakta hai. Range ke liye dono comparisons explicitly likho.
 
 </details>
 
@@ -441,7 +603,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Lexical environments hold bindings and outer references; stack frames represent active calls. An escaped closure may keep an environment alive after its creating call returns.
+**English:** Lexical environments hold bindings and outer references; stack frames represent active calls. An escaped closure may keep an environment alive after its creating call returns.
+
+**Hinglish:** Lexical environment bindings aur outer references rakhta hai; call stack active function calls rakhta hai. Closure call khatam hone ke baad bhi environment retain kar sakta hai.
 
 </details>
 
@@ -457,7 +621,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It evaluates expressions from left to right and returns the final expression's value. Earlier expressions may have side effects; distinguish it from comma syntax in declarations and argument lists.
+**English:** It evaluates expressions from left to right and returns the final expression's value. Earlier expressions may have side effects; distinguish it from comma syntax in declarations and argument lists.
+
+**Hinglish:** Comma operator operands ko left se right evaluate karta hai aur last expression ka value return karta hai.
 
 </details>
 
@@ -473,7 +639,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It exits the statement with that label, useful when escaping nested loops. Prefer a helper function or clear loop conditions when labels become hard to follow.
+**English:** It exits the statement with that label, useful when escaping nested loops. Prefer a helper function or clear loop conditions when labels become hard to follow.
+
+**Hinglish:** Label ke saath break nested loops se specified labeled statement ke bahar exit kar sakta hai; normal break nearest loop/switch se nikalta hai.
 
 </details>
 
@@ -489,7 +657,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-They permit interpolation and multiline source. Tagged templates also pass literal string segments and evaluated substitutions separately to a tag function.
+**English:** They permit interpolation and multiline source. Tagged templates also pass literal string segments and evaluated substitutions separately to a tag function.
+
+**Hinglish:** Template literal backticks mein interpolation, multiline text aur tagged templates support karta hai. Expression ko interpolation syntax mein directly evaluate kar sakte ho.
 
 </details>
 
@@ -505,7 +675,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-It becomes a read-only view of the exporting module's live binding, not a simple snapshot. The importer cannot assign to the imported name.
+**English:** It becomes a read-only view of the exporting module's live binding, not a simple snapshot. The importer cannot assign to the imported name.
+
+**Hinglish:** Import binding exporter ki live binding ko refer karti hai. Importer us naam ko reassign nahi kar sakta, lekin exporter ka update dekh sakta hai.
 
 </details>
 

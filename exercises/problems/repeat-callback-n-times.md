@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs repeat-callback-n-times starter` from the repository root.
 4. Review the [sample solution](../solution/repeat-callback-n-times.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Invoke a callback n times with successive indices and collect its return values.
+
+**Hinglish:** Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
+
+## Full sample solution
+
+```js
+function times(n, fn) {
+  const out = []; for (let i=0;i<n;i++) out.push(fn(i)); return out;
+}
+
+module.exports = { times };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

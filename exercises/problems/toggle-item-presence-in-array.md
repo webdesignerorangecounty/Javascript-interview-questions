@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs toggle-item-presence-in-array starter` from the repository root.
 4. Review the [sample solution](../solution/toggle-item-presence-in-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** If present remove matching items; otherwise append value to a new array.
+
+**Hinglish:** Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
+
+## Full sample solution
+
+```js
+function toggleItem(arr, val) {
+  return arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val];
+}
+
+module.exports = { toggleItem };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-69-number-flip-one-digit starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-69-number-flip-one-digit.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Replace first occurrence of digit 6 with 9 to maximize the resulting number.
+
+**Hinglish:** Most significant 6 ko 9 karne se largest increase milta hai; none ho toh same number.
+
+## Full sample solution
+
+```js
+function maximum69Number(n) {
+  return Number(String(n).replace('6', '9'));
+}
+
+module.exports = { maximum69Number };
+```
+
 ## Fixture contract
 
 - **Standard example case**

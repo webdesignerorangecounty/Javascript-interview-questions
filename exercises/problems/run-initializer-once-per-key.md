@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs run-initializer-once-per-key starter` from the repository root.
 4. Review the [sample solution](../solution/run-initializer-once-per-key.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Memoize initializer result separately per key; future calls for that key return stored value.
+
+**Hinglish:** Map key missing par fn(key,rest) execute, stored result later reuse. Different keys independent initialize.
+
+## Full sample solution
+
+```js
+function onceByKey(fn) {
+  const seen = new Map(); return (k, ...rest) => { if (!seen.has(k)) seen.set(k, fn(k, ...rest)); return seen.get(k); };
+}
+
+module.exports = { onceByKey };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-if-two-string-arrays-equal starter` from the repository root.
 4. Review the [sample solution](../solution/check-if-two-string-arrays-equal.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Join the array segments into strings and compare the concatenated values.
+
+**Hinglish:** Segment boundaries matter nahi: ['ab','c'] aur ['a','bc'] dono 'abc', equality true.
+
+## Full sample solution
+
+```js
+function arrayStringsAreEqual(w1, w2) {
+  return w1.join('') === w2.join('');
+}
+
+module.exports = { arrayStringsAreEqual };
+```
+
 ## Fixture contract
 
 - **Standard example case**

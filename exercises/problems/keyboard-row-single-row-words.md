@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs keyboard-row-single-row-words starter` from the repository root.
 4. Review the [sample solution](../solution/keyboard-row-single-row-words.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Check each normalized word against keyboard row membership and include only single-row words.
+
+**Hinglish:** QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
+
+## Full sample solution
+
+```js
+function findWordsRow(words) {
+  const rows=[new Set('qwertyuiop'), new Set('asdfghjkl'), new Set('zxcvbnm')]; return words.filter(w=>{ const ls=[...w.toLowerCase()]; return rows.some(r=>ls.every(c=>r.has(c))); });
+}
+
+module.exports = { findWordsRow };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs house-robber-maximum-loot starter` from the repository root.
 4. Review the [sample solution](../solution/house-robber-maximum-loot.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain maximum loot with and without the previous house; never pick adjacent houses.
+
+**Hinglish:** Har house par skip ka total vs current+two-back ka total maximum lo. Adjacent house select nahi hoga.
+
+## Full sample solution
+
+```js
+function rob(nums) {
+  let prev2=0, prev1=0; for(const n of nums){ const cur=Math.max(prev1, prev2+n); prev2=prev1; prev1=cur; } return prev1;
+}
+
+module.exports = { rob };
+```
+
 ## Fixture contract
 
 - **Standard example case**

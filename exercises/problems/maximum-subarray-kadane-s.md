@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-subarray-kadane-s starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-subarray-kadane-s.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track best subarray ending here as max(current, previous plus current); track global maximum.
+
+**Hinglish:** Har index par decide karo naya subarray shuru ya existing continue. Sabse bada running sum answer hai, negative-only input bhi handle.
+
+## Full sample solution
+
+```js
+function maxSubArray(nums) {
+  let cur=nums[0], best=nums[0]; for(let i=1;i<nums.length;i++){ cur=Math.max(nums[i], cur+nums[i]); best=Math.max(best, cur); } return best;
+}
+
+module.exports = { maxSubArray };
+```
+
 ## Fixture contract
 
 - **Standard example case**

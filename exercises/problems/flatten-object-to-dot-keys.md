@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs flatten-object-to-dot-keys starter` from the repository root.
 4. Review the [sample solution](../solution/flatten-object-to-dot-keys.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Traverse nested plain records, joining parent and child key with dots; keep leaves as values.
+
+**Hinglish:** Object andar object ho toh dot path extend karte jao. Primitive ya array leaf ko path key par store karo.
+
+## Full sample solution
+
+```js
+function flattenObject(obj, prefix = '') {
+  const res = {}; for (const [k, v] of Object.entries(obj)) { const path = prefix ? prefix + '.' + k : k; if (v && typeof v === 'object' && !Array.isArray(v)) Object.assign(res, flattenObject(v, path)); else res[path] = v; } return res;
+}
+
+module.exports = { flattenObject };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

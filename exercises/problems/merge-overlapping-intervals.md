@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs merge-overlapping-intervals starter` from the repository root.
 4. Review the [sample solution](../solution/merge-overlapping-intervals.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort by interval start; merge into the last result if overlapping, otherwise append.
+
+**Hinglish:** Start time sort karo. Current start last end tak hai toh end maximum se extend, nahi toh naya interval.
+
+## Full sample solution
+
+```js
+function mergeIntervals(intervals) {
+  if(!intervals.length) return []; const s=[...intervals].sort((a,b)=>a[0]-b[0]); const out=[s[0].slice()]; for(let i=1;i<s.length;i++){ const last=out[out.length-1]; if(s[i][0]<=last[1]) last[1]=Math.max(last[1], s[i][1]); else out.push(s[i].slice()); } return out;
+}
+
+module.exports = { mergeIntervals };
+```
+
 ## Fixture contract
 
 - **Standard example case**

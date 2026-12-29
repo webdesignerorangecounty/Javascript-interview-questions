@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-array-paginator starter` from the repository root.
 4. Review the [sample solution](../solution/implement-array-paginator.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Calculate page count, clamp page, slice requested segment and report metadata.
+
+**Hinglish:** Array length/pageSize ceiling se total pages; requested page 1..total bound. Offset se items slice aur page stats.
+
+## Full sample solution
+
+```js
+function paginate(arr, page = 1, pageSize = 5) {
+  const totalPages = Math.max(1, Math.ceil(arr.length / pageSize)); const p = Math.min(Math.max(1, page), totalPages); const start = (p - 1) * pageSize; return { items: arr.slice(start, start + pageSize), page: p, totalPages };
+}
+
+module.exports = { paginate };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

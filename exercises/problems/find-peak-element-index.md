@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-peak-element-index starter` from the repository root.
 4. Review the [sample solution](../solution/find-peak-element-index.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compare midpoint to next element and move toward the uphill side until pointers meet.
+
+**Hinglish:** m aur m+1 compare, upward slope toh right, downward toh left include mid. Final peak index milta hai.
+
+## Full sample solution
+
+```js
+function findPeakElement(nums) {
+  let l=0,r=nums.length-1; while(l<r){ const m=(l+r)>>1; if(nums[m]<nums[m+1]) l=m+1; else r=m; } return l;
+}
+
+module.exports = { findPeakElement };
+```
+
 ## Fixture contract
 
 - **Standard example case**

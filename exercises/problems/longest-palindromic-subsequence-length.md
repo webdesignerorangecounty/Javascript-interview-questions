@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs longest-palindromic-subsequence-length starter` from the repository root.
 4. Review the [sample solution](../solution/longest-palindromic-subsequence-length.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use interval DP: matching endpoints extend inside palindrome, otherwise drop one endpoint optimally.
+
+**Hinglish:** s[l]===s[r] then 2+inner LPS; mismatch max LPS(l+1,r),LPS(l,r-1). Longest subsequence contiguous nahi.
+
+## Full sample solution
+
+```js
+function longestPalindromeSubseq(s) {
+  const n=s.length; let dp=new Array(n).fill(0); for(let i=n-1;i>=0;i--){ const ndp=new Array(n).fill(0); ndp[i]=1; for(let j=i+1;j<n;j++) ndp[j]=s[i]===s[j]?2+dp[j-1]:Math.max(dp[j],ndp[j-1]); dp=ndp; } return dp[n-1];
+}
+
+module.exports = { longestPalindromeSubseq };
+```
+
 ## Fixture contract
 
 - **Standard example case**

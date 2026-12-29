@@ -31,6 +31,22 @@ true
 3. Run `node scripts/check.mjs mini-dependency-injection-container starter` from the repository root.
 4. Review the [sample solution](../solution/mini-dependency-injection-container.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Register factories in a Map and lazily cache their resolved instances.
+
+**Hinglish:** resolve key missing instance par registered factory run, result cache. Missing registration error; singleton-style simplified container.
+
+## Full sample solution
+
+```js
+function createContainer() {
+  const regs = new Map(), inst = new Map(); return { register:(k, fn)=>regs.set(k, fn), resolve(k){ if(!inst.has(k)){ const fn = regs.get(k); if(!fn) throw new Error('Missing '+k); inst.set(k, fn(this)); } return inst.get(k); } };
+}
+
+module.exports = { createContainer };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

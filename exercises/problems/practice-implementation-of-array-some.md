@@ -32,6 +32,25 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-array-some starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-array-some.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Snapshot length, skip holes, and return true as soon as an element satisfies predicate.
+
+**Hinglish:** Present elements mein koi predicate true toh return true; empty ya all false par false.
+
+## Full sample solution
+
+```js
+function mySome(arr, pred) {
+  const length=arr.length;
+  if(typeof pred!=='function') throw new TypeError('Callback required');
+  for(let i=0;i<length;i++) if(i in arr && pred(arr[i],i,arr)) return true;
+  return false;
+}
+
+module.exports = { mySome };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

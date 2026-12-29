@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs longest-consecutive-sequence starter` from the repository root.
 4. Review the [sample solution](../solution/longest-consecutive-sequence.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Put values in a Set; explore runs only from numbers without a predecessor.
+
+**Hinglish:** Jiska n-1 absent hai wahi sequence start hai. n+1 consecutive check until missing; longest length track.
+
+## Full sample solution
+
+```js
+function longestConsecutive(nums) {
+  const set=new Set(nums); let best=0; for(const n of set){ if(!set.has(n-1)){ let cur=n, len=1; while(set.has(cur+1)){ cur++; len++; } best=Math.max(best, len); } } return best;
+}
+
+module.exports = { longestConsecutive };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -46,7 +46,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
+**English:** Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
+
+**Hinglish:** slice selected elements ki shallow copy return karta hai; splice original array se remove/insert karke removed elements return karta hai.
+
+**Runnable illustration — Remove versus copied splice**
+
+```js
+const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+```
+
+**Expected JSON:**
+
+```json
+[["a","b","c"],["a","x","y","c"]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o007)
 
 </details>
 
@@ -62,7 +78,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-When each visited element should produce one result element in a new array. Avoid using map purely for side effects; forEach or a loop is clearer.
+**English:** When each visited element should produce one result element in a new array. Avoid using map purely for side effects; forEach or a loop is clearer.
+
+**Hinglish:** map tab use karo jab har present element ko transformed result mein badalna hai. Original array structure directly change nahi hota.
 
 </details>
 
@@ -78,7 +96,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Elements whose predicate result converts to true, in original order. It creates a new shallow array, leaving referenced objects shared.
+**English:** Elements whose predicate result converts to true, in original order. It creates a new shallow array, leaving referenced objects shared.
+
+**Hinglish:** filter callback ke truthy result wale existing elements retain karta hai; output array mein original selected values aate hain.
 
 </details>
 
@@ -94,7 +114,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Without an initial accumulator, reduce searches for a present first element and throws if there is none. Pass an appropriate initial value.
+**English:** Without an initial accumulator, reduce searches for a present first element and throws if there is none. Pass an appropriate initial value.
+
+**Hinglish:** Empty array aur missing initial accumulator mein reduce start value nahi dhoondh sakta, so TypeError. Initial value dene se contract clear hota hai.
+
+**Runnable illustration — Reduce sparse array without initial**
+
+```js
+return [,5,,2].reduce((a,b)=>a-b);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o012)
 
 </details>
 
@@ -110,7 +146,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-No. It ignores callback return values and returns undefined; use for-of with await for serial work or Promise.all with map for concurrent work.
+**English:** No. It ignores callback return values and returns undefined; use for-of with await for serial work or Promise.all with map for concurrent work.
+
+**Hinglish:** forEach async callback ke promise ko await nahi karta. Sequential ke liye for-of + await, parallel controlled work ke liye Promise.all.
 
 </details>
 
@@ -126,7 +164,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Undefined. This can be ambiguous if undefined is itself a valid matching value; findIndex returns -1 when there is no match.
+**English:** Undefined. This can be ambiguous if undefined is itself a valid matching value; findIndex returns -1 when there is no match.
+
+**Hinglish:** find first matching element return karta hai. Match na ho toh undefined; agar undefined actual element ho sakta hai toh findIndex better.
 
 </details>
 
@@ -142,7 +182,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Without a comparator, values are compared as string representations. A numeric ascending comparator uses a-b for finite numbers.
+**English:** Without a comparator, values are compared as string representations. A numeric ascending comparator uses a-b for finite numbers.
+
+**Hinglish:** Default sort values ko strings ki tarah compare karta hai. Numeric array ke liye (a,b)=>a-b comparator use karo.
+
+**Runnable illustration — Numeric string sorting**
+
+```js
+return [22,3,12,1].sort();
+```
+
+**Expected JSON:**
+
+```json
+[1,12,22,3]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o004)
 
 </details>
 
@@ -158,7 +214,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It should be consistent, transitive, antisymmetric in sign and free from side effects that change comparison outcomes. Otherwise ordering can differ across implementations.
+**English:** It should be consistent, transitive, antisymmetric in sign and free from side effects that change comparison outcomes. Otherwise ordering can differ across implementations.
+
+**Hinglish:** Comparator consistent, antisymmetric aur transitive hona chahiye, same values par zero. Random comparator se results unpredictable ho sakte hain.
 
 </details>
 
@@ -174,7 +232,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Modern ECMAScript requires stable sorting, preserving the relative order of equal comparator results. Sort still mutates the original array.
+**English:** Modern ECMAScript requires stable sorting, preserving the relative order of equal comparator results. Sort still mutates the original array.
+
+**Hinglish:** Stable sort mein comparator zero dene par elements ka previous relative order preserve hota hai. Modern ECMAScript stable sort require karta hai.
+
+**Runnable illustration — Stable order under equal comparison**
+
+```js
+const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
+```
+
+**Expected JSON:**
+
+```json
+["b","a","c"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o005)
 
 </details>
 
@@ -190,7 +264,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It returns a sorted copy instead of changing the original array. It is useful for immutable updates and is available in modern engines.
+**English:** It returns a sorted copy instead of changing the original array. It is useful for immutable updates and is available in modern engines.
+
+**Hinglish:** toSorted sorted fresh array return karta hai aur receiver intact rakhta hai. Nested objects references fir bhi shared ho sakte hain.
+
+**Runnable illustration — Sort copy mutation check**
+
+```js
+const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
+```
+
+**Expected JSON:**
+
+```json
+[[4,1,3],[1,3,4]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o006)
 
 </details>
 
@@ -206,7 +296,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A new array with reverse element order. Unlike reverse, it doesn't modify the input.
+**English:** A new array with reverse element order. Unlike reverse, it doesn't modify the input.
+
+**Hinglish:** toReversed opposite order ki new array deta hai, unlike reverse jo original mutate karta hai.
 
 </details>
 
@@ -222,7 +314,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-When you want an array with changed positions but need to preserve the original array. It returns the updated copy rather than an array of removed elements.
+**English:** When you want an array with changed positions but need to preserve the original array. It returns the updated copy rather than an array of removed elements.
+
+**Hinglish:** toSpliced update ka copy result deta hai jab state mutation avoid karna ho. splice original ko edit karta hai.
+
+**Runnable illustration — Remove versus copied splice**
+
+```js
+const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+```
+
+**Expected JSON:**
+
+```json
+[["a","b","c"],["a","x","y","c"]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o007)
 
 </details>
 
@@ -238,7 +346,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It returns a copy with one indexed position replaced, and supports negative indices. Out-of-range indices throw RangeError.
+**English:** It returns a copy with one indexed position replaced, and supports negative indices. Out-of-range indices throw RangeError.
+
+**Hinglish:** array.with(index,value) ek position replace karke new array deta hai. Negative index end se count aur invalid index RangeError.
+
+**Runnable illustration — Negative with index**
+
+```js
+const a=[7,8,9]; return [a.with(-2,5),a];
+```
+
+**Expected JSON:**
+
+```json
+[[7,5,9],[7,8,9]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o008)
 
 </details>
 
@@ -254,7 +378,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The last element, or undefined for an empty array. It provides relative indexing without using length-1.
+**English:** The last element, or undefined for an empty array. It provides relative indexing without using length-1.
+
+**Hinglish:** at(-1) array ke last element ko return karta hai. Empty array mein undefined; normal arr[-1] named property lookup hai.
 
 </details>
 
@@ -270,7 +396,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-SameValueZero, allowing includes(NaN) to find NaN unlike indexOf. It doesn't recursively compare object contents.
+**English:** SameValueZero, allowing includes(NaN) to find NaN unlike indexOf. It doesn't recursively compare object contents.
+
+**Hinglish:** includes SameValueZero equality use karta hai. Isliye [NaN].includes(NaN) true aur signed zeros equal hote hain.
+
+**Runnable illustration — Sparse array membership**
+
+```js
+const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+```
+
+**Expected JSON:**
+
+```json
+[false,false,true,-1]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o002)
 
 </details>
 
@@ -286,7 +428,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A hole lacks an own indexed property. Methods such as map skip many missing elements, while array iteration values can produce undefined for a hole.
+**English:** A hole lacks an own indexed property. Methods such as map skip many missing elements, while array iteration values can produce undefined for a hole.
+
+**Hinglish:** Sparse hole actual absent property hai, undefined stored value nahi. map hole skip aur includes usse undefined read kar sakta hai.
+
+**Runnable illustration — Sparse array membership**
+
+```js
+const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+```
+
+**Expected JSON:**
+
+```json
+[false,false,true,-1]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o002)
 
 </details>
 
@@ -302,7 +460,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It removes that property but does not shift neighbors or shorten length. Splice removes and shifts when dense positional behavior is needed.
+**English:** It removes that property but does not shift neighbors or shorten length. Splice removes and shifts when dense positional behavior is needed.
+
+**Hinglish:** delete arr[i] index ki property hata deta hai lekin length same rehti hai. Compact removal chahiye toh splice.
 
 </details>
 
@@ -318,7 +478,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It consumes iterable values into a new array and can apply a mapping function. It also supports array-like objects with length when no iterator is supplied.
+**English:** It consumes iterable values into a new array and can apply a mapping function. It also supports array-like objects with length when no iterator is supplied.
+
+**Hinglish:** Array.from iterable consume karke values ki array banata hai. Optional mapper conversion ke waqt transform kar sakta hai.
+
+**Runnable illustration — Array.from map callback**
+
+```js
+return Array.from({length:4},(_,i)=>2*i+1);
+```
+
+**Expected JSON:**
+
+```json
+[1,3,5,7]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o013)
 
 </details>
 
@@ -334,7 +510,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Array.of(3) creates [3], whereas new Array(3) creates an array with length three and holes. Of always treats arguments as elements.
+**English:** Array.of(3) creates [3], whereas new Array(3) creates an array with length three and holes. Of always treats arguments as elements.
+
+**Hinglish:** Array.of(4) single element 4 banata hai; new Array(4) length 4 with holes banata hai. Number input ambiguity avoid hoti hai.
+
+**Runnable illustration — Array constructor versus of**
+
+```js
+return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
+```
+
+**Expected JSON:**
+
+```json
+[4,1,false]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o014)
 
 </details>
 
@@ -350,7 +542,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It maps visited elements and flattens returned arrays one level. It is useful when one input produces zero, one or several result elements.
+**English:** It maps visited elements and flattens returned arrays one level. It is useful when one input produces zero, one or several result elements.
+
+**Hinglish:** flatMap ek mapping ke baad one-level flatten karta hai; callback empty array return karke item omit bhi kar sakta hai.
+
+**Runnable illustration — FlatMap with missing items**
+
+```js
+return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
+```
+
+**Expected JSON:**
+
+```json
+[3,30]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o010)
 
 </details>
 
@@ -366,7 +574,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It searches from the end and returns the first matching value in that direction or undefined. findLastIndex supplies the index instead.
+**English:** It searches from the end and returns the first matching value in that direction or undefined. findLastIndex supplies the index instead.
+
+**Hinglish:** findLast end se reverse search karke last matching value return karta hai, array ko reverse/mutate nahi karta.
 
 </details>
 
@@ -382,7 +592,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Construct new Set(values) and spread its iteration result into an array. It preserves initial insertion order and follows SameValueZero equality.
+**English:** Construct new Set(values) and spread its iteration result into an array. It preserves initial insertion order and follows SameValueZero equality.
+
+**Hinglish:** Set primitive duplicates ko equality rules ke hisab se remove karta hai. Spread se unique values insertion order mein wapas array bana lo.
+
+**Runnable illustration — Set objects and primitive identities**
+
+```js
+const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+```
+
+**Expected JSON:**
+
+```json
+[2,2]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o016)
 
 </details>
 
@@ -398,7 +624,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The keys are object identities. Choose a stable identity key or explicit structural equivalence strategy for records.
+**English:** The keys are object identities. Choose a stable identity key or explicit structural equivalence strategy for records.
+
+**Hinglish:** Set object content compare nahi karta, reference compare karta hai. ID-based dedup ke liye Map ya explicit key derive karo.
 
 </details>
 
@@ -414,7 +642,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Iteration follows first insertion order for existing keys. Changing a key's value preserves position; deleting and reinserting moves it to the end.
+**English:** Iteration follows first insertion order for existing keys. Changing a key's value preserves position; deleting and reinserting moves it to the end.
+
+**Hinglish:** Map insertion order retain karta hai; existing key update position same rakhta hai, delete aur reinsert end mein append karta hai.
+
+**Runnable illustration — Map reinsertion order**
+
+```js
+const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
+```
+
+**Expected JSON:**
+
+```json
+[["q",2],["p",4]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o017)
 
 </details>
 
@@ -430,7 +674,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-The presence of weak keys is affected by garbage collection timing. Exposing membership enumeration would make reachability timing observable.
+**English:** The presence of weak keys is affected by garbage collection timing. Exposing membership enumeration would make reachability timing observable.
+
+**Hinglish:** WeakMap key reachability GC-dependent hai. Enumeration/size expose karna nondeterministic collection state reveal karega, isliye API nahi deta.
 
 </details>
 
@@ -446,7 +692,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Objects and nonregistered symbols under modern ECMAScript. Check engine support for symbol weak keys; ordinary primitives and registered symbols are unsuitable.
+**English:** Objects and nonregistered symbols under modern ECMAScript. Check engine support for symbol weak keys; ordinary primitives and registered symbols are unsuitable.
+
+**Hinglish:** Modern WeakMap object aur nonregistered symbols accept kar sakta hai; registered symbols, string/number keys nahi. Runtime support check karo.
 
 </details>
 
@@ -462,7 +710,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-To return values appearing in two sets under Set equality. Method compatibility depends on the engine; feature detect for older runtimes.
+**English:** To return values appearing in two sets under Set equality. Method compatibility depends on the engine; feature detect for older runtimes.
+
+**Hinglish:** intersection dono sets mein common values ka new set deta hai, jaise selected users aur eligible users ka overlap.
 
 </details>
 
@@ -478,7 +728,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It returns a new set containing receiver elements absent from the supplied set-like object. Order follows the method's specification, and the receiver is not mutated.
+**English:** It returns a new set containing receiver elements absent from the supplied set-like object. Order follows the method's specification, and the receiver is not mutated.
+
+**Hinglish:** difference receiver set mein woh values rakhta hai jo doosre set mein nahi. Direction matters: A-B aur B-A alag hain.
 
 </details>
 
@@ -494,7 +746,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It builds a new set of values present in exactly one of the two inputs. Useful when comparing selections; distinguish it from ordinary one-sided difference.
+**English:** It builds a new set of values present in exactly one of the two inputs. Useful when comparing selections; distinguish it from ordinary one-sided difference.
+
+**Hinglish:** symmetricDifference values leta hai jo exactly ek set mein present hain. Common values exclude hoti hain, result new set hai.
 
 </details>
 
@@ -510,7 +764,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Object.groupBy groups under property keys in a null-prototype object, coercing keys; Map.groupBy preserves arbitrary key identities in a Map.
+**English:** Object.groupBy groups under property keys in a null-prototype object, coercing keys; Map.groupBy preserves arbitrary key identities in a Map.
+
+**Hinglish:** Object.groupBy keys property strings/symbols mein convert karta hai; Map.groupBy actual key identity preserve karta hai. Object result null-prototype hota hai.
+
+**Runnable illustration — GroupBy key coercion**
+
+```js
+const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
+```
+
+**Expected JSON:**
+
+```json
+[true,[2],[1,3]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o018)
 
 </details>
 
@@ -526,7 +796,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-It consumes sync or async iterable/array-like values and supports an async mapping function, producing a promise for the array; it isn't a parallel Promise.all replacement.
+**English:** It consumes sync or async iterable/array-like values and supports an async mapping function, producing a promise for the array; it isn't a parallel Promise.all replacement.
+
+**Hinglish:** Array.fromAsync async iterable ko sequentially await karke array accumulate kar sakta hai. Large stream ke liye full collection memory cost samjho.
 
 </details>
 
@@ -542,7 +814,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It provides fixed element-format storage backed by a binary buffer, making binary processing and predictable numeric layout convenient. Performance depends on workload and engine.
+**English:** It provides fixed element-format storage backed by a binary buffer, making binary processing and predictable numeric layout convenient. Performance depends on workload and engine.
+
+**Hinglish:** Typed array fixed binary element representation use karta hai, numeric buffer work mein compact storage aur predictable layout milta hai. Har case faster ho zaroori nahi.
 
 </details>
 
@@ -558,7 +832,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Reading and writing multi-byte numeric values in an ArrayBuffer with explicit offsets and endianness. Typed arrays use their own element layout.
+**English:** Reading and writing multi-byte numeric values in an ArrayBuffer with explicit offsets and endianness. Typed arrays use their own element layout.
+
+**Hinglish:** DataView raw buffer par mixed binary types read/write karta hai; explicit endianness aur byte offsets binary protocol parsing mein useful hain.
+
+**Runnable illustration — DataView endian reading**
+
+```js
+const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
+```
+
+**Expected JSON:**
+
+```json
+[4660,13330]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o074)
 
 </details>
 
@@ -574,7 +864,23 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Normal unsigned eight-bit conversion maps values modulo 256 after numeric conversion. Uint8ClampedArray instead clamps and rounds into the representable range.
+**English:** Normal unsigned eight-bit conversion maps values modulo 256 after numeric conversion. Uint8ClampedArray instead clamps and rounds into the representable range.
+
+**Hinglish:** Uint8Array unsigned 8-bit conversion karti hai, so 256 zero aur -1 255 ban sakta hai. Clamped array ka behavior different hai.
+
+**Runnable illustration — Typed array wrap and clamp**
+
+```js
+return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
+```
+
+**Expected JSON:**
+
+```json
+[[4,255,2],[255,0,3]]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o073)
 
 </details>
 
@@ -590,7 +896,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It has fixed binary element representation, doesn't support changing length using push/splice, and uses typed array-specific operations and brand rules.
+**English:** It has fixed binary element representation, doesn't support changing length using push/splice, and uses typed array-specific operations and brand rules.
+
+**Hinglish:** Typed array normal Array nahi, binary buffer view hai. Numeric elements ka fixed representation aur length semantics alag; push/splice available nahi.
 
 </details>
 

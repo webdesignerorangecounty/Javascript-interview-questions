@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs contains-duplicate-within-distance-k starter` from the repository root.
 4. Review the [sample solution](../solution/contains-duplicate-within-distance-k.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track previous occurrence indices or maintain recent-window membership, accepting repeats within k positions.
+
+**Hinglish:** Same value ki last index se current distance <=k toh true; older repeats enough nahi.
+
+## Full sample solution
+
+```js
+function containsNearbyDuplicate(nums, k) {
+  const m=new Map(); for(let i=0;i<nums.length;i++){ if(m.has(nums[i])&&i-m.get(nums[i])<=k) return true; m.set(nums[i],i); } return false;
+}
+
+module.exports = { containsNearbyDuplicate };
+```
+
 ## Fixture contract
 
 - **Standard example case**

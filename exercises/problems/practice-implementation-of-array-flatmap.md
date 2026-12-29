@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-array-flatmap starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-array-flatmap.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Invoke mapper per index and expand array results by one level; append scalar results directly.
+
+**Hinglish:** Callback output array ho toh spread push, scalar normal push. Ye simplified dense-array implementation hai, sparse native fidelity claim nahi.
+
+## Full sample solution
+
+```js
+function myFlatMap(arr, fn) {
+  const out = []; for (let i=0;i<arr.length;i++) { const r = fn(arr[i], i, arr); if (Array.isArray(r)) out.push(...r); else out.push(r); } return out;
+}
+
+module.exports = { myFlatMap };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

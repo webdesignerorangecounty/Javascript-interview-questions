@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs merge-two-sorted-linked-lists starter` from the repository root.
 4. Review the [sample solution](../solution/merge-two-sorted-linked-lists.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Merge ordered linked-list nodes through a tail pointer, appending the remaining tail after one ends.
+
+**Hinglish:** Dono heads compare aur smaller node link karo. Ek list exhaust par doosri remainder attach.
+
+## Full sample solution
+
+```js
+function mergeTwoLists(l1, l2) {
+  const dummy={val:0,next:null}; let tail=dummy; while(l1&&l2){ if(l1.val<=l2.val){tail.next=l1; l1=l1.next;} else {tail.next=l2; l2=l2.next;} tail=tail.next; } tail.next=l1||l2; return dummy.next;
+}
+
+module.exports = { mergeTwoLists };
+```
+
 ## Fixture contract
 
 - **Standard example case**

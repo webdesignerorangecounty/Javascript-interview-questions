@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs debounce-async-function-returning-promise starter` from the repository root.
 4. Review the [sample solution](../solution/debounce-async-function-returning-promise.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Debounce asynchronous invocations and settle all waiters for the burst with the latest call result.
+
+**Hinglish:** Each call promise waiter register aur timer reset. Latest args se fn run, burst ke all promises same value/error receive.
+
+## Full sample solution
+
+```js
+function debouncePromise(fn, ms) {
+  let timer, waiters = []; return (...args) => new Promise((resolve, reject) => { clearTimeout(timer); waiters.push({resolve, reject}); timer = setTimeout(async () => { const cur = waiters; waiters = []; try { const v = await fn(...args); cur.forEach(w => w.resolve(v)); } catch (e) { cur.forEach(w => w.reject(e)); } }, ms); });
+}
+
+module.exports = { debouncePromise };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

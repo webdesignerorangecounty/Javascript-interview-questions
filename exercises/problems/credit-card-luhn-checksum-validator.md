@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs credit-card-luhn-checksum-validator starter` from the repository root.
 4. Review the [sample solution](../solution/credit-card-luhn-checksum-validator.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Apply Luhn alternating doubling from the right, subtract nine from doubled digits over nine, test sum modulo ten.
+
+**Hinglish:** Rightmost se alternate digits double, >9 toh -9. Sum divisible by 10 checksum passes, actual card validity/payment nahi.
+
+## Full sample solution
+
+```js
+function isValidLuhn(num) {
+  const s=String(num).replace(/\D/g,''); if(s.length<2) return false; let sum=0, dbl=false; for(let i=s.length-1;i>=0;i--){ let d=+s[i]; if(dbl){ d*=2; if(d>9) d-=9; } sum+=d; dbl=!dbl; } return sum%10===0;
+}
+
+module.exports = { isValidLuhn };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

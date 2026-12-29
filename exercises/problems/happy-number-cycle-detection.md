@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs happy-number-cycle-detection starter` from the repository root.
 4. Review the [sample solution](../solution/happy-number-cycle-detection.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Repeatedly sum squares of digits and detect repeated intermediate values to rule out cycles.
+
+**Hinglish:** Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
+
+## Full sample solution
+
+```js
+function isHappy(n) {
+  const seen=new Set(); while(n!==1&&!seen.has(n)){ seen.add(n); let s=0; while(n>0){ const d=n%10; s+=d*d; n=Math.floor(n/10); } n=s; } return n===1;
+}
+
+module.exports = { isHappy };
+```
+
 ## Fixture contract
 
 - **Standard example case**

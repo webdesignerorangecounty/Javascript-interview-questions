@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-meeting-rooms-required starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-meeting-rooms-required.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort start/end times separately; reuse an ended room or allocate another when starts overlap.
+
+**Hinglish:** Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
+
+## Full sample solution
+
+```js
+function minMeetingRooms(intervals) {
+  const starts=intervals.map(x=>x[0]).sort((a,b)=>a-b), ends=intervals.map(x=>x[1]).sort((a,b)=>a-b); let rooms=0, e=0; for(const s of starts){ if(s<ends[e]) rooms++; else e++; } return rooms;
+}
+
+module.exports = { minMeetingRooms };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-first-palindromic-string-in-array starter` from the repository root.
 4. Review the [sample solution](../solution/find-first-palindromic-string-in-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scan words in order and return the first that equals its reversed text.
+
+**Hinglish:** Har word palindrome check; pehla matching return. None ho toh empty string.
+
+## Full sample solution
+
+```js
+function firstPalindrome(words) {
+  const isP=w=>{let l=0,r=w.length-1;while(l<r)if(w[l++]!==w[r--])return false;return true;}; return words.find(isP) || '';
+}
+
+module.exports = { firstPalindrome };
+```
+
 ## Fixture contract
 
 - **Standard example case**

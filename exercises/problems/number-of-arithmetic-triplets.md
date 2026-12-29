@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs number-of-arithmetic-triplets starter` from the repository root.
 4. Review the [sample solution](../solution/number-of-arithmetic-triplets.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Find distinct increasing sequence values x, x+diff, x+2*diff using membership checks.
+
+**Hinglish:** Set mein x plus diff aur double diff present ho toh valid arithmetic triplet count.
+
+## Full sample solution
+
+```js
+function arithmeticTriplets(nums, diff) {
+  const s=new Set(nums); return nums.filter(x=>s.has(x+diff)&&s.has(x+2*diff)).length;
+}
+
+module.exports = { arithmeticTriplets };
+```
+
 ## Fixture contract
 
 - **Standard example case**

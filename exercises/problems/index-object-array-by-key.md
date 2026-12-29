@@ -32,6 +32,24 @@ Expected output:
 3. Run `node scripts/check.mjs index-object-array-by-key starter` from the repository root.
 4. Review the [sample solution](../solution/index-object-array-by-key.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build a null-prototype lookup using derived keys, with later duplicates replacing earlier entries.
+
+**Hinglish:** Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
+
+## Full sample solution
+
+```js
+function keyBy(arr, key) {
+  const out = Object.create(null);
+  for (const item of arr) out[typeof key === 'function' ? key(item) : item[key]] = item;
+  return out;
+}
+
+module.exports = { keyBy };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

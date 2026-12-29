@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs word-pattern-bijection-match starter` from the repository root.
 4. Review the [sample solution](../solution/word-pattern-bijection-match.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split words and map pattern symbols to words bijectively, rejecting conflicts in either direction.
+
+**Hinglish:** Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
+
+## Full sample solution
+
+```js
+function wordPattern(pat, s) {
+  const w=s.split(' '); if(pat.length!==w.length) return false; const m1=new Map(), m2=new Map(); for(let i=0;i<pat.length;i++){ const ch=pat[i], wd=w[i]; if((m1.has(ch)&&m1.get(ch)!==wd)||(m2.has(wd)&&m2.get(wd)!==ch)) return false; m1.set(ch,wd); m2.set(wd,ch); } return true;
+}
+
+module.exports = { wordPattern };
+```
+
 ## Fixture contract
 
 - **Standard example case**

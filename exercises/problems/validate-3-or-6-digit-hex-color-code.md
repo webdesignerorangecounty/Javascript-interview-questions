@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs validate-3-or-6-digit-hex-color-code starter` from the repository root.
 4. Review the [sample solution](../solution/validate-3-or-6-digit-hex-color-code.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Match leading hash with exactly three or six hexadecimal characters under the specified color format.
+
+**Hinglish:** Hash ke baad exactly 3 ya 6 hex digits regex se verify karo. CSS named colors aur alpha variants is contract mein nahi.
+
+## Full sample solution
+
+```js
+function isHexColor(s) {
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(String(s));
+}
+
+module.exports = { isHexColor };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

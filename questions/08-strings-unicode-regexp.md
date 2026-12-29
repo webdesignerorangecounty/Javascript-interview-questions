@@ -33,7 +33,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-String values are immutable; methods return new values. Assigning to a character index doesn't rewrite the original primitive.
+**English:** String values are immutable; methods return new values. Assigning to a character index doesn't rewrite the original primitive.
+
+**Hinglish:** String immutable primitive hai. s[0] change karne se original string update nahi; replace ya slice se new string banti hai.
 
 </details>
 
@@ -49,7 +51,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Length measures UTF-16 code units. Supplementary code points occupy two units and a displayed grapheme may contain multiple code points.
+**English:** Length measures UTF-16 code units. Supplementary code points occupy two units and a displayed grapheme may contain multiple code points.
+
+**Hinglish:** length UTF-16 code units count karta hai, visual glyphs nahi. Emoji multiple units aur combining characters multiple code points ho sakte hain.
+
+**Runnable illustration — UTF-16 versus code points**
+
+```js
+const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+```
+
+**Expected JSON:**
+
+```json
+[3,2,128512]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o058)
 
 </details>
 
@@ -65,7 +83,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-String iteration yields Unicode code points as strings, not necessarily complete grapheme clusters. Use Intl.Segmenter for user-perceived grapheme segmentation when supported.
+**English:** String iteration yields Unicode code points as strings, not necessarily complete grapheme clusters. Use Intl.Segmenter for user-perceived grapheme segmentation when supported.
+
+**Hinglish:** for-of string ke Unicode code points iterate karta hai, har visible grapheme nahi. Grapheme segmentation ke liye Intl.Segmenter useful hai.
+
+**Runnable illustration — UTF-16 versus code points**
+
+```js
+const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+```
+
+**Expected JSON:**
+
+```json
+[3,2,128512]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o058)
 
 </details>
 
@@ -81,7 +115,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-CharCodeAt returns the code unit at an index. CodePointAt may combine a valid surrogate pair beginning at that index into a full code point.
+**English:** CharCodeAt returns the code unit at an index. CodePointAt may combine a valid surrogate pair beginning at that index into a full code point.
+
+**Hinglish:** charCodeAt ek UTF-16 code unit return karta hai; codePointAt valid surrogate pair se full code point read kar sakta hai.
 
 </details>
 
@@ -97,7 +133,23 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Different code point sequences can display equivalent text, such as a letter with a combining mark. String.normalize can canonicalize forms, but choose normalization based on domain and avoid corrupting opaque tokens.
+**English:** Different code point sequences can display equivalent text, such as a letter with a combining mark. String.normalize can canonicalize forms, but choose normalization based on domain and avoid corrupting opaque tokens.
+
+**Hinglish:** Visually same accented text different code point sequences mein ho sakta hai. normalize('NFC') comparison consistent bana sakta hai, case folding alag hai.
+
+**Runnable illustration — Canonical Unicode forms**
+
+```js
+const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
+```
+
+**Expected JSON:**
+
+```json
+[false,true]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o059)
 
 </details>
 
@@ -113,7 +165,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Locale-sensitive string comparison with optional locale and collation options. Do not assume the result is exactly -1 or 1; only its sign matters.
+**English:** Locale-sensitive string comparison with optional locale and collation options. Do not assume the result is exactly -1 or 1; only its sign matters.
+
+**Hinglish:** localeCompare locale-specific ordering ke liye hai. Result ka sign relevant hai, exact -1 ya 1 assume nahi.
 
 </details>
 
@@ -129,7 +183,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A reusable collator avoids repeating configuration and supports consistent locale-sensitive sort comparisons. Use the compare method as a comparator.
+**English:** A reusable collator avoids repeating configuration and supports consistent locale-sensitive sort comparisons. Use the compare method as a comparator.
+
+**Hinglish:** Intl.Collator ek reusable comparator banata hai, jo large repeated sorting mein locale/options consistently apply karne ke liye convenient hai.
 
 </details>
 
@@ -145,7 +201,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-They compare exact string code-unit sequences and are case-sensitive. Normalize case or use locale-appropriate logic when case-insensitivity is a requirement.
+**English:** They compare exact string code-unit sequences and are case-sensitive. Normalize case or use locale-appropriate logic when case-insensitivity is a requirement.
+
+**Hinglish:** startsWith, endsWith aur includes ordinarily case-sensitive string comparisons karte hain. Case-insensitive search ke liye appropriate normalization choose karo.
 
 </details>
 
@@ -161,7 +219,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Replace changes the first matching occurrence when given a string; replaceAll changes every nonoverlapping occurrence. A regex argument to replaceAll must have the global flag.
+**English:** Replace changes the first matching occurrence when given a string; replaceAll changes every nonoverlapping occurrence. A regex argument to replaceAll must have the global flag.
+
+**Hinglish:** String search ke saath replace sirf pehla match replace karta hai, replaceAll har match. Regex replaceAll ke liye global flag required hai.
 
 </details>
 
@@ -177,7 +237,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It receives match data and returns text for that match, allowing replacement logic rather than substitution string patterns. It can avoid accidental special dollar-token interpretation in user data.
+**English:** It receives match data and returns text for that match, allowing replacement logic rather than substitution string patterns. It can avoid accidental special dollar-token interpretation in user data.
+
+**Hinglish:** Replacement function match ke details le kar dynamic replacement string calculate karta hai. Dollar substitution syntax ki jagah actual callback result insert hota hai.
+
+**Runnable illustration — String replacement callback**
+
+```js
+return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
+```
+
+**Expected JSON:**
+
+```json
+"x3 y10"
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o064)
 
 </details>
 
@@ -193,7 +269,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Split's limit caps the number of returned pieces during the operation. It does not necessarily preserve the unprocessed remainder as the last piece.
+**English:** Split's limit caps the number of returned pieces during the operation. It does not necessarily preserve the unprocessed remainder as the last piece.
+
+**Hinglish:** split limit output pieces ki count cap karta hai aur leftover necessarily preserve nahi. Puri split karke slice ka allocation aur semantics differ kar sakte hain.
+
+**Runnable illustration — String split limit**
+
+```js
+return 'a:b:c:d'.split(':',2);
+```
+
+**Expected JSON:**
+
+```json
+["a","b"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o065)
 
 </details>
 
@@ -209,7 +301,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It repeats and truncates the padding string so the result reaches the target code-unit length, unless the original is already long enough.
+**English:** It repeats and truncates the padding string so the result reaches the target code-unit length, unless the original is already long enough.
+
+**Hinglish:** padStart needed length tak padding repeat karta hai aur extra characters truncate karta hai. Original string immutable rehti hai.
 
 </details>
 
@@ -225,7 +319,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A global or sticky regex updates lastIndex during matching. Reusing that stateful object without resetting lastIndex can surprise subsequent calls.
+**English:** A global or sticky regex updates lastIndex during matching. Reusing that stateful object without resetting lastIndex can surprise subsequent calls.
+
+**Hinglish:** Global ya sticky RegExp test lastIndex update karta hai. Same string repeatedly test karne par matching starting position badalti hai.
+
+**Runnable illustration — Global regex state**
+
+```js
+const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
+```
+
+**Expected JSON:**
+
+```json
+[true,1,false,0]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o061)
 
 </details>
 
@@ -241,7 +351,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Sticky matching must start exactly at lastIndex. Global matching can scan forward to a later match; both track lastIndex.
+**English:** Sticky matching must start exactly at lastIndex. Global matching can scan forward to a later match; both track lastIndex.
+
+**Hinglish:** Sticky y flag exactly lastIndex position se match demand karta hai. Global g flag wahan se aage bhi valid match dhoondh sakta hai.
+
+**Runnable illustration — Sticky regex position**
+
+```js
+const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
+```
+
+**Expected JSON:**
+
+```json
+[false,true]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o062)
 
 </details>
 
@@ -257,7 +383,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It enables Unicode-aware parsing and matching semantics, including code point handling for many escapes. It does not automatically normalize text or match grapheme clusters.
+**English:** It enables Unicode-aware parsing and matching semantics, including code point handling for many escapes. It does not automatically normalize text or match grapheme clusters.
+
+**Hinglish:** u regex flag Unicode code-point semantics aur stricter escaping enable karta hai. Surrogate pairs ko ek code point maana ja sakta hai.
 
 </details>
 
@@ -273,7 +401,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Unicode sets mode adds set operations and additional string-oriented Unicode properties. It is mutually exclusive with u and requires a compatible engine.
+**English:** Unicode sets mode adds set operations and additional string-oriented Unicode properties. It is mutually exclusive with u and requires a compatible engine.
+
+**Hinglish:** v flag Unicode sets aur intersection/subtraction jaise richer character-class operations support karta hai. u aur v mutually exclusive hain.
 
 </details>
 
@@ -289,7 +419,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It associates a name with a captured substring, making consumers less reliant on numeric group positions. Use the groups property of match results when groups exist.
+**English:** It associates a name with a captured substring, making consumers less reliant on numeric group positions. Use the groups property of match results when groups exist.
+
+**Hinglish:** Named group match data ko readable label se access karne deta hai, jaise groups.year, instead numeric group positions ya fragile ordering.
 
 </details>
 
@@ -305,7 +437,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Certain nested or ambiguous quantifiers cause search work to grow explosively for malicious input. Bound input length, simplify the expression, or use a nonbacktracking parser.
+**English:** Certain nested or ambiguous quantifiers cause search work to grow explosively for malicious input. Bound input length, simplify the expression, or use a nonbacktracking parser.
+
+**Hinglish:** Nested ambiguous repetition regex engine ko bahut saare alternatives try karwa sakti hai. Long adversarial strings UI/server CPU block kar sakti hain.
 
 </details>
 
@@ -321,7 +455,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It escapes arbitrary text for literal embedding into a dynamic pattern, including cases manual backslash replacement misses. Check engine support and never escape a pattern intended as regex syntax.
+**English:** It escapes arbitrary text for literal embedding into a dynamic pattern, including cases manual backslash replacement misses. Check engine support and never escape a pattern intended as regex syntax.
+
+**Hinglish:** RegExp.escape user string ko pattern mein literal match ke liye escape karta hai. Har runtime mein available nahi, feature-detect karo.
 
 </details>
 
@@ -337,7 +473,23 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Match results include start and end offsets for captured groups. They support highlighting and parsing without separately searching captured text.
+**English:** Match results include start and end offsets for captured groups. They support highlighting and parsing without separately searching captured text.
+
+**Hinglish:** d flag match/capture ke start aur end offsets indices result mein provide karta hai, useful highlighting aur parsing without manually offset calculation.
+
+**Runnable illustration — Regex match indices**
+
+```js
+const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
+```
+
+**Expected JSON:**
+
+```json
+[5,8]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o063)
 
 </details>
 
@@ -353,7 +505,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Modern String.prototype.isWellFormed checks for lone surrogate code units; toWellFormed replaces such units with the replacement character.
+**English:** Modern String.prototype.isWellFormed checks for lone surrogate code units; toWellFormed replaces such units with the replacement character.
+
+**Hinglish:** isWellFormed unpaired UTF-16 surrogates detect karne mein help karta hai; toWellFormed invalid units ko replacement character deta hai.
+
+**Runnable illustration — Well-formed string repair**
+
+```js
+const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
+```
+
+**Expected JSON:**
+
+```json
+[false,"�x"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o060)
 
 </details>
 
@@ -369,7 +537,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-URL encoding protects delimiters in a URL component; HTML escaping protects markup interpretation. Choose context-specific mechanisms and prefer DOM textContent for plain text.
+**English:** URL encoding protects delimiters in a URL component; HTML escaping protects markup interpretation. Choose context-specific mechanisms and prefer DOM textContent for plain text.
+
+**Hinglish:** URL encoding, JSON escaping aur HTML escaping contexts alag hain. HTML text display ke liye textContent prefer karo; encoding alone safe DOM injection nahi banata.
 
 </details>
 

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-partial-function-application starter` from the repository root.
 4. Review the [sample solution](../solution/implement-partial-function-application.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Capture initial arguments and return a wrapper appending the later arguments when called.
+
+**Hinglish:** Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
+
+## Full sample solution
+
+```js
+function partial(fn, ...bound) {
+  return function(...rest){ return fn.apply(this, [...bound, ...rest]); };
+}
+
+module.exports = { partial };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

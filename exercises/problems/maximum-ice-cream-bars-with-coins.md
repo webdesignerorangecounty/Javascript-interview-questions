@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-ice-cream-bars-with-coins starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-ice-cream-bars-with-coins.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort ice-cream costs ascending and buy greedily until next exceeds remaining coins.
+
+**Hinglish:** Cheapest first purchase maximum count allow. Coins subtract per item, insufficient par stop.
+
+## Full sample solution
+
+```js
+function maxIceCream(costs, coins) {
+  const s=[...costs].sort((a,b)=>a-b); let c=0; for(const p of s){ if(coins<p) break; coins-=p; c++; } return c;
+}
+
+module.exports = { maxIceCream };
+```
+
 ## Fixture contract
 
 - **Standard example case**

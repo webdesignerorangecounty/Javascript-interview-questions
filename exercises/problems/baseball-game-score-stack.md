@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs baseball-game-score-stack starter` from the repository root.
 4. Review the [sample solution](../solution/baseball-game-score-stack.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Simulate score operations: numeric push, plus last two sum, double last, cancel last; sum stack.
+
+**Hinglish:** Baseball record history stack use karo. C pop, D top double, '+' last two add, final valid scores sum.
+
+## Full sample solution
+
+```js
+function calPoints(ops) {
+  const st=[]; for(const o of ops){ if(o==='+') st.push(st[st.length-1]+st[st.length-2]); else if(o==='D') st.push(st[st.length-1]*2); else if(o==='C') st.pop(); else st.push(Number(o)); } return st.reduce((a,b)=>a+b,0);
+}
+
+module.exports = { calPoints };
+```
+
 ## Fixture contract
 
 - **Standard example case**

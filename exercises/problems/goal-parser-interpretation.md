@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs goal-parser-interpretation starter` from the repository root.
 4. Review the [sample solution](../solution/goal-parser-interpretation.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Replace '()' with o and '(al)' with al, leaving G tokens untouched.
+
+**Hinglish:** Goal command encoded forms fixed replacements se decode: G same, ()->o, (al)->al.
+
+## Full sample solution
+
+```js
+function interpretGoal(cmd) {
+  return cmd.replace(/\(\)/g, 'o').replace(/\(al\)/g, 'al');
+}
+
+module.exports = { interpretGoal };
+```
+
 ## Fixture contract
 
 - **Standard example case**

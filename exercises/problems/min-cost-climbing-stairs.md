@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs min-cost-climbing-stairs starter` from the repository root.
 4. Review the [sample solution](../solution/min-cost-climbing-stairs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** For each stair endpoint, choose the cheaper arrival from previous one or two paid stairs.
+
+**Hinglish:** DP mein cost to reach step previous two path costs plus respective step fee ka min. Top tak min cost.
+
+## Full sample solution
+
+```js
+function minCostClimbingStairs(cost) {
+  let a=0,b=0; for(let i=2;i<=cost.length;i++){ const c=Math.min(b+cost[i-1], a+cost[i-2]); a=b; b=c; } return b;
+}
+
+module.exports = { minCostClimbingStairs };
+```
+
 ## Fixture contract
 
 - **Standard example case**

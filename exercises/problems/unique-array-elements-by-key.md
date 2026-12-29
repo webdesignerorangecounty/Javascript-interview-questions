@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs unique-array-elements-by-key starter` from the repository root.
 4. Review the [sample solution](../solution/unique-array-elements-by-key.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Derive a deduplication key for each value; retain the first occurrence of each key.
+
+**Hinglish:** Callback/property se unique key banao. Seen Set mein absent key ki first item output mein push.
+
+## Full sample solution
+
+```js
+function uniqBy(arr, by) {
+  const seen = new Set(); const res = []; for (const item of arr) { const k = typeof by === 'function' ? by(item) : item[by]; if (!seen.has(k)) { seen.add(k); res.push(item); } } return res;
+}
+
+module.exports = { uniqBy };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

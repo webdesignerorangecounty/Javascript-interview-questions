@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs contains-duplicate-element starter` from the repository root.
 4. Review the [sample solution](../solution/contains-duplicate-element.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compare unique Set size with original length.
+
+**Hinglish:** Set duplicates hata deta hai. Agar size length se kam hai toh repeated element mila.
+
+## Full sample solution
+
+```js
+function containsDuplicate(nums) {
+  return new Set(nums).size !== nums.length;
+}
+
+module.exports = { containsDuplicate };
+```
+
 ## Fixture contract
 
 - **Standard example case**

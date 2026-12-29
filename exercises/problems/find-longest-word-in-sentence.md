@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-longest-word-in-sentence starter` from the repository root.
 4. Review the [sample solution](../solution/find-longest-word-in-sentence.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Match alphanumeric word tokens and retain the first strictly longest one.
+
+**Hinglish:** Regex letters/digits wale words nikalti hai, reduce mein strict longer word hi replace karta hai. Tie pe pehla word.
+
+## Full sample solution
+
+```js
+function longestWord(str) {
+  const words = String(str).match(/[a-zA-Z0-9]+/g) || []; return words.reduce((best, w) => w.length > best.length ? w : best, '');
+}
+
+module.exports = { longestWord };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

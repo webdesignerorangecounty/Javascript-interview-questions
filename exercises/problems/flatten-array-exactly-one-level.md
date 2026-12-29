@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs flatten-array-exactly-one-level starter` from the repository root.
 4. Review the [sample solution](../solution/flatten-array-exactly-one-level.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Expand array-valued elements exactly once, leaving deeper arrays nested.
+
+**Hinglish:** Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
+
+## Full sample solution
+
+```js
+function flattenOnce(arr) {
+  const out = []; for (const x of arr) if (Array.isArray(x)) out.push(...x); else out.push(x); return out;
+}
+
+module.exports = { flattenOnce };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

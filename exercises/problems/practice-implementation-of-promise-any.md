@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-promise-any starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-promise-any.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Resolve on first fulfillment; retain rejection reasons by input index and reject when all fail.
+
+**Hinglish:** Fulfillment immediately success; rejected errors index mein store aur failures count. Sab fail par AggregateError.
+
+## Full sample solution
+
+```js
+async function myPromiseAny(promises) {
+  return new Promise((resolve, reject) => { const list = Array.from(promises); if (!list.length) return reject(new AggregateError([], 'All rejected')); const errs = []; let failed = 0; list.forEach((p, i) => Promise.resolve(p).then(resolve, (e) => { errs[i] = e; failed++; if (failed === list.length) reject(new AggregateError(errs, 'All rejected')); })); });
+}
+
+module.exports = { myPromiseAny };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

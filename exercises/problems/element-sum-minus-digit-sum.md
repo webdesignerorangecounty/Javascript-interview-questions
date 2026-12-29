@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs element-sum-minus-digit-sum starter` from the repository root.
 4. Review the [sample solution](../solution/element-sum-minus-digit-sum.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sum original array values and total of their decimal digits, then return absolute difference.
+
+**Hinglish:** Element sum alag; each number ke digits add karke digit sum. Dono difference absolute.
+
+## Full sample solution
+
+```js
+function differenceOfSum(nums) {
+  let es=0, ds=0; for(let n of nums){ es+=n; while(n>0){ds+=n%10; n=Math.floor(n/10);} } return Math.abs(es-ds);
+}
+
+module.exports = { differenceOfSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

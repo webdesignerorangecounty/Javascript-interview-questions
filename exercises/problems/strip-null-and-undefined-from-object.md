@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs strip-null-and-undefined-from-object starter` from the repository root.
 4. Review the [sample solution](../solution/strip-null-and-undefined-from-object.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Copy only own entries whose values are neither null nor undefined.
+
+**Hinglish:** Nullish property skip; false, 0 aur empty string preserve because meaningful values hain.
+
+## Full sample solution
+
+```js
+function cleanObject(obj) {
+  const out = {}; for (const [k, v] of Object.entries(obj)) if (v !== null && v !== undefined) out[k] = v; return out;
+}
+
+module.exports = { cleanObject };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

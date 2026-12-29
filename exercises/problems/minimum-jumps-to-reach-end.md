@@ -30,6 +30,29 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-jumps-to-reach-end starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-jumps-to-reach-end.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Greedily track reachable frontier per jump; return -1 when unable to extend it.
+
+**Hinglish:** Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
+
+## Full sample solution
+
+```js
+function minJumps(nums) {
+  if(nums.length<2)return 0;
+  let jumps=0,end=0,far=0;
+  for(let i=0;i<nums.length-1;i++){
+    if(i>far)return -1;
+    far=Math.max(far,i+nums[i]);
+    if(i===end){if(far===end)return -1;jumps++;end=far;if(end>=nums.length-1)return jumps;}
+  }
+  return -1;
+}
+
+module.exports = { minJumps };
+```
+
 ## Fixture contract
 
 - **Standard example case**

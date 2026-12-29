@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-string-padstart-practice-implementation-of starter` from the repository root.
 4. Review the [sample solution](../solution/implement-string-padstart-practice-implementation-of.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build enough repeated fill text, slice exact required prefix, prepend to original string.
+
+**Hinglish:** TargetLen-currentLen pad length; fill repeat until sufficient aur exact prefix slice. Nonempty fill contract.
+
+## Full sample solution
+
+```js
+function padLeft(s, targetLen, fill = ' ') {
+  let str = String(s); if (str.length >= targetLen) return str; const padLen = targetLen - str.length; let prefix = ''; while (prefix.length < padLen) prefix += fill; return prefix.slice(0, padLen) + str;
+}
+
+module.exports = { padLeft };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

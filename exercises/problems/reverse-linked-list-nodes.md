@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reverse-linked-list-nodes starter` from the repository root.
 4. Review the [sample solution](../solution/reverse-linked-list-nodes.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Reverse each link while retaining the next node, then return the new head.
+
+**Hinglish:** Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
+
+## Full sample solution
+
+```js
+function reverseList(head) {
+  let prev=null, cur=head; while(cur){ const next=cur.next; cur.next=prev; prev=cur; cur=next; } return prev;
+}
+
+module.exports = { reverseList };
+```
+
 ## Fixture contract
 
 - **Standard example case**

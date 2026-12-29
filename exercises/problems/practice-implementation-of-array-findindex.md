@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-array-findindex starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-array-findindex.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scan initial length and return the index of the first predicate success, or -1.
+
+**Hinglish:** Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
+
+## Full sample solution
+
+```js
+function myFindIndex(arr, pred) {
+  for (let i=0;i<arr.length;i++) if (pred(arr[i], i, arr)) return i; return -1;
+}
+
+module.exports = { myFindIndex };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

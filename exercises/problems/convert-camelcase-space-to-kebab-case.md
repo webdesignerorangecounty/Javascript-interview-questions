@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs convert-camelcase-space-to-kebab-case starter` from the repository root.
 4. Review the [sample solution](../solution/convert-camelcase-space-to-kebab-case.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Insert separators at camel transitions and spaces, lowercase, and normalize into kebab case.
+
+**Hinglish:** Camel boundary aur whitespace ko hyphens mein convert, lower-case se URL-style words.
+
+## Full sample solution
+
+```js
+function kebabCase(str) {
+  return String(str).replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_]+/g, '-').toLowerCase();
+}
+
+module.exports = { kebabCase };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

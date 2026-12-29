@@ -30,6 +30,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-connected-components-in-undirected-graph starter` from the repository root.
 4. Review the [sample solution](../solution/count-connected-components-in-undirected-graph.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build graph adjacency and traverse from each unvisited vertex to count connected components.
+
+**Hinglish:** Undirected edges dono sides; unvisited vertex par DFS/BFS and count++. Isolated nodes bhi component.
+
+## Full sample solution
+
+```js
+function countComponents(n, edges) {
+  const p=Array.from({length:n},(_,i)=>i); const find=x=>p[x]===x?x:(p[x]=find(p[x])); let comp=n; for(const [u,v] of edges){ const pu=find(u),pv=find(v); if(pu!==pv){p[pu]=pv;comp--;} } return comp;
+}
+
+module.exports = { countComponents };
+```
+
 ## Fixture contract
 
 - **Standard example case**

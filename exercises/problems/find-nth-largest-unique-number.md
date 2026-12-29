@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-nth-largest-unique-number starter` from the repository root.
 4. Review the [sample solution](../solution/find-nth-largest-unique-number.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Deduplicate numbers, sort descending and return the requested distinct rank.
+
+**Hinglish:** Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
+
+## Full sample solution
+
+```js
+function nthLargest(arr, n) {
+  const u = Array.from(new Set(arr)).sort((a,b)=>b-a); return u[n-1] ?? null;
+}
+
+module.exports = { nthLargest };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

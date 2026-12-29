@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs detect-capital-usage-validity starter` from the repository root.
 4. Review the [sample solution](../solution/detect-capital-usage-validity.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Validate capitalization as all uppercase, all lowercase, or only first letter uppercase.
+
+**Hinglish:** Word ke teen valid patterns check; mixed uppercase in middle invalid.
+
+## Full sample solution
+
+```js
+function detectCapitalUse(w) {
+  return w===w.toUpperCase() || w===w.toLowerCase() || (w[0]===w[0]?.toUpperCase() && w.slice(1)===w.slice(1).toLowerCase());
+}
+
+module.exports = { detectCapitalUse };
+```
+
 ## Fixture contract
 
 - **Standard example case**

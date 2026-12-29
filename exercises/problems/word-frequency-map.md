@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs word-frequency-map starter` from the repository root.
 4. Review the [sample solution](../solution/word-frequency-map.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Lowercase text, tokenize alphanumeric words, and count occurrences by word.
+
+**Hinglish:** Text lowercase aur regex words extract; frequency dictionary each word +1. Punctuation separate hota hai.
+
+## Full sample solution
+
+```js
+function wordFrequency(str) {
+  const out = {}; for (const w of String(str).toLowerCase().match(/[a-z0-9]+/g) || []) out[w] = (out[w]||0)+1; return out;
+}
+
+module.exports = { wordFrequency };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs unique-paths-ii-with-obstacles starter` from the repository root.
 4. Review the [sample solution](../solution/unique-paths-ii-with-obstacles.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compute grid path counts from top/left, resetting blocked cells to zero.
+
+**Hinglish:** Blocked grid cell par dp zero karo. Free cell ke liye above+left counts add, last cell total paths.
+
+## Full sample solution
+
+```js
+function uniquePathsWithObstacles(g) {
+  if(g[0][0]===1) return 0; const cols=g[0].length, dp=new Array(cols).fill(0); dp[0]=1; for(const row of g) for(let c=0;c<cols;c++){ if(row[c]===1) dp[c]=0; else if(c>0) dp[c]+=dp[c-1]; } return dp[cols-1];
+}
+
+module.exports = { uniquePathsWithObstacles };
+```
+
 ## Fixture contract
 
 - **Standard example case**

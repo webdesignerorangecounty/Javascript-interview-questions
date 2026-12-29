@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs decode-xored-array starter` from the repository root.
 4. Review the [sample solution](../solution/decode-xored-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recover original sequence by XORing previous recovered value with next encoded element.
+
+**Hinglish:** Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
+
+## Full sample solution
+
+```js
+function decodeXor(enc, first) {
+  const res=[first]; for(const x of enc) res.push(res[res.length-1]^x); return res;
+}
+
+module.exports = { decodeXor };
+```
+
 ## Fixture contract
 
 - **Standard example case**

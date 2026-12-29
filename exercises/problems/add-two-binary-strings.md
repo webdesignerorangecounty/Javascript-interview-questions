@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs add-two-binary-strings starter` from the repository root.
 4. Review the [sample solution](../solution/add-two-binary-strings.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Add binary digits from right to left with carry, building reversed result then correcting order.
+
+**Hinglish:** Last bits plus carry sum, sum%2 output bit aur floor(sum/2) carry. Dono strings aur carry finish tak.
+
+## Full sample solution
+
+```js
+function addBinary(a, b) {
+  let i=a.length-1, j=b.length-1, carry=0, res=''; while(i>=0||j>=0||carry){ const sum=(i>=0?+a[i--]:0)+(j>=0?+b[j--]:0)+carry; res=(sum%2)+res; carry=Math.floor(sum/2); } return res;
+}
+
+module.exports = { addBinary };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-all-numbers-between-a-and-b starter` from the repository root.
 4. Review the [sample solution](../solution/sum-all-numbers-between-a-and-b.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Normalize endpoints and use arithmetic-series formula for inclusive integer range.
+
+**Hinglish:** lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
+
+## Full sample solution
+
+```js
+function sumBetween(a, b) {
+  const lo=Math.min(a,b), hi=Math.max(a,b); return ((hi - lo + 1) * (lo + hi)) / 2;
+}
+
+module.exports = { sumBetween };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

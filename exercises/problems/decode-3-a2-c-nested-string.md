@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs decode-3-a2-c-nested-string starter` from the repository root.
 4. Review the [sample solution](../solution/decode-3-a2-c-nested-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain nested count/string stack and expand bracketed segment on closing bracket.
+
+**Hinglish:** Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
+
+## Full sample solution
+
+```js
+function decodeString(s) {
+  const st=[]; let cur='', k=0; for(const c of s){ if(c>='0'&&c<='9') k=k*10+Number(c); else if(c==='['){ st.push([cur,k]); cur=''; k=0; } else if(c===']'){ const [prev,n]=st.pop(); cur=prev+cur.repeat(n); } else cur+=c; } return cur;
+}
+
+module.exports = { decodeString };
+```
+
 ## Fixture contract
 
 - **Standard example case**

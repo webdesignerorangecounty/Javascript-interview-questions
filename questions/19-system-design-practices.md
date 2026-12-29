@@ -31,7 +31,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Explicit events and transition rules make behavior inspectable and testable, avoiding combinations of unrelated flags that represent impossible states.
+**English:** Explicit events and transition rules make behavior inspectable and testable, avoiding combinations of unrelated flags that represent impossible states.
+
+**Hinglish:** Explicit states/events impossible combinations reduce karte hain aur transition tests easy banate hain. Loading/success/error/canceled flows clear rakho.
 
 </details>
 
@@ -47,7 +49,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-When internal representation may evolve or multiple consumers need a stable contract. Keep private implementation details behind exported functions or objects.
+**English:** When internal representation may evolve or multiple consumers need a stable contract. Keep private implementation details behind exported functions or objects.
+
+**Hinglish:** Small public API consumers ko internals se decouple karta hai. Implementation refactor karna easy aur unintended usage surface kam hota hai.
 
 </details>
 
@@ -63,7 +67,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It maps previous state and action to a new state without network calls or mutations. Side effects belong in separate orchestration so transitions are reproducible.
+**English:** It maps previous state and action to a new state without network calls or mutations. Side effects belong in separate orchestration so transitions are reproducible.
+
+**Hinglish:** Pure reducer previous state aur action se next state produce karta hai without external side effects. Transition tests deterministic ho sakte hain.
 
 </details>
 
@@ -79,7 +85,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Display a predicted success before server confirmation to improve feedback. Reconcile using server results and design rollback/conflict behavior on failure.
+**English:** Display a predicted success before server confirmation to improve feedback. Reconcile using server results and design rollback/conflict behavior on failure.
+
+**Hinglish:** Optimistic UI server confirmation se pehle result show karti hai, faster feel. Failure/conflict par correct rollback or reconciliation required.
 
 </details>
 
@@ -95,7 +103,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Retries may duplicate an operation if a response was lost after server success. A server-recognized idempotency key and durable outcome record protect against repetition.
+**English:** Retries may duplicate an operation if a response was lost after server success. A server-recognized idempotency key and durable outcome record protect against repetition.
+
+**Hinglish:** Retryable action ke idempotency key se same logical request repeat hone par duplicate charge/order avoid ho sakta hai. Server atomicity enforce kare.
 
 </details>
 
@@ -111,7 +121,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Different replicas or views may temporarily disagree before updates converge. Communicate pending states, handle revisions and don't assume read-your-write without a guarantee.
+**English:** Different replicas or views may temporarily disagree before updates converge. Communicate pending states, handle revisions and don't assume read-your-write without a guarantee.
+
+**Hinglish:** Distributed components ka state immediately same nahi ho sakta, eventually converge hota hai. UI pending/stale indicator aur reconciliation design kare.
 
 </details>
 
@@ -127,7 +139,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-They make change boundaries easier to observe and avoid accidental mutations across consumers. Structural sharing can retain unchanged subobjects efficiently.
+**English:** They make change boundaries easier to observe and avoid accidental mutations across consumers. Structural sharing can retain unchanged subobjects efficiently.
+
+**Hinglish:** Immutable updates old state reference preserve karte hain aur change detection predictable hoti hai. Nested mutation accidentally shared history change kar sakti hai.
 
 </details>
 
@@ -143,7 +157,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-They permit conditional rollout and rollback, but flags need ownership, cleanup, privacy rules and failure defaults. Client flags aren't access-control enforcement.
+**English:** They permit conditional rollout and rollback, but flags need ownership, cleanup, privacy rules and failure defaults. Client flags aren't access-control enforcement.
+
+**Hinglish:** Feature flags temporary controlled rollout tools hain; defaults, testing, ownership aur expiry define karo. Authorization flag client-only trust mat karo.
 
 </details>
 
@@ -159,7 +175,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Start from essential functionality and layer improvements when browser capabilities support them. Test fallbacks instead of assuming all visitors have newest APIs.
+**English:** Start from essential functionality and layer improvements when browser capabilities support them. Test fallbacks instead of assuming all visitors have newest APIs.
+
+**Hinglish:** Progressive enhancement basic workflow broadly accessible rakhta hai, new API support milne par experience enhance karta hai. Fallback test karna zaroori hai.
 
 </details>
 
@@ -175,7 +193,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Unbounded responses amplify transfer, memory and processing costs. Use a deterministic sorting strategy and choose cursor or offset semantics based on expected changes.
+**English:** Unbounded responses amplify transfer, memory and processing costs. Use a deterministic sorting strategy and choose cursor or offset semantics based on expected changes.
+
+**Hinglish:** Bounded page size bandwidth, memory aur processing protect karta hai. Stable ordering aur cursor/offset contract user navigation predictable banate hain.
 
 </details>
 
@@ -191,7 +211,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Cursor pagination with a stable ordering key often avoids shifting offset windows. Snapshot/version semantics may be needed if exact repeatability matters.
+**English:** Cursor pagination with a stable ordering key often avoids shifting offset windows. Snapshot/version semantics may be needed if exact repeatability matters.
+
+**Hinglish:** Changing data mein offset pagination duplicate/missing items de sakti hai. Stable ordering cursor aur optional snapshot version consistency improve karte hain.
 
 </details>
 
@@ -207,7 +229,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Use consistent categorization and actionable fields, avoid leaking internal stack traces, and preserve context for safe retry or correction.
+**English:** Use consistent categorization and actionable fields, avoid leaking internal stack traces, and preserve context for safe retry or correction.
+
+**Hinglish:** Error contract stable code, clear user action aur safe context deta hai. Raw stack traces/private details expose nahi hone chahiye.
 
 </details>
 
@@ -223,7 +247,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-They connect related logs throughout an operation, making distributed diagnosis easier. Avoid placing secrets or unnecessary personal details into those identifiers.
+**English:** They connect related logs throughout an operation, making distributed diagnosis easier. Avoid placing secrets or unnecessary personal details into those identifiers.
+
+**Hinglish:** Correlation ID related operations ke logs connect karta hai, debugging distributed calls easy hota hai. ID mein unnecessary personal data ya secrets mat embed karo.
 
 </details>
 
@@ -239,7 +265,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Preserve essential navigation and input, report an understandable failure, and provide a retry/fallback when safe. Don't silently display stale data as fresh.
+**English:** Preserve essential navigation and input, report an understandable failure, and provide a retry/fallback when safe. Don't silently display stale data as fresh.
+
+**Hinglish:** Unavailable dependency par essential UI/input preserve karo, clear retry/fallback do. Stale data ko fresh bolkar show mat karo.
 
 </details>
 
@@ -255,7 +283,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-A stable contract allows independent tests and changes while maintaining compatibility. Use versioning and deprecation policies when breaking existing consumers.
+**English:** A stable contract allows independent tests and changes while maintaining compatibility. Use versioning and deprecation policies when breaking existing consumers.
+
+**Hinglish:** Contract stable hone se frontend/backend independently change aur test kar sakte hain. Breaking changes version/deprecation rules se manage karo.
 
 </details>
 
@@ -271,7 +301,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Warn when meaningful edits may be lost, persist drafts locally only when appropriate, and avoid storing sensitive fields without explicit reason. Restore only the correct user's data.
+**English:** Warn when meaningful edits may be lost, persist drafts locally only when appropriate, and avoid storing sensitive fields without explicit reason. Restore only the correct user's data.
+
+**Hinglish:** Meaningful unsaved edits lose hone se pehle warn karo. Draft persistence user-specific and privacy-aware rakho; sensitive fields automatically store na karo.
 
 </details>
 
@@ -287,7 +319,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Input formats, calendar conventions and comparison semantics vary. Parse explicit representations, handle display separately and avoid enforcing English-only assumptions.
+**English:** Input formats, calendar conventions and comparison semantics vary. Parse explicit representations, handle display separately and avoid enforcing English-only assumptions.
+
+**Hinglish:** Locale-dependent dates/numbers aur timezone parsing results change karte hain. Storage normalized format mein rakho aur display locale-specific karo.
 
 </details>
 
@@ -303,7 +337,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Two asynchronous operations can both read old state, complete in different orders and commit conflicting updates. Use versioning, serialization or transactional boundaries as appropriate.
+**English:** Two asynchronous operations can both read old state, complete in different orders and commit conflicting updates. Use versioning, serialization or transactional boundaries as appropriate.
+
+**Hinglish:** Async results different order mein finish hoke stale reads commit kar sakte hain, even one JS thread. Version check, queue ya transaction use karo.
 
 </details>
 
@@ -319,7 +355,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Authentication identifies the principal; authorization verifies allowed actions/resources. A verified login alone must not grant access to another user's records.
+**English:** Authentication identifies the principal; authorization verifies allowed actions/resources. A verified login alone must not grant access to another user's records.
+
+**Hinglish:** Authentication identity verify karta hai; authorization user ko specific data/action ki permission verify karta hai. Logged-in user automatically admin nahi.
 
 </details>
 
@@ -335,7 +373,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Use a suitable host primitive such as Web Locks when supported or a server-side authoritative lock for shared data. Define ownership, timeout and recovery; localStorage flags alone are racy.
+**English:** Use a suitable host primitive such as Web Locks when supported or a server-side authoritative lock for shared data. Define ownership, timeout and recovery; localStorage flags alone are racy.
+
+**Hinglish:** Web Locks supported contexts mein ownership coordinate kar sakta hai; shared server data ke liye authoritative system lock useful hai. localStorage flag alone race-safe nahi.
 
 </details>
 

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs can-place-n-non-adjacent-flowers starter` from the repository root.
 4. Review the [sample solution](../solution/can-place-n-non-adjacent-flowers.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scan flowerbed, planting only if current and adjacent positions free; count possible placements.
+
+**Hinglish:** Empty spot aur neighbors 0/out-of-bound hon toh plant mark. Immediate adjacent future placement prevented.
+
+## Full sample solution
+
+```js
+function canPlaceFlowers(bed, n) {
+  const a=[...bed]; let cnt=0; for(let i=0;i<a.length;i++) if(a[i]===0&&(i===0||a[i-1]===0)&&(i===a.length-1||a[i+1]===0)){a[i]=1;cnt++;} return cnt>=n;
+}
+
+module.exports = { canPlaceFlowers };
+```
+
 ## Fixture contract
 
 - **Standard example case**

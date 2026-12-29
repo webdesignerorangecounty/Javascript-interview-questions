@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-largest-lucky-integer-in-array starter` from the repository root.
 4. Review the [sample solution](../solution/find-largest-lucky-integer-in-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count integer frequencies, and select the largest value equal to its own count.
+
+**Hinglish:** Frequency Map mein n ka count n ho toh lucky; largest such number track, no match -1.
+
+## Full sample solution
+
+```js
+function findLucky(arr) {
+  const m=new Map(); for(const x of arr) m.set(x,(m.get(x)||0)+1); let best=-1; for(const [k,v] of m) if(k===v) best=Math.max(best,k); return best;
+}
+
+module.exports = { findLucky };
+```
+
 ## Fixture contract
 
 - **Standard example case**

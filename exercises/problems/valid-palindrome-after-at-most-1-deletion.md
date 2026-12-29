@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs valid-palindrome-after-at-most-1-deletion starter` from the repository root.
 4. Review the [sample solution](../solution/valid-palindrome-after-at-most-1-deletion.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Scan inward and at first mismatch test whether skipping either offending character leaves a palindrome.
+
+**Hinglish:** Two pointers match. Ek mismatch par left+1 ya right-1 substring palindrome check; at most one deletion.
+
+## Full sample solution
+
+```js
+function validPalindromeII(s) {
+  const chk=(l,r)=>{while(l<r)if(s[l++]!==s[r--])return false;return true;}; let l=0,r=s.length-1; while(l<r){ if(s[l]!==s[r]) return chk(l+1,r)||chk(l,r-1); l++;r--; } return true;
+}
+
+module.exports = { validPalindromeII };
+```
+
 ## Fixture contract
 
 - **Standard example case**

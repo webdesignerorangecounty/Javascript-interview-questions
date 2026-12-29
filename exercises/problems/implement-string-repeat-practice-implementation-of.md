@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-string-repeat-practice-implementation-of starter` from the repository root.
 4. Review the [sample solution](../solution/implement-string-repeat-practice-implementation-of.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Repeat-string implementation concatenates the original text count times.
+
+**Hinglish:** Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
+
+## Full sample solution
+
+```js
+function repeatStr(s, count) {
+  let out=''; for(let i=0;i<count;i++) out+=s; return out;
+}
+
+module.exports = { repeatStr };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

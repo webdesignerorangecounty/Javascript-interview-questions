@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs express-style-async-middleware-runner starter` from the repository root.
 4. Review the [sample solution](../solution/express-style-async-middleware-runner.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compose middleware through recursive dispatch with a guarded next callback.
+
+**Hinglish:** Middleware ctx aur next accept karta hai; await next se downstream run, repeated next same dispatch index error.
+
+## Full sample solution
+
+```js
+async function runMiddlewares(ctx, mws) {
+  let index = -1; async function dispatch(i) { if (i <= index) throw new Error('next called twice'); index = i; const fn = mws[i]; if (!fn) return ctx; await fn(ctx, () => dispatch(i + 1)); return ctx; } return dispatch(0);
+}
+
+module.exports = { runMiddlewares };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs async-map-with-order-preservation starter` from the repository root.
 4. Review the [sample solution](../solution/async-map-with-order-preservation.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Map tasks to promises and collect with Promise.all, retaining input order.
+
+**Hinglish:** Async callback operations parallel start, Promise.all result input indices maintain karta hai, not completion order.
+
+## Full sample solution
+
+```js
+async function mapAsync(arr, fn) {
+  return Promise.all(arr.map((x, i) => fn(x, i)));
+}
+
+module.exports = { mapAsync };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

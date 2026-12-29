@@ -26,6 +26,22 @@ true
 3. Run `node scripts/check.mjs check-toeplitz-diagonal-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/check-toeplitz-diagonal-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Compare each nonfirst-row/nonfirst-column element to its upper-left diagonal neighbor.
+
+**Hinglish:** Toeplitz mein down-right diagonals same value hote hain. m[r][c] !== m[r-1][c-1] toh false.
+
+## Full sample solution
+
+```js
+function isToeplitzMatrix(m) {
+  for(let r=1;r<m.length;r++) for(let c=1;c<m[0].length;c++) if(m[r][c]!==m[r-1][c-1]) return false; return true;
+}
+
+module.exports = { isToeplitzMatrix };
+```
+
 ## Fixture contract
 
 - **Standard example case**

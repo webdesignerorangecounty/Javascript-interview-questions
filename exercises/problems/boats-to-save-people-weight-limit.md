@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs boats-to-save-people-weight-limit starter` from the repository root.
 4. Review the [sample solution](../solution/boats-to-save-people-weight-limit.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort weights; pair lightest with heaviest if they fit, otherwise seat heaviest alone.
+
+**Hinglish:** Heaviest boat required; lightest allowed ho toh pair and consume both. Every iteration one boat count.
+
+## Full sample solution
+
+```js
+function numRescueBoats(people, limit) {
+  const s=[...people].sort((a,b)=>a-b); let l=0,r=s.length-1, boats=0; while(l<=r){ if(s[l]+s[r]<=limit) l++; r--; boats++; } return boats;
+}
+
+module.exports = { numRescueBoats };
+```
+
 ## Fixture contract
 
 - **Standard example case**

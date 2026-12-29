@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-ship-capacity-within-d-days starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-ship-capacity-within-d-days.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search ship capacity; greedily pack ordered weights and count required days.
+
+**Hinglish:** Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
+
+## Full sample solution
+
+```js
+function shipWithinDays(weights, days) {
+  let l=Math.max(...weights), r=weights.reduce((a,b)=>a+b,0); while(l<r){ const m=(l+r)>>1; let d=1, cur=0; for(const w of weights){ if(cur+w>m){ d++; cur=0; } cur+=w; } if(d<=days) r=m; else l=m+1; } return l;
+}
+
+module.exports = { shipWithinDays };
+```
+
 ## Fixture contract
 
 - **Standard example case**

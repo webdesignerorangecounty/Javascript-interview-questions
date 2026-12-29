@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs string-to-integer-myatoi starter` from the repository root.
 4. Review the [sample solution](../solution/string-to-integer-myatoi.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Trim whitespace, read optional sign and contiguous digits, then clamp result to signed 32-bit bounds.
+
+**Hinglish:** Atoi mein leading spaces skip, optional sign read, digits non-digit tak parse karo. Signed 32-bit bounds ke outside clamp.
+
+## Full sample solution
+
+```js
+function myAtoi(s) {
+  const m = /^\s*([+-]?\d+)/.exec(s); if(!m) return 0; const n = Number(m[1]); return Math.max(-2147483648, Math.min(2147483647, n));
+}
+
+module.exports = { myAtoi };
+```
+
 ## Fixture contract
 
 - **Standard example case**

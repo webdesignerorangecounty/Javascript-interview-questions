@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs lowest-common-ancestor-of-bst starter` from the repository root.
 4. Review the [sample solution](../solution/lowest-common-ancestor-of-bst.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Walk down the BST while both targets lie on the same side; otherwise current node splits their paths.
+
+**Hinglish:** Dono target values root se chhoti toh left, dono badi toh right. Split ya root match par common ancestor.
+
+## Full sample solution
+
+```js
+function lowestCommonAncestorBST(root, p, q) {
+  let cur=root; while(cur){ if(p<cur.val&&q<cur.val) cur=cur.left; else if(p>cur.val&&q>cur.val) cur=cur.right; else return cur.val; } return null;
+}
+
+module.exports = { lowestCommonAncestorBST };
+```
+
 ## Fixture contract
 
 - **Standard example case**

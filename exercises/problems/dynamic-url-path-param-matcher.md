@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs dynamic-url-path-param-matcher starter` from the repository root.
 4. Review the [sample solution](../solution/dynamic-url-path-param-matcher.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split path and pattern into segments; static segments must match and colon segments capture params.
+
+**Hinglish:** Segments ki count same chahiye; :id se parameter value capture karo. Static segment mismatch ho toh null, otherwise params object.
+
+## Full sample solution
+
+```js
+function matchRoute(pattern, path) {
+  const pParts = pattern.split('/').filter(Boolean), uParts = path.split('/').filter(Boolean); if (pParts.length !== uParts.length) return null; const params = {}; for (let i=0;i<pParts.length;i++) { if (pParts[i].startsWith(':')) params[pParts[i].slice(1)] = uParts[i]; else if (pParts[i] !== uParts[i]) return null; } return params;
+}
+
+module.exports = { matchRoute };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

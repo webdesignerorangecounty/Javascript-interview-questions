@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs split-balanced-l-r-strings starter` from the repository root.
 4. Review the [sample solution](../solution/split-balanced-l-r-strings.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Track L/R balance, increment split count whenever it resets to zero.
+
+**Hinglish:** L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
+
+## Full sample solution
+
+```js
+function balancedStringSplit(s) {
+  let bal=0,cnt=0; for(const c of s){ bal += c==='L'?1:-1; if(bal===0) cnt++; } return cnt;
+}
+
+module.exports = { balancedStringSplit };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-of-unique-elements starter` from the repository root.
 4. Review the [sample solution](../solution/sum-of-unique-elements.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count frequencies, then sum values occurring exactly once.
+
+**Hinglish:** Frequency Map banao, count===1 wale numbers add; duplicate group total omit.
+
+## Full sample solution
+
+```js
+function sumOfUnique(nums) {
+  const m=new Map(); for(const x of nums) m.set(x,(m.get(x)||0)+1); let s=0; for(const [k,v] of m) if(v===1) s+=k; return s;
+}
+
+module.exports = { sumOfUnique };
+```
+
 ## Fixture contract
 
 - **Standard example case**

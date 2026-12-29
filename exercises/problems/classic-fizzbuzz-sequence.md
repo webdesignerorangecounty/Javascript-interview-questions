@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs classic-fizzbuzz-sequence starter` from the repository root.
 4. Review the [sample solution](../solution/classic-fizzbuzz-sequence.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Generate integers 1 through n, preferring divisibility by both 3 and 5, then individual rules.
+
+**Hinglish:** 15 ke multiples FizzBuzz, 3 ke Fizz, 5 ke Buzz; warna numeric string. Combined check pehle karna zaroori hai.
+
+## Full sample solution
+
+```js
+function fizzBuzz(n) {
+  const out=[]; for(let i=1;i<=n;i++) out.push(i%15===0?'FizzBuzz':i%3===0?'Fizz':i%5===0?'Buzz':String(i)); return out;
+}
+
+module.exports = { fizzBuzz };
+```
+
 ## Fixture contract
 
 - **Standard example case**

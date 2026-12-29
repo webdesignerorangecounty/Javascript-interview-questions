@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-all-characters-have-equal-frequency starter` from the repository root.
 4. Review the [sample solution](../solution/check-all-characters-have-equal-frequency.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count character occurrences and verify all nonzero frequency values are equal.
+
+**Hinglish:** Map counts values compare against first frequency. Different count ho toh false, otherwise equal-frequency condition.
+
+## Full sample solution
+
+```js
+function areOccurrencesEqual(s) {
+  const m=new Map(); for(const c of s) m.set(c,(m.get(c)||0)+1); return new Set(m.values()).size <= 1;
+}
+
+module.exports = { areOccurrencesEqual };
+```
+
 ## Fixture contract
 
 - **Standard example case**

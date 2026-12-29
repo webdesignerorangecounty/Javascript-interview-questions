@@ -32,6 +32,35 @@ Expected output:
 3. Run `node scripts/check.mjs parse-single-csv-row-respecting-quotes starter` from the repository root.
 4. Review the [sample solution](../solution/parse-single-csv-row-respecting-quotes.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Parse comma-separated fields with a quoted-state flag, treating doubled quotes as escapes.
+
+**Hinglish:** Quoted segment mein comma literal; doubled quote single quote character. Closing quote/invalid syntax verify, trailing empty field retain.
+
+## Full sample solution
+
+```js
+function parseCsvLine(line) {
+  const out=[];let cur='',quoted=false,closed=false;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(quoted){
+      if(c!=='"')cur+=c;
+      else if(line[i+1]==='"'){cur+='"';i++;}
+      else{quoted=false;closed=true;}
+    } else if(c===','){out.push(cur);cur='';closed=false;}
+    else if(closed)throw new SyntaxError('Unexpected character after closing quote');
+    else if(c==='"'){if(cur)throw new SyntaxError('Unexpected quote');quoted=true;}
+    else cur+=c;
+  }
+  if(quoted)throw new SyntaxError('Unclosed quote');
+  out.push(cur);return out;
+}
+
+module.exports = { parseCsvLine };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

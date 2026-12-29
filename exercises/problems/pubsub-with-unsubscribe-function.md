@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs pubsub-with-unsubscribe-function starter` from the repository root.
 4. Review the [sample solution](../solution/pubsub-with-unsubscribe-function.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain listener sets per event and return a closure removing the subscriber.
+
+**Hinglish:** Subscription Set mein callback add; returned unsubscribe callback delete karta hai. Publish registered listeners ko notification.
+
+## Full sample solution
+
+```js
+function createPubSub() {
+  const map = {}; return { sub(ev, fn){ (map[ev] ||= new Set()).add(fn); return ()=>map[ev].delete(fn); }, pub(ev, v){ (map[ev] || []).forEach(fn=>fn(v)); } };
+}
+
+module.exports = { createPubSub };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

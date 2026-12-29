@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs third-distinct-maximum-number starter` from the repository root.
 4. Review the [sample solution](../solution/third-distinct-maximum-number.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Deduplicate and sort values descending; return third rank if present, otherwise maximum.
+
+**Hinglish:** Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
+
+## Full sample solution
+
+```js
+function thirdMax(nums) {
+  const u=[...new Set(nums)].sort((a,b)=>b-a); return u.length>=3 ? u[2] : u[0];
+}
+
+module.exports = { thirdMax };
+```
+
 ## Fixture contract
 
 - **Standard example case**

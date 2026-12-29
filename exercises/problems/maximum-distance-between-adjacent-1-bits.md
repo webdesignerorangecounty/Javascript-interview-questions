@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-distance-between-adjacent-1-bits starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-distance-between-adjacent-1-bits.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Inspect positions of set bits and retain largest distance between consecutive ones.
+
+**Hinglish:** Binary representation scan; previous 1 index remember, next 1 par gap calculate. Largest adjacent set-bit distance.
+
+## Full sample solution
+
+```js
+function binaryGap(n) {
+  let last=-1, best=0, idx=0; while(n>0){ if(n&1){ if(last!==-1) best=Math.max(best, idx-last); last=idx; } idx++; n>>>=1; } return best;
+}
+
+module.exports = { binaryGap };
+```
+
 ## Fixture contract
 
 - **Standard example case**

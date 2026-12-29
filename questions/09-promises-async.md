@@ -36,7 +36,9 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-Pending, fulfilled or rejected. Fulfilled and rejected are settled states; further attempts to settle the same promise do not change its result.
+**English:** Pending, fulfilled or rejected. Fulfilled and rejected are settled states; further attempts to settle the same promise do not change its result.
+
+**Hinglish:** Promise pending, fulfilled ya rejected state mein hota hai. Fulfilled/rejected collectively settled hain aur settlement once happens.
 
 </details>
 
@@ -52,7 +54,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Resolving to a pending thenable locks the promise to that outcome. It may remain pending until the adopted thenable settles.
+**English:** Resolving to a pending thenable locks the promise to that outcome. It may remain pending until the adopted thenable settles.
+
+**Hinglish:** Promise kisi pending thenable ke result se locked ho sakta hai. Resolve ho gaya, lekin underlying value settle hone tak state pending rahega.
 
 </details>
 
@@ -68,7 +72,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-No. The executor runs synchronously during construction. Registered then handlers run asynchronously as promise reaction jobs.
+**English:** No. The executor runs synchronously during construction. Registered then handlers run asynchronously as promise reaction jobs.
+
+**Hinglish:** Promise constructor executor synchronously run karta hai. then reactions later microtask mein run hoti hain; creation automatically work defer nahi karti.
+
+**Runnable illustration — Promise executor scheduling**
+
+```js
+const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
+```
+
+**Expected JSON:**
+
+```json
+["executor","sync",7]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o083)
 
 </details>
 
@@ -84,7 +104,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Its callback result determines a separate downstream promise, allowing independent continuations. A thrown exception rejects that returned promise.
+**English:** Its callback result determines a separate downstream promise, allowing independent continuations. A thrown exception rejects that returned promise.
+
+**Hinglish:** then ka resulting promise callback result adopt karta hai, thrown exception ko rejection banata hai. Isliye chaining mein har step naya promise hai.
+
+**Runnable illustration — Promise continuation return**
+
+```js
+return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
+```
+
+**Expected JSON:**
+
+```json
+14
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o084)
 
 </details>
 
@@ -100,7 +136,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Catch is effectively then(undefined, onRejected) for the promise it follows. It handles upstream rejection, not errors thrown by an unrelated branch.
+**English:** Catch is effectively then(undefined, onRejected) for the promise it follows. It handles upstream rejection, not errors thrown by an unrelated branch.
+
+**Hinglish:** catch rejection handler hai; preceding chain ki rejection ya thrown error handle karta hai. Handler return value se chain recover bhi ho sakti hai.
+
+**Runnable illustration — Recovering from rejected promise**
+
+```js
+return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
+```
+
+**Expected JSON:**
+
+```json
+8
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o085)
 
 </details>
 
@@ -116,7 +168,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A normally completing cleanup preserves the original settlement. Throwing or returning a rejected promise from finally replaces the downstream rejection with the cleanup failure.
+**English:** A normally completing cleanup preserves the original settlement. Throwing or returning a rejected promise from finally replaces the downstream rejection with the cleanup failure.
+
+**Hinglish:** finally cleanup run karta hai regardless settlement. Normal completion original state pass through, throw/reject original outcome replace kar sakta hai.
+
+**Runnable illustration — Finally preserving result**
+
+```js
+return await Promise.resolve(4).finally(()=>99);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o086)
 
 </details>
 
@@ -132,7 +200,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Promise resolution inspects and calls an object's callable then method under specified scheduling and guarding rules. This lets promises interoperate with other thenable implementations.
+**English:** Promise resolution inspects and calls an object's callable then method under specified scheduling and guarding rules. This lets promises interoperate with other thenable implementations.
+
+**Hinglish:** Promise resolution thenable ka then method obtain/call karke uski eventual settlement adopt karti hai, multiple settlement attempts ignore hote hain.
 
 </details>
 
@@ -148,7 +218,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-On success it returns fulfillment values in input iteration order, regardless of completion order. A rejection produces a rejection of the aggregate without canceling remaining operations.
+**English:** On success it returns fulfillment values in input iteration order, regardless of completion order. A rejection produces a rejection of the aggregate without canceling remaining operations.
+
+**Hinglish:** Promise.all input order mein values return karta hai, finishing order mein nahi. Kisi input ki rejection overall result reject karti hai.
+
+**Runnable illustration — All result input order**
+
+```js
+const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
+```
+
+**Expected JSON:**
+
+```json
+["slow","fast",7]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o088)
 
 </details>
 
@@ -164,7 +250,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-When every outcome must be reported even if some operations fail. It returns per-input status records with value or reason after all settle.
+**English:** When every outcome must be reported even if some operations fail. It returns per-input status records with value or reason after all settle.
+
+**Hinglish:** allSettled use karo jab har task ka success/failure status chahiye, even kuch fail ho jaaye. Result records input order mein aate hain.
+
+**Runnable illustration — AllSettled records**
+
+```js
+return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
+```
+
+**Expected JSON:**
+
+```json
+[{"status":"fulfilled","value":2},{"status":"rejected","reason":"bad"}]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o089)
 
 </details>
 
@@ -180,7 +282,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-The first settled input determines fulfillment or rejection; racing an empty iterable remains pending. It does not cancel the losing operations.
+**English:** The first settled input determines fulfillment or rejection; racing an empty iterable remains pending. It does not cancel the losing operations.
+
+**Hinglish:** race first settle hone wale input ka value ya rejection leta hai. Empty iterable pending forever; remaining tasks cancel nahi hote.
+
+**Runnable illustration — Race's empty pending status**
+
+```js
+const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o092)
 
 </details>
 
@@ -196,7 +314,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It fulfills on the first fulfillment. When every input rejects, including an empty iterable, it rejects with an AggregateError.
+**English:** It fulfills on the first fulfillment. When every input rejects, including an empty iterable, it rejects with an AggregateError.
+
+**Hinglish:** any first fulfilled promise leta hai. Sirf sab reject hone par AggregateError milta hai jisme errors input order mein hain.
+
+**Runnable illustration — Any tolerates early rejection**
+
+```js
+return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
+```
+
+**Expected JSON:**
+
+```json
+"yes"
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o090)
 
 </details>
 
@@ -212,7 +346,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It exposes a promise together with its resolve and reject functions without manually capturing them in an executor. Keep ownership clear to avoid unresolved work.
+**English:** It exposes a promise together with its resolve and reject functions without manually capturing them in an executor. Keep ownership clear to avoid unresolved work.
+
+**Hinglish:** withResolvers ek object mein promise, resolve aur reject provide karta hai. External event ko future promise settlement se link karna simpler hota hai.
+
+**Runnable illustration — External resolver once only**
+
+```js
+const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o093)
 
 </details>
 
@@ -228,7 +378,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-In supporting engines it invokes a callback and captures synchronous throws or asynchronous results as a promise. It differs from scheduling the callback inside a later then job.
+**English:** In supporting engines it invokes a callback and captures synchronous throws or asynchronous results as a promise. It differs from scheduling the callback inside a later then job.
+
+**Hinglish:** Promise.try callback ki sync return, throw aur promise output ko uniform promise result mein wrap karta hai. Legacy runtime support check karo.
 
 </details>
 
@@ -244,7 +396,23 @@ Level: Beginner
 
 <details><summary>Interview answer</summary>
 
-A promise that fulfills with the returned value or rejects with an uncaught exception. Returning an existing promise adopts its settlement rather than returning the same identity.
+**English:** A promise that fulfills with the returned value or rejects with an uncaught exception. Returning an existing promise adopts its settlement rather than returning the same identity.
+
+**Hinglish:** Async function always promise return karti hai, even normal return value ho. Thrown error rejected promise ban jata hai.
+
+**Runnable illustration — Async returning promise identity**
+
+```js
+const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
+```
+
+**Expected JSON:**
+
+```json
+[false,3]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o094)
 
 </details>
 
@@ -260,7 +428,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It performs promise resolution for the operand and suspends the current async evaluation until a continuation job can resume. It does not block the entire JS thread.
+**English:** It performs promise resolution for the operand and suspends the current async evaluation until a continuation job can resume. It does not block the entire JS thread.
+
+**Hinglish:** await operand ko promise resolution se process karta hai aur current async function suspend hota hai. Whole JS thread block nahi hota.
 
 </details>
 
@@ -276,7 +446,23 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Wrap the await in try/catch if handling locally, and rethrow when callers should know about failure. Returning a promise without await inside try may skip local rejection handling.
+**English:** Wrap the await in try/catch if handling locally, and rethrow when callers should know about failure. Returning a promise without await inside try may skip local rejection handling.
+
+**Hinglish:** Related awaited operations ko try/catch mein wrap karo aur expected failure handle karo. Catch mein meaningful recovery ya rethrow choose karo.
+
+**Runnable illustration — Await in try catches rejection**
+
+```js
+async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
+```
+
+**Expected JSON:**
+
+```json
+"caught fail"
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o095)
 
 </details>
 
@@ -292,7 +478,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Independent I/O waits can overlap if started before awaiting a combined result. Preserve sequential ordering when later operations require earlier results or concurrency is unsafe.
+**English:** Independent I/O waits can overlap if started before awaiting a combined result. Preserve sequential ordering when later operations require earlier results or concurrency is unsafe.
+
+**Hinglish:** Independent tasks ko ek-ek await karna total latency add kar sakta hai. Concurrent start karke await Promise.all useful hai unless dependency hai.
 
 </details>
 
@@ -308,7 +496,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Creating all the promises starts work without controlling in-flight count. A bounded worker pool can reduce resource exhaustion and honor service constraints.
+**English:** Creating all the promises starts work without controlling in-flight count. A bounded worker pool can reduce resource exhaustion and honor service constraints.
+
+**Hinglish:** Promise.all already-created promises ko observe karta hai; map se hazaar requests start karna server overload kar sakta hai. Bounded concurrency use karo.
 
 </details>
 
@@ -324,7 +514,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-An API observes an AbortSignal or equivalent cancellation state, then stops or declines further work. JavaScript promises do not cancel their underlying operations automatically.
+**English:** An API observes an AbortSignal or equivalent cancellation state, then stops or declines further work. JavaScript promises do not cancel their underlying operations automatically.
+
+**Hinglish:** Cooperative cancellation mein operation regularly cancel signal inspect karke cleanly stop karta hai; signal arbitrary running code forcibly interrupt nahi karta.
 
 </details>
 
@@ -340,7 +532,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-It marks the associated signal aborted and notifies listeners. APIs that honor the signal can reject or stop; unrelated operations continue.
+**English:** It marks the associated signal aborted and notifies listeners. APIs that honor the signal can reject or stop; unrelated operations continue.
+
+**Hinglish:** AbortController.abort signal aborted state aur reason communicate karta hai. Fetch jaise APIs signal respect karte hain, custom task ko implement karna padega.
 
 </details>
 
@@ -356,7 +550,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-Abort obsolete requests where supported and also associate each request with a current generation token. Only the latest valid request may commit results.
+**English:** Abort obsolete requests where supported and also associate each request with a current generation token. Only the latest valid request may commit results.
+
+**Hinglish:** Request ID/version store karo ya previous request abort karo; response apply se pehle current version verify karne par old response newer state overwrite nahi karega.
 
 </details>
 
@@ -372,7 +568,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-Immediate unlimited retries amplify failures. Retry transient errors selectively with capped exponential backoff, jitter and cancellation; avoid repeating non-idempotent operations unsafely.
+**English:** Immediate unlimited retries amplify failures. Retry transient errors selectively with capped exponential backoff, jitter and cancellation; avoid repeating non-idempotent operations unsafely.
+
+**Hinglish:** Retry infinite loop downstream overload kar sakta hai. Maximum attempts, delay/backoff aur retryable error classification rakho; non-idempotent actions carefully handle karo.
 
 </details>
 
@@ -388,7 +586,9 @@ Level: Intermediate
 
 <details><summary>Interview answer</summary>
 
-A rejection without an attached relevant handler can trigger host-specific diagnostics or events. Attach handling at the correct boundary rather than swallowing all errors globally.
+**English:** A rejection without an attached relevant handler can trigger host-specific diagnostics or events. Attach handling at the correct boundary rather than swallowing all errors globally.
+
+**Hinglish:** Rejection handler timely attach na ho toh runtime unhandled rejection report kar sakta hai. Host policies differ; promise chains properly return/await karo.
 
 </details>
 
@@ -404,7 +604,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-External resolve/reject ownership can become ambiguous, leaving pending promises forever or hiding errors. Prefer structured lifecycle ownership and guaranteed settlement or cancellation.
+**English:** External resolve/reject ownership can become ambiguous, leaving pending promises forever or hiding errors. Prefer structured lifecycle ownership and guaranteed settlement or cancellation.
+
+**Hinglish:** Deferred wrapper resolve/reject external code mein expose karta hai, jisse double-settle attempts ignored aur forgot settlement se hanging work ho sakta hai.
 
 </details>
 
@@ -420,7 +622,9 @@ Level: Advanced
 
 <details><summary>Interview answer</summary>
 
-It produces an async iterator whose next calls return promises of iteration result objects. Values can arrive incrementally without accumulating an entire collection.
+**English:** It produces an async iterator whose next calls return promises of iteration result objects. Values can arrive incrementally without accumulating an entire collection.
+
+**Hinglish:** Async generator multiple asynchronously produced values yield karta hai aur async iterator return karta hai. Async function single promise result return karti hai.
 
 </details>
 

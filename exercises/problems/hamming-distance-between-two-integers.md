@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs hamming-distance-between-two-integers starter` from the repository root.
 4. Review the [sample solution](../solution/hamming-distance-between-two-integers.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** XOR two bounded integers, then count set bits representing differing positions.
+
+**Hinglish:** Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
+
+## Full sample solution
+
+```js
+function hammingDistance(x, y) {
+  let v=x^y, c=0; while(v>0){ c+=v&1; v>>>=1; } return c;
+}
+
+module.exports = { hammingDistance };
+```
+
 ## Fixture contract
 
 - **Standard example case**

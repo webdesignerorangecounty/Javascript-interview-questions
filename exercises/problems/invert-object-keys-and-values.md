@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs invert-object-keys-and-values starter` from the repository root.
 4. Review the [sample solution](../solution/invert-object-keys-and-values.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Swap enumerable object values and keys in a new record, with later collisions overwriting.
+
+**Hinglish:** Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
+
+## Full sample solution
+
+```js
+function invertObject(obj) {
+  const out = {}; for (const [k, v] of Object.entries(obj)) out[String(v)] = k; return out;
+}
+
+module.exports = { invertObject };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

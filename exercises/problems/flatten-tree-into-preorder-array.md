@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs flatten-tree-into-preorder-array starter` from the repository root.
 4. Review the [sample solution](../solution/flatten-tree-into-preorder-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively visit each node before its children and append its value in preorder.
+
+**Hinglish:** Parent pehle output, phir children recursive order. Tree flatten se traversal sequence milti hai.
+
+## Full sample solution
+
+```js
+function flattenTree(roots) {
+  const out=[]; function walk(list){ for(const n of list){ out.push(n.id); if(n.children?.length) walk(n.children); } } walk(roots); return out;
+}
+
+module.exports = { flattenTree };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

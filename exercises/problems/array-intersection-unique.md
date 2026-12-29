@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs array-intersection-unique starter` from the repository root.
 4. Review the [sample solution](../solution/array-intersection-unique.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Build membership Set for second array, then emit each common first-array item once.
+
+**Hinglish:** Second array Set se membership check karo. Seen Set duplicate common values skip karta hai, first-array order preserve.
+
+## Full sample solution
+
+```js
+function intersection(a, b) {
+  const setB = new Set(b); const out = []; const seen = new Set(); for (const x of a) if (setB.has(x) && !seen.has(x)) { seen.add(x); out.push(x); } return out;
+}
+
+module.exports = { intersection };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

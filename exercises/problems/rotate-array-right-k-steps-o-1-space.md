@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs rotate-array-right-k-steps-o-1-space starter` from the repository root.
 4. Review the [sample solution](../solution/rotate-array-right-k-steps-o-1-space.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Normalize rotation count and reverse entire array and the two segments to rotate right.
+
+**Hinglish:** k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
+
+## Full sample solution
+
+```js
+function rotateArr(nums, k) {
+  if(!nums.length) return nums; k%=nums.length; const rev=(l,r)=>{while(l<r){[nums[l],nums[r]]=[nums[r],nums[l]];l++;r--;}}; rev(0,nums.length-1); rev(0,k-1); rev(k,nums.length-1); return nums;
+}
+
+module.exports = { rotateArr };
+```
+
 ## Fixture contract
 
 - **Standard example case**

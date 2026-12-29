@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs list-all-leaf-key-paths starter` from the repository root.
 4. Review the [sample solution](../solution/list-all-leaf-key-paths.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Walk nested records building dot-separated prefixes; treat arrays and primitive values as terminal leaves.
+
+**Hinglish:** Each property path parent.key bana kar recurse. Leaf ya array reached toh path output, empty record no leaf.
+
+## Full sample solution
+
+```js
+function listPaths(obj, prefix = '') {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return prefix ? [prefix] : []; const out=[]; for(const [k,v] of Object.entries(obj)) out.push(...listPaths(v, prefix ? prefix+'.'+k : k)); return out;
+}
+
+module.exports = { listPaths };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

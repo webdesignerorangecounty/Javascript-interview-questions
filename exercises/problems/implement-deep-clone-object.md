@@ -31,6 +31,34 @@ Expected output:
 3. Run `node scripts/check.mjs implement-deep-clone-object starter` from the repository root.
 4. Review the [sample solution](../solution/implement-deep-clone-object.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use WeakMap to preserve cycles/shared references; recreate arrays, Dates and plain object properties.
+
+**Hinglish:** Nested objects recurse se copy karo; WeakMap pehle se cloned reference reuse karti hai, cycle infinite recursion nahi banegi.
+
+## Full sample solution
+
+```js
+function deepClone(value) {
+  const seen = new WeakMap();
+  function visit(v) {
+    if (v === null || typeof v !== 'object') return v;
+    if (seen.has(v)) return seen.get(v);
+    if (v instanceof Date) {
+      const date = new Date(v.getTime()); seen.set(v,date); return date;
+    }
+    const out = Array.isArray(v) ? new Array(v.length) : Object.create(Object.getPrototypeOf(v));
+    seen.set(v,out);
+    for (const key of Object.keys(v)) Object.defineProperty(out,key,{value:visit(v[key]),enumerable:true,writable:true,configurable:true});
+    return out;
+  }
+  return visit(value);
+}
+
+module.exports = { deepClone };
+```
+
 ## Fixture contract
 
 - **Clones nested objects independently**

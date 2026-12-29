@@ -7,7 +7,7 @@
 
 **1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
-Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
+Every item includes independent **English + Roman-script Hinglish** explanations. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
 
 ## Learning resources
 
@@ -25,7 +25,7 @@ Use this repository as a searchable reference and a practical study companion. T
 
 ## Interview theory
 
-Detailed chapter answers are expandable. On this README page, answers and original sample solution code are visible for direct navigation. Coding tasks link to their complete contracts and files; sample solutions are bounded educational implementations. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
+Detailed chapter answers are expandable. This README contains both explanations for every item and runnable snippets for output prediction. Coding items link directly to complete bilingual walkthroughs, source code, examples, starter files and test cases. This keeps navigation and GitHub rendering compact without losing the implementation. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
 
 | Chapter | Questions |
 |---|---:|
@@ -957,7 +957,7 @@ Detailed chapter answers are expandable. On this README page, answers and origin
 - [C256. Check Symmetric Mirror Tree](#c256)
 - [C257. Count Total Keys Across Nested Objects](#c257)
 - [C258. Root-to-Leaf Path Sum Equals Target](#c258)
-- [C259. Async Retry With Delay Backoff](#c259)
+- [C259. Async Retry With Fixed Delay](#c259)
 - [C260. Kth Smallest Value in BST](#c260)
 - [C261. Async Map With Order Preservation](#c261)
 - [C262. Check Height-Balanced Binary Tree](#c262)
@@ -969,7 +969,7 @@ Detailed chapter answers are expandable. On this README page, answers and origin
 - [C268. Minimum Perfect Squares Summing to N](#c268)
 - [C269. EventBus Supporting Namespace Prefix](#c269)
 - [C270. PubSub With Unsubscribe Function](#c270)
-- [C271. Find Kth Largest Distinct String Integer](#c271)
+- [C271. Maximum Difference Between Observed Frequencies](#c271)
 - [C272. Toggle Item Presence in Array](#c272)
 - [C273. Find the Town Judge (Graph In/Out Degree)](#c273)
 - [C274. Move Array Element From Index To Index](#c274)
@@ -1157,7 +1157,7 @@ Detailed chapter answers are expandable. On this README page, answers and origin
 - [C456. Permutation in String (Sliding Window)](#c456)
 - [C457. Check Straight Line Through Coordinates](#c457)
 - [C458. Longest Mountain Subarray Length](#c458)
-- [C459. Maximum Nesting Number Grid Row Max](#c459)
+- [C459. Delete Row Maxima and Sum Round Maximums](#c459)
 - [C460. Triangle Minimum Path Sum](#c460)
 - [C461. Unique Paths II With Obstacles](#c461)
 - [C462. Find Nth Ugly Number (Factors 2, 3, 5)](#c462)
@@ -1209,7 +1209,7 @@ Made for learners preparing for real development interviews. If you find a factu
 <!-- SAME-PAGE:ANSWERS:START -->
 ## Answers on this page
 
-Answers and sample solutions are expanded for direct navigation. Topic and exercise files remain available for focused study.
+English and Hinglish explanations are expanded for direct navigation. Code-tracing examples are included; each coding exercise links to its complete explanation, runnable solution and fixtures.
 
 [↑ Index](#question-index)
 
@@ -1219,9 +1219,9 @@ Answers and sample solutions are expanded for direct navigation. Topic and exerc
 
 **What distinguishes JavaScript from ECMAScript?**
 
-**Level:** Beginner
+**English:** ECMAScript is the language specification; JavaScript is an implementation that may also expose host capabilities. DOM and timers belong to host APIs rather than the core specification.
 
-ECMAScript is the language specification; JavaScript is an implementation that may also expose host capabilities. DOM and timers belong to host APIs rather than the core specification.
+**Hinglish:** ECMAScript language ke rules define karta hai, JavaScript un rules ko implement karti hai. DOM aur setTimeout jaise features browser ya runtime se aate hain.
 
 [↑ Index](#question-index)
 
@@ -1229,9 +1229,9 @@ ECMAScript is the language specification; JavaScript is an implementation that m
 
 **Which values are primitives?**
 
-**Level:** Beginner
+**English:** Undefined, null, boolean, number, bigint, string and symbol are primitive values. All remaining language values are objects, including functions; primitive strings are immutable.
 
-Undefined, null, boolean, number, bigint, string and symbol are primitive values. All remaining language values are objects, including functions; primitive strings are immutable.
+**Hinglish:** Primitive values undefined, null, boolean, number, bigint, string aur symbol hain. Function bhi object hai; string ko directly mutate nahi kar sakte.
 
 [↑ Index](#question-index)
 
@@ -1239,9 +1239,9 @@ Undefined, null, boolean, number, bigint, string and symbol are primitive values
 
 **Why is JS dynamically typed?**
 
-**Level:** Beginner
+**English:** A binding does not declare a fixed runtime type. It can refer to a number on one assignment and an object on the next; operations inspect runtime value types.
 
-A binding does not declare a fixed runtime type. It can refer to a number on one assignment and an object on the next; operations inspect runtime value types.
+**Hinglish:** JS mein variable ka type permanently fix nahi hota. Jaise pehle x mein 5 aur baad mein 'hello' assign kar sakte hain.
 
 [↑ Index](#question-index)
 
@@ -1249,9 +1249,9 @@ A binding does not declare a fixed runtime type. It can refer to a number on one
 
 **Why does typeof null return object?**
 
-**Level:** Beginner
+**English:** It is a retained legacy behavior. Null has its own primitive type in the language; use value === null for a null test.
 
-It is a retained legacy behavior. Null has its own primitive type in the language; use value === null for a null test.
+**Hinglish:** typeof null ka 'object' result purana compatibility behavior hai. Null actually primitive hai; usko check karne ke liye x === null use karo.
 
 [↑ Index](#question-index)
 
@@ -1259,9 +1259,9 @@ It is a retained legacy behavior. Null has its own primitive type in the languag
 
 **How should you check for an array?**
 
-**Level:** Beginner
+**English:** Array.isArray(value) checks the array brand and works across realms. instanceof Array can fail when an array originated in another window or iframe.
 
-Array.isArray(value) checks the array brand and works across realms. instanceof Array can fail when an array originated in another window or iframe.
+**Hinglish:** Array.isArray(x) actual array ko identify karta hai, doosre iframe se aaye array ko bhi. instanceof Array doosre realm mein fail ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -1269,9 +1269,9 @@ Array.isArray(value) checks the array brand and works across realms. instanceof 
 
 **What does typeof a function yield?**
 
-**Level:** Beginner
+**English:** It returns the string function for callable objects. Functions are nevertheless objects and may have own properties and prototypes.
 
-It returns the string function for callable objects. Functions are nevertheless objects and may have own properties and prototypes.
+**Hinglish:** Callable object ke liye typeof 'function' deta hai. Fir bhi function ke properties ho sakte hain, kyunki woh object bhi hai.
 
 [↑ Index](#question-index)
 
@@ -1279,9 +1279,9 @@ It returns the string function for callable objects. Functions are nevertheless 
 
 **Why can a const object still be modified?**
 
-**Level:** Beginner
+**English:** Const restricts reassignment of the binding, not mutation of the referenced object. Object.freeze is a separate, shallow protection.
 
-Const restricts reassignment of the binding, not mutation of the referenced object. Object.freeze is a separate, shallow protection.
+**Hinglish:** const sirf binding ko reassign hone se rokta hai; object ke andar ki property badal sakti hai. Freeze alag operation hai aur shallow hota hai.
 
 [↑ Index](#question-index)
 
@@ -1289,9 +1289,9 @@ Const restricts reassignment of the binding, not mutation of the referenced obje
 
 **What scope does var create?**
 
-**Level:** Beginner
+**English:** In a function it belongs to the whole function; an ordinary block does not constrain it. At script top level, global environment rules apply, unlike module top level.
 
-In a function it belongs to the whole function; an ordinary block does not constrain it. At script top level, global environment rules apply, unlike module top level.
+**Hinglish:** var ka scope nearest function ya script global environment hota hai, simple braces ka block nahi. Module mein top-level var module-scoped hai.
 
 [↑ Index](#question-index)
 
@@ -1299,9 +1299,9 @@ In a function it belongs to the whole function; an ordinary block does not const
 
 **How does let differ from var in loops?**
 
-**Level:** Beginner
+**English:** Let scoped to a loop can create a distinct binding per iteration, so callbacks capture individual values. Var has one shared function-scoped binding.
 
-Let scoped to a loop can create a distinct binding per iteration, so callbacks capture individual values. Var has one shared function-scoped binding.
+**Hinglish:** Loop ke har iteration mein let ki nayi binding mil sakti hai, isliye closure sahi iteration value padhta hai. var ek hi binding share karta hai.
 
 [↑ Index](#question-index)
 
@@ -1309,9 +1309,9 @@ Let scoped to a loop can create a distinct binding per iteration, so callbacks c
 
 **What is the temporal dead zone?**
 
-**Level:** Intermediate
+**English:** A lexical binding exists once its scope starts but is inaccessible until its declaration initializes it. Access before initialization throws ReferenceError, even with typeof on that binding.
 
-A lexical binding exists once its scope starts but is inaccessible until its declaration initializes it. Access before initialization throws ReferenceError, even with typeof on that binding.
+**Hinglish:** let aur const block mein declare toh hote hain, lekin initialization se pehle access karoge toh ReferenceError milega. Isi interval ko TDZ kehte hain.
 
 [↑ Index](#question-index)
 
@@ -1319,9 +1319,9 @@ A lexical binding exists once its scope starts but is inaccessible until its dec
 
 **What happens if you read a var before assignment?**
 
-**Level:** Intermediate
+**English:** The declaration is initialized with undefined before statements execute, but the assignment still occurs where written.
 
-The declaration is initialized with undefined before statements execute, but the assignment still occurs where written.
+**Hinglish:** var binding execution se pehle undefined se initialize hoti hai. Assignment se pehle use read karne par undefined milega, assigned value nahi.
 
 [↑ Index](#question-index)
 
@@ -1329,9 +1329,9 @@ The declaration is initialized with undefined before statements execute, but the
 
 **What is declaration instantiation?**
 
-**Level:** Intermediate
+**English:** The engine establishes bindings before evaluating the corresponding statement sequence. Different declaration forms initialize those bindings at different moments; it is not a source-code rewrite.
 
-The engine establishes bindings before evaluating the corresponding statement sequence. Different declaration forms initialize those bindings at different moments; it is not a source-code rewrite.
+**Hinglish:** Code evaluate hone se pehle engine declarations ke liye bindings prepare karta hai. Function, var aur lexical declarations ka initialization behavior alag hai.
 
 [↑ Index](#question-index)
 
@@ -1339,9 +1339,9 @@ The engine establishes bindings before evaluating the corresponding statement se
 
 **When does a ReferenceError differ from a TypeError?**
 
-**Level:** Beginner
+**English:** An unresolved or uninitialized binding causes ReferenceError. Applying an operation to an unsuitable value, such as calling a number, usually causes TypeError.
 
-An unresolved or uninitialized binding causes ReferenceError. Applying an operation to an unsuitable value, such as calling a number, usually causes TypeError.
+**Hinglish:** Naam resolve nahi hua ya TDZ mein hai toh ReferenceError. Value mil gayi lekin operation invalid hai, jaise null.foo, toh TypeError.
 
 [↑ Index](#question-index)
 
@@ -1349,9 +1349,9 @@ An unresolved or uninitialized binding causes ReferenceError. Applying an operat
 
 **Why can typeof undeclaredName be safe?**
 
-**Level:** Intermediate
+**English:** The operator returns undefined for a reference that cannot be resolved. It still throws for a lexical declaration in its temporal dead zone.
 
-The operator returns undefined for a reference that cannot be resolved. It still throws for a lexical declaration in its temporal dead zone.
+**Hinglish:** Undeclared identifier par typeof usually 'undefined' deta hai, lekin lexical binding TDZ mein ho toh ReferenceError aata hai.
 
 [↑ Index](#question-index)
 
@@ -1359,9 +1359,9 @@ The operator returns undefined for a reference that cannot be resolved. It still
 
 **What is strict mode useful for?**
 
-**Level:** Beginner
+**English:** It makes some silent mistakes throw, such as assigning to an undeclared identifier. Modules and class bodies are strict automatically.
 
-It makes some silent mistakes throw, such as assigning to an undeclared identifier. Modules and class bodies are strict automatically.
+**Hinglish:** Strict mode silent mistakes ko error mein badal sakta hai aur accidental globals rokta hai. ES modules aur class bodies automatically strict hote hain.
 
 [↑ Index](#question-index)
 
@@ -1369,9 +1369,9 @@ It makes some silent mistakes throw, such as assigning to an undeclared identifi
 
 **What becomes of top-level this in a module?**
 
-**Level:** Intermediate
+**English:** Module top-level this is undefined. Classic scripts have different global-this behavior; don't use top-level this as a portable global object reference.
 
-Module top-level this is undefined. Classic scripts have different global-this behavior; don't use top-level this as a portable global object reference.
+**Hinglish:** ES module ke top level par this undefined hota hai; classic script ka global this assume mat karo.
 
 [↑ Index](#question-index)
 
@@ -1379,9 +1379,9 @@ Module top-level this is undefined. Classic scripts have different global-this b
 
 **What is ASI and why can return surprise you?**
 
-**Level:** Intermediate
+**English:** Automatic semicolon insertion can terminate return when a line break follows it. Put the expression on the same line or use an opening parenthesis immediately after return.
 
-Automatic semicolon insertion can terminate return when a line break follows it. Put the expression on the same line or use an opening parenthesis immediately after return.
+**Hinglish:** ASI kuch jagah semicolon insert karti hai. return ke immediately baad newline ho toh expression return ki jagah undefined mil sakta hai.
 
 [↑ Index](#question-index)
 
@@ -1389,9 +1389,9 @@ Automatic semicolon insertion can terminate return when a line break follows it.
 
 **What is a block statement?**
 
-**Level:** Beginner
+**English:** Braces group statements and establish lexical scope for let, const and class declarations. They do not by themselves define a separate var scope.
 
-Braces group statements and establish lexical scope for let, const and class declarations. They do not by themselves define a separate var scope.
+**Hinglish:** Braces ke andar statements ka group block hai. let aur const us block ke bahar accessible nahi hote.
 
 [↑ Index](#question-index)
 
@@ -1399,9 +1399,9 @@ Braces group statements and establish lexical scope for let, const and class dec
 
 **Why add braces around switch cases with let?**
 
-**Level:** Intermediate
+**English:** Cases share a single switch lexical scope unless you introduce nested blocks. Repeated lexical names across cases otherwise cause a syntax error.
 
-Cases share a single switch lexical scope unless you introduce nested blocks. Repeated lexical names across cases otherwise cause a syntax error.
+**Hinglish:** Switch ke cases ek lexical scope share karte hain. Case ke andar braces lagane se let declarations alag scope mein rehti hain aur redeclaration conflict nahi hota.
 
 [↑ Index](#question-index)
 
@@ -1409,9 +1409,9 @@ Cases share a single switch lexical scope unless you introduce nested blocks. Re
 
 **Is null the same as undefined?**
 
-**Level:** Beginner
+**English:** No. Undefined often denotes a missing initialization or value; null is an explicit primitive commonly used to represent deliberate absence.
 
-No. Undefined often denotes a missing initialization or value; null is an explicit primitive commonly used to represent deliberate absence.
+**Hinglish:** null usually intentionally absent value hai, undefined default missing/uninitialized-style result. Strict equality mein ye alag values hain.
 
 [↑ Index](#question-index)
 
@@ -1419,9 +1419,9 @@ No. Undefined often denotes a missing initialization or value; null is an explic
 
 **What is passed into a function when you pass an object?**
 
-**Level:** Beginner
+**English:** The argument value is copied, which may refer to the same object. Mutating that object is visible to the caller; reassigning the parameter is not.
 
-The argument value is copied, which may refer to the same object. Mutating that object is visible to the caller; reassigning the parameter is not.
+**Hinglish:** Object ka reference-value copy pass hota hai. Function property badal sakta hai, lekin parameter ko naye object se assign karne par caller ki binding nahi badalti.
 
 [↑ Index](#question-index)
 
@@ -1429,9 +1429,9 @@ The argument value is copied, which may refer to the same object. Mutating that 
 
 **How does optional chaining short-circuit?**
 
-**Level:** Intermediate
+**English:** A null or undefined base causes the optional access to yield undefined rather than throw. It does not suppress exceptions from existing getters or arbitrary nested expressions.
 
-A null or undefined base causes the optional access to yield undefined rather than throw. It does not suppress exceptions from existing getters or arbitrary nested expressions.
+**Hinglish:** ?. chain mein receiver null ya undefined ho toh evaluation short-circuit karke undefined milta hai. False aur zero par chain rukti nahi.
 
 [↑ Index](#question-index)
 
@@ -1439,9 +1439,9 @@ A null or undefined base causes the optional access to yield undefined rather th
 
 **When should you use nullish coalescing rather than logical OR?**
 
-**Level:** Intermediate
+**English:** Use ?? when only null and undefined mean missing. Logical OR also replaces falsy values such as zero, false and an empty string.
 
-Use ?? when only null and undefined mean missing. Logical OR also replaces falsy values such as zero, false and an empty string.
+**Hinglish:** ?? sirf null aur undefined ko fallback karta hai, jabki logical OR zero, false aur empty string ko bhi replace karta hai.
 
 [↑ Index](#question-index)
 
@@ -1449,9 +1449,9 @@ Use ?? when only null and undefined mean missing. Logical OR also replaces falsy
 
 **What is the effect of logical AND on nonboolean operands?**
 
-**Level:** Intermediate
+**English:** It returns the first falsy operand, or the final operand if none is falsy. It short-circuits and does not necessarily return a boolean.
 
-It returns the first falsy operand, or the final operand if none is falsy. It short-circuits and does not necessarily return a boolean.
+**Hinglish:** AND pehli falsy value return karta hai, ya agar sab truthy hain toh aakhri operand. Result hamesha boolean nahi hota.
 
 [↑ Index](#question-index)
 
@@ -1459,9 +1459,9 @@ It returns the first falsy operand, or the final operand if none is falsy. It sh
 
 **Why do chained comparisons not work like mathematical notation?**
 
-**Level:** Intermediate
+**English:** The first comparison produces a boolean that participates in the next comparison. Use two comparisons joined with && to express a bounded range.
 
-The first comparison produces a boolean that participates in the next comparison. Use two comparisons joined with && to express a bounded range.
+**Hinglish:** 1 < 2 < 3 mein pehla comparison boolean deta hai aur agla comparison us boolean ko number bana sakta hai. Range ke liye dono comparisons explicitly likho.
 
 [↑ Index](#question-index)
 
@@ -1469,9 +1469,9 @@ The first comparison produces a boolean that participates in the next comparison
 
 **What is the difference between lexical environments and the call stack?**
 
-**Level:** Advanced
+**English:** Lexical environments hold bindings and outer references; stack frames represent active calls. An escaped closure may keep an environment alive after its creating call returns.
 
-Lexical environments hold bindings and outer references; stack frames represent active calls. An escaped closure may keep an environment alive after its creating call returns.
+**Hinglish:** Lexical environment bindings aur outer references rakhta hai; call stack active function calls rakhta hai. Closure call khatam hone ke baad bhi environment retain kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -1479,9 +1479,9 @@ Lexical environments hold bindings and outer references; stack frames represent 
 
 **What does the comma operator return?**
 
-**Level:** Intermediate
+**English:** It evaluates expressions from left to right and returns the final expression's value. Earlier expressions may have side effects; distinguish it from comma syntax in declarations and argument lists.
 
-It evaluates expressions from left to right and returns the final expression's value. Earlier expressions may have side effects; distinguish it from comma syntax in declarations and argument lists.
+**Hinglish:** Comma operator operands ko left se right evaluate karta hai aur last expression ka value return karta hai.
 
 [↑ Index](#question-index)
 
@@ -1489,9 +1489,9 @@ It evaluates expressions from left to right and returns the final expression's v
 
 **What is the purpose of a labeled break?**
 
-**Level:** Intermediate
+**English:** It exits the statement with that label, useful when escaping nested loops. Prefer a helper function or clear loop conditions when labels become hard to follow.
 
-It exits the statement with that label, useful when escaping nested loops. Prefer a helper function or clear loop conditions when labels become hard to follow.
+**Hinglish:** Label ke saath break nested loops se specified labeled statement ke bahar exit kar sakta hai; normal break nearest loop/switch se nikalta hai.
 
 [↑ Index](#question-index)
 
@@ -1499,9 +1499,9 @@ It exits the statement with that label, useful when escaping nested loops. Prefe
 
 **Why are template literals more than quoted strings?**
 
-**Level:** Beginner
+**English:** They permit interpolation and multiline source. Tagged templates also pass literal string segments and evaluated substitutions separately to a tag function.
 
-They permit interpolation and multiline source. Tagged templates also pass literal string segments and evaluated substitutions separately to a tag function.
+**Hinglish:** Template literal backticks mein interpolation, multiline text aur tagged templates support karta hai. Expression ko interpolation syntax mein directly evaluate kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -1509,9 +1509,9 @@ They permit interpolation and multiline source. Tagged templates also pass liter
 
 **What happens when a module binding is imported?**
 
-**Level:** Advanced
+**English:** It becomes a read-only view of the exporting module's live binding, not a simple snapshot. The importer cannot assign to the imported name.
 
-It becomes a read-only view of the exporting module's live binding, not a simple snapshot. The importer cannot assign to the imported name.
+**Hinglish:** Import binding exporter ki live binding ko refer karti hai. Importer us naam ko reassign nahi kar sakta, lekin exporter ka update dekh sakta hai.
 
 [↑ Index](#question-index)
 
@@ -1521,9 +1521,9 @@ It becomes a read-only view of the exporting module's live binding, not a simple
 
 **When does strict equality return true?**
 
-**Level:** Beginner
+**English:** Operands must have the same type; primitives compare by the corresponding value rules, objects by identity. Number NaN is unequal to itself and signed zero values compare equal.
 
-Operands must have the same type; primitives compare by the corresponding value rules, objects by identity. Number NaN is unequal to itself and signed zero values compare equal.
+**Hinglish:** Strict equality type coercion nahi karti. Same primitive value match karta hai, objects reference identity se compare hote hain; NaN khud se equal nahi.
 
 [↑ Index](#question-index)
 
@@ -1531,9 +1531,9 @@ Operands must have the same type; primitives compare by the corresponding value 
 
 **How is Object.is different from ===?**
 
-**Level:** Intermediate
+**English:** Object.is treats NaN as equal to NaN and distinguishes +0 from -0. Both compare object identities rather than deep contents.
 
-Object.is treats NaN as equal to NaN and distinguishes +0 from -0. Both compare object identities rather than deep contents.
+**Hinglish:** Object.is NaN ko NaN ke equal aur +0 ko -0 se different maanta hai. Normal strict comparison in dono cases mein ulta behavior deta hai.
 
 [↑ Index](#question-index)
 
@@ -1541,9 +1541,9 @@ Object.is treats NaN as equal to NaN and distinguishes +0 from -0. Both compare 
 
 **What equality algorithm does Set use?**
 
-**Level:** Intermediate
+**English:** SameValueZero considers NaN equal to itself and both signed zeros equal. Objects still match by identity, not by structure.
 
-SameValueZero considers NaN equal to itself and both signed zeros equal. Objects still match by identity, not by structure.
+**Hinglish:** Set SameValueZero use karta hai: NaN duplicates aur signed zeros merge hote hain, par alag object references distinct rehte hain.
 
 [↑ Index](#question-index)
 
@@ -1551,9 +1551,9 @@ SameValueZero considers NaN equal to itself and both signed zeros equal. Objects
 
 **Which values become false in boolean conversion?**
 
-**Level:** Beginner
+**English:** False, undefined, null, zero (including -0), 0n, NaN and the empty string are falsy. Ordinary objects are truthy; document.all is a historical browser exception.
 
-False, undefined, null, zero (including -0), 0n, NaN and the empty string are falsy. Ordinary objects are truthy; document.all is a historical browser exception.
+**Hinglish:** false, null, undefined, numeric zero, 0n, NaN aur empty string falsy hain. Normal objects truthy hote hain; document.all legacy exception hai.
 
 [↑ Index](#question-index)
 
@@ -1561,9 +1561,9 @@ False, undefined, null, zero (including -0), 0n, NaN and the empty string are fa
 
 **How does + choose concatenation or arithmetic?**
 
-**Level:** Intermediate
+**English:** It converts both operands to primitives. A string operand then selects concatenation; otherwise numeric arithmetic applies, with Number and BigInt mixing forbidden.
 
-It converts both operands to primitives. A string operand then selects concatenation; otherwise numeric arithmetic applies, with Number and BigInt mixing forbidden.
+**Hinglish:** Plus operator pehle primitive conversion karta hai. Koi operand string hai toh concatenation, otherwise numeric addition; BigInt aur Number mixing error deta hai.
 
 [↑ Index](#question-index)
 
@@ -1571,9 +1571,9 @@ It converts both operands to primitives. A string operand then selects concatena
 
 **Why does Number.isNaN differ from isNaN?**
 
-**Level:** Intermediate
+**English:** Number.isNaN is true only for the actual numeric NaN value. Global isNaN first coerces the argument to number, which can turn nonnumeric strings into NaN.
 
-Number.isNaN is true only for the actual numeric NaN value. Global isNaN first coerces the argument to number, which can turn nonnumeric strings into NaN.
+**Hinglish:** Number.isNaN sirf actual numeric NaN par true deta hai. Global isNaN pehle coercion karta hai, isliye text inputs ke results surprising ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -1581,9 +1581,9 @@ Number.isNaN is true only for the actual numeric NaN value. Global isNaN first c
 
 **Why is parseInt('42px', 10) not Number('42px')?**
 
-**Level:** Beginner
+**English:** parseInt consumes a valid prefix for the requested radix; Number requires the whole string to represent a number after whitespace handling.
 
-parseInt consumes a valid prefix for the requested radix; Number requires the whole string to represent a number after whitespace handling.
+**Hinglish:** parseInt valid numeric prefix 42 read karta hai. Number ko poori string valid number chahiye, isliye '42px' NaN hai.
 
 [↑ Index](#question-index)
 
@@ -1591,9 +1591,9 @@ parseInt consumes a valid prefix for the requested radix; Number requires the wh
 
 **Why specify a radix to parseInt?**
 
-**Level:** Intermediate
+**English:** The radix expresses the intended digit base and avoids accidental handling of prefixed strings. For decimal input use 10.
 
-The radix expresses the intended digit base and avoids accidental handling of prefixed strings. For decimal input use 10.
+**Hinglish:** Radix parsing ka base explicitly batata hai. parseInt('10', 2) ka result 2 hai aur radix 10 decimal intention clear karta hai.
 
 [↑ Index](#question-index)
 
@@ -1601,9 +1601,9 @@ The radix expresses the intended digit base and avoids accidental handling of pr
 
 **How do Number and parseFloat handle empty strings?**
 
-**Level:** Intermediate
+**English:** Number trims an empty string and produces zero. parseFloat does not find a numeric prefix and returns NaN.
 
-Number trims an empty string and produces zero. parseFloat does not find a numeric prefix and returns NaN.
+**Hinglish:** Number empty ya whitespace-only string ko zero karta hai. parseFloat ko valid number prefix na mile toh NaN deta hai.
 
 [↑ Index](#question-index)
 
@@ -1611,9 +1611,9 @@ Number trims an empty string and produces zero. parseFloat does not find a numer
 
 **What determines object-to-primitive conversion?**
 
-**Level:** Advanced
+**English:** Symbol.toPrimitive can supply a primitive for a requested hint; otherwise valueOf and toString are tried in a hint-dependent order. Returning only objects ultimately throws TypeError.
 
-Symbol.toPrimitive can supply a primitive for a requested hint; otherwise valueOf and toString are tried in a hint-dependent order. Returning only objects ultimately throws TypeError.
+**Hinglish:** Object primitive banate waqt Symbol.toPrimitive aur hint ke hisab se valueOf/toString use ho sakte hain. Custom method result primitive hona chahiye.
 
 [↑ Index](#question-index)
 
@@ -1621,9 +1621,9 @@ Symbol.toPrimitive can supply a primitive for a requested hint; otherwise valueO
 
 **Can you concatenate a Symbol implicitly?**
 
-**Level:** Intermediate
+**English:** Ordinary string concatenation with a symbol may throw TypeError. String(symbol) explicitly produces its descriptive string; this distinction prevents accidental coercion.
 
-Ordinary string concatenation with a symbol may throw TypeError. String(symbol) explicitly produces its descriptive string; this distinction prevents accidental coercion.
+**Hinglish:** Symbol ko implicit string concatenation mein convert karne par TypeError aa sakta hai. Explicit String(symbol) description-based representation deta hai.
 
 [↑ Index](#question-index)
 
@@ -1631,9 +1631,9 @@ Ordinary string concatenation with a symbol may throw TypeError. String(symbol) 
 
 **Why do identical-looking objects compare unequal?**
 
-**Level:** Intermediate
+**English:** Each object creation creates a separate identity. Compare selected fields or an explicit deep equality algorithm when content comparison is required.
 
-Each object creation creates a separate identity. Compare selected fields or an explicit deep equality algorithm when content comparison is required.
+**Hinglish:** Do separately created objects same fields rakh sakte hain, fir bhi identity alag hoti hai. Structural equality ke liye properties compare karni padti hain.
 
 [↑ Index](#question-index)
 
@@ -1641,9 +1641,9 @@ Each object creation creates a separate identity. Compare selected fields or an 
 
 **What does loose equality do for null and undefined?**
 
-**Level:** Intermediate
+**English:** They compare equal with ==, but neither equals other primitive values by this special rule. For ordinary application code use explicit conditions or ===.
 
-They compare equal with ==, but neither equals other primitive values by this special rule. For ordinary application code use explicit conditions or ===.
+**Hinglish:** Loose equality null aur undefined ko equal maanta hai, jabki strict equality nahi. Is behavior ko intentional nullish check mein use kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -1651,9 +1651,9 @@ They compare equal with ==, but neither equals other primitive values by this sp
 
 **What is special about BigInt and Number arithmetic?**
 
-**Level:** Advanced
+**English:** Mixed arithmetic throws rather than silently narrowing precision. Explicitly convert based on range requirements; relational and loose equality comparisons have separate rules.
 
-Mixed arithmetic throws rather than silently narrowing precision. Explicitly convert based on range requirements; relational and loose equality comparisons have separate rules.
+**Hinglish:** BigInt exact integers represent karta hai, Number floating-point. Arithmetic mein dono ko direct mix nahi kar sakte; conversion precision ke saath choose karo.
 
 [↑ Index](#question-index)
 
@@ -1661,9 +1661,9 @@ Mixed arithmetic throws rather than silently narrowing precision. Explicitly con
 
 **How does an empty array become zero in arithmetic?**
 
-**Level:** Intermediate
+**English:** Array-to-primitive conversion normally produces an empty string, then numeric conversion yields zero. This explains coercion but isn't a recommended coding technique.
 
-Array-to-primitive conversion normally produces an empty string, then numeric conversion yields zero. This explains coercion but isn't a recommended coding technique.
+**Hinglish:** Empty array primitive conversion mein empty string ban sakta hai, jo numeric conversion mein zero hai. Isi wajah se subtraction jaise operations surprising lag sakte hain.
 
 [↑ Index](#question-index)
 
@@ -1671,9 +1671,9 @@ Array-to-primitive conversion normally produces an empty string, then numeric co
 
 **Why does Boolean([]) return true?**
 
-**Level:** Beginner
+**English:** Array values are objects, and ordinary objects are truthy even if they have length zero. Test length explicitly.
 
-Array values are objects, and ordinary objects are truthy even if they have length zero. Test length explicitly.
+**Hinglish:** Array object hai, aur empty object bhi truthy hota hai. Empty check ke liye length === 0 use karo.
 
 [↑ Index](#question-index)
 
@@ -1681,9 +1681,9 @@ Array values are objects, and ordinary objects are truthy even if they have leng
 
 **What is a wrapper object?**
 
-**Level:** Intermediate
+**English:** Object(3) or new Number(3) makes an object holding a primitive value internally. It is truthy and not strictly equal to 3; prefer primitives for ordinary data.
 
-Object(3) or new Number(3) makes an object holding a primitive value internally. It is truthy and not strictly equal to 3; prefer primitives for ordinary data.
+**Hinglish:** String, number jaise primitive values property access par temporary object-like wrapper behavior dikhate hain. Explicit new Boolean(false) object truthy hota hai.
 
 [↑ Index](#question-index)
 
@@ -1691,9 +1691,9 @@ Object(3) or new Number(3) makes an object holding a primitive value internally.
 
 **How can custom coercion become a security concern?**
 
-**Level:** Advanced
+**English:** Coercion can invoke user-controlled methods and getters, leading to side effects or exceptions. Validate external data and avoid assuming object conversion is pure.
 
-Coercion can invoke user-controlled methods and getters, leading to side effects or exceptions. Validate external data and avoid assuming object conversion is pure.
+**Hinglish:** Untrusted object ka custom conversion hook code chala sakta hai. Implicit stringification aur comparison se pehle input ko trusted plain values tak restrict karo.
 
 [↑ Index](#question-index)
 
@@ -1703,9 +1703,9 @@ Coercion can invoke user-controlled methods and getters, leading to side effects
 
 **What makes functions first-class values?**
 
-**Level:** Beginner
+**English:** They can be assigned to bindings, passed as arguments and returned from other functions. A callback is simply a function handed to another operation.
 
-They can be assigned to bindings, passed as arguments and returned from other functions. A callback is simply a function handed to another operation.
+**Hinglish:** Functions ko variable mein rakh sakte ho, argument bana sakte ho aur return bhi. Ye ordinary values ki tarah pass hote hain.
 
 [↑ Index](#question-index)
 
@@ -1713,9 +1713,9 @@ They can be assigned to bindings, passed as arguments and returned from other fu
 
 **What is a higher-order function?**
 
-**Level:** Beginner
+**English:** It takes one or more functions, returns a function, or both. Array map and a function-wrapper factory are examples.
 
-It takes one or more functions, returns a function, or both. Array map and a function-wrapper factory are examples.
+**Hinglish:** Higher-order function koi function accept karta hai ya function return karta hai. Array.map aur debounce common examples hain.
 
 [↑ Index](#question-index)
 
@@ -1723,9 +1723,9 @@ It takes one or more functions, returns a function, or both. Array map and a fun
 
 **What is a pure function?**
 
-**Level:** Beginner
+**English:** For the same inputs, it returns the same result without observable side effects. Reading changing external state or mutating a caller-owned object generally breaks purity.
 
-For the same inputs, it returns the same result without observable side effects. Reading changing external state or mutating a caller-owned object generally breaks purity.
+**Hinglish:** Pure function same input par same output deta hai aur external state mutate nahi karta. Isko independent test aur compose karna aasan hota hai.
 
 [↑ Index](#question-index)
 
@@ -1733,9 +1733,9 @@ For the same inputs, it returns the same result without observable side effects.
 
 **How does a closure retain a variable?**
 
-**Level:** Intermediate
+**English:** The created function carries a reference to its lexical environment. When invoked elsewhere, it resolves outer bindings according to where it was defined.
 
-The created function carries a reference to its lexical environment. When invoked elsewhere, it resolves outer bindings according to where it was defined.
+**Hinglish:** Closure apne lexical environment ki binding access karta hai, even outer function return ho gaya ho. Counter factory mein private count isi tarah retain hota hai.
 
 [↑ Index](#question-index)
 
@@ -1743,9 +1743,9 @@ The created function carries a reference to its lexical environment. When invoke
 
 **Why might event listeners accidentally retain large objects?**
 
-**Level:** Intermediate
+**English:** A listener's closure can reference objects from its defining environment. Remove obsolete listeners and avoid capturing large state unnecessarily.
 
-A listener's closure can reference objects from its defining environment. Remove obsolete listeners and avoid capturing large state unnecessarily.
+**Hinglish:** Attached listener closure ke through large objects reachable rakh sakta hai. Component teardown par listener remove ya AbortSignal se cleanup karo.
 
 [↑ Index](#question-index)
 
@@ -1753,9 +1753,9 @@ A listener's closure can reference objects from its defining environment. Remove
 
 **How does an ordinary function determine this?**
 
-**Level:** Intermediate
+**English:** A plain call, method call, constructor call or explicit call/apply/bind establishes this according to the call form. An arrow function does not create its own this.
 
-A plain call, method call, constructor call or explicit call/apply/bind establishes this according to the call form. An arrow function does not create its own this.
+**Hinglish:** Ordinary function ka this call-site se decide hota hai: method receiver, call/apply, new ya standalone invocation. Strict standalone call mein this undefined hota hai.
 
 [↑ Index](#question-index)
 
@@ -1763,9 +1763,9 @@ A plain call, method call, constructor call or explicit call/apply/bind establis
 
 **Why does extracting a method lose its receiver?**
 
-**Level:** Intermediate
+**English:** An assignment such as const run = obj.run keeps the function value, not the property-reference receiver. Later run() follows ordinary standalone call rules.
 
-An assignment such as const run = obj.run keeps the function value, not the property-reference receiver. Later run() follows ordinary standalone call rules.
+**Hinglish:** const f = obj.method karne par obj receiver preserve nahi hota. f() standalone call hai; bind ya wrapper se receiver retain kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -1773,9 +1773,9 @@ An assignment such as const run = obj.run keeps the function value, not the prop
 
 **What is lexical this in arrows?**
 
-**Level:** Intermediate
+**English:** An arrow resolves this through its surrounding scope. call, apply and bind cannot change that captured this, although bind can prefill arguments.
 
-An arrow resolves this through its surrounding scope. call, apply and bind cannot change that captured this, although bind can prefill arguments.
+**Hinglish:** Arrow function apna this create nahi karta; surrounding lexical this capture karta hai. call/bind se arrow ka this change nahi hoga.
 
 [↑ Index](#question-index)
 
@@ -1783,9 +1783,9 @@ An arrow resolves this through its surrounding scope. call, apply and bind canno
 
 **When can't an arrow be called using new?**
 
-**Level:** Intermediate
+**English:** Arrow functions lack a construct internal method. The attempt throws TypeError; use a constructor function or class for constructible behavior.
 
-Arrow functions lack a construct internal method. The attempt throws TypeError; use a constructor function or class for constructible behavior.
+**Hinglish:** Arrow constructable nahi hota aur constructor prototype provide nahi karta. new arrow() TypeError dega.
 
 [↑ Index](#question-index)
 
@@ -1793,9 +1793,9 @@ Arrow functions lack a construct internal method. The attempt throws TypeError; 
 
 **What does Function.prototype.call do?**
 
-**Level:** Beginner
+**English:** It invokes a function immediately using the supplied receiver and individual arguments. It is not a wrapper or delayed execution.
 
-It invokes a function immediately using the supplied receiver and individual arguments. It is not a wrapper or delayed execution.
+**Hinglish:** fn.call(receiver, a, b) function abhi invoke karta hai aur explicit this/individual arguments deta hai.
 
 [↑ Index](#question-index)
 
@@ -1803,9 +1803,9 @@ It invokes a function immediately using the supplied receiver and individual arg
 
 **What problem does apply solve?**
 
-**Level:** Beginner
+**English:** It invokes a function with an explicit receiver and argument values drawn from an array-like object. Spread syntax is an alternative for iterable argument lists.
 
-It invokes a function with an explicit receiver and argument values drawn from an array-like object. Spread syntax is an alternative for iterable argument lists.
+**Hinglish:** apply explicit receiver ke saath existing array-like arguments pass karne deta hai. call mein arguments individually dene padte hain.
 
 [↑ Index](#question-index)
 
@@ -1813,9 +1813,9 @@ It invokes a function with an explicit receiver and argument values drawn from a
 
 **What does bind return?**
 
-**Level:** Intermediate
+**English:** A new bound function with a stored target, receiver and initial arguments. Constructor calls on suitable bound functions use construction semantics instead of the bound receiver.
 
-A new bound function with a stored target, receiver and initial arguments. Constructor calls on suitable bound functions use construction semantics instead of the bound receiver.
+**Hinglish:** bind naya wrapper function return karta hai jo receiver aur optional starting arguments remember karta hai. Original function immediately execute nahi hota.
 
 [↑ Index](#question-index)
 
@@ -1823,9 +1823,9 @@ A new bound function with a stored target, receiver and initial arguments. Const
 
 **Why use rest parameters instead of arguments?**
 
-**Level:** Intermediate
+**English:** Rest parameters create an actual array of remaining arguments and work in arrows. The arguments object is array-like and ordinary-function scoped.
 
-Rest parameters create an actual array of remaining arguments and work in arrows. The arguments object is array-like and ordinary-function scoped.
+**Hinglish:** Rest parameter actual array hai aur named parameters ke baad ke arguments leta hai. arguments array-like hai aur arrow ka apna arguments nahi.
 
 [↑ Index](#question-index)
 
@@ -1833,9 +1833,9 @@ Rest parameters create an actual array of remaining arguments and work in arrows
 
 **When are default parameter expressions evaluated?**
 
-**Level:** Intermediate
+**English:** At each invocation, when that parameter's value is undefined. Evaluation happens left to right, enabling defaults that refer to earlier parameters.
 
-At each invocation, when that parameter's value is undefined. Evaluation happens left to right, enabling defaults that refer to earlier parameters.
+**Hinglish:** Default expressions har call mein evaluate hoti hain jab corresponding argument undefined hai. Isliye default object har invocation mein fresh ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -1843,9 +1843,9 @@ At each invocation, when that parameter's value is undefined. Evaluation happens
 
 **Why can a default parameter not read a body declaration?**
 
-**Level:** Advanced
+**English:** Parameter initializers execute in a parameter environment that cannot see declarations in the later function body environment.
 
-Parameter initializers execute in a parameter environment that cannot see declarations in the later function body environment.
+**Hinglish:** Parameter defaults ka apna evaluation environment function body se pehle hota hai. Body ke local declarations default expression ko visible nahi hote.
 
 [↑ Index](#question-index)
 
@@ -1853,9 +1853,9 @@ Parameter initializers execute in a parameter environment that cannot see declar
 
 **What is currying versus partial application?**
 
-**Level:** Intermediate
+**English:** Currying converts a multi-argument function into successive single-argument functions. Partial application fixes some arguments of a function; it need not enforce single-argument calls.
 
-Currying converts a multi-argument function into successive single-argument functions. Partial application fixes some arguments of a function; it need not enforce single-argument calls.
+**Hinglish:** Currying multi-argument function ko chained single-argument calls mein badalti hai; partial application kuch arguments pehle fix karti hai.
 
 [↑ Index](#question-index)
 
@@ -1863,9 +1863,9 @@ Currying converts a multi-argument function into successive single-argument func
 
 **What is composition versus piping?**
 
-**Level:** Intermediate
+**English:** Composition combines functions so each result feeds the next; conventional compose applies right to left while pipe applies left to right. Pick and document one convention.
 
-Composition combines functions so each result feeds the next; conventional compose applies right to left while pipe applies left to right. Pick and document one convention.
+**Hinglish:** Compose functions right se left apply karta hai; pipe left se right. Har step ka output agle ka input hota hai.
 
 [↑ Index](#question-index)
 
@@ -1873,9 +1873,9 @@ Composition combines functions so each result feeds the next; conventional compo
 
 **What makes memoization unsafe for some functions?**
 
-**Level:** Intermediate
+**English:** Memoization reuses cached results for equivalent keys. Side effects, changing external state, mutable arguments or unbounded caches can make it incorrect or costly.
 
-Memoization reuses cached results for equivalent keys. Side effects, changing external state, mutable arguments or unbounded caches can make it incorrect or costly.
+**Hinglish:** Memoization tab unsafe hai jab output external state, side effects ya badalne wale objects par depend kare. Cache keys aur eviction soch samajhkar choose karo.
 
 [↑ Index](#question-index)
 
@@ -1883,9 +1883,9 @@ Memoization reuses cached results for equivalent keys. Side effects, changing ex
 
 **What is recursion?**
 
-**Level:** Beginner
+**English:** A function solves a problem using calls on smaller inputs and a base case. Deep recursion may exhaust the call stack; iteration is often preferable for unbounded input.
 
-A function solves a problem using calls on smaller inputs and a base case. Deep recursion may exhaust the call stack; iteration is often preferable for unbounded input.
+**Hinglish:** Recursion function ka khud ko smaller subproblem par call karna hai. Base case zaroori hai, warna stack overflow ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -1893,9 +1893,9 @@ A function solves a problem using calls on smaller inputs and a base case. Deep 
 
 **Does JavaScript guarantee deep tail recursion on every engine?**
 
-**Level:** Advanced
+**English:** No practical cross-engine stack-safety guarantee exists for ordinary application code. Do not rely on universal implementation of proper tail calls; use a loop if stack depth is untrusted.
 
-No practical cross-engine stack-safety guarantee exists for ordinary application code. Do not rely on universal implementation of proper tail calls; use a loop if stack depth is untrusted.
+**Hinglish:** Spec ke proper tail calls har popular engine mein reliably supported nahi. Deep recursion ke liye iterative algorithm ya explicit stack consider karo.
 
 [↑ Index](#question-index)
 
@@ -1903,9 +1903,9 @@ No practical cross-engine stack-safety guarantee exists for ordinary application
 
 **What is an IIFE used for today?**
 
-**Level:** Intermediate
+**English:** It runs a function immediately, introducing a scope for temporary declarations. Modules and block scope make many historical IIFE uses unnecessary.
 
-It runs a function immediately, introducing a scope for temporary declarations. Modules and block scope make many historical IIFE uses unnecessary.
+**Hinglish:** IIFE expression immediately call hota hai, useful temporary scope aur initialization ke liye. Aaj modules block isolation ka alternative bhi dete hain.
 
 [↑ Index](#question-index)
 
@@ -1913,9 +1913,9 @@ It runs a function immediately, introducing a scope for temporary declarations. 
 
 **How can a factory provide private state?**
 
-**Level:** Intermediate
+**English:** Return methods that close over bindings declared inside the factory rather than returning those bindings directly. Each factory call can create independent state.
 
-Return methods that close over bindings declared inside the factory rather than returning those bindings directly. Each factory call can create independent state.
+**Hinglish:** Factory local variable ko closure methods se expose kar sakti hai bina direct field banaye. Har factory call ka state separate hota hai.
 
 [↑ Index](#question-index)
 
@@ -1923,9 +1923,9 @@ Return methods that close over bindings declared inside the factory rather than 
 
 **What is a reentrant function?**
 
-**Level:** Advanced
+**English:** It remains correct if called again before an earlier invocation finishes, directly or indirectly. Avoid uncontrolled shared mutable temporary state or explicitly serialize work.
 
-It remains correct if called again before an earlier invocation finishes, directly or indirectly. Avoid uncontrolled shared mutable temporary state or explicitly serialize work.
+**Hinglish:** Reentrant function ongoing call ke beech dobara safely call ho sakta hai. Shared mutable singleton state callbacks ke through corruption la sakta hai.
 
 [↑ Index](#question-index)
 
@@ -1933,9 +1933,9 @@ It remains correct if called again before an earlier invocation finishes, direct
 
 **What does Function.length count?**
 
-**Level:** Intermediate
+**English:** Formal parameters before the first parameter with a default; rest parameters are excluded. It is not proof of how many arguments callers actually supply.
 
-Formal parameters before the first parameter with a default; rest parameters are excluded. It is not proof of how many arguments callers actually supply.
+**Hinglish:** Function.length pehle default parameter se pehle tak declared parameters count karta hai; rest parameter count nahi hota.
 
 [↑ Index](#question-index)
 
@@ -1943,9 +1943,9 @@ Formal parameters before the first parameter with a default; rest parameters are
 
 **Why can a callback execute later than expected?**
 
-**Level:** Intermediate
+**English:** A host or library controls when the callback is called. It may be synchronous, enqueued as a task, scheduled as a microtask or never invoked after cancellation.
 
-A host or library controls when the callback is called. It may be synchronous, enqueued as a task, scheduled as a microtask or never invoked after cancellation.
+**Hinglish:** Callback registration aur execution alag waqt par ho sakte hain, jaise timer ya event. Queue aur current task completion delay decide karte hain.
 
 [↑ Index](#question-index)
 
@@ -1953,9 +1953,9 @@ A host or library controls when the callback is called. It may be synchronous, e
 
 **What is a function expression?**
 
-**Level:** Intermediate
+**English:** It creates a function value as part of an expression. A named function expression can refer to its own name internally for recursion without adding an outer declaration.
 
-It creates a function value as part of an expression. A named function expression can refer to its own name internally for recursion without adding an outer declaration.
+**Hinglish:** Function expression function value banata hai, jise variable ya argument mein use kar sakte ho. Binding ki initialization declaration expression se alag hai.
 
 [↑ Index](#question-index)
 
@@ -1963,9 +1963,9 @@ It creates a function value as part of an expression. A named function expressio
 
 **What is the difference between a closure over a binding and over a value?**
 
-**Level:** Advanced
+**English:** Closures normally access the current value of a shared captured binding. Capture another constant or pass a parameter if a snapshot of the value is needed.
 
-Closures normally access the current value of a shared captured binding. Capture another constant or pass a parameter if a snapshot of the value is needed.
+**Hinglish:** Closure live binding refer karta hai, snapshot automatically nahi. Snapshot chahiye toh separate immutable local copy create karo.
 
 [↑ Index](#question-index)
 
@@ -1975,9 +1975,9 @@ Closures normally access the current value of a shared captured binding. Capture
 
 **How can an object be created without Object.prototype?**
 
-**Level:** Beginner
+**English:** Object.create(null) makes an object with null prototype, so inherited methods such as toString are absent. Use Object.hasOwn for property membership.
 
-Object.create(null) makes an object with null prototype, so inherited methods such as toString are absent. Use Object.hasOwn for property membership.
+**Hinglish:** Object.create(null) prototype-less dictionary banata hai. Isme inherited toString ya hasOwnProperty nahi, so Object.hasOwn use karo.
 
 [↑ Index](#question-index)
 
@@ -1985,9 +1985,9 @@ Object.create(null) makes an object with null prototype, so inherited methods su
 
 **How does prototype delegation resolve a property?**
 
-**Level:** Intermediate
+**English:** Lookup tries the object's own property, then walks the prototype links until it finds a matching descriptor or reaches null.
 
-Lookup tries the object's own property, then walks the prototype links until it finds a matching descriptor or reaches null.
+**Hinglish:** Property pehle object ke own keys mein search hoti hai, phir prototype chain mein. Accessor ho toh receiver ka context relevant hota hai.
 
 [↑ Index](#question-index)
 
@@ -1995,9 +1995,9 @@ Lookup tries the object's own property, then walks the prototype links until it 
 
 **What is the distinction between constructor.prototype and an instance prototype?**
 
-**Level:** Intermediate
+**English:** A constructible function's prototype property often supplies the internal prototype of newly constructed instances. It is not the internal prototype of the constructor function itself.
 
-A constructible function's prototype property often supplies the internal prototype of newly constructed instances. It is not the internal prototype of the constructor function itself.
+**Hinglish:** Constructor.prototype object future instances ke internal prototype ke liye use hota hai. Constructor function ka khud ka prototype chain alag cheez hai.
 
 [↑ Index](#question-index)
 
@@ -2005,9 +2005,9 @@ A constructible function's prototype property often supplies the internal protot
 
 **How do you test whether a key is an own property?**
 
-**Level:** Beginner
+**English:** Object.hasOwn(obj, key) ignores inherited properties and works even for objects without Object.prototype methods.
 
-Object.hasOwn(obj, key) ignores inherited properties and works even for objects without Object.prototype methods.
+**Hinglish:** Object.hasOwn(obj,key) own property test karta hai, even property value undefined ho. Prototype se inherited key own nahi hai.
 
 [↑ Index](#question-index)
 
@@ -2015,9 +2015,9 @@ Object.hasOwn(obj, key) ignores inherited properties and works even for objects 
 
 **How does the in operator differ from Object.hasOwn?**
 
-**Level:** Intermediate
+**English:** The in operator finds own or inherited properties. Object.hasOwn reports only keys directly present on the object.
 
-The in operator finds own or inherited properties. Object.hasOwn reports only keys directly present on the object.
+**Hinglish:** in operator own aur inherited dono keys check karta hai. Object.hasOwn sirf directly stored property check karta hai.
 
 [↑ Index](#question-index)
 
@@ -2025,9 +2025,9 @@ The in operator finds own or inherited properties. Object.hasOwn reports only ke
 
 **What is a data property descriptor?**
 
-**Level:** Intermediate
+**English:** It has a stored value and flags for writable, enumerable and configurable. These flags govern assignment, enumeration and descriptor changes.
 
-It has a stored value and flags for writable, enumerable and configurable. These flags govern assignment, enumeration and descriptor changes.
+**Hinglish:** Data descriptor value, writable, enumerable aur configurable flags batata hai; ye decide karte hain property kaise read/write/enumerate ho sakti hai.
 
 [↑ Index](#question-index)
 
@@ -2035,9 +2035,9 @@ It has a stored value and flags for writable, enumerable and configurable. These
 
 **What is an accessor property?**
 
-**Level:** Intermediate
+**English:** A descriptor with getter and/or setter functions instead of a stored value. Access can execute arbitrary logic and cause side effects.
 
-A descriptor with getter and/or setter functions instead of a stored value. Access can execute arbitrary logic and cause side effects.
+**Hinglish:** Accessor descriptor getter/setter functions define karta hai; stored value ki jagah access par logic invoke ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2045,9 +2045,9 @@ A descriptor with getter and/or setter functions instead of a stored value. Acce
 
 **How does Object.defineProperty initialize omitted flags?**
 
-**Level:** Intermediate
+**English:** When defining a new property without specifying writable, enumerable and configurable, the flags default to false. Assignment-created properties usually have all three true.
 
-When defining a new property without specifying writable, enumerable and configurable, the flags default to false. Assignment-created properties usually have all three true.
+**Hinglish:** Nayi Object.defineProperty descriptor mein omitted boolean flags false hote hain. Normal literal properties ke defaults in se alag hote hain.
 
 [↑ Index](#question-index)
 
@@ -2055,9 +2055,9 @@ When defining a new property without specifying writable, enumerable and configu
 
 **What does Object.preventExtensions prevent?**
 
-**Level:** Intermediate
+**English:** It prevents adding own properties and changing the prototype to a different value. Existing writable properties can still change, and configurable ones may be deleted.
 
-It prevents adding own properties and changing the prototype to a different value. Existing writable properties can still change, and configurable ones may be deleted.
+**Hinglish:** preventExtensions naye own properties add karne se rokta hai, lekin existing writable properties ko change aur configurable ko delete kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -2065,9 +2065,9 @@ It prevents adding own properties and changing the prototype to a different valu
 
 **How does Object.seal differ from freeze?**
 
-**Level:** Intermediate
+**English:** Seal prevents extensions and makes existing properties nonconfigurable. Freeze additionally makes data properties nonwritable; accessors and nested objects may still perform mutation.
 
-Seal prevents extensions and makes existing properties nonconfigurable. Freeze additionally makes data properties nonwritable; accessors and nested objects may still perform mutation.
+**Hinglish:** Seal additions/deletions rokta hai, existing writable fields update ho sakte hain. Freeze data properties ko bhi non-writable karta hai.
 
 [↑ Index](#question-index)
 
@@ -2075,9 +2075,9 @@ Seal prevents extensions and makes existing properties nonconfigurable. Freeze a
 
 **Why is Object.freeze shallow?**
 
-**Level:** Intermediate
+**English:** It operates on the object's own descriptors but does not recursively freeze referenced objects. A nested array or object can remain mutable.
 
-It operates on the object's own descriptors but does not recursively freeze referenced objects. A nested array or object can remain mutable.
+**Hinglish:** Freeze direct object properties ko lock karta hai; nested object still mutable ho sakta hai. Deep freeze ko recursive traversal aur cycle handling chahiye.
 
 [↑ Index](#question-index)
 
@@ -2085,9 +2085,9 @@ It operates on the object's own descriptors but does not recursively freeze refe
 
 **What is prototype pollution?**
 
-**Level:** Advanced
+**English:** Untrusted input is used to write to dangerous inherited paths, modifying shared prototype behavior. Validate keys, use Map or null-prototype dictionaries and avoid unsafe generic path assignment.
 
-Untrusted input is used to write to dangerous inherited paths, modifying shared prototype behavior. Validate keys, use Map or null-prototype dictionaries and avoid unsafe generic path assignment.
+**Hinglish:** Unsafe object merging prototype chain ko change kar sakti hai aur unrelated lookups affect ho sakte hain. Allowed keys validate karo aur safe dictionary use karo.
 
 [↑ Index](#question-index)
 
@@ -2095,9 +2095,9 @@ Untrusted input is used to write to dangerous inherited paths, modifying shared 
 
 **What does Object.assign copy?**
 
-**Level:** Intermediate
+**English:** Own enumerable string and symbol properties are read from sources and assigned to a target. It is shallow and may invoke source getters or target setters.
 
-Own enumerable string and symbol properties are read from sources and assigned to a target. It is shallow and may invoke source getters or target setters.
+**Hinglish:** Object.assign source ke enumerable own string aur symbol keys read karke target par assign karta hai. Nested objects references hi rehte hain.
 
 [↑ Index](#question-index)
 
@@ -2105,9 +2105,9 @@ Own enumerable string and symbol properties are read from sources and assigned t
 
 **How does object spread differ from Object.assign?**
 
-**Level:** Intermediate
+**English:** Both copy own enumerable properties shallowly. Spread defines data properties in a new object literal rather than invoking target setters as assign can.
 
-Both copy own enumerable properties shallowly. Spread defines data properties in a new object literal rather than invoking target setters as assign can.
+**Hinglish:** Object spread fresh own properties create karta hai; assign existing target setter ko invoke kar sakta hai. Dono shallow aur source accessors read karte hain.
 
 [↑ Index](#question-index)
 
@@ -2115,9 +2115,9 @@ Both copy own enumerable properties shallowly. Spread defines data properties in
 
 **Why can JSON serialization fail as a cloning technique?**
 
-**Level:** Intermediate
+**English:** It cannot preserve functions, undefined, symbols, cyclic graphs, BigInt or custom prototypes. Dates become strings and some values are dropped or replaced.
 
-It cannot preserve functions, undefined, symbols, cyclic graphs, BigInt or custom prototypes. Dates become strings and some values are dropped or replaced.
+**Hinglish:** JSON round trip BigInt/cycles par fail kar sakta hai aur Date, undefined, function, Map ki original semantics lose karta hai. General clone nahi hai.
 
 [↑ Index](#question-index)
 
@@ -2125,9 +2125,9 @@ It cannot preserve functions, undefined, symbols, cyclic graphs, BigInt or custo
 
 **What can structuredClone preserve?**
 
-**Level:** Intermediate
+**English:** It handles cyclic graph references and many structured built-in types such as Date, Map and typed arrays. Functions and DOM nodes generally are not cloneable; it is not a custom prototype copier.
 
-It handles cyclic graph references and many structured built-in types such as Date, Map and typed arrays. Functions and DOM nodes generally are not cloneable; it is not a custom prototype copier.
+**Hinglish:** structuredClone supported object graphs ke cycles, arrays, Map, Set aur Date preserve kar sakta hai. Functions aur DOM nodes jaise unsupported types clone nahi hote.
 
 [↑ Index](#question-index)
 
@@ -2135,9 +2135,9 @@ It handles cyclic graph references and many structured built-in types such as Da
 
 **What does transferring an ArrayBuffer do?**
 
-**Level:** Advanced
+**English:** A supported structured clone transfer moves ownership of its memory into the result. The original buffer is detached and should no longer be used.
 
-A supported structured clone transfer moves ownership of its memory into the result. The original buffer is detached and should no longer be used.
+**Hinglish:** Transfer ArrayBuffer ka backing data destination ko move karta hai aur original buffer detached ho jata hai. Old views use karna safe nahi.
 
 [↑ Index](#question-index)
 
@@ -2145,9 +2145,9 @@ A supported structured clone transfer moves ownership of its memory into the res
 
 **What key order does Object.keys follow?**
 
-**Level:** Intermediate
+**English:** Own enumerable string keys are reported in the specified property order: array-index keys numerically first, other string keys by creation order. Symbols are excluded.
 
-Own enumerable string keys are reported in the specified property order: array-index keys numerically first, other string keys by creation order. Symbols are excluded.
+**Hinglish:** Object.keys own enumerable string keys deta hai: array-index keys pehle numeric order mein, phir baaki strings insertion order mein.
 
 [↑ Index](#question-index)
 
@@ -2155,9 +2155,9 @@ Own enumerable string keys are reported in the specified property order: array-i
 
 **How can you list own symbol keys?**
 
-**Level:** Intermediate
+**English:** Object.getOwnPropertySymbols returns own symbol keys regardless of enumerability. Reflect.ownKeys combines all own string and symbol keys.
 
-Object.getOwnPropertySymbols returns own symbol keys regardless of enumerability. Reflect.ownKeys combines all own string and symbol keys.
+**Hinglish:** Object.getOwnPropertySymbols own symbol keys deta hai; Reflect.ownKeys strings aur symbols dono deta hai including non-enumerable.
 
 [↑ Index](#question-index)
 
@@ -2165,9 +2165,9 @@ Object.getOwnPropertySymbols returns own symbol keys regardless of enumerability
 
 **Why is for-in usually wrong for array values?**
 
-**Level:** Intermediate
+**English:** It enumerates enumerable property names, potentially inherited and nonindex keys. Use for-of for iterable values or a dedicated indexed loop for index control.
 
-It enumerates enumerable property names, potentially inherited and nonindex keys. Use for-of for iterable values or a dedicated indexed loop for index control.
+**Hinglish:** for-in keys iterate karta hai aur inherited enumerable keys bhi la sakta hai. Array values ke liye for-of ya appropriate array method use karo.
 
 [↑ Index](#question-index)
 
@@ -2175,9 +2175,9 @@ It enumerates enumerable property names, potentially inherited and nonindex keys
 
 **When should you prefer Map over plain objects?**
 
-**Level:** Beginner
+**English:** Map supports arbitrary key identity and has explicit size, iteration and mutation operations. Objects are valuable for fixed named records and JSON serialization.
 
-Map supports arbitrary key identity and has explicit size, iteration and mutation operations. Objects are valuable for fixed named records and JSON serialization.
+**Hinglish:** Map arbitrary key types aur convenient size/iteration support karta hai. String-oriented records aur JSON interchange ke liye plain object simpler ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2185,9 +2185,9 @@ Map supports arbitrary key identity and has explicit size, iteration and mutatio
 
 **How does a Proxy intercept operations?**
 
-**Level:** Advanced
+**English:** A proxy wraps a target and handler; traps can customize operations such as get, set or ownKeys. The engine enforces invariants for some target descriptors.
 
-A proxy wraps a target and handler; traps can customize operations such as get, set or ownKeys. The engine enforces invariants for some target descriptors.
+**Hinglish:** Proxy traps property reads, writes, calls aur doosre operations intercept karte hain. Handler ko target invariants respect karne padte hain.
 
 [↑ Index](#question-index)
 
@@ -2195,9 +2195,9 @@ A proxy wraps a target and handler; traps can customize operations such as get, 
 
 **What does Reflect.get's receiver argument matter for?**
 
-**Level:** Advanced
+**English:** It specifies this for a getter and participates in normal property lookup behavior. A proxy get trap can pass the receiver through to preserve delegation semantics.
 
-It specifies this for a getter and participates in normal property lookup behavior. A proxy get trap can pass the receiver through to preserve delegation semantics.
+**Hinglish:** Reflect.get mein receiver specify karne se getter ka this control hota hai, even property prototype par ho. Proxy forwarding mein useful hai.
 
 [↑ Index](#question-index)
 
@@ -2205,9 +2205,9 @@ It specifies this for a getter and participates in normal property lookup behavi
 
 **What is revocable proxy useful for?**
 
-**Level:** Advanced
+**English:** Proxy.revocable returns a proxy and a revoke function. After revocation, operations on that proxy throw, enabling controlled termination of access.
 
-Proxy.revocable returns a proxy and a revoke function. After revocation, operations on that proxy throw, enabling controlled termination of access.
+**Hinglish:** Revocable proxy temporary access deta hai; revoke ke baad proxy operations throw karte hain. Target ko separately reference karne wala code still access kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2215,9 +2215,9 @@ Proxy.revocable returns a proxy and a revoke function. After revocation, operati
 
 **What is private ownership using a WeakMap?**
 
-**Level:** Intermediate
+**English:** Store metadata keyed by object identity in a WeakMap inaccessible to unrelated code. The map does not keep an otherwise unreachable object key alive.
 
-Store metadata keyed by object identity in a WeakMap inaccessible to unrelated code. The map does not keep an otherwise unreachable object key alive.
+**Hinglish:** WeakMap object ke saath metadata associate karta hai, bina key ko independently alive rakhne ke. Map private closure mein rakhna encapsulation de sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2227,9 +2227,9 @@ Store metadata keyed by object identity in a WeakMap inaccessible to unrelated c
 
 **What is a class in JavaScript?**
 
-**Level:** Beginner
+**English:** A class declaration defines a constructor and associated prototype methods using specific syntax and strict semantics, built on prototype delegation.
 
-A class declaration defines a constructor and associated prototype methods using specific syntax and strict semantics, built on prototype delegation.
+**Hinglish:** Class syntax constructors, methods, inheritance aur private fields organize karti hai; underlying delegation prototype-based hi hai.
 
 [↑ Index](#question-index)
 
@@ -2237,9 +2237,9 @@ A class declaration defines a constructor and associated prototype methods using
 
 **Why must derived constructors call super before accessing this?**
 
-**Level:** Intermediate
+**English:** Super constructs and initializes the derived instance's this binding. Accessing this before initialization throws ReferenceError.
 
-Super constructs and initializes the derived instance's this binding. Accessing this before initialization throws ReferenceError.
+**Hinglish:** Derived constructor mein super base construction se this initialize karta hai. Usse pehle this access ReferenceError de sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2247,9 +2247,9 @@ Super constructs and initializes the derived instance's this binding. Accessing 
 
 **Where are ordinary instance methods stored?**
 
-**Level:** Intermediate
+**English:** Methods declared in a class body normally reside on the prototype, so instances share the function. Public field functions are initialized individually on each instance.
 
-Methods declared in a class body normally reside on the prototype, so instances share the function. Public field functions are initialized individually on each instance.
+**Hinglish:** Ordinary instance methods Class.prototype par shared hote hain, har object mein duplicate nahi. Arrow fields usually per-instance function banate hain.
 
 [↑ Index](#question-index)
 
@@ -2257,9 +2257,9 @@ Methods declared in a class body normally reside on the prototype, so instances 
 
 **What is a static method?**
 
-**Level:** Intermediate
+**English:** A static method is a property of the class constructor, not the instance prototype. It often supplies factory or utility operations related to the class.
 
-A static method is a property of the class constructor, not the instance prototype. It often supplies factory or utility operations related to the class.
+**Hinglish:** Static method class constructor par stored hota hai, instance par nahi. Factory aur utility behavior ke liye class name se call karo.
 
 [↑ Index](#question-index)
 
@@ -2267,9 +2267,9 @@ A static method is a property of the class constructor, not the instance prototy
 
 **What makes private fields truly private?**
 
-**Level:** Intermediate
+**English:** Names beginning with # are lexically scoped private elements enforced by language operations. They aren't ordinary string properties and cannot be reached with obj['#x'].
 
-Names beginning with # are lexically scoped private elements enforced by language operations. They aren't ordinary string properties and cannot be reached with obj['#x'].
+**Hinglish:** #private field lexical class declaration se bound hai; outside code ordinary property names ki tarah access nahi kar sakta.
 
 [↑ Index](#question-index)
 
@@ -2277,9 +2277,9 @@ Names beginning with # are lexically scoped private elements enforced by languag
 
 **Why does a method using #private fail on some proxies?**
 
-**Level:** Advanced
+**English:** The private access checks the actual object's class brand; a proxy wrapping an instance generally lacks the target's private brand. Avoid transparent proxy assumptions for private fields.
 
-The private access checks the actual object's class brand; a proxy wrapping an instance generally lacks the target's private brand. Avoid transparent proxy assumptions for private fields.
+**Hinglish:** Private field ka brand check proxy receiver par fail ho sakta hai, kyunki proxy itself original class instance ke private slots nahi rakhta.
 
 [↑ Index](#question-index)
 
@@ -2287,9 +2287,9 @@ The private access checks the actual object's class brand; a proxy wrapping an i
 
 **Can a derived class access its parent's private field directly?**
 
-**Level:** Intermediate
+**English:** No, a private name is lexically limited to its declaring class. The parent can expose a controlled method to access its private state.
 
-No, a private name is lexically limited to its declaring class. The parent can expose a controlled method to access its private state.
+**Hinglish:** Subclass parent ka #private naam directly use nahi kar sakti. Parent ke exposed methods se controlled access lo.
 
 [↑ Index](#question-index)
 
@@ -2297,9 +2297,9 @@ No, a private name is lexically limited to its declaring class. The parent can e
 
 **How do public class fields initialize?**
 
-**Level:** Intermediate
+**English:** Fields initialize on each instance; a base class initializes them before its constructor body, a derived class after super returns. Initializers execute for each constructed instance.
 
-Fields initialize on each instance; a base class initializes them before its constructor body, a derived class after super returns. Initializers execute for each constructed instance.
+**Hinglish:** Public field instance ki own property ke roop mein initialize hota hai. Base fields constructor body se pehle; derived fields super return ke baad.
 
 [↑ Index](#question-index)
 
@@ -2307,9 +2307,9 @@ Fields initialize on each instance; a base class initializes them before its con
 
 **What is a static initialization block?**
 
-**Level:** Intermediate
+**English:** It runs during class evaluation and can initialize static state while accessing private static elements. It cannot use await in an ordinary static block.
 
-It runs during class evaluation and can initialize static state while accessing private static elements. It cannot use await in an ordinary static block.
+**Hinglish:** Static initialization block class definition ke waqt run hota hai. Complex static setup aur private static fields ke liye useful hai.
 
 [↑ Index](#question-index)
 
@@ -2317,9 +2317,9 @@ It runs during class evaluation and can initialize static state while accessing 
 
 **How does super.method() choose a method and receiver?**
 
-**Level:** Advanced
+**English:** It starts lookup at the prototype of the method's home object but invokes the method with the current this. It is not equivalent to simply calling a method on the parent constructor.
 
-It starts lookup at the prototype of the method's home object but invokes the method with the current this. It is not equivalent to simply calling a method on the parent constructor.
+**Hinglish:** super.method lookup parent prototype se start karta hai, lekin current this receiver remain karta hai. Method ka home object lookup base decide karta hai.
 
 [↑ Index](#question-index)
 
@@ -2327,9 +2327,9 @@ It starts lookup at the prototype of the method's home object but invokes the me
 
 **What does overriding an inherited method mean?**
 
-**Level:** Intermediate
+**English:** A subclass's prototype defines the same key; ordinary lookup finds that method first. The method can delegate via super where appropriate.
 
-A subclass's prototype defines the same key; ordinary lookup finds that method first. The method can delegate via super where appropriate.
+**Hinglish:** Override mein subclass same name ka method provide karti hai, jisse lookup derived method tak pahunchta hai. super se inherited behavior call kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -2337,9 +2337,9 @@ A subclass's prototype defines the same key; ordinary lookup finds that method f
 
 **What is composition as an alternative to class inheritance?**
 
-**Level:** Intermediate
+**English:** Build behavior from collaborating objects or functions instead of relying on a single inheritance tree. It often improves substitutability and limits coupling.
 
-Build behavior from collaborating objects or functions instead of relying on a single inheritance tree. It often improves substitutability and limits coupling.
+**Hinglish:** Composition behavior ko collaborating objects/functions se assemble karti hai. Inheritance hierarchy ke tight coupling ko reduce kar sakti hai.
 
 [↑ Index](#question-index)
 
@@ -2347,9 +2347,9 @@ Build behavior from collaborating objects or functions instead of relying on a s
 
 **How does instanceof behave across frames?**
 
-**Level:** Advanced
+**English:** Default instanceof checks whether the constructor's prototype appears in an object's prototype chain, so cross-realm values may fail checks. Built-in brand checks or explicit interfaces can be better.
 
-Default instanceof checks whether the constructor's prototype appears in an object's prototype chain, so cross-realm values may fail checks. Built-in brand checks or explicit interfaces can be better.
+**Hinglish:** Do iframes ke Array/Object constructors alag ho sakte hain. instanceof prototype identity test karta hai, isliye cross-realm brand checks prefer karo.
 
 [↑ Index](#question-index)
 
@@ -2357,9 +2357,9 @@ Default instanceof checks whether the constructor's prototype appears in an obje
 
 **Why can't a class declaration be used before its initialization?**
 
-**Level:** Intermediate
+**English:** Its lexical binding is in the temporal dead zone until class evaluation completes. Unlike many function declarations, the class constructor isn't available earlier.
 
-Its lexical binding is in the temporal dead zone until class evaluation completes. Unlike many function declarations, the class constructor isn't available earlier.
+**Hinglish:** Class lexical binding declaration se pehle TDZ mein hoti hai. Definition evaluate hone se pehle class access mat karo.
 
 [↑ Index](#question-index)
 
@@ -2367,9 +2367,9 @@ Its lexical binding is in the temporal dead zone until class evaluation complete
 
 **What does new.target identify?**
 
-**Level:** Advanced
+**English:** Inside construction it identifies the constructor originally targeted by new or Reflect.construct. It is undefined for ordinary calls.
 
-Inside construction it identifies the constructor originally targeted by new or Reflect.construct. It is undefined for ordinary calls.
+**Hinglish:** new.target construction mein actual constructor identify karta hai; normal function call mein undefined. Base constructor subclass identify kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2379,9 +2379,9 @@ Inside construction it identifies the constructor originally targeted by new or 
 
 **What is the difference between slice and splice?**
 
-**Level:** Beginner
+**English:** Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
 
-Slice returns a shallow copied range without changing the original. Splice changes the original by removing and/or inserting elements and returns removed elements.
+**Hinglish:** slice selected elements ki shallow copy return karta hai; splice original array se remove/insert karke removed elements return karta hai.
 
 [↑ Index](#question-index)
 
@@ -2389,9 +2389,9 @@ Slice returns a shallow copied range without changing the original. Splice chang
 
 **When should you use map?**
 
-**Level:** Beginner
+**English:** When each visited element should produce one result element in a new array. Avoid using map purely for side effects; forEach or a loop is clearer.
 
-When each visited element should produce one result element in a new array. Avoid using map purely for side effects; forEach or a loop is clearer.
+**Hinglish:** map tab use karo jab har present element ko transformed result mein badalna hai. Original array structure directly change nahi hota.
 
 [↑ Index](#question-index)
 
@@ -2399,9 +2399,9 @@ When each visited element should produce one result element in a new array. Avoi
 
 **What does filter retain?**
 
-**Level:** Beginner
+**English:** Elements whose predicate result converts to true, in original order. It creates a new shallow array, leaving referenced objects shared.
 
-Elements whose predicate result converts to true, in original order. It creates a new shallow array, leaving referenced objects shared.
+**Hinglish:** filter callback ke truthy result wale existing elements retain karta hai; output array mein original selected values aate hain.
 
 [↑ Index](#question-index)
 
@@ -2409,9 +2409,9 @@ Elements whose predicate result converts to true, in original order. It creates 
 
 **Why can reduce fail on an empty array?**
 
-**Level:** Intermediate
+**English:** Without an initial accumulator, reduce searches for a present first element and throws if there is none. Pass an appropriate initial value.
 
-Without an initial accumulator, reduce searches for a present first element and throws if there is none. Pass an appropriate initial value.
+**Hinglish:** Empty array aur missing initial accumulator mein reduce start value nahi dhoondh sakta, so TypeError. Initial value dene se contract clear hota hai.
 
 [↑ Index](#question-index)
 
@@ -2419,9 +2419,9 @@ Without an initial accumulator, reduce searches for a present first element and 
 
 **Does forEach wait for async callbacks?**
 
-**Level:** Intermediate
+**English:** No. It ignores callback return values and returns undefined; use for-of with await for serial work or Promise.all with map for concurrent work.
 
-No. It ignores callback return values and returns undefined; use for-of with await for serial work or Promise.all with map for concurrent work.
+**Hinglish:** forEach async callback ke promise ko await nahi karta. Sequential ke liye for-of + await, parallel controlled work ke liye Promise.all.
 
 [↑ Index](#question-index)
 
@@ -2429,9 +2429,9 @@ No. It ignores callback return values and returns undefined; use for-of with awa
 
 **What does find return when no match exists?**
 
-**Level:** Beginner
+**English:** Undefined. This can be ambiguous if undefined is itself a valid matching value; findIndex returns -1 when there is no match.
 
-Undefined. This can be ambiguous if undefined is itself a valid matching value; findIndex returns -1 when there is no match.
+**Hinglish:** find first matching element return karta hai. Match na ho toh undefined; agar undefined actual element ho sakta hai toh findIndex better.
 
 [↑ Index](#question-index)
 
@@ -2439,9 +2439,9 @@ Undefined. This can be ambiguous if undefined is itself a valid matching value; 
 
 **Why does default Array.sort mishandle numeric order?**
 
-**Level:** Intermediate
+**English:** Without a comparator, values are compared as string representations. A numeric ascending comparator uses a-b for finite numbers.
 
-Without a comparator, values are compared as string representations. A numeric ascending comparator uses a-b for finite numbers.
+**Hinglish:** Default sort values ko strings ki tarah compare karta hai. Numeric array ke liye (a,b)=>a-b comparator use karo.
 
 [↑ Index](#question-index)
 
@@ -2449,9 +2449,9 @@ Without a comparator, values are compared as string representations. A numeric a
 
 **What makes a comparator well formed?**
 
-**Level:** Intermediate
+**English:** It should be consistent, transitive, antisymmetric in sign and free from side effects that change comparison outcomes. Otherwise ordering can differ across implementations.
 
-It should be consistent, transitive, antisymmetric in sign and free from side effects that change comparison outcomes. Otherwise ordering can differ across implementations.
+**Hinglish:** Comparator consistent, antisymmetric aur transitive hona chahiye, same values par zero. Random comparator se results unpredictable ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -2459,9 +2459,9 @@ It should be consistent, transitive, antisymmetric in sign and free from side ef
 
 **Is Array.sort stable?**
 
-**Level:** Intermediate
+**English:** Modern ECMAScript requires stable sorting, preserving the relative order of equal comparator results. Sort still mutates the original array.
 
-Modern ECMAScript requires stable sorting, preserving the relative order of equal comparator results. Sort still mutates the original array.
+**Hinglish:** Stable sort mein comparator zero dene par elements ka previous relative order preserve hota hai. Modern ECMAScript stable sort require karta hai.
 
 [↑ Index](#question-index)
 
@@ -2469,9 +2469,9 @@ Modern ECMAScript requires stable sorting, preserving the relative order of equa
 
 **What does toSorted change?**
 
-**Level:** Intermediate
+**English:** It returns a sorted copy instead of changing the original array. It is useful for immutable updates and is available in modern engines.
 
-It returns a sorted copy instead of changing the original array. It is useful for immutable updates and is available in modern engines.
+**Hinglish:** toSorted sorted fresh array return karta hai aur receiver intact rakhta hai. Nested objects references fir bhi shared ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -2479,9 +2479,9 @@ It returns a sorted copy instead of changing the original array. It is useful fo
 
 **What does toReversed return?**
 
-**Level:** Intermediate
+**English:** A new array with reverse element order. Unlike reverse, it doesn't modify the input.
 
-A new array with reverse element order. Unlike reverse, it doesn't modify the input.
+**Hinglish:** toReversed opposite order ki new array deta hai, unlike reverse jo original mutate karta hai.
 
 [↑ Index](#question-index)
 
@@ -2489,9 +2489,9 @@ A new array with reverse element order. Unlike reverse, it doesn't modify the in
 
 **When would toSpliced replace splice?**
 
-**Level:** Intermediate
+**English:** When you want an array with changed positions but need to preserve the original array. It returns the updated copy rather than an array of removed elements.
 
-When you want an array with changed positions but need to preserve the original array. It returns the updated copy rather than an array of removed elements.
+**Hinglish:** toSpliced update ka copy result deta hai jab state mutation avoid karna ho. splice original ko edit karta hai.
 
 [↑ Index](#question-index)
 
@@ -2499,9 +2499,9 @@ When you want an array with changed positions but need to preserve the original 
 
 **How does array.with help immutable updates?**
 
-**Level:** Intermediate
+**English:** It returns a copy with one indexed position replaced, and supports negative indices. Out-of-range indices throw RangeError.
 
-It returns a copy with one indexed position replaced, and supports negative indices. Out-of-range indices throw RangeError.
+**Hinglish:** array.with(index,value) ek position replace karke new array deta hai. Negative index end se count aur invalid index RangeError.
 
 [↑ Index](#question-index)
 
@@ -2509,9 +2509,9 @@ It returns a copy with one indexed position replaced, and supports negative indi
 
 **What does Array.prototype.at(-1) return?**
 
-**Level:** Intermediate
+**English:** The last element, or undefined for an empty array. It provides relative indexing without using length-1.
 
-The last element, or undefined for an empty array. It provides relative indexing without using length-1.
+**Hinglish:** at(-1) array ke last element ko return karta hai. Empty array mein undefined; normal arr[-1] named property lookup hai.
 
 [↑ Index](#question-index)
 
@@ -2519,9 +2519,9 @@ The last element, or undefined for an empty array. It provides relative indexing
 
 **What does includes use for equality?**
 
-**Level:** Intermediate
+**English:** SameValueZero, allowing includes(NaN) to find NaN unlike indexOf. It doesn't recursively compare object contents.
 
-SameValueZero, allowing includes(NaN) to find NaN unlike indexOf. It doesn't recursively compare object contents.
+**Hinglish:** includes SameValueZero equality use karta hai. Isliye [NaN].includes(NaN) true aur signed zeros equal hote hain.
 
 [↑ Index](#question-index)
 
@@ -2529,9 +2529,9 @@ SameValueZero, allowing includes(NaN) to find NaN unlike indexOf. It doesn't rec
 
 **Why do sparse holes behave differently than undefined elements?**
 
-**Level:** Intermediate
+**English:** A hole lacks an own indexed property. Methods such as map skip many missing elements, while array iteration values can produce undefined for a hole.
 
-A hole lacks an own indexed property. Methods such as map skip many missing elements, while array iteration values can produce undefined for a hole.
+**Hinglish:** Sparse hole actual absent property hai, undefined stored value nahi. map hole skip aur includes usse undefined read kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2539,9 +2539,9 @@ A hole lacks an own indexed property. Methods such as map skip many missing elem
 
 **What does delete arr[index] do?**
 
-**Level:** Intermediate
+**English:** It removes that property but does not shift neighbors or shorten length. Splice removes and shifts when dense positional behavior is needed.
 
-It removes that property but does not shift neighbors or shorten length. Splice removes and shifts when dense positional behavior is needed.
+**Hinglish:** delete arr[i] index ki property hata deta hai lekin length same rehti hai. Compact removal chahiye toh splice.
 
 [↑ Index](#question-index)
 
@@ -2549,9 +2549,9 @@ It removes that property but does not shift neighbors or shorten length. Splice 
 
 **How does Array.from treat an iterable?**
 
-**Level:** Intermediate
+**English:** It consumes iterable values into a new array and can apply a mapping function. It also supports array-like objects with length when no iterator is supplied.
 
-It consumes iterable values into a new array and can apply a mapping function. It also supports array-like objects with length when no iterator is supplied.
+**Hinglish:** Array.from iterable consume karke values ki array banata hai. Optional mapper conversion ke waqt transform kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2559,9 +2559,9 @@ It consumes iterable values into a new array and can apply a mapping function. I
 
 **What distinction makes Array.of useful?**
 
-**Level:** Intermediate
+**English:** Array.of(3) creates [3], whereas new Array(3) creates an array with length three and holes. Of always treats arguments as elements.
 
-Array.of(3) creates [3], whereas new Array(3) creates an array with length three and holes. Of always treats arguments as elements.
+**Hinglish:** Array.of(4) single element 4 banata hai; new Array(4) length 4 with holes banata hai. Number input ambiguity avoid hoti hai.
 
 [↑ Index](#question-index)
 
@@ -2569,9 +2569,9 @@ Array.of(3) creates [3], whereas new Array(3) creates an array with length three
 
 **What does flatMap combine?**
 
-**Level:** Intermediate
+**English:** It maps visited elements and flattens returned arrays one level. It is useful when one input produces zero, one or several result elements.
 
-It maps visited elements and flattens returned arrays one level. It is useful when one input produces zero, one or several result elements.
+**Hinglish:** flatMap ek mapping ke baad one-level flatten karta hai; callback empty array return karke item omit bhi kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2579,9 +2579,9 @@ It maps visited elements and flattens returned arrays one level. It is useful wh
 
 **What does findLast do?**
 
-**Level:** Intermediate
+**English:** It searches from the end and returns the first matching value in that direction or undefined. findLastIndex supplies the index instead.
 
-It searches from the end and returns the first matching value in that direction or undefined. findLastIndex supplies the index instead.
+**Hinglish:** findLast end se reverse search karke last matching value return karta hai, array ko reverse/mutate nahi karta.
 
 [↑ Index](#question-index)
 
@@ -2589,9 +2589,9 @@ It searches from the end and returns the first matching value in that direction 
 
 **How can you deduplicate primitive values with Set?**
 
-**Level:** Intermediate
+**English:** Construct new Set(values) and spread its iteration result into an array. It preserves initial insertion order and follows SameValueZero equality.
 
-Construct new Set(values) and spread its iteration result into an array. It preserves initial insertion order and follows SameValueZero equality.
+**Hinglish:** Set primitive duplicates ko equality rules ke hisab se remove karta hai. Spread se unique values insertion order mein wapas array bana lo.
 
 [↑ Index](#question-index)
 
@@ -2599,9 +2599,9 @@ Construct new Set(values) and spread its iteration result into an array. It pres
 
 **Why doesn't Set deduplicate structurally equal objects?**
 
-**Level:** Intermediate
+**English:** The keys are object identities. Choose a stable identity key or explicit structural equivalence strategy for records.
 
-The keys are object identities. Choose a stable identity key or explicit structural equivalence strategy for records.
+**Hinglish:** Set object content compare nahi karta, reference compare karta hai. ID-based dedup ke liye Map ya explicit key derive karo.
 
 [↑ Index](#question-index)
 
@@ -2609,9 +2609,9 @@ The keys are object identities. Choose a stable identity key or explicit structu
 
 **How does Map retain insertion history?**
 
-**Level:** Intermediate
+**English:** Iteration follows first insertion order for existing keys. Changing a key's value preserves position; deleting and reinserting moves it to the end.
 
-Iteration follows first insertion order for existing keys. Changing a key's value preserves position; deleting and reinserting moves it to the end.
+**Hinglish:** Map insertion order retain karta hai; existing key update position same rakhta hai, delete aur reinsert end mein append karta hai.
 
 [↑ Index](#question-index)
 
@@ -2619,9 +2619,9 @@ Iteration follows first insertion order for existing keys. Changing a key's valu
 
 **Why does WeakMap not provide size or iteration?**
 
-**Level:** Advanced
+**English:** The presence of weak keys is affected by garbage collection timing. Exposing membership enumeration would make reachability timing observable.
 
-The presence of weak keys is affected by garbage collection timing. Exposing membership enumeration would make reachability timing observable.
+**Hinglish:** WeakMap key reachability GC-dependent hai. Enumeration/size expose karna nondeterministic collection state reveal karega, isliye API nahi deta.
 
 [↑ Index](#question-index)
 
@@ -2629,9 +2629,9 @@ The presence of weak keys is affected by garbage collection timing. Exposing mem
 
 **Which values can modern WeakMap use as keys?**
 
-**Level:** Intermediate
+**English:** Objects and nonregistered symbols under modern ECMAScript. Check engine support for symbol weak keys; ordinary primitives and registered symbols are unsuitable.
 
-Objects and nonregistered symbols under modern ECMAScript. Check engine support for symbol weak keys; ordinary primitives and registered symbols are unsuitable.
+**Hinglish:** Modern WeakMap object aur nonregistered symbols accept kar sakta hai; registered symbols, string/number keys nahi. Runtime support check karo.
 
 [↑ Index](#question-index)
 
@@ -2639,9 +2639,9 @@ Objects and nonregistered symbols under modern ECMAScript. Check engine support 
 
 **When would Set.intersection be convenient?**
 
-**Level:** Intermediate
+**English:** To return values appearing in two sets under Set equality. Method compatibility depends on the engine; feature detect for older runtimes.
 
-To return values appearing in two sets under Set equality. Method compatibility depends on the engine; feature detect for older runtimes.
+**Hinglish:** intersection dono sets mein common values ka new set deta hai, jaise selected users aur eligible users ka overlap.
 
 [↑ Index](#question-index)
 
@@ -2649,9 +2649,9 @@ To return values appearing in two sets under Set equality. Method compatibility 
 
 **What does Set.difference calculate?**
 
-**Level:** Intermediate
+**English:** It returns a new set containing receiver elements absent from the supplied set-like object. Order follows the method's specification, and the receiver is not mutated.
 
-It returns a new set containing receiver elements absent from the supplied set-like object. Order follows the method's specification, and the receiver is not mutated.
+**Hinglish:** difference receiver set mein woh values rakhta hai jo doosre set mein nahi. Direction matters: A-B aur B-A alag hain.
 
 [↑ Index](#question-index)
 
@@ -2659,9 +2659,9 @@ It returns a new set containing receiver elements absent from the supplied set-l
 
 **What does Set.symmetricDifference calculate?**
 
-**Level:** Intermediate
+**English:** It builds a new set of values present in exactly one of the two inputs. Useful when comparing selections; distinguish it from ordinary one-sided difference.
 
-It builds a new set of values present in exactly one of the two inputs. Useful when comparing selections; distinguish it from ordinary one-sided difference.
+**Hinglish:** symmetricDifference values leta hai jo exactly ek set mein present hain. Common values exclude hoti hain, result new set hai.
 
 [↑ Index](#question-index)
 
@@ -2669,9 +2669,9 @@ It builds a new set of values present in exactly one of the two inputs. Useful w
 
 **How does Object.groupBy differ from Map.groupBy?**
 
-**Level:** Intermediate
+**English:** Object.groupBy groups under property keys in a null-prototype object, coercing keys; Map.groupBy preserves arbitrary key identities in a Map.
 
-Object.groupBy groups under property keys in a null-prototype object, coercing keys; Map.groupBy preserves arbitrary key identities in a Map.
+**Hinglish:** Object.groupBy keys property strings/symbols mein convert karta hai; Map.groupBy actual key identity preserve karta hai. Object result null-prototype hota hai.
 
 [↑ Index](#question-index)
 
@@ -2679,9 +2679,9 @@ Object.groupBy groups under property keys in a null-prototype object, coercing k
 
 **Why can Array.fromAsync improve asynchronous iteration?**
 
-**Level:** Advanced
+**English:** It consumes sync or async iterable/array-like values and supports an async mapping function, producing a promise for the array; it isn't a parallel Promise.all replacement.
 
-It consumes sync or async iterable/array-like values and supports an async mapping function, producing a promise for the array; it isn't a parallel Promise.all replacement.
+**Hinglish:** Array.fromAsync async iterable ko sequentially await karke array accumulate kar sakta hai. Large stream ke liye full collection memory cost samjho.
 
 [↑ Index](#question-index)
 
@@ -2689,9 +2689,9 @@ It consumes sync or async iterable/array-like values and supports an async mappi
 
 **When does a typed array outperform a standard array?**
 
-**Level:** Intermediate
+**English:** It provides fixed element-format storage backed by a binary buffer, making binary processing and predictable numeric layout convenient. Performance depends on workload and engine.
 
-It provides fixed element-format storage backed by a binary buffer, making binary processing and predictable numeric layout convenient. Performance depends on workload and engine.
+**Hinglish:** Typed array fixed binary element representation use karta hai, numeric buffer work mein compact storage aur predictable layout milta hai. Har case faster ho zaroori nahi.
 
 [↑ Index](#question-index)
 
@@ -2699,9 +2699,9 @@ It provides fixed element-format storage backed by a binary buffer, making binar
 
 **What is DataView used for?**
 
-**Level:** Intermediate
+**English:** Reading and writing multi-byte numeric values in an ArrayBuffer with explicit offsets and endianness. Typed arrays use their own element layout.
 
-Reading and writing multi-byte numeric values in an ArrayBuffer with explicit offsets and endianness. Typed arrays use their own element layout.
+**Hinglish:** DataView raw buffer par mixed binary types read/write karta hai; explicit endianness aur byte offsets binary protocol parsing mein useful hain.
 
 [↑ Index](#question-index)
 
@@ -2709,9 +2709,9 @@ Reading and writing multi-byte numeric values in an ArrayBuffer with explicit of
 
 **Why does Uint8Array assignment wrap numbers?**
 
-**Level:** Advanced
+**English:** Normal unsigned eight-bit conversion maps values modulo 256 after numeric conversion. Uint8ClampedArray instead clamps and rounds into the representable range.
 
-Normal unsigned eight-bit conversion maps values modulo 256 after numeric conversion. Uint8ClampedArray instead clamps and rounds into the representable range.
+**Hinglish:** Uint8Array unsigned 8-bit conversion karti hai, so 256 zero aur -1 255 ban sakta hai. Clamped array ka behavior different hai.
 
 [↑ Index](#question-index)
 
@@ -2719,9 +2719,9 @@ Normal unsigned eight-bit conversion maps values modulo 256 after numeric conver
 
 **Why is a typed array not interchangeable with Array?**
 
-**Level:** Intermediate
+**English:** It has fixed binary element representation, doesn't support changing length using push/splice, and uses typed array-specific operations and brand rules.
 
-It has fixed binary element representation, doesn't support changing length using push/splice, and uses typed array-specific operations and brand rules.
+**Hinglish:** Typed array normal Array nahi, binary buffer view hai. Numeric elements ka fixed representation aur length semantics alag; push/splice available nahi.
 
 [↑ Index](#question-index)
 
@@ -2731,9 +2731,9 @@ It has fixed binary element representation, doesn't support changing length usin
 
 **Why does 0.1 + 0.2 differ from 0.3?**
 
-**Level:** Beginner
+**English:** Binary floating-point cannot represent all decimal fractions exactly. The sum and 0.3 round to nearby but different representable numbers.
 
-Binary floating-point cannot represent all decimal fractions exactly. The sum and 0.3 round to nearby but different representable numbers.
+**Hinglish:** Number binary floating-point use karta hai, decimal 0.1 aur 0.2 exactly represent nahi hote. Addition mein chhota rounding difference aa sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2741,9 +2741,9 @@ Binary floating-point cannot represent all decimal fractions exactly. The sum an
 
 **When is Number.EPSILON useful?**
 
-**Level:** Intermediate
+**English:** It represents the spacing between 1 and the next representable number greater than 1. Relative or scale-aware comparisons are usually better than a fixed epsilon for arbitrary magnitudes.
 
-It represents the spacing between 1 and the next representable number greater than 1. Relative or scale-aware comparisons are usually better than a fixed epsilon for arbitrary magnitudes.
+**Hinglish:** Number.EPSILON 1 ke aas-paas representable numbers ka gap hai. Approx comparison mein magnitude ke hisab se tolerance choose karo.
 
 [↑ Index](#question-index)
 
@@ -2751,9 +2751,9 @@ It represents the spacing between 1 and the next representable number greater th
 
 **What makes a safe integer?**
 
-**Level:** Beginner
+**English:** An integer in the inclusive range between -(2^53-1) and 2^53-1, where Number can represent consecutive integers exactly.
 
-An integer in the inclusive range between -(2^53-1) and 2^53-1, where Number can represent consecutive integers exactly.
+**Hinglish:** Safe integer Number range -(2^53-1) se +(2^53-1) tak hai, jahan integers ki exact representation distinguish hoti hai.
 
 [↑ Index](#question-index)
 
@@ -2761,9 +2761,9 @@ An integer in the inclusive range between -(2^53-1) and 2^53-1, where Number can
 
 **What happens to a Number beyond the safe range?**
 
-**Level:** Intermediate
+**English:** Some distinct integer values round to the same Number, making exact counting or identifiers unsafe. Consider BigInt or strings instead.
 
-Some distinct integer values round to the same Number, making exact counting or identifiers unsafe. Consider BigInt or strings instead.
+**Hinglish:** Safe range ke bahar adjacent integer values same Number tak round ho sakti hain. Exact large integer ke liye BigInt use karo.
 
 [↑ Index](#question-index)
 
@@ -2771,9 +2771,9 @@ Some distinct integer values round to the same Number, making exact counting or 
 
 **How can signed zero be detected?**
 
-**Level:** Intermediate
+**English:** Object.is(x, -0) distinguishes it. Division by zero also exposes the sign in Infinity, but Object.is is clearer.
 
-Object.is(x, -0) distinguishes it. Division by zero also exposes the sign in Infinity, but Object.is is clearer.
+**Hinglish:** Object.is(value,-0) negative zero detect karta hai, normal === nahi. 1/-0 negative Infinity bhi deta hai.
 
 [↑ Index](#question-index)
 
@@ -2781,9 +2781,9 @@ Object.is(x, -0) distinguishes it. Division by zero also exposes the sign in Inf
 
 **What does Number.isFinite reject?**
 
-**Level:** Intermediate
+**English:** It accepts only finite Number values; Infinity, -Infinity, NaN and nonnumbers return false. Global isFinite coerces first.
 
-It accepts only finite Number values; Infinity, -Infinity, NaN and nonnumbers return false. Global isFinite coerces first.
+**Hinglish:** Number.isFinite actual finite numbers accept karta hai, Infinity, NaN aur numeric strings reject; global isFinite coercion karta hai.
 
 [↑ Index](#question-index)
 
@@ -2791,9 +2791,9 @@ It accepts only finite Number values; Infinity, -Infinity, NaN and nonnumbers re
 
 **What happens when BigInt values are divided?**
 
-**Level:** Intermediate
+**English:** Integer division truncates toward zero. Use Number arithmetic or rational representations if fractional results are required.
 
-Integer division truncates toward zero. Use Number arithmetic or rational representations if fractional results are required.
+**Hinglish:** BigInt division fractional part truncate karke integer deta hai; 5n/2n ka 2n. Zero divisor RangeError deta hai.
 
 [↑ Index](#question-index)
 
@@ -2801,9 +2801,9 @@ Integer division truncates toward zero. Use Number arithmetic or rational repres
 
 **Can Math functions consume BigInt directly?**
 
-**Level:** Intermediate
+**English:** Most Math operations expect Number and throw for BigInt. Use appropriate BigInt arithmetic or explicit safe conversions.
 
-Most Math operations expect Number and throw for BigInt. Use appropriate BigInt arithmetic or explicit safe conversions.
+**Hinglish:** Math methods BigInt accept nahi karte; explicit Number conversion precision lose kar sakti hai. Integer algorithm ya BigInt operations use karo.
 
 [↑ Index](#question-index)
 
@@ -2811,9 +2811,9 @@ Most Math operations expect Number and throw for BigInt. Use appropriate BigInt 
 
 **Why should money not be stored as floating-point major units?**
 
-**Level:** Intermediate
+**English:** Fractions such as 0.1 can produce rounding errors across calculations. Integer minor units or a decimal library with explicit rounding are often safer.
 
-Fractions such as 0.1 can produce rounding errors across calculations. Integer minor units or a decimal library with explicit rounding are often safer.
+**Hinglish:** Floating-point currency totals rounding errors accumulate kar sakte hain. Smallest units jaise paise integers mein store karo aur rounding policy explicit rakho.
 
 [↑ Index](#question-index)
 
@@ -2821,9 +2821,9 @@ Fractions such as 0.1 can produce rounding errors across calculations. Integer m
 
 **How do remainder and mathematical modulo differ with negative dividends?**
 
-**Level:** Intermediate
+**English:** JavaScript % is remainder with sign following the dividend. For positive modulus m, ((x % m) + m) % m provides a nonnegative modulo.
 
-JavaScript % is remainder with sign following the dividend. For positive modulus m, ((x % m) + m) % m provides a nonnegative modulo.
+**Hinglish:** JS % remainder ka sign dividend se aata hai. Positive m ke saath ((n % m)+m)%m mathematical nonnegative modulo deta hai.
 
 [↑ Index](#question-index)
 
@@ -2831,9 +2831,9 @@ JavaScript % is remainder with sign following the dividend. For positive modulus
 
 **What is the difference between Math.floor and Math.trunc?**
 
-**Level:** Intermediate
+**English:** Floor rounds toward negative infinity while trunc removes the fractional portion toward zero. They differ for negative nonintegers.
 
-Floor rounds toward negative infinity while trunc removes the fractional portion toward zero. They differ for negative nonintegers.
+**Hinglish:** floor neeche integer ki taraf round karta hai, trunc zero ki taraf. Negative -2.7 par floor -3 aur trunc -2 hoga.
 
 [↑ Index](#question-index)
 
@@ -2841,9 +2841,9 @@ Floor rounds toward negative infinity while trunc removes the fractional portion
 
 **Why avoid bitwise operators for large integer arithmetic?**
 
-**Level:** Intermediate
+**English:** Number bitwise operations generally convert to 32-bit integer representations, discarding high bits. BigInt supports arbitrary-width bitwise operations with different constraints.
 
-Number bitwise operations generally convert to 32-bit integer representations, discarding high bits. BigInt supports arbitrary-width bitwise operations with different constraints.
+**Hinglish:** Number bitwise operations operands ko 32-bit representation tak convert karte hain. Large integer bits lose ho sakte hain; BigInt operations suitable ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -2851,9 +2851,9 @@ Number bitwise operations generally convert to 32-bit integer representations, d
 
 **What does >>> accomplish?**
 
-**Level:** Intermediate
+**English:** Unsigned right shift interprets a Number's 32-bit representation as unsigned and inserts zero bits. BigInt does not define this unsigned shift.
 
-Unsigned right shift interprets a Number's 32-bit representation as unsigned and inserts zero bits. BigInt does not define this unsigned shift.
+**Hinglish:** Unsigned right shift Number ko unsigned 32-bit representation mein shift karta hai aur left bits zero fill karta hai. BigInt ke liye >>> nahi.
 
 [↑ Index](#question-index)
 
@@ -2861,9 +2861,9 @@ Unsigned right shift interprets a Number's 32-bit representation as unsigned and
 
 **Why is Math.random inappropriate for secret tokens?**
 
-**Level:** Intermediate
+**English:** It is not specified as cryptographically secure. Use Web Crypto getRandomValues or crypto.randomUUID where suitable.
 
-It is not specified as cryptographically secure. Use Web Crypto getRandomValues or crypto.randomUUID where suitable.
+**Hinglish:** Math.random cryptographic unpredictability guarantee nahi karta. Secret tokens ke liye host secure random API jaise crypto.getRandomValues use karo.
 
 [↑ Index](#question-index)
 
@@ -2871,9 +2871,9 @@ It is not specified as cryptographically secure. Use Web Crypto getRandomValues 
 
 **How can inclusive random integer ranges avoid a common off-by-one?**
 
-**Level:** Intermediate
+**English:** For a small ordinary range, floor(random*(max-min+1))+min gives min through max. Use cryptographic random and unbiased rejection sampling when security matters.
 
-For a small ordinary range, floor(random*(max-min+1))+min gives min through max. Use cryptographic random and unbiased rejection sampling when security matters.
+**Hinglish:** Inclusive integer range mein min aur max dono count karne ke liye floor(random*(max-min+1))+min, reasonable numeric bounds ke andar use karo.
 
 [↑ Index](#question-index)
 
@@ -2881,9 +2881,9 @@ For a small ordinary range, floor(random*(max-min+1))+min gives min through max.
 
 **Why doesn't Number.prototype.toFixed solve financial precision?**
 
-**Level:** Advanced
+**English:** It formats an already rounded binary value and returns a string. It does not make earlier floating-point computations exact.
 
-It formats an already rounded binary value and returns a string. It does not make earlier floating-point computations exact.
+**Hinglish:** toFixed rounded text return karta hai, underlying binary representation aur earlier arithmetic errors fix nahi karta. Exact units/decimal arithmetic use karo.
 
 [↑ Index](#question-index)
 
@@ -2893,9 +2893,9 @@ It formats an already rounded binary value and returns a string. It does not mak
 
 **How do strings behave under mutation?**
 
-**Level:** Beginner
+**English:** String values are immutable; methods return new values. Assigning to a character index doesn't rewrite the original primitive.
 
-String values are immutable; methods return new values. Assigning to a character index doesn't rewrite the original primitive.
+**Hinglish:** String immutable primitive hai. s[0] change karne se original string update nahi; replace ya slice se new string banti hai.
 
 [↑ Index](#question-index)
 
@@ -2903,9 +2903,9 @@ String values are immutable; methods return new values. Assigning to a character
 
 **Why can string.length count more than visible characters?**
 
-**Level:** Intermediate
+**English:** Length measures UTF-16 code units. Supplementary code points occupy two units and a displayed grapheme may contain multiple code points.
 
-Length measures UTF-16 code units. Supplementary code points occupy two units and a displayed grapheme may contain multiple code points.
+**Hinglish:** length UTF-16 code units count karta hai, visual glyphs nahi. Emoji multiple units aur combining characters multiple code points ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -2913,9 +2913,9 @@ Length measures UTF-16 code units. Supplementary code points occupy two units an
 
 **What does for-of over a string iterate?**
 
-**Level:** Intermediate
+**English:** String iteration yields Unicode code points as strings, not necessarily complete grapheme clusters. Use Intl.Segmenter for user-perceived grapheme segmentation when supported.
 
-String iteration yields Unicode code points as strings, not necessarily complete grapheme clusters. Use Intl.Segmenter for user-perceived grapheme segmentation when supported.
+**Hinglish:** for-of string ke Unicode code points iterate karta hai, har visible grapheme nahi. Grapheme segmentation ke liye Intl.Segmenter useful hai.
 
 [↑ Index](#question-index)
 
@@ -2923,9 +2923,9 @@ String iteration yields Unicode code points as strings, not necessarily complete
 
 **What is the difference between charCodeAt and codePointAt?**
 
-**Level:** Intermediate
+**English:** CharCodeAt returns the code unit at an index. CodePointAt may combine a valid surrogate pair beginning at that index into a full code point.
 
-CharCodeAt returns the code unit at an index. CodePointAt may combine a valid surrogate pair beginning at that index into a full code point.
+**Hinglish:** charCodeAt ek UTF-16 code unit return karta hai; codePointAt valid surrogate pair se full code point read kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -2933,9 +2933,9 @@ CharCodeAt returns the code unit at an index. CodePointAt may combine a valid su
 
 **Why should an app normalize Unicode when comparing input?**
 
-**Level:** Advanced
+**English:** Different code point sequences can display equivalent text, such as a letter with a combining mark. String.normalize can canonicalize forms, but choose normalization based on domain and avoid corrupting opaque tokens.
 
-Different code point sequences can display equivalent text, such as a letter with a combining mark. String.normalize can canonicalize forms, but choose normalization based on domain and avoid corrupting opaque tokens.
+**Hinglish:** Visually same accented text different code point sequences mein ho sakta hai. normalize('NFC') comparison consistent bana sakta hai, case folding alag hai.
 
 [↑ Index](#question-index)
 
@@ -2943,9 +2943,9 @@ Different code point sequences can display equivalent text, such as a letter wit
 
 **What is localeCompare designed for?**
 
-**Level:** Intermediate
+**English:** Locale-sensitive string comparison with optional locale and collation options. Do not assume the result is exactly -1 or 1; only its sign matters.
 
-Locale-sensitive string comparison with optional locale and collation options. Do not assume the result is exactly -1 or 1; only its sign matters.
+**Hinglish:** localeCompare locale-specific ordering ke liye hai. Result ka sign relevant hai, exact -1 ya 1 assume nahi.
 
 [↑ Index](#question-index)
 
@@ -2953,9 +2953,9 @@ Locale-sensitive string comparison with optional locale and collation options. D
 
 **When would Intl.Collator be preferable to repeated localeCompare?**
 
-**Level:** Intermediate
+**English:** A reusable collator avoids repeating configuration and supports consistent locale-sensitive sort comparisons. Use the compare method as a comparator.
 
-A reusable collator avoids repeating configuration and supports consistent locale-sensitive sort comparisons. Use the compare method as a comparator.
+**Hinglish:** Intl.Collator ek reusable comparator banata hai, jo large repeated sorting mein locale/options consistently apply karne ke liye convenient hai.
 
 [↑ Index](#question-index)
 
@@ -2963,9 +2963,9 @@ A reusable collator avoids repeating configuration and supports consistent local
 
 **How do startsWith, endsWith and includes treat case?**
 
-**Level:** Intermediate
+**English:** They compare exact string code-unit sequences and are case-sensitive. Normalize case or use locale-appropriate logic when case-insensitivity is a requirement.
 
-They compare exact string code-unit sequences and are case-sensitive. Normalize case or use locale-appropriate logic when case-insensitivity is a requirement.
+**Hinglish:** startsWith, endsWith aur includes ordinarily case-sensitive string comparisons karte hain. Case-insensitive search ke liye appropriate normalization choose karo.
 
 [↑ Index](#question-index)
 
@@ -2973,9 +2973,9 @@ They compare exact string code-unit sequences and are case-sensitive. Normalize 
 
 **How does replaceAll differ from replace with a string search?**
 
-**Level:** Intermediate
+**English:** Replace changes the first matching occurrence when given a string; replaceAll changes every nonoverlapping occurrence. A regex argument to replaceAll must have the global flag.
 
-Replace changes the first matching occurrence when given a string; replaceAll changes every nonoverlapping occurrence. A regex argument to replaceAll must have the global flag.
+**Hinglish:** String search ke saath replace sirf pehla match replace karta hai, replaceAll har match. Regex replaceAll ke liye global flag required hai.
 
 [↑ Index](#question-index)
 
@@ -2983,9 +2983,9 @@ Replace changes the first matching occurrence when given a string; replaceAll ch
 
 **What role does a replacement callback play?**
 
-**Level:** Intermediate
+**English:** It receives match data and returns text for that match, allowing replacement logic rather than substitution string patterns. It can avoid accidental special dollar-token interpretation in user data.
 
-It receives match data and returns text for that match, allowing replacement logic rather than substitution string patterns. It can avoid accidental special dollar-token interpretation in user data.
+**Hinglish:** Replacement function match ke details le kar dynamic replacement string calculate karta hai. Dollar substitution syntax ki jagah actual callback result insert hota hai.
 
 [↑ Index](#question-index)
 
@@ -2993,9 +2993,9 @@ It receives match data and returns text for that match, allowing replacement log
 
 **What distinguishes split with limit from slicing the result?**
 
-**Level:** Intermediate
+**English:** Split's limit caps the number of returned pieces during the operation. It does not necessarily preserve the unprocessed remainder as the last piece.
 
-Split's limit caps the number of returned pieces during the operation. It does not necessarily preserve the unprocessed remainder as the last piece.
+**Hinglish:** split limit output pieces ki count cap karta hai aur leftover necessarily preserve nahi. Puri split karke slice ka allocation aur semantics differ kar sakte hain.
 
 [↑ Index](#question-index)
 
@@ -3003,9 +3003,9 @@ Split's limit caps the number of returned pieces during the operation. It does n
 
 **What does padStart do with a multicharacter padding string?**
 
-**Level:** Intermediate
+**English:** It repeats and truncates the padding string so the result reaches the target code-unit length, unless the original is already long enough.
 
-It repeats and truncates the padding string so the result reaches the target code-unit length, unless the original is already long enough.
+**Hinglish:** padStart needed length tak padding repeat karta hai aur extra characters truncate karta hai. Original string immutable rehti hai.
 
 [↑ Index](#question-index)
 
@@ -3013,9 +3013,9 @@ It repeats and truncates the padding string so the result reaches the target cod
 
 **Why can RegExp.test alternate between true and false?**
 
-**Level:** Intermediate
+**English:** A global or sticky regex updates lastIndex during matching. Reusing that stateful object without resetting lastIndex can surprise subsequent calls.
 
-A global or sticky regex updates lastIndex during matching. Reusing that stateful object without resetting lastIndex can surprise subsequent calls.
+**Hinglish:** Global ya sticky RegExp test lastIndex update karta hai. Same string repeatedly test karne par matching starting position badalti hai.
 
 [↑ Index](#question-index)
 
@@ -3023,9 +3023,9 @@ A global or sticky regex updates lastIndex during matching. Reusing that statefu
 
 **What makes the sticky regex flag different from the global flag?**
 
-**Level:** Intermediate
+**English:** Sticky matching must start exactly at lastIndex. Global matching can scan forward to a later match; both track lastIndex.
 
-Sticky matching must start exactly at lastIndex. Global matching can scan forward to a later match; both track lastIndex.
+**Hinglish:** Sticky y flag exactly lastIndex position se match demand karta hai. Global g flag wahan se aage bhi valid match dhoondh sakta hai.
 
 [↑ Index](#question-index)
 
@@ -3033,9 +3033,9 @@ Sticky matching must start exactly at lastIndex. Global matching can scan forwar
 
 **What does the u flag change in regex?**
 
-**Level:** Intermediate
+**English:** It enables Unicode-aware parsing and matching semantics, including code point handling for many escapes. It does not automatically normalize text or match grapheme clusters.
 
-It enables Unicode-aware parsing and matching semantics, including code point handling for many escapes. It does not automatically normalize text or match grapheme clusters.
+**Hinglish:** u regex flag Unicode code-point semantics aur stricter escaping enable karta hai. Surrogate pairs ko ek code point maana ja sakta hai.
 
 [↑ Index](#question-index)
 
@@ -3043,9 +3043,9 @@ It enables Unicode-aware parsing and matching semantics, including code point ha
 
 **What is the purpose of the v regex flag?**
 
-**Level:** Advanced
+**English:** Unicode sets mode adds set operations and additional string-oriented Unicode properties. It is mutually exclusive with u and requires a compatible engine.
 
-Unicode sets mode adds set operations and additional string-oriented Unicode properties. It is mutually exclusive with u and requires a compatible engine.
+**Hinglish:** v flag Unicode sets aur intersection/subtraction jaise richer character-class operations support karta hai. u aur v mutually exclusive hain.
 
 [↑ Index](#question-index)
 
@@ -3053,9 +3053,9 @@ Unicode sets mode adds set operations and additional string-oriented Unicode pro
 
 **How does a named capture group improve a pattern?**
 
-**Level:** Intermediate
+**English:** It associates a name with a captured substring, making consumers less reliant on numeric group positions. Use the groups property of match results when groups exist.
 
-It associates a name with a captured substring, making consumers less reliant on numeric group positions. Use the groups property of match results when groups exist.
+**Hinglish:** Named group match data ko readable label se access karne deta hai, jaise groups.year, instead numeric group positions ya fragile ordering.
 
 [↑ Index](#question-index)
 
@@ -3063,9 +3063,9 @@ It associates a name with a captured substring, making consumers less reliant on
 
 **What makes catastrophic regex backtracking risky?**
 
-**Level:** Advanced
+**English:** Certain nested or ambiguous quantifiers cause search work to grow explosively for malicious input. Bound input length, simplify the expression, or use a nonbacktracking parser.
 
-Certain nested or ambiguous quantifiers cause search work to grow explosively for malicious input. Bound input length, simplify the expression, or use a nonbacktracking parser.
+**Hinglish:** Nested ambiguous repetition regex engine ko bahut saare alternatives try karwa sakti hai. Long adversarial strings UI/server CPU block kar sakti hain.
 
 [↑ Index](#question-index)
 
@@ -3073,9 +3073,9 @@ Certain nested or ambiguous quantifiers cause search work to grow explosively fo
 
 **When does RegExp.escape help?**
 
-**Level:** Intermediate
+**English:** It escapes arbitrary text for literal embedding into a dynamic pattern, including cases manual backslash replacement misses. Check engine support and never escape a pattern intended as regex syntax.
 
-It escapes arbitrary text for literal embedding into a dynamic pattern, including cases manual backslash replacement misses. Check engine support and never escape a pattern intended as regex syntax.
+**Hinglish:** RegExp.escape user string ko pattern mein literal match ke liye escape karta hai. Har runtime mein available nahi, feature-detect karo.
 
 [↑ Index](#question-index)
 
@@ -3083,9 +3083,9 @@ It escapes arbitrary text for literal embedding into a dynamic pattern, includin
 
 **What is the benefit of matching indices via the d flag?**
 
-**Level:** Advanced
+**English:** Match results include start and end offsets for captured groups. They support highlighting and parsing without separately searching captured text.
 
-Match results include start and end offsets for captured groups. They support highlighting and parsing without separately searching captured text.
+**Hinglish:** d flag match/capture ke start aur end offsets indices result mein provide karta hai, useful highlighting aur parsing without manually offset calculation.
 
 [↑ Index](#question-index)
 
@@ -3093,9 +3093,9 @@ Match results include start and end offsets for captured groups. They support hi
 
 **How can you tell whether a string contains unpaired surrogates?**
 
-**Level:** Intermediate
+**English:** Modern String.prototype.isWellFormed checks for lone surrogate code units; toWellFormed replaces such units with the replacement character.
 
-Modern String.prototype.isWellFormed checks for lone surrogate code units; toWellFormed replaces such units with the replacement character.
+**Hinglish:** isWellFormed unpaired UTF-16 surrogates detect karne mein help karta hai; toWellFormed invalid units ko replacement character deta hai.
 
 [↑ Index](#question-index)
 
@@ -3103,9 +3103,9 @@ Modern String.prototype.isWellFormed checks for lone surrogate code units; toWel
 
 **Why is encoding user text different from escaping HTML?**
 
-**Level:** Intermediate
+**English:** URL encoding protects delimiters in a URL component; HTML escaping protects markup interpretation. Choose context-specific mechanisms and prefer DOM textContent for plain text.
 
-URL encoding protects delimiters in a URL component; HTML escaping protects markup interpretation. Choose context-specific mechanisms and prefer DOM textContent for plain text.
+**Hinglish:** URL encoding, JSON escaping aur HTML escaping contexts alag hain. HTML text display ke liye textContent prefer karo; encoding alone safe DOM injection nahi banata.
 
 [↑ Index](#question-index)
 
@@ -3115,9 +3115,9 @@ URL encoding protects delimiters in a URL component; HTML escaping protects mark
 
 **What three states does a promise have?**
 
-**Level:** Beginner
+**English:** Pending, fulfilled or rejected. Fulfilled and rejected are settled states; further attempts to settle the same promise do not change its result.
 
-Pending, fulfilled or rejected. Fulfilled and rejected are settled states; further attempts to settle the same promise do not change its result.
+**Hinglish:** Promise pending, fulfilled ya rejected state mein hota hai. Fulfilled/rejected collectively settled hain aur settlement once happens.
 
 [↑ Index](#question-index)
 
@@ -3125,9 +3125,9 @@ Pending, fulfilled or rejected. Fulfilled and rejected are settled states; furth
 
 **What does it mean for a promise to be resolved but still pending?**
 
-**Level:** Intermediate
+**English:** Resolving to a pending thenable locks the promise to that outcome. It may remain pending until the adopted thenable settles.
 
-Resolving to a pending thenable locks the promise to that outcome. It may remain pending until the adopted thenable settles.
+**Hinglish:** Promise kisi pending thenable ke result se locked ho sakta hai. Resolve ho gaya, lekin underlying value settle hone tak state pending rahega.
 
 [↑ Index](#question-index)
 
@@ -3135,9 +3135,9 @@ Resolving to a pending thenable locks the promise to that outcome. It may remain
 
 **Does calling the Promise constructor defer its executor?**
 
-**Level:** Intermediate
+**English:** No. The executor runs synchronously during construction. Registered then handlers run asynchronously as promise reaction jobs.
 
-No. The executor runs synchronously during construction. Registered then handlers run asynchronously as promise reaction jobs.
+**Hinglish:** Promise constructor executor synchronously run karta hai. then reactions later microtask mein run hoti hain; creation automatically work defer nahi karti.
 
 [↑ Index](#question-index)
 
@@ -3145,9 +3145,9 @@ No. The executor runs synchronously during construction. Registered then handler
 
 **Why does then always return a new promise?**
 
-**Level:** Intermediate
+**English:** Its callback result determines a separate downstream promise, allowing independent continuations. A thrown exception rejects that returned promise.
 
-Its callback result determines a separate downstream promise, allowing independent continuations. A thrown exception rejects that returned promise.
+**Hinglish:** then ka resulting promise callback result adopt karta hai, thrown exception ko rejection banata hai. Isliye chaining mein har step naya promise hai.
 
 [↑ Index](#question-index)
 
@@ -3155,9 +3155,9 @@ Its callback result determines a separate downstream promise, allowing independe
 
 **What does catch actually handle?**
 
-**Level:** Intermediate
+**English:** Catch is effectively then(undefined, onRejected) for the promise it follows. It handles upstream rejection, not errors thrown by an unrelated branch.
 
-Catch is effectively then(undefined, onRejected) for the promise it follows. It handles upstream rejection, not errors thrown by an unrelated branch.
+**Hinglish:** catch rejection handler hai; preceding chain ki rejection ya thrown error handle karta hai. Handler return value se chain recover bhi ho sakti hai.
 
 [↑ Index](#question-index)
 
@@ -3165,9 +3165,9 @@ Catch is effectively then(undefined, onRejected) for the promise it follows. It 
 
 **How does finally influence settlement?**
 
-**Level:** Intermediate
+**English:** A normally completing cleanup preserves the original settlement. Throwing or returning a rejected promise from finally replaces the downstream rejection with the cleanup failure.
 
-A normally completing cleanup preserves the original settlement. Throwing or returning a rejected promise from finally replaces the downstream rejection with the cleanup failure.
+**Hinglish:** finally cleanup run karta hai regardless settlement. Normal completion original state pass through, throw/reject original outcome replace kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -3175,9 +3175,9 @@ A normally completing cleanup preserves the original settlement. Throwing or ret
 
 **How are thenables assimilated?**
 
-**Level:** Intermediate
+**English:** Promise resolution inspects and calls an object's callable then method under specified scheduling and guarding rules. This lets promises interoperate with other thenable implementations.
 
-Promise resolution inspects and calls an object's callable then method under specified scheduling and guarding rules. This lets promises interoperate with other thenable implementations.
+**Hinglish:** Promise resolution thenable ka then method obtain/call karke uski eventual settlement adopt karti hai, multiple settlement attempts ignore hote hain.
 
 [↑ Index](#question-index)
 
@@ -3185,9 +3185,9 @@ Promise resolution inspects and calls an object's callable then method under spe
 
 **What is Promise.all's ordering contract?**
 
-**Level:** Intermediate
+**English:** On success it returns fulfillment values in input iteration order, regardless of completion order. A rejection produces a rejection of the aggregate without canceling remaining operations.
 
-On success it returns fulfillment values in input iteration order, regardless of completion order. A rejection produces a rejection of the aggregate without canceling remaining operations.
+**Hinglish:** Promise.all input order mein values return karta hai, finishing order mein nahi. Kisi input ki rejection overall result reject karti hai.
 
 [↑ Index](#question-index)
 
@@ -3195,9 +3195,9 @@ On success it returns fulfillment values in input iteration order, regardless of
 
 **When is Promise.allSettled the better choice?**
 
-**Level:** Intermediate
+**English:** When every outcome must be reported even if some operations fail. It returns per-input status records with value or reason after all settle.
 
-When every outcome must be reported even if some operations fail. It returns per-input status records with value or reason after all settle.
+**Hinglish:** allSettled use karo jab har task ka success/failure status chahiye, even kuch fail ho jaaye. Result records input order mein aate hain.
 
 [↑ Index](#question-index)
 
@@ -3205,9 +3205,9 @@ When every outcome must be reported even if some operations fail. It returns per
 
 **What does Promise.race resolve on?**
 
-**Level:** Intermediate
+**English:** The first settled input determines fulfillment or rejection; racing an empty iterable remains pending. It does not cancel the losing operations.
 
-The first settled input determines fulfillment or rejection; racing an empty iterable remains pending. It does not cancel the losing operations.
+**Hinglish:** race first settle hone wale input ka value ya rejection leta hai. Empty iterable pending forever; remaining tasks cancel nahi hote.
 
 [↑ Index](#question-index)
 
@@ -3215,9 +3215,9 @@ The first settled input determines fulfillment or rejection; racing an empty ite
 
 **How does Promise.any treat rejection?**
 
-**Level:** Intermediate
+**English:** It fulfills on the first fulfillment. When every input rejects, including an empty iterable, it rejects with an AggregateError.
 
-It fulfills on the first fulfillment. When every input rejects, including an empty iterable, it rejects with an AggregateError.
+**Hinglish:** any first fulfilled promise leta hai. Sirf sab reject hone par AggregateError milta hai jisme errors input order mein hain.
 
 [↑ Index](#question-index)
 
@@ -3225,9 +3225,9 @@ It fulfills on the first fulfillment. When every input rejects, including an emp
 
 **What is Promise.withResolvers useful for?**
 
-**Level:** Intermediate
+**English:** It exposes a promise together with its resolve and reject functions without manually capturing them in an executor. Keep ownership clear to avoid unresolved work.
 
-It exposes a promise together with its resolve and reject functions without manually capturing them in an executor. Keep ownership clear to avoid unresolved work.
+**Hinglish:** withResolvers ek object mein promise, resolve aur reject provide karta hai. External event ko future promise settlement se link karna simpler hota hai.
 
 [↑ Index](#question-index)
 
@@ -3235,9 +3235,9 @@ It exposes a promise together with its resolve and reject functions without manu
 
 **What does Promise.try simplify?**
 
-**Level:** Intermediate
+**English:** In supporting engines it invokes a callback and captures synchronous throws or asynchronous results as a promise. It differs from scheduling the callback inside a later then job.
 
-In supporting engines it invokes a callback and captures synchronous throws or asynchronous results as a promise. It differs from scheduling the callback inside a later then job.
+**Hinglish:** Promise.try callback ki sync return, throw aur promise output ko uniform promise result mein wrap karta hai. Legacy runtime support check karo.
 
 [↑ Index](#question-index)
 
@@ -3245,9 +3245,9 @@ In supporting engines it invokes a callback and captures synchronous throws or a
 
 **What does an async function always return?**
 
-**Level:** Beginner
+**English:** A promise that fulfills with the returned value or rejects with an uncaught exception. Returning an existing promise adopts its settlement rather than returning the same identity.
 
-A promise that fulfills with the returned value or rejects with an uncaught exception. Returning an existing promise adopts its settlement rather than returning the same identity.
+**Hinglish:** Async function always promise return karti hai, even normal return value ho. Thrown error rejected promise ban jata hai.
 
 [↑ Index](#question-index)
 
@@ -3255,9 +3255,9 @@ A promise that fulfills with the returned value or rejects with an uncaught exce
 
 **What happens at an await expression?**
 
-**Level:** Intermediate
+**English:** It performs promise resolution for the operand and suspends the current async evaluation until a continuation job can resume. It does not block the entire JS thread.
 
-It performs promise resolution for the operand and suspends the current async evaluation until a continuation job can resume. It does not block the entire JS thread.
+**Hinglish:** await operand ko promise resolution se process karta hai aur current async function suspend hota hai. Whole JS thread block nahi hota.
 
 [↑ Index](#question-index)
 
@@ -3265,9 +3265,9 @@ It performs promise resolution for the operand and suspends the current async ev
 
 **How should errors be handled across await calls?**
 
-**Level:** Intermediate
+**English:** Wrap the await in try/catch if handling locally, and rethrow when callers should know about failure. Returning a promise without await inside try may skip local rejection handling.
 
-Wrap the await in try/catch if handling locally, and rethrow when callers should know about failure. Returning a promise without await inside try may skip local rejection handling.
+**Hinglish:** Related awaited operations ko try/catch mein wrap karo aur expected failure handle karo. Catch mein meaningful recovery ya rethrow choose karo.
 
 [↑ Index](#question-index)
 
@@ -3275,9 +3275,9 @@ Wrap the await in try/catch if handling locally, and rethrow when callers should
 
 **Why can sequential await calls waste time?**
 
-**Level:** Advanced
+**English:** Independent I/O waits can overlap if started before awaiting a combined result. Preserve sequential ordering when later operations require earlier results or concurrency is unsafe.
 
-Independent I/O waits can overlap if started before awaiting a combined result. Preserve sequential ordering when later operations require earlier results or concurrency is unsafe.
+**Hinglish:** Independent tasks ko ek-ek await karna total latency add kar sakta hai. Concurrent start karke await Promise.all useful hai unless dependency hai.
 
 [↑ Index](#question-index)
 
@@ -3285,9 +3285,9 @@ Independent I/O waits can overlap if started before awaiting a combined result. 
 
 **Why can Promise.all launch too many requests?**
 
-**Level:** Intermediate
+**English:** Creating all the promises starts work without controlling in-flight count. A bounded worker pool can reduce resource exhaustion and honor service constraints.
 
-Creating all the promises starts work without controlling in-flight count. A bounded worker pool can reduce resource exhaustion and honor service constraints.
+**Hinglish:** Promise.all already-created promises ko observe karta hai; map se hazaar requests start karna server overload kar sakta hai. Bounded concurrency use karo.
 
 [↑ Index](#question-index)
 
@@ -3295,9 +3295,9 @@ Creating all the promises starts work without controlling in-flight count. A bou
 
 **What is cooperative cancellation?**
 
-**Level:** Advanced
+**English:** An API observes an AbortSignal or equivalent cancellation state, then stops or declines further work. JavaScript promises do not cancel their underlying operations automatically.
 
-An API observes an AbortSignal or equivalent cancellation state, then stops or declines further work. JavaScript promises do not cancel their underlying operations automatically.
+**Hinglish:** Cooperative cancellation mein operation regularly cancel signal inspect karke cleanly stop karta hai; signal arbitrary running code forcibly interrupt nahi karta.
 
 [↑ Index](#question-index)
 
@@ -3305,9 +3305,9 @@ An API observes an AbortSignal or equivalent cancellation state, then stops or d
 
 **What does AbortController.abort communicate?**
 
-**Level:** Intermediate
+**English:** It marks the associated signal aborted and notifies listeners. APIs that honor the signal can reject or stop; unrelated operations continue.
 
-It marks the associated signal aborted and notifies listeners. APIs that honor the signal can reject or stop; unrelated operations continue.
+**Hinglish:** AbortController.abort signal aborted state aur reason communicate karta hai. Fetch jaise APIs signal respect karte hain, custom task ko implement karna padega.
 
 [↑ Index](#question-index)
 
@@ -3315,9 +3315,9 @@ It marks the associated signal aborted and notifies listeners. APIs that honor t
 
 **How can you prevent a stale fetch response from replacing newer state?**
 
-**Level:** Advanced
+**English:** Abort obsolete requests where supported and also associate each request with a current generation token. Only the latest valid request may commit results.
 
-Abort obsolete requests where supported and also associate each request with a current generation token. Only the latest valid request may commit results.
+**Hinglish:** Request ID/version store karo ya previous request abort karo; response apply se pehle current version verify karne par old response newer state overwrite nahi karega.
 
 [↑ Index](#question-index)
 
@@ -3325,9 +3325,9 @@ Abort obsolete requests where supported and also associate each request with a c
 
 **Why should asynchronous retry have limits and backoff?**
 
-**Level:** Intermediate
+**English:** Immediate unlimited retries amplify failures. Retry transient errors selectively with capped exponential backoff, jitter and cancellation; avoid repeating non-idempotent operations unsafely.
 
-Immediate unlimited retries amplify failures. Retry transient errors selectively with capped exponential backoff, jitter and cancellation; avoid repeating non-idempotent operations unsafely.
+**Hinglish:** Retry infinite loop downstream overload kar sakta hai. Maximum attempts, delay/backoff aur retryable error classification rakho; non-idempotent actions carefully handle karo.
 
 [↑ Index](#question-index)
 
@@ -3335,9 +3335,9 @@ Immediate unlimited retries amplify failures. Retry transient errors selectively
 
 **What is a promise rejection that isn't handled?**
 
-**Level:** Intermediate
+**English:** A rejection without an attached relevant handler can trigger host-specific diagnostics or events. Attach handling at the correct boundary rather than swallowing all errors globally.
 
-A rejection without an attached relevant handler can trigger host-specific diagnostics or events. Attach handling at the correct boundary rather than swallowing all errors globally.
+**Hinglish:** Rejection handler timely attach na ho toh runtime unhandled rejection report kar sakta hai. Host policies differ; promise chains properly return/await karo.
 
 [↑ Index](#question-index)
 
@@ -3345,9 +3345,9 @@ A rejection without an attached relevant handler can trigger host-specific diagn
 
 **What is a deferred-value wrapper's principal risk?**
 
-**Level:** Advanced
+**English:** External resolve/reject ownership can become ambiguous, leaving pending promises forever or hiding errors. Prefer structured lifecycle ownership and guaranteed settlement or cancellation.
 
-External resolve/reject ownership can become ambiguous, leaving pending promises forever or hiding errors. Prefer structured lifecycle ownership and guaranteed settlement or cancellation.
+**Hinglish:** Deferred wrapper resolve/reject external code mein expose karta hai, jisse double-settle attempts ignored aur forgot settlement se hanging work ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -3355,9 +3355,9 @@ External resolve/reject ownership can become ambiguous, leaving pending promises
 
 **How does an asynchronous generator differ from an async function?**
 
-**Level:** Advanced
+**English:** It produces an async iterator whose next calls return promises of iteration result objects. Values can arrive incrementally without accumulating an entire collection.
 
-It produces an async iterator whose next calls return promises of iteration result objects. Values can arrive incrementally without accumulating an entire collection.
+**Hinglish:** Async generator multiple asynchronously produced values yield karta hai aur async iterator return karta hai. Async function single promise result return karti hai.
 
 [↑ Index](#question-index)
 
@@ -3367,9 +3367,9 @@ It produces an async iterator whose next calls return promises of iteration resu
 
 **Is the browser's JavaScript engine the entire event loop?**
 
-**Level:** Beginner
+**English:** No. The host coordinates tasks, microtasks, input, timers and rendering. ECMAScript defines language execution and jobs, but browsers define scheduling rules.
 
-No. The host coordinates tasks, microtasks, input, timers and rendering. ECMAScript defines language execution and jobs, but browsers define scheduling rules.
+**Hinglish:** JS engine language execution karta hai, browser host event loop tasks, rendering aur APIs coordinate karta hai. Dono layers identify karo.
 
 [↑ Index](#question-index)
 
@@ -3377,9 +3377,9 @@ No. The host coordinates tasks, microtasks, input, timers and rendering. ECMAScr
 
 **What is run-to-completion execution?**
 
-**Level:** Intermediate
+**English:** A JavaScript job executes synchronously until it returns or suspends. Other tasks do not interrupt ordinary same-agent synchronous code halfway through.
 
-A JavaScript job executes synchronously until it returns or suspends. Other tasks do not interrupt ordinary same-agent synchronous code halfway through.
+**Hinglish:** Ek running JS task apna stack complete karta hai before another queued task enters same agent. Callbacks synchronous invocation ke through reenter kar sakte hain.
 
 [↑ Index](#question-index)
 
@@ -3387,9 +3387,9 @@ A JavaScript job executes synchronously until it returns or suspends. Other task
 
 **When do promise reactions normally execute in a browser?**
 
-**Level:** Intermediate
+**English:** They are microtasks processed at a microtask checkpoint after the current synchronous work, before moving to a later ordinary task.
 
-They are microtasks processed at a microtask checkpoint after the current synchronous work, before moving to a later ordinary task.
+**Hinglish:** Promise reactions microtasks mein queue hoti hain; current JS stack complete hone par checkpoint mein normally run, next task se pehle.
 
 [↑ Index](#question-index)
 
@@ -3397,9 +3397,9 @@ They are microtasks processed at a microtask checkpoint after the current synchr
 
 **What is queueMicrotask for?**
 
-**Level:** Intermediate
+**English:** It schedules a callback at the microtask checkpoint. It is useful for deferring work within an event-loop turn without the semantics of a promise rejection.
 
-It schedules a callback at the microtask checkpoint. It is useful for deferring work within an event-loop turn without the semantics of a promise rejection.
+**Hinglish:** queueMicrotask callback ko microtask queue mein schedule karta hai. Promise bridge ke bina post-current synchronous work organize kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -3407,9 +3407,9 @@ It schedules a callback at the microtask checkpoint. It is useful for deferring 
 
 **How can recursively scheduled microtasks starve the UI?**
 
-**Level:** Advanced
+**English:** If each microtask adds another continuously, the queue may never drain. Rendering and ordinary tasks then cannot progress; yield bounded chunks to later tasks.
 
-If each microtask adds another continuously, the queue may never drain. Rendering and ordinary tasks then cannot progress; yield bounded chunks to later tasks.
+**Hinglish:** Microtask checkpoint queue empty hone tak run karta hai. Agar har microtask nayi microtask queue kare, rendering aur timers delay ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -3417,9 +3417,9 @@ If each microtask adds another continuously, the queue may never drain. Renderin
 
 **Does setTimeout guarantee exact execution time?**
 
-**Level:** Intermediate
+**English:** It establishes a delay after which the callback becomes eligible, not an exact deadline. Busy code, throttling and host policies can postpone execution.
 
-It establishes a delay after which the callback becomes eligible, not an exact deadline. Busy code, throttling and host policies can postpone execution.
+**Hinglish:** setTimeout delay minimum scheduling threshold hai, exact clock guarantee nahi. Busy stack, throttling aur host policies callback delay kar sakti hain.
 
 [↑ Index](#question-index)
 
@@ -3427,9 +3427,9 @@ It establishes a delay after which the callback becomes eligible, not an exact d
 
 **What is requestAnimationFrame useful for?**
 
-**Level:** Intermediate
+**English:** It schedules visual updates before an upcoming repaint in a browser context. Use the provided timestamp and avoid assuming fixed 60Hz frames.
 
-It schedules visual updates before an upcoming repaint in a browser context. Use the provided timestamp and avoid assuming fixed 60Hz frames.
+**Hinglish:** requestAnimationFrame rendering se pehle callback schedule karta hai. Animation progress timestamp se calculate karo, fixed frame interval assume mat karo.
 
 [↑ Index](#question-index)
 
@@ -3437,9 +3437,9 @@ It schedules visual updates before an upcoming repaint in a browser context. Use
 
 **What is the use case for a dedicated Web Worker?**
 
-**Level:** Intermediate
+**English:** Run substantial computational work away from the main UI thread. Workers lack direct DOM access and communicate via structured-clone messages or permitted shared memory.
 
-Run substantial computational work away from the main UI thread. Workers lack direct DOM access and communicate via structured-clone messages or permitted shared memory.
+**Hinglish:** Dedicated worker CPU-heavy work separate agent mein chala sakta hai. Main DOM responsive rahe, messages ke through results exchange karo.
 
 [↑ Index](#question-index)
 
@@ -3447,9 +3447,9 @@ Run substantial computational work away from the main UI thread. Workers lack di
 
 **What tradeoff applies when transferring large worker buffers?**
 
-**Level:** Advanced
+**English:** Transfer avoids copying ownership of supported buffers but detaches the sender's buffer. Structured cloning leaves the original usable at greater potential copy cost.
 
-Transfer avoids copying ownership of supported buffers but detaches the sender's buffer. Structured cloning leaves the original usable at greater potential copy cost.
+**Hinglish:** Transferable buffers large copies avoid kar sakte hain, but source ownership relinquish hoti hai aur old buffer detached. Shared memory different tradeoff hai.
 
 [↑ Index](#question-index)
 
@@ -3457,9 +3457,9 @@ Transfer avoids copying ownership of supported buffers but detaches the sender's
 
 **What does SharedArrayBuffer enable?**
 
-**Level:** Advanced
+**English:** Multiple agents can access the same backing memory. Correct coordination requires Atomics and applicable security isolation; sharing introduces race conditions.
 
-Multiple agents can access the same backing memory. Correct coordination requires Atomics and applicable security isolation; sharing introduces race conditions.
+**Hinglish:** SharedArrayBuffer agents ko same underlying bytes access karne deta hai. Data races avoid karne ke liye Atomics aur proper synchronization chahiye.
 
 [↑ Index](#question-index)
 
@@ -3467,9 +3467,9 @@ Multiple agents can access the same backing memory. Correct coordination require
 
 **What is an atomic read-modify-write operation?**
 
-**Level:** Advanced
+**English:** An indivisible update such as Atomics.add on a supported shared integer typed array. It prevents lost updates for that operation, not arbitrary multi-step invariants.
 
-An indivisible update such as Atomics.add on a supported shared integer typed array. It prevents lost updates for that operation, not arbitrary multi-step invariants.
+**Hinglish:** Atomics.add jaise operation read aur update ko single indivisible step banata hai, jisse concurrent increments lost update nahi karte.
 
 [↑ Index](#question-index)
 
@@ -3477,9 +3477,9 @@ An indivisible update such as Atomics.add on a supported shared integer typed ar
 
 **Why can't Atomics.wait block the main browser thread?**
 
-**Level:** Advanced
+**English:** Blocking UI execution would prevent user interaction, and browsers disallow the synchronous wait there. Worker coordination or Atomics.waitAsync where supported provides alternatives.
 
-Blocking UI execution would prevent user interaction, and browsers disallow the synchronous wait there. Worker coordination or Atomics.waitAsync where supported provides alternatives.
+**Hinglish:** Browser main thread blocking UI freeze karega; Atomics.wait wahan disallowed hai. Workers ya supported waitAsync API consider karo.
 
 [↑ Index](#question-index)
 
@@ -3487,9 +3487,9 @@ Blocking UI execution would prevent user interaction, and browsers disallow the 
 
 **What is worker termination versus cooperative stop?**
 
-**Level:** Intermediate
+**English:** Termination forces a worker to stop and may discard work; cooperative stop lets it clean up resources and report completion. Choose based on correctness needs.
 
-Termination forces a worker to stop and may discard work; cooperative stop lets it clean up resources and report completion. Choose based on correctness needs.
+**Hinglish:** terminate worker immediately stop karta hai, cleanup guaranteed nahi. Cooperative stop message worker ko state flush aur resource release ka chance deta hai.
 
 [↑ Index](#question-index)
 
@@ -3497,9 +3497,9 @@ Termination forces a worker to stop and may discard work; cooperative stop lets 
 
 **How is the Node.js event loop different from a browser event loop?**
 
-**Level:** Advanced
+**English:** Node uses libuv phases for timers, I/O, check and other callbacks plus microtasks and nextTick. Rendering is absent; don't assume browser scheduling examples apply unchanged.
 
-Node uses libuv phases for timers, I/O, check and other callbacks plus microtasks and nextTick. Rendering is absent; don't assume browser scheduling examples apply unchanged.
+**Hinglish:** Node libuv event-loop phases, filesystem/network I/O aur nextTick queue use karta hai; browser rendering aur Web API tasks focus karta hai.
 
 [↑ Index](#question-index)
 
@@ -3507,9 +3507,9 @@ Node uses libuv phases for timers, I/O, check and other callbacks plus microtask
 
 **Why can process.nextTick cause Node I/O starvation?**
 
-**Level:** Advanced
+**English:** Repeatedly scheduling nextTick callbacks may prevent the loop from continuing to I/O phases. Use suitable scheduling boundaries and avoid unbounded recursion.
 
-Repeatedly scheduling nextTick callbacks may prevent the loop from continuing to I/O phases. Use suitable scheduling boundaries and avoid unbounded recursion.
+**Hinglish:** nextTick recursive scheduling Node ke I/O phases ko starve kar sakti hai. Long work chunks ko appropriate yielding mechanism se break karo.
 
 [↑ Index](#question-index)
 
@@ -3517,9 +3517,9 @@ Repeatedly scheduling nextTick callbacks may prevent the loop from continuing to
 
 **Why should nextTick versus Promise ordering examples identify module format?**
 
-**Level:** Advanced
+**English:** Node ESM evaluation itself happens in a promise-related context, and scheduling observations can differ from CommonJS context. Test the stated environment.
 
-Node ESM evaluation itself happens in a promise-related context, and scheduling observations can differ from CommonJS context. Test the stated environment.
+**Hinglish:** CommonJS aur ESM evaluation contexts microtask scheduling differ kar sakte hain. nextTick vs promise ordering predict karne se pehle runtime/module format specify karo.
 
 [↑ Index](#question-index)
 
@@ -3527,9 +3527,9 @@ Node ESM evaluation itself happens in a promise-related context, and scheduling 
 
 **How can heavy work be split without a worker?**
 
-**Level:** Intermediate
+**English:** Break it into small bounded chunks, schedule subsequent chunks as tasks and allow user input and rendering between them. Measure frame time rather than selecting arbitrary chunk size.
 
-Break it into small bounded chunks, schedule subsequent chunks as tasks and allow user input and rendering between them. Measure frame time rather than selecting arbitrary chunk size.
+**Hinglish:** Work small batches mein divide karo aur task scheduler/timer through yield karo, jisse browser render aur input process kar sake.
 
 [↑ Index](#question-index)
 
@@ -3537,9 +3537,9 @@ Break it into small bounded chunks, schedule subsequent chunks as tasks and allo
 
 **What is the risk of a setInterval whose work takes longer than its period?**
 
-**Level:** Advanced
+**English:** The jobs cannot overlap synchronously on one JS agent, but asynchronous work launched by successive callbacks can overlap and pile up. Track in-flight work or schedule after completion.
 
-The jobs cannot overlap synchronously on one JS agent, but asynchronous work launched by successive callbacks can overlap and pile up. Track in-flight work or schedule after completion.
+**Hinglish:** Interval callback work period se lamba ho toh callbacks delay ya bunch ho sakte hain. Async overlap prevent karne ke liye recursive timeout/guard use karo.
 
 [↑ Index](#question-index)
 
@@ -3549,9 +3549,9 @@ The jobs cannot overlap synchronously on one JS agent, but asynchronous work lau
 
 **What does an ECMAScript module provide?**
 
-**Level:** Beginner
+**English:** Explicit import/export bindings, module scope and strict semantics. The host handles module loading and resolution according to its environment.
 
-Explicit import/export bindings, module scope and strict semantics. The host handles module loading and resolution according to its environment.
+**Hinglish:** ES module reusable exports/imports, module scope, strict mode aur statically analyzable dependency declarations provide karta hai.
 
 [↑ Index](#question-index)
 
@@ -3559,9 +3559,9 @@ Explicit import/export bindings, module scope and strict semantics. The host han
 
 **What distinguishes a named export from a default export?**
 
-**Level:** Intermediate
+**English:** Named exports use exported identifiers selected by importers; a default export uses the default export name and permits arbitrary local naming in imports.
 
-Named exports use exported identifiers selected by importers; a default export uses the default export name and permits arbitrary local naming in imports.
+**Hinglish:** Named exports multiple names provide karte hain, import name match ya alias hota hai. Default ek distinguished export hai jiska local import name choose kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -3569,9 +3569,9 @@ Named exports use exported identifiers selected by importers; a default export u
 
 **When is dynamic import appropriate?**
 
-**Level:** Intermediate
+**English:** When a module should load on demand or based on a runtime expression. It returns a promise for a module namespace; failures must be handled.
 
-When a module should load on demand or based on a runtime expression. It returns a promise for a module namespace; failures must be handled.
+**Hinglish:** import() asynchronous module loading karta hai. Optional feature, route ya expensive module ko user demand par load karna initial bundle reduce karta hai.
 
 [↑ Index](#question-index)
 
@@ -3579,9 +3579,9 @@ When a module should load on demand or based on a runtime expression. It returns
 
 **What happens when ESM modules form a cycle?**
 
-**Level:** Intermediate
+**English:** Modules are linked before evaluation, allowing live references. Reading a dependency's lexical binding before initialization can throw; restructure cycles when initialization order matters.
 
-Modules are linked before evaluation, allowing live references. Reading a dependency's lexical binding before initialization can throw; restructure cycles when initialization order matters.
+**Hinglish:** ESM cycles allowed hain via live bindings, lekin initialization se pehle dependent binding access TDZ error de sakta hai. Cycle simplify karo.
 
 [↑ Index](#question-index)
 
@@ -3589,9 +3589,9 @@ Modules are linked before evaluation, allowing live references. Reading a depend
 
 **How does top-level await affect dependents?**
 
-**Level:** Advanced
+**English:** A dependent module's evaluation waits for required asynchronous dependency initialization. Cyclic asynchronous dependencies can complicate startup and may deadlock or fail.
 
-A dependent module's evaluation waits for required asynchronous dependency initialization. Cyclic asynchronous dependencies can complicate startup and may deadlock or fail.
+**Hinglish:** Top-level await async module evaluation banata hai; dependent modules ko completion tak wait karna pad sakta hai. Startup chain aur cycles watch karo.
 
 [↑ Index](#question-index)
 
@@ -3599,9 +3599,9 @@ A dependent module's evaluation waits for required asynchronous dependency initi
 
 **What does import.meta.url represent?**
 
-**Level:** Intermediate
+**English:** A host-provided URL identifying the module in common environments. It can help resolve module-relative resources without assuming the process working directory.
 
-A host-provided URL identifying the module in common environments. It can help resolve module-relative resources without assuming the process working directory.
+**Hinglish:** import.meta.url current module ka host-provided URL hai. Relative resource lookup mein new URL(path,import.meta.url) useful hai.
 
 [↑ Index](#question-index)
 
@@ -3609,9 +3609,9 @@ A host-provided URL identifying the module in common environments. It can help r
 
 **What is a bare module specifier?**
 
-**Level:** Intermediate
+**English:** A specifier like a package name rather than a relative path or URL. Browsers usually require import-map resolution; Node and bundlers have their own resolution systems.
 
-A specifier like a package name rather than a relative path or URL. Browsers usually require import-map resolution; Node and bundlers have their own resolution systems.
+**Hinglish:** Bare specifier package-style name hai jaise 'react', relative URL nahi. Node resolver, bundler ya browser import map isko resolve karta hai.
 
 [↑ Index](#question-index)
 
@@ -3619,9 +3619,9 @@ A specifier like a package name rather than a relative path or URL. Browsers usu
 
 **Why is CommonJS require not identical to import?**
 
-**Level:** Intermediate
+**English:** Require is generally a synchronous runtime loader returning exports; static ESM imports are linked and expose live bindings. Interoperability depends on host and module format.
 
-Require is generally a synchronous runtime loader returning exports; static ESM imports are linked and expose live bindings. Interoperability depends on host and module format.
+**Hinglish:** CommonJS require historical synchronous module loader hai; ESM static imports, live bindings aur async graph rules use karta hai. Interop host-specific hai.
 
 [↑ Index](#question-index)
 
@@ -3629,9 +3629,9 @@ Require is generally a synchronous runtime loader returning exports; static ESM 
 
 **What do package.json type and .mjs influence in Node?**
 
-**Level:** Intermediate
+**English:** They affect how Node interprets JavaScript files as ESM or CommonJS. Explicit .mjs is ESM, .cjs is CommonJS, and .js interpretation depends on package context and current Node rules.
 
-They affect how Node interprets JavaScript files as ESM or CommonJS. Explicit .mjs is ESM, .cjs is CommonJS, and .js interpretation depends on package context and current Node rules.
+**Hinglish:** Node .mjs ko ESM aur .cjs ko CommonJS treat karta hai; .js interpretation package type aur supported detection rules par depend kar sakti hai.
 
 [↑ Index](#question-index)
 
@@ -3639,9 +3639,9 @@ They affect how Node interprets JavaScript files as ESM or CommonJS. Explicit .m
 
 **What is package exports used for?**
 
-**Level:** Intermediate
+**English:** It defines supported public package entry points and can provide condition-specific mappings. Consumers should avoid undeclared internal paths.
 
-It defines supported public package entry points and can provide condition-specific mappings. Consumers should avoid undeclared internal paths.
+**Hinglish:** Package exports allowed entry points/subpaths aur conditional targets declare karta hai. Internal paths unintentionally public expose hone se rokte hain.
 
 [↑ Index](#question-index)
 
@@ -3649,9 +3649,9 @@ It defines supported public package entry points and can provide condition-speci
 
 **What is tree shaking meant to eliminate?**
 
-**Level:** Intermediate
+**English:** Build-time analysis removes unused parts of modules when safe. Dynamic patterns and side effects can limit removal.
 
-Build-time analysis removes unused parts of modules when safe. Dynamic patterns and side effects can limit removal.
+**Hinglish:** Tree shaking statically unused export code remove karne ka build optimization hai; dynamic references aur side effects elimination limit kar sakte hain.
 
 [↑ Index](#question-index)
 
@@ -3659,9 +3659,9 @@ Build-time analysis removes unused parts of modules when safe. Dynamic patterns 
 
 **Why must sideEffects metadata be accurate?**
 
-**Level:** Intermediate
+**English:** Bundlers may remove modules treated as side-effect free. Incorrect metadata can accidentally drop style imports, global registrations or polyfills.
 
-Bundlers may remove modules treated as side-effect free. Incorrect metadata can accidentally drop style imports, global registrations or polyfills.
+**Hinglish:** sideEffects false galat mark karoge toh bundler needed import initialization/CSS hata sakta hai. Metadata only accurate side-effect-free modules ke liye rakho.
 
 [↑ Index](#question-index)
 
@@ -3669,9 +3669,9 @@ Bundlers may remove modules treated as side-effect free. Incorrect metadata can 
 
 **What is code splitting?**
 
-**Level:** Intermediate
+**English:** Producing separate bundles or chunks that can load when required. It reduces initial transfer but adds loading boundaries and possible network waterfalls.
 
-Producing separate bundles or chunks that can load when required. It reduces initial transfer but adds loading boundaries and possible network waterfalls.
+**Hinglish:** Code splitting bundle ko chunks mein todta hai, route/feature demand par load hota hai. Too many small chunks network overhead badha sakte hain.
 
 [↑ Index](#question-index)
 
@@ -3679,9 +3679,9 @@ Producing separate bundles or chunks that can load when required. It reduces ini
 
 **What does transpilation solve that polyfills do not?**
 
-**Level:** Intermediate
+**English:** Transpilation rewrites source syntax for target engines. Polyfills supply missing runtime features; transformed syntax alone cannot implement every absent API.
 
-Transpilation rewrites source syntax for target engines. Polyfills supply missing runtime features; transformed syntax alone cannot implement every absent API.
+**Hinglish:** Transpilation unsupported syntax ko compatible code mein transform karta hai. Polyfill missing runtime method provide karta hai; dono different problems solve karte hain.
 
 [↑ Index](#question-index)
 
@@ -3689,9 +3689,9 @@ Transpilation rewrites source syntax for target engines. Polyfills supply missin
 
 **What are source maps used for?**
 
-**Level:** Intermediate
+**English:** They map transformed code locations back to original sources for debugging. Publishing them can expose original source, so choose an appropriate error-reporting and deployment policy.
 
-They map transformed code locations back to original sources for debugging. Publishing them can expose original source, so choose an appropriate error-reporting and deployment policy.
+**Hinglish:** Source maps transformed/minified stack line ko original source location se map karte hain. Production mein exposure aur privacy policy consider karo.
 
 [↑ Index](#question-index)
 
@@ -3699,9 +3699,9 @@ They map transformed code locations back to original sources for debugging. Publ
 
 **How do npm install and npm ci differ for reproducibility?**
 
-**Level:** Intermediate
+**English:** Npm ci expects a synchronized lockfile and installs the locked dependency tree for clean environments. Npm install may update dependency selections or lockfile metadata.
 
-Npm ci expects a synchronized lockfile and installs the locked dependency tree for clean environments. Npm install may update dependency selections or lockfile metadata.
+**Hinglish:** npm ci existing lockfile ke exact dependency graph install karta hai aur mismatch fail karta hai. npm install lockfile update kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -3709,9 +3709,9 @@ Npm ci expects a synchronized lockfile and installs the locked dependency tree f
 
 **Why should you audit distinct dependency environments?**
 
-**Level:** Advanced
+**English:** Development, CI, browser bundles and server runtime can have different reachable dependency sets. Review actual exposure and update vulnerable packages without blindly applying breaking automatic fixes.
 
-Development, CI, browser bundles and server runtime can have different reachable dependency sets. Review actual exposure and update vulnerable packages without blindly applying breaking automatic fixes.
+**Hinglish:** Build-time dependencies aur production runtime dependencies ki risk surface alag hai. CI scripts, deployment artifact aur dependency usage separately audit karo.
 
 [↑ Index](#question-index)
 
@@ -3719,9 +3719,9 @@ Development, CI, browser bundles and server runtime can have different reachable
 
 **What is dependency confusion in package resolution?**
 
-**Level:** Advanced
+**English:** A package manager may select a malicious public package with a name meant for a private registry. Use scoped names, configured registries and explicit trust controls.
 
-A package manager may select a malicious public package with a name meant for a private registry. Use scoped names, configured registries and explicit trust controls.
+**Hinglish:** Dependency confusion wrong registry se same package name install kara sakti hai. Scoped private packages aur trusted registry configuration maintain karo.
 
 [↑ Index](#question-index)
 
@@ -3731,9 +3731,9 @@ A package manager may select a malicious public package with a name meant for a 
 
 **What makes an object iterable?**
 
-**Level:** Intermediate
+**English:** It has a callable Symbol.iterator method returning an iterator. Iterable protocols are used by for-of, spread and several collection constructors.
 
-It has a callable Symbol.iterator method returning an iterator. Iterable protocols are used by for-of, spread and several collection constructors.
+**Hinglish:** Iterable object Symbol.iterator method provide karta hai jo iterator return karta hai. for-of isi protocol se values consume karta hai.
 
 [↑ Index](#question-index)
 
@@ -3741,9 +3741,9 @@ It has a callable Symbol.iterator method returning an iterator. Iterable protoco
 
 **What fields does iterator.next return?**
 
-**Level:** Intermediate
+**English:** An object with value and done, where done is converted to boolean. A done:true result represents completion; callers do not usually consume its value during for-of.
 
-An object with value and done, where done is converted to boolean. A done:true result represents completion; callers do not usually consume its value during for-of.
+**Hinglish:** next() object deta hai jisme value aur done boolean hota hai. done true exhaustion indicate karta hai; terminal value alag ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -3751,9 +3751,9 @@ An object with value and done, where done is converted to boolean. A done:true r
 
 **What does a generator function return?**
 
-**Level:** Intermediate
+**English:** Calling a function* returns a suspended generator object. Its next method resumes execution until yield, return or an exception.
 
-Calling a function* returns a suspended generator object. Its next method resumes execution until yield, return or an exception.
+**Hinglish:** Generator function call iterator/generator object create karta hai, body execution first next par start hoti hai. yield par pause aur resume hota hai.
 
 [↑ Index](#question-index)
 
@@ -3761,9 +3761,9 @@ Calling a function* returns a suspended generator object. Its next method resume
 
 **How can a value be passed into a suspended generator?**
 
-**Level:** Intermediate
+**English:** A next(value) call supplies the value observed as the result of the current yield expression. The first next's input has no suspended yield to receive it.
 
-A next(value) call supplies the value observed as the result of the current yield expression. The first next's input has no suspended yield to receive it.
+**Hinglish:** Suspended yield expression ka result next(value) se supply kar sakte ho. First next ka argument generally ignored hota hai because no yield yet.
 
 [↑ Index](#question-index)
 
@@ -3771,9 +3771,9 @@ A next(value) call supplies the value observed as the result of the current yiel
 
 **How does yield* delegation differ from yielding an iterator itself?**
 
-**Level:** Advanced
+**English:** Yield* forwards iteration operations to a delegate and yields its successive values. Ordinary yield returns the iterator object as a single yielded value.
 
-Yield* forwards iteration operations to a delegate and yields its successive values. Ordinary yield returns the iterator object as a single yielded value.
+**Hinglish:** yield* delegated iterator ki values forward karta hai, while yield iterator object ko single value ki tarah emit karta hai.
 
 [↑ Index](#question-index)
 
@@ -3781,9 +3781,9 @@ Yield* forwards iteration operations to a delegate and yields its successive val
 
 **Why does a generator support return()?**
 
-**Level:** Intermediate
+**English:** It can request completion of a suspended generator, executing applicable finally cleanup. Cleanup may itself yield, so consumers should understand lifecycle semantics.
 
-It can request completion of a suspended generator, executing applicable finally cleanup. Cleanup may itself yield, so consumers should understand lifecycle semantics.
+**Hinglish:** generator.return() iteration early close karta hai aur finally cleanup trigger kar sakta hai; finally mein aur yields hon toh behavior inspect karo.
 
 [↑ Index](#question-index)
 
@@ -3791,9 +3791,9 @@ It can request completion of a suspended generator, executing applicable finally
 
 **What is iterator closing?**
 
-**Level:** Advanced
+**English:** Several consuming operations call an iterator's return method when ending early, allowing resource cleanup. Implement return for custom iterators owning resources.
 
-Several consuming operations call an iterator's return method when ending early, allowing resource cleanup. Implement return for custom iterators owning resources.
+**Hinglish:** for-of early break ya certain errors par iterator.return() invoke karke cleanup attempt karta hai. Resource-based iterator ko return implement karna useful hai.
 
 [↑ Index](#question-index)
 
@@ -3801,9 +3801,9 @@ Several consuming operations call an iterator's return method when ending early,
 
 **Why can generators reduce peak memory?**
 
-**Level:** Intermediate
+**English:** They generate values on demand instead of preallocating an entire collection. Resource retention and repeated work still matter.
 
-They generate values on demand instead of preallocating an entire collection. Resource retention and repeated work still matter.
+**Hinglish:** Generator values lazily one at a time produce karta hai, full result array store nahi karta. Consumer sab collect kare toh memory saving kam ho sakti hai.
 
 [↑ Index](#question-index)
 
@@ -3811,9 +3811,9 @@ They generate values on demand instead of preallocating an entire collection. Re
 
 **How do iterator helpers differ from array methods?**
 
-**Level:** Advanced
+**English:** Modern Iterator.prototype helpers operate lazily over iterators rather than eagerly creating arrays. Check runtime support and avoid expecting a consumed iterator to restart.
 
-Modern Iterator.prototype helpers operate lazily over iterators rather than eagerly creating arrays. Check runtime support and avoid expecting a consumed iterator to restart.
+**Hinglish:** Iterator helpers lazy transformations combine karte hain; arrays generally eager result arrays allocate karte hain. Terminal consume operation par values evaluate hoti hain.
 
 [↑ Index](#question-index)
 
@@ -3821,9 +3821,9 @@ Modern Iterator.prototype helpers operate lazily over iterators rather than eage
 
 **What does Iterator.from help with?**
 
-**Level:** Intermediate
+**English:** It adapts an iterable or iterator into a suitable iterator-helper object in engines implementing the feature. The source can still be single-pass.
 
-It adapts an iterable or iterator into a suitable iterator-helper object in engines implementing the feature. The source can still be single-pass.
+**Hinglish:** Iterator.from compatible iterator/iterable ko helper methods access wale iterator mein wrap karta hai. Runtime support feature-detect karo.
 
 [↑ Index](#question-index)
 
@@ -3831,9 +3831,9 @@ It adapts an iterable or iterator into a suitable iterator-helper object in engi
 
 **What problem do explicit resource management declarations address?**
 
-**Level:** Advanced
+**English:** Using and await using provide structured disposal at scope exit for objects implementing disposal protocols. Verify engine support; they do not automatically manage arbitrary resources.
 
-Using and await using provide structured disposal at scope exit for objects implementing disposal protocols. Verify engine support; they do not automatically manage arbitrary resources.
+**Hinglish:** using declarations scope exit par registered disposable resources release karne ka structured mechanism hain; cleanup success aur exceptions mein handle hota hai.
 
 [↑ Index](#question-index)
 
@@ -3841,9 +3841,9 @@ Using and await using provide structured disposal at scope exit for objects impl
 
 **When would DisposableStack be useful?**
 
-**Level:** Advanced
+**English:** It registers cleanup actions/resources and disposes in reverse order. It is an explicit resource lifecycle mechanism for supporting runtimes, not an automatic garbage collection replacement.
 
-It registers cleanup actions/resources and disposes in reverse order. It is an explicit resource lifecycle mechanism for supporting runtimes, not an automatic garbage collection replacement.
+**Hinglish:** DisposableStack multiple cleanup operations register karke reverse order mein release kar sakta hai. Manual resource acquisition with consistent cleanup useful case hai.
 
 [↑ Index](#question-index)
 
@@ -3851,9 +3851,9 @@ It registers cleanup actions/resources and disposes in reverse order. It is an e
 
 **How does for-await-of deal with sync iterables?**
 
-**Level:** Intermediate
+**English:** It can consume both asynchronous and synchronous iterables, adapting sync iteration to asynchronous consumption and awaiting produced values.
 
-It can consume both asynchronous and synchronous iterables, adapting sync iteration to asynchronous consumption and awaiting produced values.
+**Hinglish:** for-await-of sync iterable ko async iterator-compatible wrapper se consume kar sakta hai, promise-valued entries await hoti hain.
 
 [↑ Index](#question-index)
 
@@ -3861,9 +3861,9 @@ It can consume both asynchronous and synchronous iterables, adapting sync iterat
 
 **Why do async iterators express backpressure?**
 
-**Level:** Advanced
+**English:** The consumer requests another value by calling or awaiting next when ready. A well-designed producer respects that demand instead of buffering unbounded data.
 
-The consumer requests another value by calling or awaiting next when ready. A well-designed producer respects that demand instead of buffering unbounded data.
+**Hinglish:** Async iterator consumer next request tab bhejta hai jab ready ho, so producer-consumer pull-based flow express ho sakta hai. Internal buffering still possible hai.
 
 [↑ Index](#question-index)
 
@@ -3873,9 +3873,9 @@ The consumer requests another value by calling or awaiting next when ready. A we
 
 **What does a JavaScript Date represent internally?**
 
-**Level:** Intermediate
+**English:** A time value representing milliseconds relative to the Unix epoch, or an invalid value. Local display methods interpret the value using host time-zone rules.
 
-A time value representing milliseconds relative to the Unix epoch, or an invalid value. Local display methods interpret the value using host time-zone rules.
+**Hinglish:** Date internally UTC epoch se milliseconds timestamp number store karta hai, timezone label nahi. Local getters runtime timezone apply karte hain.
 
 [↑ Index](#question-index)
 
@@ -3883,9 +3883,9 @@ A time value representing milliseconds relative to the Unix epoch, or an invalid
 
 **Why can parsing date strings cause cross-environment bugs?**
 
-**Level:** Intermediate
+**English:** Standard date-time forms have specified behavior; nonstandard inputs may be interpreted differently. Explicit timezone offsets and known formats avoid ambiguity.
 
-Standard date-time forms have specified behavior; nonstandard inputs may be interpreted differently. Explicit timezone offsets and known formats avoid ambiguity.
+**Hinglish:** Nonstandard date strings engine/locale dependent parse ho sakti hain. Explicit ISO timestamps with offset ya calendar-only parser use karo.
 
 [↑ Index](#question-index)
 
@@ -3893,9 +3893,9 @@ Standard date-time forms have specified behavior; nonstandard inputs may be inte
 
 **What is the difference between getFullYear and getUTCFullYear?**
 
-**Level:** Intermediate
+**English:** They extract year using local and UTC time respectively. The same instant may fall in different calendar years in different zones.
 
-They extract year using local and UTC time respectively. The same instant may fall in different calendar years in different zones.
+**Hinglish:** getFullYear local timezone ka year return karta hai; getUTCFullYear UTC interpretation. Midnight boundary ke aas-paas results differ ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -3903,9 +3903,9 @@ They extract year using local and UTC time respectively. The same instant may fa
 
 **Why is adding 24 hours not always adding a calendar day?**
 
-**Level:** Advanced
+**English:** Daylight-saving transitions can make a local day 23 or 25 hours. Choose instant duration versus calendar arithmetic deliberately, ideally using explicit zone-aware APIs.
 
-Daylight-saving transitions can make a local day 23 or 25 hours. Choose instant duration versus calendar arithmetic deliberately, ideally using explicit zone-aware APIs.
+**Hinglish:** DST transition par local calendar day 23 ya 25 hours ho sakta hai. Date-time API mein calendar addition aur fixed duration addition separate rakho.
 
 [↑ Index](#question-index)
 
@@ -3913,9 +3913,9 @@ Daylight-saving transitions can make a local day 23 or 25 hours. Choose instant 
 
 **How do you detect an invalid Date?**
 
-**Level:** Intermediate
+**English:** Test Number.isNaN(date.getTime()) after verifying it is an appropriate Date. Invalid date formatting methods may throw or return special strings.
 
-Test Number.isNaN(date.getTime()) after verifying it is an appropriate Date. Invalid date formatting methods may throw or return special strings.
+**Hinglish:** Invalid Date object bhi object hai, so instance check enough nahi. Number.isNaN(date.getTime()) use karke invalid timestamp detect karo.
 
 [↑ Index](#question-index)
 
@@ -3923,9 +3923,9 @@ Test Number.isNaN(date.getTime()) after verifying it is an appropriate Date. Inv
 
 **What is Temporal intended to improve?**
 
-**Level:** Intermediate
+**English:** It separates plain calendar dates, instant values, timezone-aware times and durations. Check current standard and runtime support; use a tested polyfill where needed.
 
-It separates plain calendar dates, instant values, timezone-aware times and durations. Check current standard and runtime support; use a tested polyfill where needed.
+**Hinglish:** Temporal instant, calendar date, duration aur zoned date-time ko alag types se model karta hai. Date ki timezone ambiguity kam hoti hai; support check karo.
 
 [↑ Index](#question-index)
 
@@ -3933,9 +3933,9 @@ It separates plain calendar dates, instant values, timezone-aware times and dura
 
 **What does Intl.DateTimeFormat control?**
 
-**Level:** Intermediate
+**English:** Locale-sensitive date/time rendering, including time zone and display fields. It formats a supplied date rather than changing the instant.
 
-Locale-sensitive date/time rendering, including time zone and display fields. It formats a supplied date rather than changing the instant.
+**Hinglish:** Intl.DateTimeFormat locale, calendar, timezone aur requested date/time fields ke according display format create karta hai.
 
 [↑ Index](#question-index)
 
@@ -3943,9 +3943,9 @@ Locale-sensitive date/time rendering, including time zone and display fields. It
 
 **How should a currency amount be formatted for display?**
 
-**Level:** Intermediate
+**English:** Use Intl.NumberFormat with the applicable locale, currency and style. Formatting doesn't change how the underlying quantity should be calculated.
 
-Use Intl.NumberFormat with the applicable locale, currency and style. Formatting doesn't change how the underlying quantity should be calculated.
+**Hinglish:** Currency code, locale aur amount ke saath Intl.NumberFormat currency style use karo. Storage precision aur display rounding ko separate rakho.
 
 [↑ Index](#question-index)
 
@@ -3953,9 +3953,9 @@ Use Intl.NumberFormat with the applicable locale, currency and style. Formatting
 
 **What does Intl.PluralRules provide?**
 
-**Level:** Intermediate
+**English:** Locale-specific plural category selection, such as one, few or other. It does not supply the translated phrase itself.
 
-Locale-specific plural category selection, such as one, few or other. It does not supply the translated phrase itself.
+**Hinglish:** Intl.PluralRules numeric value ke locale-specific plural category return karta hai; translated sentence template select karne mein utility hai.
 
 [↑ Index](#question-index)
 
@@ -3963,9 +3963,9 @@ Locale-specific plural category selection, such as one, few or other. It does no
 
 **How does Intl.RelativeTimeFormat help localization?**
 
-**Level:** Intermediate
+**English:** It formats values like elapsed days or hours relative to a reference in the chosen locale. Supply the numeric difference and unit rather than building English grammar.
 
-It formats values like elapsed days or hours relative to a reference in the chosen locale. Supply the numeric difference and unit rather than building English grammar.
+**Hinglish:** RelativeTimeFormat localized phrasing deta hai jaise 'yesterday' ya 'in 3 days'. Caller time difference aur desired unit calculate karta hai.
 
 [↑ Index](#question-index)
 
@@ -3973,9 +3973,9 @@ It formats values like elapsed days or hours relative to a reference in the chos
 
 **Why won't JSON.stringify preserve BigInt by default?**
 
-**Level:** Intermediate
+**English:** The JSON serialization algorithm throws for BigInt unless customized conversion handles it. Agree on a string-based representation or another protocol with consumers.
 
-The JSON serialization algorithm throws for BigInt unless customized conversion handles it. Agree on a string-based representation or another protocol with consumers.
+**Hinglish:** JSON mein BigInt type standard nahi, default JSON.stringify throws. Explicit conversion to decimal string ya supported raw JSON plus agreed schema use karo.
 
 [↑ Index](#question-index)
 
@@ -3983,9 +3983,9 @@ The JSON serialization algorithm throws for BigInt unless customized conversion 
 
 **How does JSON.stringify treat undefined values?**
 
-**Level:** Intermediate
+**English:** Undefined properties in objects are omitted and undefined array entries become null under ordinary serialization. A top-level undefined yields undefined rather than a JSON string.
 
-Undefined properties in objects are omitted and undefined array entries become null under ordinary serialization. A top-level undefined yields undefined rather than a JSON string.
+**Hinglish:** Object mein undefined property omit hoti hai; array mein undefined null ban jata hai; standalone undefined ka stringify undefined return kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -3993,9 +3993,9 @@ Undefined properties in objects are omitted and undefined array entries become n
 
 **What is a JSON replacer function?**
 
-**Level:** Intermediate
+**English:** It lets the serializer transform or omit values as the traversal proceeds. Use it deliberately for supported data representations and never assume it makes all object graphs safe.
 
-It lets the serializer transform or omit values as the traversal proceeds. Use it deliberately for supported data representations and never assume it makes all object graphs safe.
+**Hinglish:** Replacer stringify ke dauran key/value transform ya omit karne deta hai. Root key empty string hoti hai; output valid JSON representable values hona chahiye.
 
 [↑ Index](#question-index)
 
@@ -4003,9 +4003,9 @@ It lets the serializer transform or omit values as the traversal proceeds. Use i
 
 **What is a JSON.parse reviver?**
 
-**Level:** Intermediate
+**English:** It transforms parsed values in a bottom-up traversal. Returning undefined deletes the property or possibly the top-level result.
 
-It transforms parsed values in a bottom-up traversal. Returning undefined deletes the property or possibly the top-level result.
+**Hinglish:** Reviver parsed JSON values ko bottom-up transform karta hai. undefined return property delete kar sakta hai; use schema-based restoration mein carefully karo.
 
 [↑ Index](#question-index)
 
@@ -4013,9 +4013,9 @@ It transforms parsed values in a bottom-up traversal. Returning undefined delete
 
 **Why should you validate JSON.parse output?**
 
-**Level:** Advanced
+**English:** Parsing only verifies JSON syntax. It provides no domain schema, type guarantees, trustworthy keys or business rules; validate before using external content.
 
-Parsing only verifies JSON syntax. It provides no domain schema, type guarantees, trustworthy keys or business rules; validate before using external content.
+**Hinglish:** JSON.parse valid syntax check karta hai, application schema nahi. Fields, types, lengths aur allowed keys validate karke hi downstream logic use karo.
 
 [↑ Index](#question-index)
 
@@ -4023,9 +4023,9 @@ Parsing only verifies JSON syntax. It provides no domain schema, type guarantees
 
 **What happens to cyclic object graphs in JSON.stringify?**
 
-**Level:** Advanced
+**English:** Ordinary serialization throws for cycles. Use domain-specific references or structured cloning for compatible in-memory graphs, not ad hoc cycle stripping without documenting the information loss.
 
-Ordinary serialization throws for cycles. Use domain-specific references or structured cloning for compatible in-memory graphs, not ad hoc cycle stripping without documenting the information loss.
+**Hinglish:** JSON.stringify cyclic reference graph par TypeError throw karta hai, kyunki JSON tree representation mein reference cycles express nahi hote.
 
 [↑ Index](#question-index)
 
@@ -4035,9 +4035,9 @@ Ordinary serialization throws for cycles. Use domain-specific references or stru
 
 **What is the Document Object Model?**
 
-**Level:** Beginner
+**English:** A tree-oriented API representing a document's nodes and related properties. JavaScript can traverse and modify that tree; DOM is a web platform API, not core ECMAScript.
 
-A tree-oriented API representing a document's nodes and related properties. JavaScript can traverse and modify that tree; DOM is a web platform API, not core ECMAScript.
+**Hinglish:** DOM web document ko node tree ki tarah represent karta hai, jise APIs se read, traverse aur modify kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -4045,9 +4045,9 @@ A tree-oriented API representing a document's nodes and related properties. Java
 
 **How do querySelector and querySelectorAll differ?**
 
-**Level:** Beginner
+**English:** The first returns the first matching element or null. The latter returns a static NodeList of all matches; it isn't a live collection.
 
-The first returns the first matching element or null. The latter returns a static NodeList of all matches; it isn't a live collection.
+**Hinglish:** querySelector pehla CSS matching element ya null deta hai. querySelectorAll static NodeList of all matches deta hai.
 
 [↑ Index](#question-index)
 
@@ -4055,9 +4055,9 @@ The first returns the first matching element or null. The latter returns a stati
 
 **What distinguishes a live HTMLCollection from a static NodeList?**
 
-**Level:** Intermediate
+**English:** A live collection reflects document mutations as they happen. A static list retains its original selection, which is often easier to iterate during DOM edits.
 
-A live collection reflects document mutations as they happen. A static list retains its original selection, which is often easier to iterate during DOM edits.
+**Hinglish:** Live HTMLCollection DOM changes reflect karte hain; querySelectorAll ka static NodeList initial selection retain karta hai. Sab NodeLists static nahi.
 
 [↑ Index](#question-index)
 
@@ -4065,9 +4065,9 @@ A live collection reflects document mutations as they happen. A static list reta
 
 **Why prefer textContent for rendering user-provided text?**
 
-**Level:** Intermediate
+**English:** It inserts text rather than parsing markup. Setting innerHTML with unsanitized input can create attacker-controlled elements and execution paths.
 
-It inserts text rather than parsing markup. Setting innerHTML with unsanitized input can create attacker-controlled elements and execution paths.
+**Hinglish:** textContent text ko markup parsing ke bina set karta hai. User input ko innerHTML mein direct concatenate karne se injection risk hota hai.
 
 [↑ Index](#question-index)
 
@@ -4075,9 +4075,9 @@ It inserts text rather than parsing markup. Setting innerHTML with unsanitized i
 
 **What does innerText consider that textContent doesn't?**
 
-**Level:** Intermediate
+**English:** InnerText reflects rendered text with layout-aware treatment of visibility and line breaks. Reading it can require layout work, whereas textContent reflects node text data.
 
-InnerText reflects rendered text with layout-aware treatment of visibility and line breaks. Reading it can require layout work, whereas textContent reflects node text data.
+**Hinglish:** innerText rendered appearance, hidden content aur line breaks consider karta hai. textContent DOM text data direct collect karta hai.
 
 [↑ Index](#question-index)
 
@@ -4085,9 +4085,9 @@ InnerText reflects rendered text with layout-aware treatment of visibility and l
 
 **How does DocumentFragment help DOM assembly?**
 
-**Level:** Intermediate
+**English:** It groups detached nodes before insertion into a document. Inserting the fragment moves its children, which can simplify building a subtree.
 
-It groups detached nodes before insertion into a document. Inserting the fragment moves its children, which can simplify building a subtree.
+**Hinglish:** DocumentFragment detached container mein nodes assemble karo, phir insert par uske children target mein move ho jaate hain. Fragment wrapper insert nahi hota.
 
 [↑ Index](#question-index)
 
@@ -4095,9 +4095,9 @@ It groups detached nodes before insertion into a document. Inserting the fragmen
 
 **What happens when appendChild receives an existing node?**
 
-**Level:** Intermediate
+**English:** The node is moved to the destination, not automatically cloned. Clone explicitly if both positions must have distinct nodes.
 
-The node is moved to the destination, not automatically cloned. Clone explicitly if both positions must have distinct nodes.
+**Hinglish:** appendChild existing node ko clone nahi karta; previous parent se remove karke naye parent mein move karta hai.
 
 [↑ Index](#question-index)
 
@@ -4105,9 +4105,9 @@ The node is moved to the destination, not automatically cloned. Clone explicitly
 
 **What does cloneNode(true) include?**
 
-**Level:** Intermediate
+**English:** It recursively clones descendants and attributes. Event listeners installed with addEventListener and arbitrary expando properties are not generally copied.
 
-It recursively clones descendants and attributes. Event listeners installed with addEventListener and arbitrary expando properties are not generally copied.
+**Hinglish:** cloneNode(true) descendant nodes/attributes copy karta hai, but addEventListener handlers aur arbitrary JS properties generally copy nahi hote.
 
 [↑ Index](#question-index)
 
@@ -4115,9 +4115,9 @@ It recursively clones descendants and attributes. Event listeners installed with
 
 **What is DOM event capturing?**
 
-**Level:** Intermediate
+**English:** The capture phase traverses ancestors toward the event target, allowing ancestor handlers registered with capture to observe the event before target processing.
 
-The capture phase traverses ancestors toward the event target, allowing ancestor handlers registered with capture to observe the event before target processing.
+**Hinglish:** Capture event propagation root ancestors se target ki taraf hoti hai. addEventListener capture true se ancestor pre-target stage notice kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -4125,9 +4125,9 @@ The capture phase traverses ancestors toward the event target, allowing ancestor
 
 **Which nodes receive a bubbling event?**
 
-**Level:** Intermediate
+**English:** After target processing, bubbling events travel through applicable ancestors. Not every event bubbles; propagation can also be interrupted.
 
-After target processing, bubbling events travel through applicable ancestors. Not every event bubbles; propagation can also be interrupted.
+**Hinglish:** Bubble-enabled event target ke baad ancestors ki taraf propagate karta hai. Non-bubbling event ke liye capture ya direct listener use karo.
 
 [↑ Index](#question-index)
 
@@ -4135,9 +4135,9 @@ After target processing, bubbling events travel through applicable ancestors. No
 
 **How do event.target and event.currentTarget differ?**
 
-**Level:** Intermediate
+**English:** Target describes the event target as exposed to the current listener, potentially retargeted through shadow DOM. CurrentTarget is the object executing the listener.
 
-Target describes the event target as exposed to the current listener, potentially retargeted through shadow DOM. CurrentTarget is the object executing the listener.
+**Hinglish:** event.target original/retargeted event source identify karta hai. currentTarget woh node hai jiska handler abhi execute ho raha hai.
 
 [↑ Index](#question-index)
 
@@ -4145,9 +4145,9 @@ Target describes the event target as exposed to the current listener, potentiall
 
 **What does preventDefault do?**
 
-**Level:** Intermediate
+**English:** It asks the browser to cancel the event's default action if cancelable and the listener is allowed to cancel. It doesn't stop propagation.
 
-It asks the browser to cancel the event's default action if cancelable and the listener is allowed to cancel. It doesn't stop propagation.
+**Hinglish:** preventDefault cancelable event ki browser default action cancel karne ka request hai. Propagation automatic stop nahi hoti; passive listeners prevent nahi karte.
 
 [↑ Index](#question-index)
 
@@ -4155,9 +4155,9 @@ It asks the browser to cancel the event's default action if cancelable and the l
 
 **What is stopImmediatePropagation used for?**
 
-**Level:** Intermediate
+**English:** It prevents later listeners for that event on the current target as well as further propagation. StopPropagation alone doesn't stop same-target listeners.
 
-It prevents later listeners for that event on the current target as well as further propagation. StopPropagation alone doesn't stop same-target listeners.
+**Hinglish:** stopImmediatePropagation current target par baaki listeners aur further propagation stop karta hai. Normal stopPropagation same-target baaki listeners stop nahi karta.
 
 [↑ Index](#question-index)
 
@@ -4165,9 +4165,9 @@ It prevents later listeners for that event on the current target as well as furt
 
 **What makes event delegation useful?**
 
-**Level:** Intermediate
+**English:** An ancestor listens once and determines which descendant triggered a relevant event, supporting dynamic lists. Use closest and verify containment; respect nonbubbling and shadow boundaries.
 
-An ancestor listens once and determines which descendant triggered a relevant event, supporting dynamic lists. Use closest and verify containment; respect nonbubbling and shadow boundaries.
+**Hinglish:** Parent listener child events inspect karke dynamic items handle kar sakta hai. Har child par separate listener attach karne ki zarurat kam hoti hai.
 
 [↑ Index](#question-index)
 
@@ -4175,9 +4175,9 @@ An ancestor listens once and determines which descendant triggered a relevant ev
 
 **Why specify passive: true on suitable scroll listeners?**
 
-**Level:** Intermediate
+**English:** It tells the browser the handler won't cancel the event, potentially improving scrolling responsiveness. Calling preventDefault from a passive handler has no effect.
 
-It tells the browser the handler won't cancel the event, potentially improving scrolling responsiveness. Calling preventDefault from a passive handler has no effect.
+**Hinglish:** Passive listener browser ko batata hai default scrolling cancel nahi hogi, jisse scroll processing optimize ho sakti hai. preventDefault passive handler mein effective nahi.
 
 [↑ Index](#question-index)
 
@@ -4185,9 +4185,9 @@ It tells the browser the handler won't cancel the event, potentially improving s
 
 **How can an event listener clean itself up?**
 
-**Level:** Intermediate
+**English:** Use once for a one-time callback, removeEventListener with the original listener and matching capture flag, or an AbortSignal tied to the listener lifecycle.
 
-Use once for a one-time callback, removeEventListener with the original listener and matching capture flag, or an AbortSignal tied to the listener lifecycle.
+**Hinglish:** once option automatic one-call removal, AbortSignal explicit group cleanup, ya same callback/capture se removeEventListener use kar sakte ho.
 
 [↑ Index](#question-index)
 
@@ -4195,9 +4195,9 @@ Use once for a one-time callback, removeEventListener with the original listener
 
 **What does the composed flag on an event control?**
 
-**Level:** Advanced
+**English:** It determines whether an event is allowed to cross a shadow DOM boundary. Bubbling and composed are separate flags.
 
-It determines whether an event is allowed to cross a shadow DOM boundary. Bubbling and composed are separate flags.
+**Hinglish:** composed event ko shadow DOM boundary cross karne ki permission deta hai. Bubbling flag alag decide karta hai propagation behavior.
 
 [↑ Index](#question-index)
 
@@ -4205,9 +4205,9 @@ It determines whether an event is allowed to cross a shadow DOM boundary. Bubbli
 
 **Why might event.composedPath be useful?**
 
-**Level:** Advanced
+**English:** It returns the applicable invocation path including certain shadow-tree nodes, subject to encapsulation. It helps reason about event delegation in component trees.
 
-It returns the applicable invocation path including certain shadow-tree nodes, subject to encapsulation. It helps reason about event delegation in component trees.
+**Hinglish:** composedPath actual propagation chain ke exposed nodes deta hai, shadow boundary retargeting mein target alone se zyada context. Closed root concealment rules apply.
 
 [↑ Index](#question-index)
 
@@ -4215,9 +4215,9 @@ It returns the applicable invocation path including certain shadow-tree nodes, s
 
 **How does focusin differ from focus?**
 
-**Level:** Intermediate
+**English:** Focusin bubbles; focus ordinarily does not. A delegated focus listener may use focusin or a capture-phase listener.
 
-Focusin bubbles; focus ordinarily does not. A delegated focus listener may use focusin or a capture-phase listener.
+**Hinglish:** focusin bubbles karta hai, focus generally bubble nahi karta. Delegated form focus interactions ke liye focusin convenient hai.
 
 [↑ Index](#question-index)
 
@@ -4225,9 +4225,9 @@ Focusin bubbles; focus ordinarily does not. A delegated focus listener may use f
 
 **What is CustomEvent designed for?**
 
-**Level:** Intermediate
+**English:** Dispatching application-defined DOM events with optional detail data. Specify bubbling/composed behavior intentionally and avoid exposing sensitive details across boundaries.
 
-Dispatching application-defined DOM events with optional detail data. Specify bubbling/composed behavior intentionally and avoid exposing sensitive details across boundaries.
+**Hinglish:** CustomEvent detail field ke saath app-defined events dispatch karne deta hai. Event name, bubbling aur composed options intentional choose karo.
 
 [↑ Index](#question-index)
 
@@ -4235,9 +4235,9 @@ Dispatching application-defined DOM events with optional detail data. Specify bu
 
 **What is MutationObserver used for?**
 
-**Level:** Intermediate
+**English:** Observing selected DOM mutations asynchronously in batches. Disconnect when no longer needed; it isn't a replacement for layout measurements.
 
-Observing selected DOM mutations asynchronously in batches. Disconnect when no longer needed; it isn't a replacement for layout measurements.
+**Hinglish:** MutationObserver DOM changes observe karta hai aur records batch mein asynchronous callback mein milte hain. Use remove/cleanup when no longer needed.
 
 [↑ Index](#question-index)
 
@@ -4245,9 +4245,9 @@ Observing selected DOM mutations asynchronously in batches. Disconnect when no l
 
 **What is ResizeObserver useful for?**
 
-**Level:** Intermediate
+**English:** Responding to observed element size changes. Avoid causing resize feedback loops by repeatedly changing the layout based on the reported dimensions.
 
-Responding to observed element size changes. Avoid causing resize feedback loops by repeatedly changing the layout based on the reported dimensions.
+**Hinglish:** ResizeObserver element ke size changes observe karta hai, not just viewport resize. Responsive component layout react kar sakta hai; feedback loops avoid karo.
 
 [↑ Index](#question-index)
 
@@ -4255,9 +4255,9 @@ Responding to observed element size changes. Avoid causing resize feedback loops
 
 **What is IntersectionObserver good at?**
 
-**Level:** Intermediate
+**English:** Asynchronous approximate detection of intersection with a viewport/root, useful for lazy loading or visibility thresholds. It isn't a precise pixel-hit-testing solution.
 
-Asynchronous approximate detection of intersection with a viewport/root, useful for lazy loading or visibility thresholds. It isn't a precise pixel-hit-testing solution.
+**Hinglish:** IntersectionObserver element ka viewport/root se intersection async report karta hai. Lazy loading aur visibility threshold tracking ke liye useful, pixel-perfect continuous tracker nahi.
 
 [↑ Index](#question-index)
 
@@ -4265,9 +4265,9 @@ Asynchronous approximate detection of intersection with a viewport/root, useful 
 
 **What is the role of dataset?**
 
-**Level:** Intermediate
+**English:** It exposes data-* attributes via a DOMStringMap using transformed property names. Values are strings; parse or validate them before numeric or JSON use.
 
-It exposes data-* attributes via a DOMStringMap using transformed property names. Values are strings; parse or validate them before numeric or JSON use.
+**Hinglish:** dataset DOM element ke data-* attributes ko camelCase property names se expose karta hai. Values strings hote hain; numeric conversion explicit karo.
 
 [↑ Index](#question-index)
 
@@ -4275,9 +4275,9 @@ It exposes data-* attributes via a DOMStringMap using transformed property names
 
 **When should element.classList be preferred over rewriting className?**
 
-**Level:** Intermediate
+**English:** It supports targeted token add/remove/toggle instead of replacing all classes. This reduces accidental loss of classes controlled by other behavior.
 
-It supports targeted token add/remove/toggle instead of replacing all classes. This reduces accidental loss of classes controlled by other behavior.
+**Hinglish:** classList individual classes add/remove/toggle karta hai without unrelated classes replace kiye. Direct className rewrite tab karo jab complete desired string known ho.
 
 [↑ Index](#question-index)
 
@@ -4285,9 +4285,9 @@ It supports targeted token add/remove/toggle instead of replacing all classes. T
 
 **What problem does getBoundingClientRect solve?**
 
-**Level:** Intermediate
+**English:** It gives the element's border-box geometry relative to the viewport, accounting for scrolling and transforms. Measure at a suitable time to avoid layout thrashing.
 
-It gives the element's border-box geometry relative to the viewport, accounting for scrolling and transforms. Measure at a suitable time to avoid layout thrashing.
+**Hinglish:** getBoundingClientRect viewport-relative box bounds deta hai, scrolling offsets affect hote hain. Positioning aur visible area calculate karne mein convenient hai.
 
 [↑ Index](#question-index)
 
@@ -4295,9 +4295,9 @@ It gives the element's border-box geometry relative to the viewport, accounting 
 
 **What causes forced synchronous layout?**
 
-**Level:** Advanced
+**English:** Reading layout-dependent information after changing style or DOM can force the browser to calculate layout before returning. Batch reads and writes to reduce repeated work.
 
-Reading layout-dependent information after changing style or DOM can force the browser to calculate layout before returning. Batch reads and writes to reduce repeated work.
+**Hinglish:** DOM style write ke turant baad layout-dependent read browser ko pending layout synchronously calculate karwa sakta hai. Reads aur writes batch karo.
 
 [↑ Index](#question-index)
 
@@ -4305,9 +4305,9 @@ Reading layout-dependent information after changing style or DOM can force the b
 
 **Why should modal dialogs manage focus?**
 
-**Level:** Intermediate
+**English:** Keyboard users need a predictable initial focus point, containment when modal, escape behavior and restoration on close. Prefer accessible native dialog behavior where appropriate.
 
-Keyboard users need a predictable initial focus point, containment when modal, escape behavior and restoration on close. Prefer accessible native dialog behavior where appropriate.
+**Hinglish:** Modal open par focus andar le jao, keyboard focus interaction contain karo, close par trigger restore karo. Screen reader aur keyboard users otherwise lose context.
 
 [↑ Index](#question-index)
 
@@ -4315,9 +4315,9 @@ Keyboard users need a predictable initial focus point, containment when modal, e
 
 **How do aria-live regions support dynamic updates?**
 
-**Level:** Intermediate
+**English:** They announce relevant textual changes to assistive technologies without moving focus. Use suitable politeness levels and avoid excessively frequent announcements.
 
-They announce relevant textual changes to assistive technologies without moving focus. Use suitable politeness levels and avoid excessively frequent announcements.
+**Hinglish:** aria-live region updates assistive technology announce kar sakti hai, bina focus move kiye. Appropriate politeness aur concise text use karo.
 
 [↑ Index](#question-index)
 
@@ -4327,9 +4327,9 @@ They announce relevant textual changes to assistive technologies without moving 
 
 **What does fetch return?**
 
-**Level:** Beginner
+**English:** A promise for a Response, usually once response headers become available. Reading the body requires another asynchronous operation.
 
-A promise for a Response, usually once response headers become available. Reading the body requires another asynchronous operation.
+**Hinglish:** fetch Response ka promise return karta hai; body separately stream/read/parse hoti hai. Request complete and body fully consumed ek hi cheez nahi.
 
 [↑ Index](#question-index)
 
@@ -4337,9 +4337,9 @@ A promise for a Response, usually once response headers become available. Readin
 
 **Does fetch reject for a 404 or 500?**
 
-**Level:** Intermediate
+**English:** Usually not merely because of HTTP status. Inspect response.ok or status; fetch rejects for failures such as network errors or an abort.
 
-Usually not merely because of HTTP status. Inspect response.ok or status; fetch rejects for failures such as network errors or an abort.
+**Hinglish:** 404/500 HTTP response par fetch usually fulfill karta hai, reject nahi. response.ok/status inspect karo; network/cancellation errors reject kar sakte hain.
 
 [↑ Index](#question-index)
 
@@ -4347,9 +4347,9 @@ Usually not merely because of HTTP status. Inspect response.ok or status; fetch 
 
 **Why can't a Response body simply be parsed twice?**
 
-**Level:** Intermediate
+**English:** The body stream is consumed by reading unless cloned or buffered before subsequent reads. Plan a single decoding path to avoid wasted memory.
 
-The body stream is consumed by reading unless cloned or buffered before subsequent reads. Plan a single decoding path to avoid wasted memory.
+**Hinglish:** Response body stream once consume ho jaati hai. Dobara json/text parse karne par already used error; clone before reading ya parsed value reuse karo.
 
 [↑ Index](#question-index)
 
@@ -4357,9 +4357,9 @@ The body stream is consumed by reading unless cloned or buffered before subseque
 
 **When is Response.clone useful?**
 
-**Level:** Intermediate
+**English:** It tees a response body for two independent consumers, such as cache and application processing. Uneven consumers may increase buffering, so avoid indiscriminate cloning of huge responses.
 
-It tees a response body for two independent consumers, such as cache and application processing. Uneven consumers may increase buffering, so avoid indiscriminate cloning of huge responses.
+**Hinglish:** Response.clone body ko separate readers use karne deta hai, jaise cache aur UI. Large slow branch buffering memory consume kar sakti hai.
 
 [↑ Index](#question-index)
 
@@ -4367,9 +4367,9 @@ It tees a response body for two independent consumers, such as cache and applica
 
 **How can URLSearchParams help query strings?**
 
-**Level:** Intermediate
+**English:** It provides query parameter construction and encoding with repeated-key support. Use append/getAll for multiple values rather than assuming keys are unique.
 
-It provides query parameter construction and encoding with repeated-key support. Use append/getAll for multiple values rather than assuming keys are unique.
+**Hinglish:** URLSearchParams query parameter names/values encode aur parse karta hai, repeated keys support karta hai. Manual string concatenation se escaping bugs kam hote hain.
 
 [↑ Index](#question-index)
 
@@ -4377,9 +4377,9 @@ It provides query parameter construction and encoding with repeated-key support.
 
 **What does URL constructor resolve?**
 
-**Level:** Intermediate
+**English:** It parses an absolute URL or resolves a relative reference against an explicit base. Validation of protocols and destination is still required.
 
-It parses an absolute URL or resolves a relative reference against an explicit base. Validation of protocols and destination is still required.
+**Hinglish:** new URL(relative, base) host URL resolution rules se absolute URL banata hai; invalid input throw ho sakta hai. Trusted origin policy separately verify karo.
 
 [↑ Index](#question-index)
 
@@ -4387,9 +4387,9 @@ It parses an absolute URL or resolves a relative reference against an explicit b
 
 **What is FormData designed to represent?**
 
-**Level:** Intermediate
+**English:** A collection of form fields including binary Blob/File values. When passing it to fetch, allow the browser to set the corresponding multipart boundary.
 
-A collection of form fields including binary Blob/File values. When passing it to fetch, allow the browser to set the corresponding multipart boundary.
+**Hinglish:** FormData form fields aur binary file parts represent karta hai, multipart upload ke liye. Browser-generated Content-Type boundary manually overwrite mat karo.
 
 [↑ Index](#question-index)
 
@@ -4397,9 +4397,9 @@ A collection of form fields including binary Blob/File values. When passing it t
 
 **What is the difference between Blob and File?**
 
-**Level:** Intermediate
+**English:** Blob represents immutable binary data with size/type. File extends Blob with file-related metadata such as name; do not trust the supplied filename/type for server validation.
 
-Blob represents immutable binary data with size/type. File extends Blob with file-related metadata such as name; do not trust the supplied filename/type for server validation.
+**Hinglish:** Blob raw binary/text bytes with size/type represent karta hai; File blob ke saath filename aur lastModified metadata add karta hai.
 
 [↑ Index](#question-index)
 
@@ -4407,9 +4407,9 @@ Blob represents immutable binary data with size/type. File extends Blob with fil
 
 **How can object URLs cause memory retention?**
 
-**Level:** Intermediate
+**English:** URL.createObjectURL makes a reference that can keep a Blob alive. Revoke it once consumers no longer need it.
 
-URL.createObjectURL makes a reference that can keep a Blob alive. Revoke it once consumers no longer need it.
+**Hinglish:** createObjectURL browser resource ko address assign karta hai. Use ke baad revokeObjectURL karna chahiye, warna backing data longer live reh sakta hai.
 
 [↑ Index](#question-index)
 
@@ -4417,9 +4417,9 @@ URL.createObjectURL makes a reference that can keep a Blob alive. Revoke it once
 
 **What does localStorage provide?**
 
-**Level:** Intermediate
+**English:** Synchronous origin-scoped string storage persisted across sessions subject to browser policies. Avoid large data, secrets and treating it as trusted input.
 
-Synchronous origin-scoped string storage persisted across sessions subject to browser policies. Avoid large data, secrets and treating it as trusted input.
+**Hinglish:** localStorage same-origin synchronous string key-value store hai, sessions ke across persist ho sakta hai. Quota/security constraints aur sensitive data risk hai.
 
 [↑ Index](#question-index)
 
@@ -4427,9 +4427,9 @@ Synchronous origin-scoped string storage persisted across sessions subject to br
 
 **What distinguishes sessionStorage?**
 
-**Level:** Intermediate
+**English:** It is scoped to an origin within a top-level browsing context, persisting through reloads but generally ending with that page session.
 
-It is scoped to an origin within a top-level browsing context, persisting through reloads but generally ending with that page session.
+**Hinglish:** sessionStorage origin aur top-level browsing context ke hisab se scoped hota hai. Tab reload survive kar sakta hai, normal close par session end.
 
 [↑ Index](#question-index)
 
@@ -4437,9 +4437,9 @@ It is scoped to an origin within a top-level browsing context, persisting throug
 
 **What kind of browser data suits IndexedDB?**
 
-**Level:** Intermediate
+**English:** Larger structured datasets and asynchronous indexed transactions. Handle schema upgrades, transaction lifetimes, quota and failures rather than treating it as unlimited storage.
 
-Larger structured datasets and asynchronous indexed transactions. Handle schema upgrades, transaction lifetimes, quota and failures rather than treating it as unlimited storage.
+**Hinglish:** IndexedDB larger structured records, indexes aur transactions ke liye asynchronous store hai. Offline cache aur local datasets use cases hain.
 
 [↑ Index](#question-index)
 
@@ -4447,9 +4447,9 @@ Larger structured datasets and asynchronous indexed transactions. Handle schema 
 
 **Why can awaiting unrelated work inside an IndexedDB transaction be unsafe?**
 
-**Level:** Advanced
+**English:** The transaction can become inactive or commit when it has no pending operations. Structure database requests within the appropriate transaction lifecycle.
 
-The transaction can become inactive or commit when it has no pending operations. Structure database requests within the appropriate transaction lifecycle.
+**Hinglish:** IndexedDB transaction unrelated promise await ke beech inactive/auto-commit ho sakti hai. Requests transaction lifetime mein sequence karo, unrelated network await outside rakho.
 
 [↑ Index](#question-index)
 
@@ -4457,9 +4457,9 @@ The transaction can become inactive or commit when it has no pending operations.
 
 **What does a storage event communicate?**
 
-**Level:** Intermediate
+**English:** Other documents sharing a relevant storage area can receive updates when storage changes. Typically the writing document does not receive its own event.
 
-Other documents sharing a relevant storage area can receive updates when storage changes. Typically the writing document does not receive its own event.
+**Hinglish:** storage event doosre compatible browsing context ko storage key/value change notify karta hai. Change karne wali same window par generally event nahi fire.
 
 [↑ Index](#question-index)
 
@@ -4467,9 +4467,9 @@ Other documents sharing a relevant storage area can receive updates when storage
 
 **What is BroadcastChannel used for?**
 
-**Level:** Intermediate
+**English:** Same-origin browsing contexts can exchange messages through a named channel. Close unused channels; don't use channel names as authentication secrets.
 
-Same-origin browsing contexts can exchange messages through a named channel. Close unused channels; don't use channel names as authentication secrets.
+**Hinglish:** BroadcastChannel same-origin/partition-compatible contexts ke beech structured messages pass karta hai. Delivery queue ko durable database ya reliable lock na samjho.
 
 [↑ Index](#question-index)
 
@@ -4477,9 +4477,9 @@ Same-origin browsing contexts can exchange messages through a named channel. Clo
 
 **How does postMessage cross origin boundaries safely?**
 
-**Level:** Intermediate
+**English:** The sender constrains targetOrigin, and the recipient validates origin/source and message schema. Wildcard destinations should not carry sensitive data.
 
-The sender constrains targetOrigin, and the recipient validates origin/source and message schema. Wildcard destinations should not carry sensitive data.
+**Hinglish:** postMessage mein exact targetOrigin choose karo; receiver event.origin, expected source aur data schema validate kare. Sensitive payload wildcard par mat bhejo.
 
 [↑ Index](#question-index)
 
@@ -4487,9 +4487,9 @@ The sender constrains targetOrigin, and the recipient validates origin/source an
 
 **What does a Service Worker do?**
 
-**Level:** Intermediate
+**English:** It can intercept applicable network requests within its scope and support background event handling and caches. It has its own lifecycle and no direct DOM access.
 
-It can intercept applicable network requests within its scope and support background event handling and caches. It has its own lifecycle and no direct DOM access.
+**Hinglish:** Service worker browser background event-driven worker hai jo applicable requests intercept, cache aur offline responses manage kar sakta hai; secure context required.
 
 [↑ Index](#question-index)
 
@@ -4497,9 +4497,9 @@ It can intercept applicable network requests within its scope and support backgr
 
 **How should a new service worker version update cached assets?**
 
-**Level:** Advanced
+**English:** Use versioned cache names, precache an intentional manifest, clean obsolete caches on activation and avoid serving incompatible old/new assets. Account for waiting clients.
 
-Use versioned cache names, precache an intentional manifest, clean obsolete caches on activation and avoid serving incompatible old/new assets. Account for waiting clients.
+**Hinglish:** New cache version prepare karo, activation par only owned stale caches clean karo. Existing clients ko mixed-version assets serve karne se breakage avoid karo.
 
 [↑ Index](#question-index)
 
@@ -4507,9 +4507,9 @@ Use versioned cache names, precache an intentional manifest, clean obsolete cach
 
 **How does Cache Storage differ from HTTP cache?**
 
-**Level:** Intermediate
+**English:** Cache Storage allows programmatic request/response entries managed by scripts or service workers. HTTP cache obeys networking and response-header policies, independent of manual cache code.
 
-Cache Storage allows programmatic request/response entries managed by scripts or service workers. HTTP cache obeys networking and response-header policies, independent of manual cache code.
+**Hinglish:** Cache Storage explicit request-response storage hai service worker/app code control karta hai. HTTP cache browser protocol headers aur freshness rules handle karta hai.
 
 [↑ Index](#question-index)
 
@@ -4517,9 +4517,9 @@ Cache Storage allows programmatic request/response entries managed by scripts or
 
 **What is stale-while-revalidate in application caching?**
 
-**Level:** Advanced
+**English:** Serve a cached result promptly while updating it for future use. Never apply this blindly to personalized private or rapidly changing data.
 
-Serve a cached result promptly while updating it for future use. Never apply this blindly to personalized private or rapidly changing data.
+**Hinglish:** Cached response immediately show karo, background refresh se next view update karo. Personalized/stale-sensitive data ke liye freshness and isolation policy essential hai.
 
 [↑ Index](#question-index)
 
@@ -4527,9 +4527,9 @@ Serve a cached result promptly while updating it for future use. Never apply thi
 
 **How does a browser's History API avoid a full page reload?**
 
-**Level:** Intermediate
+**English:** PushState and replaceState modify same-origin history entries without navigating the document. Handle popstate to restore route state.
 
-PushState and replaceState modify same-origin history entries without navigating the document. Handle popstate to restore route state.
+**Hinglish:** pushState URL/history entry modify karta hai without full navigation. App route render khud manage karta hai aur back/forward popstate handle karta hai.
 
 [↑ Index](#question-index)
 
@@ -4537,9 +4537,9 @@ PushState and replaceState modify same-origin history entries without navigating
 
 **What is WebSocket useful for?**
 
-**Level:** Intermediate
+**English:** A persistent bidirectional message connection after a protocol handshake. Design reconnect, message validation, authentication and backpressure handling.
 
-A persistent bidirectional message connection after a protocol handshake. Design reconnect, message validation, authentication and backpressure handling.
+**Hinglish:** WebSocket long-lived bidirectional message channel hai, chat/live state updates ke liye. Reconnect, authorization aur message limits define karo.
 
 [↑ Index](#question-index)
 
@@ -4547,9 +4547,9 @@ A persistent bidirectional message connection after a protocol handshake. Design
 
 **When is EventSource simpler than WebSocket?**
 
-**Level:** Intermediate
+**English:** Server-sent events provide a one-way server-to-client stream with automatic reconnection mechanisms. Use a separate request path for client commands.
 
-Server-sent events provide a one-way server-to-client stream with automatic reconnection mechanisms. Use a separate request path for client commands.
+**Hinglish:** Server-only streaming text updates ke liye EventSource simple HTTP event stream aur reconnect behavior deta hai. Client bidirectional messages chahiye toh WebSocket.
 
 [↑ Index](#question-index)
 
@@ -4557,9 +4557,9 @@ Server-sent events provide a one-way server-to-client stream with automatic reco
 
 **What is a ReadableStream useful for?**
 
-**Level:** Intermediate
+**English:** Process data in chunks as it arrives instead of buffering the entire content. Coordinate consumption with cancellation, errors and backpressure.
 
-Process data in chunks as it arrives instead of buffering the entire content. Coordinate consumption with cancellation, errors and backpressure.
+**Hinglish:** ReadableStream pieces mein data consume karta hai, full response memory mein collect karna compulsory nahi. Reader backpressure/cancellation respect karo.
 
 [↑ Index](#question-index)
 
@@ -4567,9 +4567,9 @@ Process data in chunks as it arrives instead of buffering the entire content. Co
 
 **Why do streaming byte chunks need TextDecoder streaming mode?**
 
-**Level:** Intermediate
+**English:** A multibyte character can be split across chunks. Decode with stream:true between chunks and flush at completion to avoid corruption.
 
-A multibyte character can be split across chunks. Decode with stream:true between chunks and flush at completion to avoid corruption.
+**Hinglish:** Multibyte code point chunk boundary par split ho sakta hai. TextDecoder streaming mode incomplete bytes retain karta hai aur final flush complete decoding karta hai.
 
 [↑ Index](#question-index)
 
@@ -4577,9 +4577,9 @@ A multibyte character can be split across chunks. Decode with stream:true betwee
 
 **What is fetch credential behavior designed to control?**
 
-**Level:** Advanced
+**English:** The credentials option controls whether credentials accompany relevant fetches and whether credential-related response handling applies. Cross-origin requests also depend on CORS and cookie policies.
 
-The credentials option controls whether credentials accompany relevant fetches and whether credential-related response handling applies. Cross-origin requests also depend on CORS and cookie policies.
+**Hinglish:** Fetch credentials option decide karta hai applicable cookies/auth info request mein include ho aur response cookies respect hon. CORS aur SameSite policies still apply.
 
 [↑ Index](#question-index)
 
@@ -4589,9 +4589,9 @@ The credentials option controls whether credentials accompany relevant fetches a
 
 **What is the same-origin policy protecting?**
 
-**Level:** Beginner
+**English:** It limits cross-origin access to documents and responses based on scheme, host and port. It is a browser security boundary rather than a server authorization mechanism.
 
-It limits cross-origin access to documents and responses based on scheme, host and port. It is a browser security boundary rather than a server authorization mechanism.
+**Hinglish:** Same-origin policy malicious site ko doosre origin ki sensitive DOM/data read karne se restrict karti hai. Origin scheme, host aur port se determine hota hai.
 
 [↑ Index](#question-index)
 
@@ -4599,9 +4599,9 @@ It limits cross-origin access to documents and responses based on scheme, host a
 
 **What does CORS permit?**
 
-**Level:** Intermediate
+**English:** Servers use response headers to tell browsers which origins may read certain cross-origin responses. Nonbrowser clients aren't blocked in the same way, so enforce server-side authentication.
 
-Servers use response headers to tell browsers which origins may read certain cross-origin responses. Nonbrowser clients aren't blocked in the same way, so enforce server-side authentication.
+**Hinglish:** CORS server headers ke through selected cross-origin response reading allow karta hai. Ye authentication nahi aur non-browser clients ko restrict nahi karta.
 
 [↑ Index](#question-index)
 
@@ -4609,9 +4609,9 @@ Servers use response headers to tell browsers which origins may read certain cro
 
 **When might a cross-origin request be preflighted?**
 
-**Level:** Intermediate
+**English:** When method or headers/content type fall outside CORS-safelisted conditions. The browser sends an OPTIONS request to check permission before the intended request.
 
-When method or headers/content type fall outside CORS-safelisted conditions. The browser sends an OPTIONS request to check permission before the intended request.
+**Hinglish:** Non-simple method, non-safelisted headers/content-type etc browser OPTIONS preflight trigger kar sakte hain, jisse server permission check hoti hai.
 
 [↑ Index](#question-index)
 
@@ -4619,9 +4619,9 @@ When method or headers/content type fall outside CORS-safelisted conditions. The
 
 **Why doesn't no-cors mode let you read an arbitrary third-party API?**
 
-**Level:** Intermediate
+**English:** It restricts request characteristics and generally yields an opaque response whose status/body aren't available to script. It does not bypass CORS.
 
-It restricts request characteristics and generally yields an opaque response whose status/body aren't available to script. It does not bypass CORS.
+**Hinglish:** no-cors arbitrary response data access nahi deta; response opaque hota hai. Request bhi restricted methods/headers ke saath ja sakti hai.
 
 [↑ Index](#question-index)
 
@@ -4629,9 +4629,9 @@ It restricts request characteristics and generally yields an opaque response who
 
 **What is reflected XSS?**
 
-**Level:** Intermediate
+**English:** Untrusted request input is included in a response and interpreted as executable content. Contextual escaping and safe templates prevent code interpretation.
 
-Untrusted request input is included in a response and interpreted as executable content. Contextual escaping and safe templates prevent code interpretation.
+**Hinglish:** Reflected XSS mein untrusted request data unsafe output mein reflect hoke executable browser context banata hai. Contextual escaping aur safe templating use karo.
 
 [↑ Index](#question-index)
 
@@ -4639,9 +4639,9 @@ Untrusted request input is included in a response and interpreted as executable 
 
 **What is DOM-based XSS?**
 
-**Level:** Intermediate
+**English:** Client code sends attacker-controlled data from a source such as location into a dangerous DOM sink. Use safe APIs and avoid unsafe sinks or rigorously sanitize HTML.
 
-Client code sends attacker-controlled data from a source such as location into a dangerous DOM sink. Use safe APIs and avoid unsafe sinks or rigorously sanitize HTML.
+**Hinglish:** DOM XSS client-side code untrusted input ko dangerous DOM sink mein daalne se hota hai. Safe text/API use aur sanitization protection hai.
 
 [↑ Index](#question-index)
 
@@ -4649,9 +4649,9 @@ Client code sends attacker-controlled data from a source such as location into a
 
 **What does Content Security Policy mitigate?**
 
-**Level:** Intermediate
+**English:** It can constrain script sources, inline execution and other resource loads, reducing exploit impact. It is defense in depth, not a substitute for input handling.
 
-It can constrain script sources, inline execution and other resource loads, reducing exploit impact. It is defense in depth, not a substitute for input handling.
+**Hinglish:** CSP allowed script/resource locations aur execution patterns restrict karke injection impact reduce karta hai. Input handling ka replacement nahi.
 
 [↑ Index](#question-index)
 
@@ -4659,9 +4659,9 @@ It can constrain script sources, inline execution and other resource loads, redu
 
 **What is Trusted Types intended to reduce?**
 
-**Level:** Advanced
+**English:** It helps restrict assignment to dangerous DOM injection sinks to values created by vetted policies where supported. Policies must be carefully designed to avoid merely blessing unsafe strings.
 
-It helps restrict assignment to dangerous DOM injection sinks to values created by vetted policies where supported. Policies must be carefully designed to avoid merely blessing unsafe strings.
+**Hinglish:** Trusted Types supported browsers mein injection-sensitive sinks ko approved typed values require karne de sakta hai. Policies audited sanitization enforce karein.
 
 [↑ Index](#question-index)
 
@@ -4669,9 +4669,9 @@ It helps restrict assignment to dangerous DOM injection sinks to values created 
 
 **What is CSRF?**
 
-**Level:** Intermediate
+**English:** A malicious site causes a victim's browser to send an authenticated action request to another site. SameSite policies and validated anti-CSRF tokens or origin checks can reduce risk.
 
-A malicious site causes a victim's browser to send an authenticated action request to another site. SameSite policies and validated anti-CSRF tokens or origin checks can reduce risk.
+**Hinglish:** CSRF attacker-controlled site victim ke browser credentials ke saath unintended action trigger kara sakti hai. Anti-CSRF token/origin checks/SameSite layered protections hain.
 
 [↑ Index](#question-index)
 
@@ -4679,9 +4679,9 @@ A malicious site causes a victim's browser to send an authenticated action reque
 
 **What does HttpOnly on a cookie prevent?**
 
-**Level:** Intermediate
+**English:** It prevents ordinary JavaScript from directly reading that cookie through document.cookie. It does not stop a compromised same-origin script from issuing authorized requests.
 
-It prevents ordinary JavaScript from directly reading that cookie through document.cookie. It does not stop a compromised same-origin script from issuing authorized requests.
+**Hinglish:** HttpOnly script APIs se cookie value read karna restrict karta hai. Browser eligible requests par still cookie bhej sakta hai; XSS actions fully prevent nahi.
 
 [↑ Index](#question-index)
 
@@ -4689,9 +4689,9 @@ It prevents ordinary JavaScript from directly reading that cookie through docume
 
 **What does Secure on a cookie communicate?**
 
-**Level:** Intermediate
+**English:** The browser should send the cookie over secure transport under applicable rules. It doesn't encrypt application data at rest or make arbitrary endpoints trustworthy.
 
-The browser should send the cookie over secure transport under applicable rules. It doesn't encrypt application data at rest or make arbitrary endpoints trustworthy.
+**Hinglish:** Secure cookies normally secure connection par hi transmit hoti hain. HttpOnly, SameSite aur server authorization separate security controls hain.
 
 [↑ Index](#question-index)
 
@@ -4699,9 +4699,9 @@ The browser should send the cookie over secure transport under applicable rules.
 
 **What does SameSite control?**
 
-**Level:** Intermediate
+**English:** It controls cookie sending in cross-site contexts according to Strict, Lax or None behavior and browser rules. It does not replace explicit authorization checks.
 
-It controls cookie sending in cross-site contexts according to Strict, Lax or None behavior and browser rules. It does not replace explicit authorization checks.
+**Hinglish:** SameSite cross-site requests mein cookie sending behavior control karta hai. Strict/Lax/None choice app flow aur CSRF mitigations se match karo.
 
 [↑ Index](#question-index)
 
@@ -4709,9 +4709,9 @@ It controls cookie sending in cross-site contexts according to Strict, Lax or No
 
 **Why shouldn't secrets be embedded in frontend builds?**
 
-**Level:** Intermediate
+**English:** Bundled code and browser-visible runtime configuration are delivered to users. Move privileged operations to authenticated server endpoints and expose only public configuration.
 
-Bundled code and browser-visible runtime configuration are delivered to users. Move privileged operations to authenticated server endpoints and expose only public configuration.
+**Hinglish:** Frontend bundles users inspect/download kar sakte hain, so API secrets hidden nahi. Privileged secret server-side store karo.
 
 [↑ Index](#question-index)
 
@@ -4719,9 +4719,9 @@ Bundled code and browser-visible runtime configuration are delivered to users. M
 
 **Why validate both client and server input?**
 
-**Level:** Intermediate
+**English:** Client validation improves feedback but users can bypass it. Server-side validation and authorization enforce security and data integrity independently.
 
-Client validation improves feedback but users can bypass it. Server-side validation and authorization enforce security and data integrity independently.
+**Hinglish:** Client validation UX improve karti hai, but direct API request bypass kar sakti hai. Server validation authoritative aur authorization mandatory hai.
 
 [↑ Index](#question-index)
 
@@ -4729,9 +4729,9 @@ Client validation improves feedback but users can bypass it. Server-side validat
 
 **What is the danger in merging untrusted object paths?**
 
-**Level:** Advanced
+**English:** Attacker-controlled keys can reach prototypes or alter unexpected application state. Restrict paths and keys against an explicit schema rather than accepting arbitrary deep merges.
 
-Attacker-controlled keys can reach prototypes or alter unexpected application state. Restrict paths and keys against an explicit schema rather than accepting arbitrary deep merges.
+**Hinglish:** Untrusted nested keys merge karne se prototype properties affect ho sakti hain. Schema allowlist, safe own-property handling aur bounded object creation use karo.
 
 [↑ Index](#question-index)
 
@@ -4739,9 +4739,9 @@ Attacker-controlled keys can reach prototypes or alter unexpected application st
 
 **Why isn't URL encoding alone sufficient against XSS?**
 
-**Level:** Intermediate
+**English:** Encoding rules depend on the sink. A string encoded for URLs can still become executable in HTML or script contexts; use appropriate context-specific protection.
 
-Encoding rules depend on the sink. A string encoded for URLs can still become executable in HTML or script contexts; use appropriate context-specific protection.
+**Hinglish:** URL encoding URL context ke liye hai, HTML/JS context ke liye sufficient nahi. Sink-specific escaping, safe DOM methods aur URL allowlist use karo.
 
 [↑ Index](#question-index)
 
@@ -4749,9 +4749,9 @@ Encoding rules depend on the sink. A string encoded for URLs can still become ex
 
 **What is Subresource Integrity?**
 
-**Level:** Advanced
+**English:** A declared cryptographic digest allows the browser to reject mismatched externally loaded resources. It helps detect content changes but doesn't establish trust in a deliberately chosen malicious resource.
 
-A declared cryptographic digest allows the browser to reject mismatched externally loaded resources. It helps detect content changes but doesn't establish trust in a deliberately chosen malicious resource.
+**Hinglish:** SRI resource bytes ko expected cryptographic hash se verify karta hai, modified CDN asset reject ho sakta hai. Correct crossorigin handling aur trusted hash management chahiye.
 
 [↑ Index](#question-index)
 
@@ -4759,9 +4759,9 @@ A declared cryptographic digest allows the browser to reject mismatched external
 
 **How should random session identifiers be generated?**
 
-**Level:** Intermediate
+**English:** Use a secure random generator and appropriate entropy on the server, or Web Crypto for applicable browser tokens. Never derive secrets from timestamps or Math.random alone.
 
-Use a secure random generator and appropriate entropy on the server, or Web Crypto for applicable browser tokens. Never derive secrets from timestamps or Math.random alone.
+**Hinglish:** Session IDs secure random generator se enough entropy ke saath banao, predictability remove karo. Rotation, expiry aur transport protection also important.
 
 [↑ Index](#question-index)
 
@@ -4769,9 +4769,9 @@ Use a secure random generator and appropriate entropy on the server, or Web Cryp
 
 **What is supply-chain risk for npm lifecycle scripts?**
 
-**Level:** Advanced
+**English:** Installation may run dependency or project scripts with access to the build environment. Review dependencies and lockfiles, minimize privileges and choose trusted registries and packages.
 
-Installation may run dependency or project scripts with access to the build environment. Review dependencies and lockfiles, minimize privileges and choose trusted registries and packages.
+**Hinglish:** Package install scripts local/CI permissions se code run kar sakti hain. Dependencies and lockfiles review, minimal privileges, registry integrity aur sandboxing consider karo.
 
 [↑ Index](#question-index)
 
@@ -4779,9 +4779,9 @@ Installation may run dependency or project scripts with access to the build envi
 
 **Why avoid exposing user-sensitive data in analytics payloads?**
 
-**Level:** Intermediate
+**English:** Third-party scripts, logs and side channels may retain the data beyond intended use. Collect only necessary fields and redact identifiers according to consent and policy.
 
-Third-party scripts, logs and side channels may retain the data beyond intended use. Collect only necessary fields and redact identifiers according to consent and policy.
+**Hinglish:** Analytics payload third-party processing aur long retention mein ja sakte hain. Sensitive values collect mat karo; data minimization and informed consent important.
 
 [↑ Index](#question-index)
 
@@ -4791,9 +4791,9 @@ Third-party scripts, logs and side channels may retain the data beyond intended 
 
 **What is garbage collection intended to reclaim?**
 
-**Level:** Beginner
+**English:** Runtime memory that's no longer reachable in a way that requires retention. The exact time of collection is not guaranteed.
 
-Runtime memory that's no longer reachable in a way that requires retention. The exact time of collection is not guaranteed.
+**Hinglish:** GC unreachable memory reclaim karta hai. Object still reachable ho toh automatically free nahi, chahe business logic usko unnecessary maan le.
 
 [↑ Index](#question-index)
 
@@ -4801,9 +4801,9 @@ Runtime memory that's no longer reachable in a way that requires retention. The 
 
 **Why is a detached DOM node sometimes still retained?**
 
-**Level:** Advanced
+**English:** A live JavaScript reference, listener, timer or cache may retain it even after removing it from the document. Inspect retaining paths and clear obsolete references.
 
-A live JavaScript reference, listener, timer or cache may retain it even after removing it from the document. Inspect retaining paths and clear obsolete references.
+**Hinglish:** DOM se remove node JS closure, collection ya listener ke reference mein reachable ho sakta hai. Retaining references cleanup karke memory release allow karo.
 
 [↑ Index](#question-index)
 
@@ -4811,9 +4811,9 @@ A live JavaScript reference, listener, timer or cache may retain it even after r
 
 **What is an unbounded cache problem?**
 
-**Level:** Intermediate
+**English:** Stored keys/results accumulate without a predictable limit and can cause increasing memory use. Use maximum capacity, expiry, weak identity metadata or explicit eviction as appropriate.
 
-Stored keys/results accumulate without a predictable limit and can cause increasing memory use. Use maximum capacity, expiry, weak identity metadata or explicit eviction as appropriate.
+**Hinglish:** Cache without size/expiry continuously entries retain kar sakta hai. Eviction policy, memory bounds aur stale invalidation maintain karo.
 
 [↑ Index](#question-index)
 
@@ -4821,9 +4821,9 @@ Stored keys/results accumulate without a predictable limit and can cause increas
 
 **What distinguishes debounce from throttle?**
 
-**Level:** Intermediate
+**English:** Debounce postpones action until input quiets down; throttle limits execution frequency while events continue. Specify leading/trailing semantics for the user interaction.
 
-Debounce postpones action until input quiets down; throttle limits execution frequency while events continue. Specify leading/trailing semantics for the user interaction.
+**Hinglish:** Debounce inactivity ke baad latest call run karta hai; throttle calls frequency restrict karta hai. Input search vs scroll handling alag choice hai.
 
 [↑ Index](#question-index)
 
@@ -4831,9 +4831,9 @@ Debounce postpones action until input quiets down; throttle limits execution fre
 
 **How do you decide whether memoization is beneficial?**
 
-**Level:** Intermediate
+**English:** Measure repeated expensive equivalent work and cache hit rate against memory and key-computation costs. Cheap operations or mostly unique inputs may regress.
 
-Measure repeated expensive equivalent work and cache hit rate against memory and key-computation costs. Cheap operations or mostly unique inputs may regress.
+**Hinglish:** Memoization useful jab repeated expensive pure computation savings cache memory aur key lookup cost se zyada ho. Measure rather than assume.
 
 [↑ Index](#question-index)
 
@@ -4841,9 +4841,9 @@ Measure repeated expensive equivalent work and cache hit rate against memory and
 
 **Why can a large synchronous JSON parse hurt responsiveness?**
 
-**Level:** Intermediate
+**English:** Parsing and subsequent processing run on the executing thread. Large payloads may block input; reduce payload sizes, stream appropriate formats, or use workers.
 
-Parsing and subsequent processing run on the executing thread. Large payloads may block input; reduce payload sizes, stream appropriate formats, or use workers.
+**Hinglish:** Large JSON.parse synchronous CPU work main thread occupy karta hai; parsing during interaction frame drops cause kar sakti hai. Chunked/server/worker options consider karo.
 
 [↑ Index](#question-index)
 
@@ -4851,9 +4851,9 @@ Parsing and subsequent processing run on the executing thread. Large payloads ma
 
 **What is critical rendering path optimization targeting?**
 
-**Level:** Intermediate
+**English:** The resources and work required to produce initial visible content. Reduce unnecessary blocking assets, prioritize important data and measure user-visible improvements.
 
-The resources and work required to produce initial visible content. Reduce unnecessary blocking assets, prioritize important data and measure user-visible improvements.
+**Hinglish:** Critical rendering path optimization initial visible render tak required markup, styles, scripts aur resources minimize/prioritize karta hai.
 
 [↑ Index](#question-index)
 
@@ -4861,9 +4861,9 @@ The resources and work required to produce initial visible content. Reduce unnec
 
 **How does asynchronous script loading differ from defer?**
 
-**Level:** Intermediate
+**English:** Classic async scripts execute when ready regardless of document order; deferred classic scripts execute after parsing in document order. Module behavior follows its own loading and evaluation rules.
 
-Classic async scripts execute when ready regardless of document order; deferred classic scripts execute after parsing in document order. Module behavior follows its own loading and evaluation rules.
+**Hinglish:** Async external classic scripts download complete hone par execute kar sakti hain, order guaranteed nahi. Defer parsing ke baad ordered execution karta hai.
 
 [↑ Index](#question-index)
 
@@ -4871,9 +4871,9 @@ Classic async scripts execute when ready regardless of document order; deferred 
 
 **Why might splitting into too many chunks hurt performance?**
 
-**Level:** Advanced
+**English:** Extra request overhead and dependent load waterfalls can offset transferred-byte savings. Balance chunk size with cache reuse, concurrency and actual navigation paths.
 
-Extra request overhead and dependent load waterfalls can offset transferred-byte savings. Balance chunk size with cache reuse, concurrency and actual navigation paths.
+**Hinglish:** Too many chunks requests, dependency waterfalls, scheduling aur metadata overhead create karte hain. Split boundaries actual usage aur performance measurements se tune karo.
 
 [↑ Index](#question-index)
 
@@ -4881,9 +4881,9 @@ Extra request overhead and dependent load waterfalls can offset transferred-byte
 
 **What does an LRU cache evict?**
 
-**Level:** Intermediate
+**English:** The least recently used entry when capacity is exceeded. A Map combined with recency ordering can implement a bounded cache efficiently.
 
-The least recently used entry when capacity is exceeded. A Map combined with recency ordering can implement a bounded cache efficiently.
+**Hinglish:** LRU cache capacity meet karne ke liye least recently accessed entry remove karta hai; access/insert par recency update hoti hai.
 
 [↑ Index](#question-index)
 
@@ -4891,9 +4891,9 @@ The least recently used entry when capacity is exceeded. A Map combined with rec
 
 **Why is performance.now preferable for elapsed measurements?**
 
-**Level:** Intermediate
+**English:** It provides a monotonic time source relative to an origin, avoiding many wall-clock adjustment problems of Date.now. It may be precision-reduced for privacy.
 
-It provides a monotonic time source relative to an origin, avoiding many wall-clock adjustment problems of Date.now. It may be precision-reduced for privacy.
+**Hinglish:** performance.now monotonic timing measure deta hai, wall-clock adjustment se elapsed measurement suffer nahi karta. Date.now calendar timestamp ke liye hai.
 
 [↑ Index](#question-index)
 
@@ -4901,9 +4901,9 @@ It provides a monotonic time source relative to an origin, avoiding many wall-cl
 
 **What does PerformanceObserver provide?**
 
-**Level:** Advanced
+**English:** Asynchronous access to selected performance entry types such as resource timing or long tasks where supported. Limit retained entries and distinguish measurements from conclusions.
 
-Asynchronous access to selected performance entry types such as resource timing or long tasks where supported. Limit retained entries and distinguish measurements from conclusions.
+**Hinglish:** PerformanceObserver supported performance entries asynchronous observe karta hai. Metrics vary across browsers, entryType support check karo.
 
 [↑ Index](#question-index)
 
@@ -4911,9 +4911,9 @@ Asynchronous access to selected performance entry types such as resource timing 
 
 **What is layout thrashing and how can it be avoided?**
 
-**Level:** Intermediate
+**English:** Repeated alternating layout reads and DOM/style writes can trigger many synchronous layout calculations. Read values in a batch, write in another and measure changes.
 
-Repeated alternating layout reads and DOM/style writes can trigger many synchronous layout calculations. Read values in a batch, write in another and measure changes.
+**Hinglish:** Repeated layout read/write alternating forced layout cause kar sakta hai. Needed measurements pehle collect karo, updates batch karo.
 
 [↑ Index](#question-index)
 
@@ -4921,9 +4921,9 @@ Repeated alternating layout reads and DOM/style writes can trigger many synchron
 
 **Why don't JavaScript engines promise a universal optimal data structure?**
 
-**Level:** Advanced
+**English:** Engine internals and workloads differ. A benchmark must use representative data, avoid dead-code artifacts and account for warmup, memory and browser constraints.
 
-Engine internals and workloads differ. A benchmark must use representative data, avoid dead-code artifacts and account for warmup, memory and browser constraints.
+**Hinglish:** Engine implementation details, data sizes, access patterns aur optimization change hote hain. Algorithmic complexity aur actual representative benchmarks use karo.
 
 [↑ Index](#question-index)
 
@@ -4931,9 +4931,9 @@ Engine internals and workloads differ. A benchmark must use representative data,
 
 **Why shouldn't WeakRef be used for essential application state?**
 
-**Level:** Advanced
+**English:** Garbage collection availability and timing are nondeterministic. A weak dereference can fail; use it only when correctness does not depend on retention.
 
-Garbage collection availability and timing are nondeterministic. A weak dereference can fail; use it only when correctness does not depend on retention.
+**Hinglish:** WeakRef target GC kab collect karega guarantee nahi. Essential state weak reference se depend karega toh unexpectedly unavailable ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -4941,9 +4941,9 @@ Garbage collection availability and timing are nondeterministic. A weak derefere
 
 **What are FinalizationRegistry limitations?**
 
-**Level:** Advanced
+**English:** Finalization callbacks may occur later or not at all before shutdown. Use explicit cleanup for critical resources; registry cleanup is best-effort.
 
-Finalization callbacks may occur later or not at all before shutdown. Use explicit cleanup for critical resources; registry cleanup is best-effort.
+**Hinglish:** FinalizationRegistry callbacks timing uncertain hai aur kabhi execute na bhi hon. Durable cleanup, persistence aur critical resource release is par depend nahi hona chahiye.
 
 [↑ Index](#question-index)
 
@@ -4951,9 +4951,9 @@ Finalization callbacks may occur later or not at all before shutdown. Use explic
 
 **How can list virtualization improve UX?**
 
-**Level:** Intermediate
+**English:** Render only the visible subset and a small overscan range. Preserve stable keys, focus behavior and scroll positioning, and test variable heights.
 
-Render only the visible subset and a small overscan range. Preserve stable keys, focus behavior and scroll positioning, and test variable heights.
+**Hinglish:** Virtualization visible plus nearby list items render karti hai, thousands offscreen elements avoid. Scroll position, dynamic heights aur accessibility maintain karo.
 
 [↑ Index](#question-index)
 
@@ -4961,9 +4961,9 @@ Render only the visible subset and a small overscan range. Preserve stable keys,
 
 **What is the benefit of capping concurrent image or data requests?**
 
-**Level:** Intermediate
+**English:** It avoids exhausting connections, decoding capacity or memory and can prioritize visible content. Tune based on metrics rather than blindly serializing every resource.
 
-It avoids exhausting connections, decoding capacity or memory and can prioritize visible content. Tune based on metrics rather than blindly serializing every resource.
+**Hinglish:** Concurrency cap CPU/memory/network spikes reduce karta hai aur server pressure control karta hai. User-critical requests prioritize aur cancellation implement karo.
 
 [↑ Index](#question-index)
 
@@ -4973,9 +4973,9 @@ It avoids exhausting connections, decoding capacity or memory and can prioritize
 
 **What is a unit test?**
 
-**Level:** Beginner
+**English:** A test of a small behavior with controlled inputs and assertions. Keep each test focused so failures point toward a clear contract violation.
 
-A test of a small behavior with controlled inputs and assertions. Keep each test focused so failures point toward a clear contract violation.
+**Hinglish:** Unit test small function/component behavior isolated check karta hai, predictable inputs aur assertions ke saath. External dependencies controlled rakho.
 
 [↑ Index](#question-index)
 
@@ -4983,9 +4983,9 @@ A test of a small behavior with controlled inputs and assertions. Keep each test
 
 **What is an integration test?**
 
-**Level:** Intermediate
+**English:** It exercises collaboration between components or boundaries such as persistence or HTTP handlers. It catches mismatches that isolated mocks can hide.
 
-It exercises collaboration between components or boundaries such as persistence or HTTP handlers. It catches mismatches that isolated mocks can hide.
+**Hinglish:** Integration test collaborating components ka actual interaction verify karta hai, jaise API aur persistence. Unit test pass hone se integration correctness guaranteed nahi.
 
 [↑ Index](#question-index)
 
@@ -4993,9 +4993,9 @@ It exercises collaboration between components or boundaries such as persistence 
 
 **Why test boundary inputs?**
 
-**Level:** Intermediate
+**English:** Off-by-one, empty collections, repeated values, invalid types and extreme sizes frequently expose incorrect assumptions missed by happy-path examples.
 
-Off-by-one, empty collections, repeated values, invalid types and extreme sizes frequently expose incorrect assumptions missed by happy-path examples.
+**Hinglish:** Boundary inputs empty collection, first/last index, invalid range aur max size bugs expose karte hain. Typical happy path alone enough nahi.
 
 [↑ Index](#question-index)
 
@@ -5003,9 +5003,9 @@ Off-by-one, empty collections, repeated values, invalid types and extreme sizes 
 
 **What is an assertion in a test suite?**
 
-**Level:** Intermediate
+**English:** An explicit check that a result or behavior satisfies a contract. A test without meaningful assertions can pass despite incorrect logic.
 
-An explicit check that a result or behavior satisfies a contract. A test without meaningful assertions can pass despite incorrect logic.
+**Hinglish:** Assertion expected behavior ko actual result se compare karti hai aur mismatch par test fail. Clear meaningful message debugging aasan banata hai.
 
 [↑ Index](#question-index)
 
@@ -5013,9 +5013,9 @@ An explicit check that a result or behavior satisfies a contract. A test without
 
 **How is a mock distinct from a fake implementation?**
 
-**Level:** Intermediate
+**English:** A mock typically records or specifies interactions; a fake has a working simplified behavior like an in-memory store. Both should match the needed production contract.
 
-A mock typically records or specifies interactions; a fake has a working simplified behavior like an in-memory store. Both should match the needed production contract.
+**Hinglish:** Mock calls aur expected interaction verify karta hai; fake alternate working simplified implementation provide karta hai. Terminology frameworks mein vary karti hai.
 
 [↑ Index](#question-index)
 
@@ -5023,9 +5023,9 @@ A mock typically records or specifies interactions; a fake has a working simplif
 
 **Why avoid mocking every dependency?**
 
-**Level:** Intermediate
+**English:** Excessive mocks can merely confirm implementation details and fail to detect real integration regressions. Use boundaries and observable outcomes intentionally.
 
-Excessive mocks can merely confirm implementation details and fail to detect real integration regressions. Use boundaries and observable outcomes intentionally.
+**Hinglish:** Sab dependencies mock karne se real integration mismatches unnoticed rehte hain. Critical boundary mein real or realistic test bhi rakho.
 
 [↑ Index](#question-index)
 
@@ -5033,9 +5033,9 @@ Excessive mocks can merely confirm implementation details and fail to detect rea
 
 **What is a deterministic test?**
 
-**Level:** Intermediate
+**English:** The same relevant inputs and environment produce the same result. Control clocks, randomness and external dependencies when possible.
 
-The same relevant inputs and environment produce the same result. Control clocks, randomness and external dependencies when possible.
+**Hinglish:** Deterministic test same input/context par repeatable result deta hai. Random/time/network variables controlled ya seeded rakho.
 
 [↑ Index](#question-index)
 
@@ -5043,9 +5043,9 @@ The same relevant inputs and environment produce the same result. Control clocks
 
 **How can asynchronous tests be made reliable?**
 
-**Level:** Advanced
+**English:** Await the operation or use an explicit completion signal; avoid arbitrary sleeps and ensure rejected promises fail the test. Clean up timers and listeners afterward.
 
-Await the operation or use an explicit completion signal; avoid arbitrary sleeps and ensure rejected promises fail the test. Clean up timers and listeners afterward.
+**Hinglish:** Async test completion await karo, arbitrary sleeps ke bajay observable condition/fake timer use karo, timeout aur cleanup define karo.
 
 [↑ Index](#question-index)
 
@@ -5053,9 +5053,9 @@ Await the operation or use an explicit completion signal; avoid arbitrary sleeps
 
 **What does a debugger breakpoint help inspect?**
 
-**Level:** Intermediate
+**English:** It pauses execution at a chosen location, allowing call stack, scope and value inspection. Conditional breakpoints narrow repetitive code to relevant cases.
 
-It pauses execution at a chosen location, allowing call stack, scope and value inspection. Conditional breakpoints narrow repetitive code to relevant cases.
+**Hinglish:** Breakpoint execution pause karke current variables, call stack aur scope inspect karne deta hai. Step-through se bug ka exact point samajh aata hai.
 
 [↑ Index](#question-index)
 
@@ -5063,9 +5063,9 @@ It pauses execution at a chosen location, allowing call stack, scope and value i
 
 **How can you debug a thrown error without adding console logs everywhere?**
 
-**Level:** Intermediate
+**English:** Enable pause on exceptions selectively and inspect the stack and local variables at the throw. Reproduce with minimal input to reduce noise.
 
-Enable pause on exceptions selectively and inspect the stack and local variables at the throw. Reproduce with minimal input to reduce noise.
+**Hinglish:** Debugger pause-on-exceptions thrown point aur stack reveal kar sakta hai. Source maps original code locations dikhane mein help karte hain.
 
 [↑ Index](#question-index)
 
@@ -5073,9 +5073,9 @@ Enable pause on exceptions selectively and inspect the stack and local variables
 
 **What is a minimal reproducible example?**
 
-**Level:** Intermediate
+**English:** The smallest runnable program and environment description that still exhibits the issue. Removing unrelated code makes diagnosis and regression testing easier.
 
-The smallest runnable program and environment description that still exhibits the issue. Removing unrelated code makes diagnosis and regression testing easier.
+**Hinglish:** Minimal reproducible example irrelevant code remove karke bug recreate karta hai. Exact input, expected/actual result aur runtime version report karo.
 
 [↑ Index](#question-index)
 
@@ -5083,9 +5083,9 @@ The smallest runnable program and environment description that still exhibits th
 
 **Why is coverage percent not sufficient for correctness?**
 
-**Level:** Intermediate
+**English:** Coverage shows executed code locations, not whether assertions are correct, boundaries explored or behavior requirements met. Pair it with purposeful test cases.
 
-Coverage shows executed code locations, not whether assertions are correct, boundaries explored or behavior requirements met. Pair it with purposeful test cases.
+**Hinglish:** Coverage sirf executed lines/branches ka indicator hai, correctness assertions ki quality nahi. Boundary, state, errors aur multi-step flows separately test karo.
 
 [↑ Index](#question-index)
 
@@ -5093,9 +5093,9 @@ Coverage shows executed code locations, not whether assertions are correct, boun
 
 **What is property-based testing?**
 
-**Level:** Advanced
+**English:** Generate many inputs and assert a broad invariant, such as sorting preserving the multiset. Useful for detecting overlooked cases; use reproducible failing seeds.
 
-Generate many inputs and assert a broad invariant, such as sorting preserving the multiset. Useful for detecting overlooked cases; use reproducible failing seeds.
+**Hinglish:** Property-based testing many generated inputs par invariant check karta hai, jaise sorting output nondecreasing. Failure shrink karke simpler counterexample mil sakta hai.
 
 [↑ Index](#question-index)
 
@@ -5103,9 +5103,9 @@ Generate many inputs and assert a broad invariant, such as sorting preserving th
 
 **What does strict deep equality in Node test utilities compare?**
 
-**Level:** Intermediate
+**English:** It recursively compares supported structures under documented strict semantics, unlike === reference identity. Consult the current assert docs for edge cases and prototype handling.
 
-It recursively compares supported structures under documented strict semantics, unlike === reference identity. Consult the current assert docs for edge cases and prototype handling.
+**Hinglish:** Node strict deep comparison nested values aur type/prototype-relevant details check karta hai. Equality contracts built-in type behavior ke hisab se read karo.
 
 [↑ Index](#question-index)
 
@@ -5113,9 +5113,9 @@ It recursively compares supported structures under documented strict semantics, 
 
 **How do you test an expected synchronous exception?**
 
-**Level:** Intermediate
+**English:** Wrap the action in an assertion expecting a throw, matching the relevant constructor or documented property. Do not match fragile error wording unless it is part of the contract.
 
-Wrap the action in an assertion expecting a throw, matching the relevant constructor or documented property. Do not match fragile error wording unless it is part of the contract.
+**Hinglish:** assert.throws ko function reference do jo expected error throw kare. Function pehle execute kar doge toh assertion exception observe nahi karegi.
 
 [↑ Index](#question-index)
 
@@ -5123,9 +5123,9 @@ Wrap the action in an assertion expecting a throw, matching the relevant constru
 
 **Why use assert.rejects for promises?**
 
-**Level:** Intermediate
+**English:** It waits for rejection and validates the failure. A synchronous throws assertion won't capture a later async rejection.
 
-It waits for rejection and validates the failure. A synchronous throws assertion won't capture a later async rejection.
+**Hinglish:** assert.rejects async promise rejection await karke check karta hai. assert.throws promise ke future rejection ko synchronous throw ki tarah nahi pakadta.
 
 [↑ Index](#question-index)
 
@@ -5133,9 +5133,9 @@ It waits for rejection and validates the failure. A synchronous throws assertion
 
 **How should snapshot tests be updated?**
 
-**Level:** Advanced
+**English:** Inspect changes against what users should see, then approve the updated expected artifact. Blind snapshot updates can conceal regressions.
 
-Inspect changes against what users should see, then approve the updated expected artifact. Blind snapshot updates can conceal regressions.
+**Hinglish:** Snapshot diffs inspect karo aur intentional changes only approve karo. Blind regeneration real regressions hide kar sakti hai.
 
 [↑ Index](#question-index)
 
@@ -5143,9 +5143,9 @@ Inspect changes against what users should see, then approve the updated expected
 
 **What is linting's role compared with tests?**
 
-**Level:** Intermediate
+**English:** Linting statically reports selected code patterns and mistakes. Runtime tests exercise behavior; neither alone establishes full correctness.
 
-Linting statically reports selected code patterns and mistakes. Runtime tests exercise behavior; neither alone establishes full correctness.
+**Hinglish:** Lint static problematic code patterns identify karta hai; tests runtime behavior verify karte hain. Dono complementary hain, complete correctness guarantee nahi.
 
 [↑ Index](#question-index)
 
@@ -5153,9 +5153,9 @@ Linting statically reports selected code patterns and mistakes. Runtime tests ex
 
 **What does a TypeScript type check guarantee for plain runtime input?**
 
-**Level:** Intermediate
+**English:** It catches compatible source-level type problems but emitted JavaScript cannot assume external values conform. Validate input at runtime boundaries.
 
-It catches compatible source-level type problems but emitted JavaScript cannot assume external values conform. Validate input at runtime boundaries.
+**Hinglish:** TypeScript type checks compile-time assumptions enforce karta hai. JSON/network/user data runtime validate nahi hota automatically; schema checks required.
 
 [↑ Index](#question-index)
 
@@ -5165,9 +5165,9 @@ It catches compatible source-level type problems but emitted JavaScript cannot a
 
 **Why make state transitions explicit in complex UI code?**
 
-**Level:** Intermediate
+**English:** Explicit events and transition rules make behavior inspectable and testable, avoiding combinations of unrelated flags that represent impossible states.
 
-Explicit events and transition rules make behavior inspectable and testable, avoiding combinations of unrelated flags that represent impossible states.
+**Hinglish:** Explicit states/events impossible combinations reduce karte hain aur transition tests easy banate hain. Loading/success/error/canceled flows clear rakho.
 
 [↑ Index](#question-index)
 
@@ -5175,9 +5175,9 @@ Explicit events and transition rules make behavior inspectable and testable, avo
 
 **When should a module expose a small public interface?**
 
-**Level:** Intermediate
+**English:** When internal representation may evolve or multiple consumers need a stable contract. Keep private implementation details behind exported functions or objects.
 
-When internal representation may evolve or multiple consumers need a stable contract. Keep private implementation details behind exported functions or objects.
+**Hinglish:** Small public API consumers ko internals se decouple karta hai. Implementation refactor karna easy aur unintended usage surface kam hota hai.
 
 [↑ Index](#question-index)
 
@@ -5185,9 +5185,9 @@ When internal representation may evolve or multiple consumers need a stable cont
 
 **How can a pure reducer simplify application state updates?**
 
-**Level:** Intermediate
+**English:** It maps previous state and action to a new state without network calls or mutations. Side effects belong in separate orchestration so transitions are reproducible.
 
-It maps previous state and action to a new state without network calls or mutations. Side effects belong in separate orchestration so transitions are reproducible.
+**Hinglish:** Pure reducer previous state aur action se next state produce karta hai without external side effects. Transition tests deterministic ho sakte hain.
 
 [↑ Index](#question-index)
 
@@ -5195,9 +5195,9 @@ It maps previous state and action to a new state without network calls or mutati
 
 **What is optimistic UI and its chief risk?**
 
-**Level:** Intermediate
+**English:** Display a predicted success before server confirmation to improve feedback. Reconcile using server results and design rollback/conflict behavior on failure.
 
-Display a predicted success before server confirmation to improve feedback. Reconcile using server results and design rollback/conflict behavior on failure.
+**Hinglish:** Optimistic UI server confirmation se pehle result show karti hai, faster feel. Failure/conflict par correct rollback or reconciliation required.
 
 [↑ Index](#question-index)
 
@@ -5205,9 +5205,9 @@ Display a predicted success before server confirmation to improve feedback. Reco
 
 **Why need idempotency for retries of payment-like actions?**
 
-**Level:** Intermediate
+**English:** Retries may duplicate an operation if a response was lost after server success. A server-recognized idempotency key and durable outcome record protect against repetition.
 
-Retries may duplicate an operation if a response was lost after server success. A server-recognized idempotency key and durable outcome record protect against repetition.
+**Hinglish:** Retryable action ke idempotency key se same logical request repeat hone par duplicate charge/order avoid ho sakta hai. Server atomicity enforce kare.
 
 [↑ Index](#question-index)
 
@@ -5215,9 +5215,9 @@ Retries may duplicate an operation if a response was lost after server success. 
 
 **What is eventual consistency in a distributed UI?**
 
-**Level:** Advanced
+**English:** Different replicas or views may temporarily disagree before updates converge. Communicate pending states, handle revisions and don't assume read-your-write without a guarantee.
 
-Different replicas or views may temporarily disagree before updates converge. Communicate pending states, handle revisions and don't assume read-your-write without a guarantee.
+**Hinglish:** Distributed components ka state immediately same nahi ho sakta, eventually converge hota hai. UI pending/stale indicator aur reconciliation design kare.
 
 [↑ Index](#question-index)
 
@@ -5225,9 +5225,9 @@ Different replicas or views may temporarily disagree before updates converge. Co
 
 **Why use immutable update patterns for shared state?**
 
-**Level:** Intermediate
+**English:** They make change boundaries easier to observe and avoid accidental mutations across consumers. Structural sharing can retain unchanged subobjects efficiently.
 
-They make change boundaries easier to observe and avoid accidental mutations across consumers. Structural sharing can retain unchanged subobjects efficiently.
+**Hinglish:** Immutable updates old state reference preserve karte hain aur change detection predictable hoti hai. Nested mutation accidentally shared history change kar sakti hai.
 
 [↑ Index](#question-index)
 
@@ -5235,9 +5235,9 @@ They make change boundaries easier to observe and avoid accidental mutations acr
 
 **How should feature flags be treated?**
 
-**Level:** Intermediate
+**English:** They permit conditional rollout and rollback, but flags need ownership, cleanup, privacy rules and failure defaults. Client flags aren't access-control enforcement.
 
-They permit conditional rollout and rollback, but flags need ownership, cleanup, privacy rules and failure defaults. Client flags aren't access-control enforcement.
+**Hinglish:** Feature flags temporary controlled rollout tools hain; defaults, testing, ownership aur expiry define karo. Authorization flag client-only trust mat karo.
 
 [↑ Index](#question-index)
 
@@ -5245,9 +5245,9 @@ They permit conditional rollout and rollback, but flags need ownership, cleanup,
 
 **What is progressive enhancement?**
 
-**Level:** Intermediate
+**English:** Start from essential functionality and layer improvements when browser capabilities support them. Test fallbacks instead of assuming all visitors have newest APIs.
 
-Start from essential functionality and layer improvements when browser capabilities support them. Test fallbacks instead of assuming all visitors have newest APIs.
+**Hinglish:** Progressive enhancement basic workflow broadly accessible rakhta hai, new API support milne par experience enhance karta hai. Fallback test karna zaroori hai.
 
 [↑ Index](#question-index)
 
@@ -5255,9 +5255,9 @@ Start from essential functionality and layer improvements when browser capabilit
 
 **Why should an API have pagination and bounded page sizes?**
 
-**Level:** Intermediate
+**English:** Unbounded responses amplify transfer, memory and processing costs. Use a deterministic sorting strategy and choose cursor or offset semantics based on expected changes.
 
-Unbounded responses amplify transfer, memory and processing costs. Use a deterministic sorting strategy and choose cursor or offset semantics based on expected changes.
+**Hinglish:** Bounded page size bandwidth, memory aur processing protect karta hai. Stable ordering aur cursor/offset contract user navigation predictable banate hain.
 
 [↑ Index](#question-index)
 
@@ -5265,9 +5265,9 @@ Unbounded responses amplify transfer, memory and processing costs. Use a determi
 
 **How can a client avoid inconsistent pagination during new writes?**
 
-**Level:** Advanced
+**English:** Cursor pagination with a stable ordering key often avoids shifting offset windows. Snapshot/version semantics may be needed if exact repeatability matters.
 
-Cursor pagination with a stable ordering key often avoids shifting offset windows. Snapshot/version semantics may be needed if exact repeatability matters.
+**Hinglish:** Changing data mein offset pagination duplicate/missing items de sakti hai. Stable ordering cursor aur optional snapshot version consistency improve karte hain.
 
 [↑ Index](#question-index)
 
@@ -5275,9 +5275,9 @@ Cursor pagination with a stable ordering key often avoids shifting offset window
 
 **What makes a useful error response contract?**
 
-**Level:** Intermediate
+**English:** Use consistent categorization and actionable fields, avoid leaking internal stack traces, and preserve context for safe retry or correction.
 
-Use consistent categorization and actionable fields, avoid leaking internal stack traces, and preserve context for safe retry or correction.
+**Hinglish:** Error contract stable code, clear user action aur safe context deta hai. Raw stack traces/private details expose nahi hone chahiye.
 
 [↑ Index](#question-index)
 
@@ -5285,9 +5285,9 @@ Use consistent categorization and actionable fields, avoid leaking internal stac
 
 **Why use correlation identifiers?**
 
-**Level:** Intermediate
+**English:** They connect related logs throughout an operation, making distributed diagnosis easier. Avoid placing secrets or unnecessary personal details into those identifiers.
 
-They connect related logs throughout an operation, making distributed diagnosis easier. Avoid placing secrets or unnecessary personal details into those identifiers.
+**Hinglish:** Correlation ID related operations ke logs connect karta hai, debugging distributed calls easy hota hai. ID mein unnecessary personal data ya secrets mat embed karo.
 
 [↑ Index](#question-index)
 
@@ -5295,9 +5295,9 @@ They connect related logs throughout an operation, making distributed diagnosis 
 
 **What does graceful degradation look like for unavailable APIs?**
 
-**Level:** Intermediate
+**English:** Preserve essential navigation and input, report an understandable failure, and provide a retry/fallback when safe. Don't silently display stale data as fresh.
 
-Preserve essential navigation and input, report an understandable failure, and provide a retry/fallback when safe. Don't silently display stale data as fresh.
+**Hinglish:** Unavailable dependency par essential UI/input preserve karo, clear retry/fallback do. Stale data ko fresh bolkar show mat karo.
 
 [↑ Index](#question-index)
 
@@ -5305,9 +5305,9 @@ Preserve essential navigation and input, report an understandable failure, and p
 
 **Why separate browser/server API contracts from implementation?**
 
-**Level:** Advanced
+**English:** A stable contract allows independent tests and changes while maintaining compatibility. Use versioning and deprecation policies when breaking existing consumers.
 
-A stable contract allows independent tests and changes while maintaining compatibility. Use versioning and deprecation policies when breaking existing consumers.
+**Hinglish:** Contract stable hone se frontend/backend independently change aur test kar sakte hain. Breaking changes version/deprecation rules se manage karo.
 
 [↑ Index](#question-index)
 
@@ -5315,9 +5315,9 @@ A stable contract allows independent tests and changes while maintaining compati
 
 **How should an app treat unsaved form input during navigation?**
 
-**Level:** Intermediate
+**English:** Warn when meaningful edits may be lost, persist drafts locally only when appropriate, and avoid storing sensitive fields without explicit reason. Restore only the correct user's data.
 
-Warn when meaningful edits may be lost, persist drafts locally only when appropriate, and avoid storing sensitive fields without explicit reason. Restore only the correct user's data.
+**Hinglish:** Meaningful unsaved edits lose hone se pehle warn karo. Draft persistence user-specific and privacy-aware rakho; sensitive fields automatically store na karo.
 
 [↑ Index](#question-index)
 
@@ -5325,9 +5325,9 @@ Warn when meaningful edits may be lost, persist drafts locally only when appropr
 
 **How do locale and timezone affect end-user validation?**
 
-**Level:** Intermediate
+**English:** Input formats, calendar conventions and comparison semantics vary. Parse explicit representations, handle display separately and avoid enforcing English-only assumptions.
 
-Input formats, calendar conventions and comparison semantics vary. Parse explicit representations, handle display separately and avoid enforcing English-only assumptions.
+**Hinglish:** Locale-dependent dates/numbers aur timezone parsing results change karte hain. Storage normalized format mein rakho aur display locale-specific karo.
 
 [↑ Index](#question-index)
 
@@ -5335,9 +5335,9 @@ Input formats, calendar conventions and comparison semantics vary. Parse explici
 
 **Why are race conditions possible without multiple JavaScript threads?**
 
-**Level:** Advanced
+**English:** Two asynchronous operations can both read old state, complete in different orders and commit conflicting updates. Use versioning, serialization or transactional boundaries as appropriate.
 
-Two asynchronous operations can both read old state, complete in different orders and commit conflicting updates. Use versioning, serialization or transactional boundaries as appropriate.
+**Hinglish:** Async results different order mein finish hoke stale reads commit kar sakte hain, even one JS thread. Version check, queue ya transaction use karo.
 
 [↑ Index](#question-index)
 
@@ -5345,9 +5345,9 @@ Two asynchronous operations can both read old state, complete in different order
 
 **Why separate authentication from authorization?**
 
-**Level:** Intermediate
+**English:** Authentication identifies the principal; authorization verifies allowed actions/resources. A verified login alone must not grant access to another user's records.
 
-Authentication identifies the principal; authorization verifies allowed actions/resources. A verified login alone must not grant access to another user's records.
+**Hinglish:** Authentication identity verify karta hai; authorization user ko specific data/action ki permission verify karta hai. Logged-in user automatically admin nahi.
 
 [↑ Index](#question-index)
 
@@ -5355,9 +5355,9 @@ Authentication identifies the principal; authorization verifies allowed actions/
 
 **How would you design a cross-tab single-writer coordination mechanism?**
 
-**Level:** Advanced
+**English:** Use a suitable host primitive such as Web Locks when supported or a server-side authoritative lock for shared data. Define ownership, timeout and recovery; localStorage flags alone are racy.
 
-Use a suitable host primitive such as Web Locks when supported or a server-side authoritative lock for shared data. Define ownership, timeout and recovery; localStorage flags alone are racy.
+**Hinglish:** Web Locks supported contexts mein ownership coordinate kar sakta hai; shared server data ke liye authoritative system lock useful hai. localStorage flag alone race-safe nahi.
 
 [↑ Index](#question-index)
 
@@ -5367,9 +5367,9 @@ Use a suitable host primitive such as Web Locks when supported or a server-side 
 
 **What does the year in ECMAScript 2026 mean?**
 
-**Level:** Intermediate
+**English:** It refers to the annual ECMA-262 publication, not a JavaScript package version. The living specification may already reflect completed proposals for a subsequent edition.
 
-It refers to the annual ECMA-262 publication, not a JavaScript package version. The living specification may already reflect completed proposals for a subsequent edition.
+**Hinglish:** ECMAScript 2026 annual specification edition ka naam hai, runtime package version nahi. Living draft next edition ke completed changes include kar sakta hai.
 
 [↑ Index](#question-index)
 
@@ -5377,9 +5377,9 @@ It refers to the annual ECMA-262 publication, not a JavaScript package version. 
 
 **How should a reader classify TC39 proposals before using them?**
 
-**Level:** Intermediate
+**English:** Look at the official proposal stage and annual specification inclusion. A stage 4 feature is completed, but real engine support is a separate compatibility question.
 
-Look at the official proposal stage and annual specification inclusion. A stage 4 feature is completed, but real engine support is a separate compatibility question.
+**Hinglish:** TC39 proposal stage aur annual inclusion separate check karo. Stage 4 finalized proposal hai, but engine support independently verify karo.
 
 [↑ Index](#question-index)
 
@@ -5387,9 +5387,9 @@ Look at the official proposal stage and annual specification inclusion. A stage 
 
 **What is the benefit of feature detection for new methods?**
 
-**Level:** Intermediate
+**English:** Checking that a capability exists enables a compatible fallback on older runtimes. Avoid guessing support by user-agent string or assuming specification publication equals browser availability.
 
-Checking that a capability exists enables a compatible fallback on older runtimes. Avoid guessing support by user-agent string or assuming specification publication equals browser availability.
+**Hinglish:** New API ke before typeof/capability check fallback choose karne deta hai. User-agent guessing aur published spec ko universal support mat samjho.
 
 [↑ Index](#question-index)
 
@@ -5397,9 +5397,9 @@ Checking that a capability exists enables a compatible fallback on older runtime
 
 **Why does the Temporal API distinguish Instant and PlainDate?**
 
-**Level:** Advanced
+**English:** An instant represents an absolute timeline point while a plain date describes a calendar date without an implied timezone. This avoids converting date-only values into accidental instants.
 
-An instant represents an absolute timeline point while a plain date describes a calendar date without an implied timezone. This avoids converting date-only values into accidental instants.
+**Hinglish:** Temporal.Instant exact timeline point hai; PlainDate date without timezone/instant represent karti hai, jaise birthday. Dono ko unnecessarily convert mat karo.
 
 [↑ Index](#question-index)
 
@@ -5407,9 +5407,9 @@ An instant represents an absolute timeline point while a plain date describes a 
 
 **What are import attributes intended to communicate?**
 
-**Level:** Intermediate
+**English:** A module import may include attributes indicating properties such as a JSON module type. Hosts may enforce that interpretation and supported attributes; test deployment tooling.
 
-A module import may include attributes indicating properties such as a JSON module type. Hosts may enforce that interpretation and supported attributes; test deployment tooling.
+**Hinglish:** Import attributes loader ko module type jaise JSON indicate karte hain. Host aur toolchain supported attributes determine karte hain.
 
 [↑ Index](#question-index)
 
@@ -5417,9 +5417,9 @@ A module import may include attributes indicating properties such as a JSON modu
 
 **Why is JSON module import different from fetch followed by JSON.parse?**
 
-**Level:** Intermediate
+**English:** Module loading uses host module resolution, module evaluation/caching and import attributes where required. Fetch is a networking API returning a response whose body must be consumed.
 
-Module loading uses host module resolution, module evaluation/caching and import attributes where required. Fetch is a networking API returning a response whose body must be consumed.
+**Hinglish:** JSON import module graph/resolution/evaluation rules follow karta hai. fetch response stream se body read/parse karta hai aur caching semantics different hain.
 
 [↑ Index](#question-index)
 
@@ -5427,9 +5427,9 @@ Module loading uses host module resolution, module evaluation/caching and import
 
 **What does Symbol.dispose express?**
 
-**Level:** Intermediate
+**English:** A synchronous disposal method for resources participating in explicit resource management. Define cleanup and use supported syntax or an explicit disposal call.
 
-A synchronous disposal method for resources participating in explicit resource management. Define cleanup and use supported syntax or an explicit disposal call.
+**Hinglish:** Symbol.dispose synchronous resource cleanup protocol ka method key hai. using declarations scope exit par supported disposer call kar sakti hain.
 
 [↑ Index](#question-index)
 
@@ -5437,9 +5437,9 @@ A synchronous disposal method for resources participating in explicit resource m
 
 **Why does await using need asynchronous disposal semantics?**
 
-**Level:** Advanced
+**English:** It permits awaiting asynchronous cleanup before leaving the scope. This matters when resource closing itself returns a promise; verify feature support.
 
-It permits awaiting asynchronous cleanup before leaving the scope. This matters when resource closing itself returns a promise; verify feature support.
+**Hinglish:** await using async disposal completion ka wait karta hai, useful async resource close operations ke liye. Runtime syntax aur Symbol.asyncDispose support check karo.
 
 [↑ Index](#question-index)
 
@@ -5447,9 +5447,9 @@ It permits awaiting asynchronous cleanup before leaving the scope. This matters 
 
 **What is a resizable ArrayBuffer intended to support?**
 
-**Level:** Intermediate
+**English:** A buffer can have a maximum byte size and change its current length where supported, enabling dynamic binary storage. Views may track length or become out of bounds depending on construction.
 
-A buffer can have a maximum byte size and change its current length where supported, enabling dynamic binary storage. Views may track length or become out of bounds depending on construction.
+**Hinglish:** Resizable ArrayBuffer current byte length ko maximum bound tak adjust karne deta hai. Fixed-length aur length-tracking views resize par differently behave karte hain.
 
 [↑ Index](#question-index)
 
@@ -5457,9 +5457,9 @@ A buffer can have a maximum byte size and change its current length where suppor
 
 **What is the risk of assuming a typed array's buffer length never changes?**
 
-**Level:** Advanced
+**English:** Resizable or growable backing memory can change lengths and view availability. Check supported buffer semantics and ensure operations handle current bounds safely.
 
-Resizable or growable backing memory can change lengths and view availability. Check supported buffer semantics and ensure operations handle current bounds safely.
+**Hinglish:** Resizable/growable buffer view length aur bounds change kar sakta hai. Code fixed initial length assume na kare aur access checks maintain kare.
 
 [↑ Index](#question-index)
 
@@ -5467,9 +5467,9 @@ Resizable or growable backing memory can change lengths and view availability. C
 
 **What is the purpose of Uint8Array base64 and hex helpers?**
 
-**Level:** Intermediate
+**English:** Supporting engines can encode/decode raw bytes to common textual representations directly. Such encodings are not encryption and do not conceal sensitive data.
 
-Supporting engines can encode/decode raw bytes to common textual representations directly. Such encodings are not encryption and do not conceal sensitive data.
+**Hinglish:** Uint8Array hex/base64 methods binary bytes aur text encoding convert karte hain. Encoding encryption nahi, secret bytes conceal nahi karti.
 
 [↑ Index](#question-index)
 
@@ -5477,9 +5477,9 @@ Supporting engines can encode/decode raw bytes to common textual representations
 
 **Why can Error cause improve debugging?**
 
-**Level:** Intermediate
+**English:** When wrapping a lower-level error, cause preserves the underlying value while providing additional context. Avoid leaking internal details to unauthorized clients.
 
-When wrapping a lower-level error, cause preserves the underlying value while providing additional context. Avoid leaking internal details to unauthorized clients.
+**Hinglish:** Error cause wrapped low-level error retain karta hai, high-level context ke saath debugging improving. Public response mein sensitive error details mat expose karo.
 
 [↑ Index](#question-index)
 
@@ -5487,9 +5487,9 @@ When wrapping a lower-level error, cause preserves the underlying value while pr
 
 **Why does Error.stack not form a stable machine-readable protocol?**
 
-**Level:** Advanced
+**English:** Stack formatting and support vary across engines and hosts. Use explicit error types, codes and context for durable program logic.
 
-Stack formatting and support vary across engines and hosts. Use explicit error types, codes and context for durable program logic.
+**Hinglish:** Error.stack text format engines aur hosts mein differ karta hai. Programmatic error contract stack strings parse karne ki jagah explicit types/codes rakhe.
 
 [↑ Index](#question-index)
 
@@ -5497,9 +5497,9 @@ Stack formatting and support vary across engines and hosts. Use explicit error t
 
 **What does Math.sumPrecise improve over a simple floating-point loop?**
 
-**Level:** Intermediate
+**English:** It accumulates an iterable of Number values with less loss caused by mixed magnitudes and cancellation. It still returns a floating-point result, not exact decimal arithmetic. Feature-detect before using it. An empty iterable returns negative zero.
 
-It accumulates an iterable of Number values with less loss caused by mixed magnitudes and cancellation. It still returns a floating-point result, not exact decimal arithmetic. Feature-detect before using it. An empty iterable returns negative zero.
+**Hinglish:** Math.sumPrecise varying magnitudes wale Number values ka precision loss kam karta hai. Output still floating point; empty iterable negative zero aur support check karo.
 
 [↑ Index](#question-index)
 
@@ -5507,9 +5507,9 @@ It accumulates an iterable of Number values with less loss caused by mixed magni
 
 **How can Iterator.concat connect separate data sources?**
 
-**Level:** Intermediate
+**English:** It lazily consumes iterables one after another instead of eagerly allocating a concatenated array. Iterators remain single-pass; closing or stopping iteration can release the active iterator.
 
-It lazily consumes iterables one after another instead of eagerly allocating a concatenated array. Iterators remain single-pass; closing or stopping iteration can release the active iterator.
+**Hinglish:** Iterator.concat iterables ko sequentially lazy consume karta hai, full concatenated array nahi banata. First infinite iterable baad wali sequence tak nahi pahunchne dega.
 
 [↑ Index](#question-index)
 
@@ -5517,9 +5517,9 @@ It lazily consumes iterables one after another instead of eagerly allocating a c
 
 **Why use Error.isError instead of instanceof Error across realms?**
 
-**Level:** Advanced
+**English:** The static check recognizes genuine Error objects, including those created in another realm. Prototype impersonation alone does not create an Error object. It is not a test that a value is safe to display.
 
-The static check recognizes genuine Error objects, including those created in another realm. Prototype impersonation alone does not create an Error object. It is not a test that a value is safe to display.
+**Hinglish:** Error.isError real Error object ko realm boundary ke across identify karta hai. instanceof constructor identity pe dependent hai; fake prototype Error brand nahi.
 
 [↑ Index](#question-index)
 
@@ -5527,9 +5527,9 @@ The static check recognizes genuine Error objects, including those created in an
 
 **What does Map.getOrInsert return for an existing key holding undefined?**
 
-**Level:** Intermediate
+**English:** It returns the stored undefined rather than adding the proposed default because key presence, not the truthiness of the current value, controls insertion. The ordinary get method alone cannot distinguish this situation from a missing key.
 
-It returns the stored undefined rather than adding the proposed default because key presence, not the truthiness of the current value, controls insertion. The ordinary get method alone cannot distinguish this situation from a missing key.
+**Hinglish:** Map.getOrInsert existing key present ho toh stored undefined bhi return karta hai. Missing key aur undefined value ko confuse nahi karta.
 
 [↑ Index](#question-index)
 
@@ -5537,9 +5537,9 @@ It returns the stored undefined rather than adding the proposed default because 
 
 **How does Map.getOrInsertComputed avoid unnecessary work?**
 
-**Level:** Advanced
+**English:** For an absent key it calls a supplied function to compute the value to insert. When the key is already present it returns the stored value and does not call the function. Avoid reentrant modifications to the same entry unless the semantics are intentional.
 
-For an absent key it calls a supplied function to compute the value to insert. When the key is already present it returns the stored value and does not call the function. Avoid reentrant modifications to the same entry unless the semantics are intentional.
+**Hinglish:** Map.getOrInsertComputed default function sirf absent key par run karta hai. Expensive computation repeated existing lookup par skip ho sakti hai.
 
 [↑ Index](#question-index)
 
@@ -5547,9 +5547,9 @@ For an absent key it calls a supplied function to compute the value to insert. W
 
 **When is WeakMap.getOrInsertComputed useful?**
 
-**Level:** Advanced
+**English:** It can lazily associate metadata with an eligible weak key without a separate presence check. The computed value is not an independent guarantee of the key staying reachable, and the collection still cannot be enumerated.
 
-It can lazily associate metadata with an eligible weak key without a separate presence check. The computed value is not an independent guarantee of the key staying reachable, and the collection still cannot be enumerated.
+**Hinglish:** WeakMap.getOrInsertComputed per-object metadata lazily initialize karta hai, bina independent key lifetime guarantee. Existing key par callback skip hota hai.
 
 [↑ Index](#question-index)
 
@@ -5557,9 +5557,9 @@ It can lazily associate metadata with an eligible weak key without a separate pr
 
 **How can the third JSON.parse reviver argument help decode a large integer?**
 
-**Level:** Advanced
+**English:** For primitive values newer engines expose original source text through the context argument. When a schema identifies an integer field, parse its original decimal text as BigInt instead of trusting a Number value which may already be rounded.
 
-For primitive values newer engines expose original source text through the context argument. When a schema identifies an integer field, parse its original decimal text as BigInt instead of trusting a Number value which may already be rounded.
+**Hinglish:** JSON.parse reviver context.source primitive ka original JSON fragment deta hai. Large schema-known integer ko rounded Number ke bajay source se BigInt parse karo.
 
 [↑ Index](#question-index)
 
@@ -5567,9 +5567,9 @@ For primitive values newer engines expose original source text through the conte
 
 **How does JSON.rawJSON change a serialization pipeline?**
 
-**Level:** Advanced
+**English:** It makes a validated primitive JSON fragment available for direct insertion during stringification. For instance, a BigInt replacer can supply decimal digits instead of a quoted string. The recipient may still round that number if its own parser uses Number.
 
-It makes a validated primitive JSON fragment available for direct insertion during stringification. For instance, a BigInt replacer can supply decimal digits instead of a quoted string. The recipient may still round that number if its own parser uses Number.
+**Hinglish:** JSON.rawJSON validated primitive JSON text directly stringify output mein insert karne deta hai. Receiving parser precision support still check karna padega.
 
 [↑ Index](#question-index)
 
@@ -5577,9 +5577,9 @@ It makes a validated primitive JSON fragment available for direct insertion duri
 
 **What is Float16Array useful for and what does it sacrifice?**
 
-**Level:** Intermediate
+**English:** It stores binary16 floating-point values in two bytes each, useful for compact numeric data where supported. It has less range and precision than Float32Array; use the compatible DataView operations for explicit endianness.
 
-It stores binary16 floating-point values in two bytes each, useful for compact numeric data where supported. It has less range and precision than Float32Array; use the compatible DataView operations for explicit endianness.
+**Hinglish:** Float16Array har element 2 bytes mein store karta hai, memory efficient for coarse numeric data. Range aur precision Float32Array se lower hai.
 
 [↑ Index](#question-index)
 
@@ -5587,9 +5587,9 @@ It stores binary16 floating-point values in two bytes each, useful for compact n
 
 **How do inline RegExp flag modifiers differ from global regex flags?**
 
-**Level:** Intermediate
+**English:** A modifier group such as (?i:abc) enables case-insensitive matching only within that group. Supported flag changes are scoped rather than applying to the entire expression. Test the syntax via a constructor on older engines.
 
-A modifier group such as (?i:abc) enables case-insensitive matching only within that group. Supported flag changes are scoped rather than applying to the entire expression. Test the syntax via a constructor on older engines.
+**Hinglish:** Inline regex modifier group limited portion mein flags enable/disable kar sakta hai, jaise (?i:abc). Entire pattern par global effect nahi.
 
 [↑ Index](#question-index)
 
@@ -5597,9 +5597,9 @@ A modifier group such as (?i:abc) enables case-insensitive matching only within 
 
 **Why is Temporal not identical to a Date replacement available everywhere?**
 
-**Level:** Advanced
+**English:** Temporal distinguishes concepts such as calendar dates, durations and time-zone-aware timestamps. The rolling specification can contain completed proposals before annual publication; use feature detection or a compatible library and do not assume every engine supports the API.
 
-Temporal distinguishes concepts such as calendar dates, durations and time-zone-aware timestamps. The rolling specification can contain completed proposals before annual publication; use feature detection or a compatible library and do not assume every engine supports the API.
+**Hinglish:** Temporal dates/durations/instants ko separate immutable concepts deta hai, but browser engines mein uniform support nahi. Feature detect ya suitable compatibility library choose karo.
 
 [↑ Index](#question-index)
 
@@ -5607,9 +5607,9 @@ Temporal distinguishes concepts such as calendar dates, durations and time-zone-
 
 **What does Math.f16round simulate without storing a typed array?**
 
-**Level:** Intermediate
+**English:** It returns the nearest binary16 value represented in a Number, so developers can inspect rounding or precision of half-precision data without an intermediate Float16Array.
 
-It returns the nearest binary16 value represented in a Number, so developers can inspect rounding or precision of half-precision data without an intermediate Float16Array.
+**Hinglish:** Math.f16round Number ko binary16 precision tak round karta hai without array allocate kiye. Half-precision data storage se pehle rounding preview useful hai.
 
 [↑ Index](#question-index)
 
@@ -5619,9 +5619,9 @@ It returns the nearest binary16 value represented in a Number, so developers can
 
 **What does event.stopPropagation not stop on the current target?**
 
-**Level:** Intermediate
+**English:** It prevents propagation to additional nodes, but other listeners on the same target still run unless stopImmediatePropagation is used. Neither method automatically cancels default browser behavior.
 
-It prevents propagation to additional nodes, but other listeners on the same target still run unless stopImmediatePropagation is used. Neither method automatically cancels default browser behavior.
+**Hinglish:** stopPropagation aage ke nodes block karta hai, same target ke other registered listeners still run kar sakte hain. stopImmediatePropagation same-target remaining bhi rokta hai.
 
 [↑ Index](#question-index)
 
@@ -5629,9 +5629,9 @@ It prevents propagation to additional nodes, but other listeners on the same tar
 
 **Why can document.write erase a completed page?**
 
-**Level:** Intermediate
+**English:** When used after a document has finished loading, it can implicitly open a new document and replace existing content. It is also an injection-sensitive sink; ordinary DOM construction is safer.
 
-When used after a document has finished loading, it can implicitly open a new document and replace existing content. It is also an injection-sensitive sink; ordinary DOM construction is safer.
+**Hinglish:** Document load ke baad document.write implicit document open karke old content replace kar sakta hai. Modern DOM methods use karo.
 
 [↑ Index](#question-index)
 
@@ -5639,9 +5639,9 @@ When used after a document has finished loading, it can implicitly open a new do
 
 **How does an import map resolve bare module specifiers in the browser?**
 
-**Level:** Intermediate
+**English:** A document can provide mappings from logical module specifier strings to module URLs. The map must be processed before imports depending on those mappings; it does not rewrite arbitrary fetch requests or provide bundling.
 
-A document can provide mappings from logical module specifier strings to module URLs. The map must be processed before imports depending on those mappings; it does not rewrite arbitrary fetch requests or provide bundling.
+**Hinglish:** Import map bare names ko URLs se map karta hai, jaise package alias in browser module. Module graph loading se pehle map process hona chahiye.
 
 [↑ Index](#question-index)
 
@@ -5649,9 +5649,9 @@ A document can provide mappings from logical module specifier strings to module 
 
 **What is the distinction between the global object and global lexical bindings?**
 
-**Level:** Intermediate
+**English:** In a classic browser script, top-level let and const are not properties of globalThis, unlike ordinary top-level var declarations under normal global property rules. Module-level declarations remain module-scoped.
 
-In a classic browser script, top-level let and const are not properties of globalThis, unlike ordinary top-level var declarations under normal global property rules. Module-level declarations remain module-scoped.
+**Hinglish:** Classic script global let/const globalThis properties nahi bante; ordinary top-level var common global property case hai. ESM declarations module scope mein hain.
 
 [↑ Index](#question-index)
 
@@ -5659,9 +5659,9 @@ In a classic browser script, top-level let and const are not properties of globa
 
 **Why can Promise.resolve not turn an expensive synchronous callback into background computation?**
 
-**Level:** Advanced
+**English:** Promise microtasks still execute on the same JavaScript execution agent. Moving CPU-intensive work off that agent generally requires workers or another host mechanism; awaiting a promise alone cannot prevent UI stalls.
 
-Promise microtasks still execute on the same JavaScript execution agent. Moving CPU-intensive work off that agent generally requires workers or another host mechanism; awaiting a promise alone cannot prevent UI stalls.
+**Hinglish:** Promise.resolve CPU-heavy synchronous computation ko background thread mein move nahi karta. Work already same execution agent par CPU use karta hai; worker needed ho sakta hai.
 
 [↑ Index](#question-index)
 
@@ -5669,9 +5669,9 @@ Promise microtasks still execute on the same JavaScript execution agent. Moving 
 
 **How do web components separate a public API from internal DOM structure?**
 
-**Level:** Intermediate
+**English:** Custom elements expose a public interface such as properties, methods, events and slots. Shadow DOM can isolate tree structure and styling rules, but is not a security sandbox.
 
-Custom elements expose a public interface such as properties, methods, events and slots. Shadow DOM can isolate tree structure and styling rules, but is not a security sandbox.
+**Hinglish:** Custom element properties/methods/events API expose karta hai; shadow DOM internal structure/style encapsulate karta hai. Shadow DOM security boundary nahi.
 
 [↑ Index](#question-index)
 
@@ -5679,9 +5679,9 @@ Custom elements expose a public interface such as properties, methods, events an
 
 **How should requestIdleCallback be used on a busy page?**
 
-**Level:** Advanced
+**English:** Schedule noncritical, interruptible work and consult the deadline; it may be deferred if frames are busy. Supply a timeout when bounded scheduling is needed and feature-detect because support differs.
 
-Schedule noncritical, interruptible work and consult the deadline; it may be deferred if frames are busy. Supply a timeout when bounded scheduling is needed and feature-detect because support differs.
+**Hinglish:** requestIdleCallback noncritical work idle periods mein chala sakta hai; deadline inspect karke chunks use karo. Delay indefinite ho sakta hai, timeout/support check karo.
 
 [↑ Index](#question-index)
 
@@ -5689,9 +5689,9 @@ Schedule noncritical, interruptible work and consult the deadline; it may be def
 
 **How do transferable objects differ from shared memory between workers?**
 
-**Level:** Advanced
+**English:** A transferred ArrayBuffer changes ownership and its source becomes detached. A SharedArrayBuffer remains concurrently accessible; synchronization with Atomics and relevant host security requirements matters.
 
-A transferred ArrayBuffer changes ownership and its source becomes detached. A SharedArrayBuffer remains concurrently accessible; synchronization with Atomics and relevant host security requirements matters.
+**Hinglish:** Transferred buffer source se detached hoke destination ownership mein jata hai; SharedArrayBuffer concurrently accessible hota hai. Shared writes synchronization require karti hain.
 
 [↑ Index](#question-index)
 
@@ -5699,9 +5699,9 @@ A transferred ArrayBuffer changes ownership and its source becomes detached. A S
 
 **What does the browser Permissions API tell an application?**
 
-**Level:** Intermediate
+**English:** Where supported, it reports the current permission state for an applicable permission descriptor. It does not itself grant access; actual prompts and API-specific policy still determine permission.
 
-Where supported, it reports the current permission state for an applicable permission descriptor. It does not itself grant access; actual prompts and API-specific policy still determine permission.
+**Hinglish:** Permissions API applicable descriptor ka granted/denied/prompt status report kar sakta hai. Permission grant khud nahi karta aur actual API policy still applies.
 
 [↑ Index](#question-index)
 
@@ -5709,9 +5709,9 @@ Where supported, it reports the current permission state for an applicable permi
 
 **What is a Web Worker unable to access directly?**
 
-**Level:** Intermediate
+**English:** A dedicated worker runs without direct access to the page DOM and communicates through messages or deliberately shared memory. It has a worker global context with a different API surface.
 
-A dedicated worker runs without direct access to the page DOM and communicates through messages or deliberately shared memory. It has a worker global context with a different API surface.
+**Hinglish:** Dedicated Web Worker page DOM ko direct access nahi karta. Main thread se messages exchange karke UI update karwana hota hai.
 
 [↑ Index](#question-index)
 
@@ -5719,9 +5719,9 @@ A dedicated worker runs without direct access to the page DOM and communicates t
 
 **Why do browser modules need a server during local testing?**
 
-**Level:** Advanced
+**English:** Loading a module graph directly from file URLs can run into origin and module fetch restrictions that differ from a served site. Use a local HTTP server and correct MIME types to model deployment accurately.
 
-Loading a module graph directly from file URLs can run into origin and module fetch restrictions that differ from a served site. Use a local HTTP server and correct MIME types to model deployment accurately.
+**Hinglish:** file URLs ke origin restrictions aur module fetch MIME rules actual hosting se differ kar sakte hain. Local HTTP server par test karo.
 
 [↑ Index](#question-index)
 
@@ -5729,9 +5729,9 @@ Loading a module graph directly from file URLs can run into origin and module fe
 
 **What is a JavaScript realm?**
 
-**Level:** Intermediate
+**English:** It groups a global environment and intrinsic objects such as its own Array and Error constructors. Objects crossing realms can therefore fail constructor identity tests while retaining their underlying built-in brand.
 
-It groups a global environment and intrinsic objects such as its own Array and Error constructors. Objects crossing realms can therefore fail constructor identity tests while retaining their underlying built-in brand.
+**Hinglish:** Realm apna global environment aur intrinsic constructors rakhta hai. Cross-realm object ka instanceof fail ho sakta hai, brand-preserving checks fir bhi work.
 
 [↑ Index](#question-index)
 
@@ -5740,10 +5740,6 @@ It groups a global environment and intrinsic objects such as its own Array and E
 ### O001
 
 **Default only for undefined**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
@@ -5755,17 +5751,15 @@ const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 [7,null,0]
 ```
 
-The default is applied only to undefined, not all falsy or null values.
+**English:** The default is applied only to undefined, not all falsy or null values.
+
+**Hinglish:** choose() ko undefined milne par default 7 use hota hai; null aur 0 explicitly pass hue hain, isliye waise hi remain hote hain.
 
 [↑ Index](#question-index)
 
 ### O002
 
 **Sparse array membership**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
@@ -5777,17 +5771,15 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 [false,false,true,-1]
 ```
 
-A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
+**English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
+
+**Hinglish:** Index 0 absent hai, isliye hasOwn aur in false. includes hole ko undefined samajhta hai, indexOf hole skip karke -1 deta hai.
 
 [↑ Index](#question-index)
 
 ### O003
 
 **Array reference replacement**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
@@ -5799,17 +5791,15 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 [8,1,2]
 ```
 
-Spread copies the containing array, not nested objects.
+**English:** Spread copies the containing array, not nested objects.
+
+**Hinglish:** Spread array container ka copy banata hai but nested object share hai; b[0].n change se a mein 8, push sirf b ki length badhata hai.
 
 [↑ Index](#question-index)
 
 ### O004
 
 **Numeric string sorting**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return [22,3,12,1].sort();
@@ -5821,17 +5811,15 @@ return [22,3,12,1].sort();
 [1,12,22,3]
 ```
 
-Default sort compares the string representations lexicographically.
+**English:** Default sort compares the string representations lexicographically.
+
+**Hinglish:** Default sort numbers ko text jaise order karta hai; '1', '12', '22', '3' ka lexical order numeric ascending nahi.
 
 [↑ Index](#question-index)
 
 ### O005
 
 **Stable order under equal comparison**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
@@ -5843,17 +5831,15 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 ["b","a","c"]
 ```
 
-Modern stable sort preserves relative order for equal comparator keys.
+**English:** Modern stable sort preserves relative order for equal comparator keys.
+
+**Hinglish:** Key 1 wala b pehle aata hai, key 2 wale a aur c pehle se relative order mein rehte hain: stable sort ka result b,a,c.
 
 [↑ Index](#question-index)
 
 ### O006
 
 **Sort copy mutation check**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
@@ -5865,17 +5851,15 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 [[4,1,3],[1,3,4]]
 ```
 
-ToSorted sorts a copy; the receiver remains unchanged.
+**English:** ToSorted sorts a copy; the receiver remains unchanged.
+
+**Hinglish:** toSorted new sorted copy [1,3,4] banata hai; a apni original order [4,1,3] retain karta hai.
 
 [↑ Index](#question-index)
 
 ### O007
 
 **Remove versus copied splice**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
@@ -5887,17 +5871,15 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 [["a","b","c"],["a","x","y","c"]]
 ```
 
-ToSpliced returns the updated array instead of mutating the input.
+**English:** ToSpliced returns the updated array instead of mutating the input.
+
+**Hinglish:** toSpliced b se index 1 ka element hata ke x,y insert karta hai; a unchanged rehta hai. Result copied array mein a,x,y,c.
 
 [↑ Index](#question-index)
 
 ### O008
 
 **Negative with index**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=[7,8,9]; return [a.with(-2,5),a];
@@ -5909,17 +5891,15 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 [[7,5,9],[7,8,9]]
 ```
 
-A negative index counts from the end; with returns a fresh copy.
+**English:** A negative index counts from the end; with returns a fresh copy.
+
+**Hinglish:** Index -2 yani second-last element 8 ki jagah 5. with fresh array return karta hai; original [7,8,9] same.
 
 [↑ Index](#question-index)
 
 ### O009
 
 **Array flattening depth**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return [1,[2,[3,[4]]]].flat(2);
@@ -5931,17 +5911,15 @@ return [1,[2,[3,[4]]]].flat(2);
 [1,2,3,[4]]
 ```
 
-Depth 2 removes at most two layers of nested arrays.
+**English:** Depth 2 removes at most two layers of nested arrays.
+
+**Hinglish:** flat(2) sirf do nesting levels remove karta hai; sabse andar [4] abhi array rehta hai.
 
 [↑ Index](#question-index)
 
 ### O010
 
 **FlatMap with missing items**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
@@ -5953,17 +5931,15 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 [3,30]
 ```
 
-Returning an empty array removes an item; one-element or multi-element arrays emit results.
+**English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
+
+**Hinglish:** 2 aur 4 even hain toh empty arrays emit aur flatten ho jaati hain. Odd 3 se [3,30] output milta hai.
 
 [↑ Index](#question-index)
 
 ### O011
 
 **Reduce initial accumulator**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return [2,3,5].reduce((acc,n)=>acc+n,10);
@@ -5975,17 +5951,15 @@ return [2,3,5].reduce((acc,n)=>acc+n,10);
 20
 ```
 
-The initial accumulator participates before the first element.
+**English:** The initial accumulator participates before the first element.
+
+**Hinglish:** Accumulator shuruaat mein 10 hai, phir 2+3+5 add hoke 20. Initial value sum ka part hai.
 
 [↑ Index](#question-index)
 
 ### O012
 
 **Reduce sparse array without initial**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [,5,,2].reduce((a,b)=>a-b);
@@ -5997,17 +5971,15 @@ return [,5,,2].reduce((a,b)=>a-b);
 3
 ```
 
-Reduce chooses the first present element as its accumulator, then skips holes.
+**English:** Reduce chooses the first present element as its accumulator, then skips holes.
+
+**Hinglish:** Pehla present value 5 accumulator hai, holes skip ho jaate hain, last 2 subtract karke 3.
 
 [↑ Index](#question-index)
 
 ### O013
 
 **Array.from map callback**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return Array.from({length:4},(_,i)=>2*i+1);
@@ -6019,17 +5991,15 @@ return Array.from({length:4},(_,i)=>2*i+1);
 [1,3,5,7]
 ```
 
-Array.from reads the array-like length and invokes the mapper for successive indices.
+**English:** Array.from reads the array-like length and invokes the mapper for successive indices.
+
+**Hinglish:** Array.from length 4 se indices 0,1,2,3 banata hai; 2*i+1 se odd sequence 1,3,5,7.
 
 [↑ Index](#question-index)
 
 ### O014
 
 **Array constructor versus of**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
@@ -6041,17 +6011,15 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 [4,1,false]
 ```
 
-A single numeric Array constructor argument establishes length, not an element.
+**English:** A single numeric Array constructor argument establishes length, not an element.
+
+**Hinglish:** new Array(4) chaar holes banata hai, Array.of(4) actual single element. Pehle array ka index 0 own property nahi.
 
 [↑ Index](#question-index)
 
 ### O015
 
 **Map's NaN key equality**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m.get(NaN)];
@@ -6063,17 +6031,15 @@ const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m
 [1,"updated"]
 ```
 
-Map matches both NaN values using SameValueZero.
+**English:** Map matches both NaN values using SameValueZero.
+
+**Hinglish:** Number('x') NaN hai; Map SameValueZero se existing NaN key update karta hai. Ek hi entry updated value rakhti hai.
 
 [↑ Index](#question-index)
 
 ### O016
 
 **Set objects and primitive identities**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
@@ -6085,17 +6051,15 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 [2,2]
 ```
 
-Object keys use identity, while signed zeros and NaN follow SameValueZero.
+**English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
+
+**Hinglish:** a aur b alag objects hain, a repeat ignore; signed zeros ek value aur NaN ek value, dono sets size 2.
 
 [↑ Index](#question-index)
 
 ### O017
 
 **Map reinsertion order**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
@@ -6107,17 +6071,15 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 [["q",2],["p",4]]
 ```
 
-Replacement preserves position, while deletion followed by insertion appends a key.
+**English:** Replacement preserves position, while deletion followed by insertion appends a key.
+
+**Hinglish:** Existing p update se order same, delete/reinsert par p last mein aata hai. Ab q=2 then p=4.
 
 [↑ Index](#question-index)
 
 ### O018
 
 **GroupBy key coercion**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
@@ -6129,17 +6091,15 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 [true,[2],[1,3]]
 ```
 
-Object.groupBy stores coerced keys in a null-prototype object.
+**English:** Object.groupBy stores coerced keys in a null-prototype object.
+
+**Hinglish:** Object.groupBy parity keys 0,1 property strings bante hain, result null-prototype; even [2], odd [1,3].
 
 [↑ Index](#question-index)
 
 ### O019
 
 **Map.groupBy identity**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m.size,m.get(keyA),m.get(keyB)];
@@ -6151,17 +6111,15 @@ const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m
 [2,[1,3],[2]]
 ```
 
-Map.groupBy uses original key identities, not string coercion.
+**English:** Map.groupBy uses original key identities, not string coercion.
+
+**Hinglish:** Map.groupBy keyA aur keyB actual object identities use karta hai. Odd [1,3] keyA par, even [2] keyB par.
 
 [↑ Index](#question-index)
 
 ### O020
 
 **Set operations without mutation**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.difference(b)],[...a]];
@@ -6173,17 +6131,15 @@ const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.
 [[2],[1,3],[1,2,3]]
 ```
 
-These operations create new sets and do not mutate the input.
+**English:** These operations create new sets and do not mutate the input.
+
+**Hinglish:** Intersection common 2, difference 1,3; dono methods new sets dete hain so a unchanged [1,2,3].
 
 [↑ Index](#question-index)
 
 ### O021
 
 **Object integer-like key ordering**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
@@ -6195,17 +6151,15 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 ["2","10","z","a"]
 ```
 
-Index-like property names precede other string keys and are numerically ordered.
+**English:** Index-like property names precede other string keys and are numerically ordered.
+
+**Hinglish:** Integer-like keys numeric order 2,10 pehle, phir z,a insertion order mein.
 
 [↑ Index](#question-index)
 
 ### O022
 
 **Own keys versus inherited keys**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
@@ -6217,17 +6171,15 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 [["y"],true,false]
 ```
 
-Object.keys enumerates own enumerable keys; in traverses prototypes.
+**English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
+
+**Hinglish:** y own enumerable key hai, x prototype se inherited hai; in true aur hasOwn false.
 
 [↑ Index](#question-index)
 
 ### O023
 
 **Object property descriptor flags**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
@@ -6239,17 +6191,15 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 [[],false]
 ```
 
-New descriptor flags omitted in defineProperty default to false.
+**English:** New descriptor flags omitted in defineProperty default to false.
+
+**Hinglish:** defineProperty omitted flags false karta hai, n non-enumerable aur non-writable; keys empty.
 
 [↑ Index](#question-index)
 
 ### O024
 
 **Symbol property enumeration**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
@@ -6261,17 +6211,15 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 [["a"],2,1]
 ```
 
-Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
+**English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
+
+**Hinglish:** Object.keys symbol ignore karke sirf a deta hai; Reflect.ownKeys dono aur getOwnPropertySymbols ek symbol.
 
 [↑ Index](#question-index)
 
 ### O025
 
 **Assign invokes a setter**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
@@ -6283,17 +6231,15 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 [6]
 ```
 
-Assignment semantics can invoke the target's setter.
+**English:** Assignment semantics can invoke the target's setter.
+
+**Hinglish:** Object.assign target ke n setter se assignment karta hai; setter seen mein 6 push karta hai.
 
 [↑ Index](#question-index)
 
 ### O026
 
 **Spread converts getter to data property**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
@@ -6305,17 +6251,15 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 [1,1,1]
 ```
 
-Spread reads the getter once, then creates an ordinary data property.
+**English:** Spread reads the getter once, then creates an ordinary data property.
+
+**Hinglish:** Spread getter ek baar read karke plain data property banata hai. Dono reads 1 aur count bhi 1.
 
 [↑ Index](#question-index)
 
 ### O027
 
 **Freeze shallow mutation**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
@@ -6327,17 +6271,15 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 [true,9]
 ```
 
-Freeze prevents changing outer own properties, not referenced objects.
+**English:** Freeze prevents changing outer own properties, not referenced objects.
+
+**Hinglish:** Outer object frozen hai, nested x object frozen nahi; 9 update ho jata hai.
 
 [↑ Index](#question-index)
 
 ### O028
 
 **Structured graph clone**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
@@ -6349,17 +6291,15 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 [true,true,1]
 ```
 
-Structured clone preserves graph cycles in the copied result.
+**English:** Structured clone preserves graph cycles in the copied result.
+
+**Hinglish:** Clone naya object hai, but self cycle naye clone ko point karti hai; x ka 1 preserve hai.
 
 [↑ Index](#question-index)
 
 ### O029
 
 **Private fields inherited methods**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
@@ -6371,17 +6311,15 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 7
 ```
 
-The derived instance includes private elements initialized by the base constructor.
+**English:** The derived instance includes private elements initialized by the base constructor.
+
+**Hinglish:** B construction A ka private slot initialize karta hai; inherited get correctly this.#x se 7 deta hai.
 
 [↑ Index](#question-index)
 
 ### O030
 
 **Static field initialization count**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
@@ -6393,17 +6331,15 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 [1,2,3]
 ```
 
-Static field evaluation runs once, instance field evaluation runs per construction.
+**English:** Static field evaluation runs once, instance field evaluation runs per construction.
+
+**Hinglish:** Static total class create par 1; first instance value 2 aur second value 3. Counter har instance initialization par increment.
 
 [↑ Index](#question-index)
 
 ### O031
 
 **Subclass method receiver**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
@@ -6415,17 +6351,15 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 "B!"
 ```
 
-Super chooses the base method but uses the derived receiver.
+**English:** Super chooses the base method but uses the derived receiver.
+
+**Hinglish:** super.show parent method select karta hai but this B instance hai. label B aur suffix !, result B!.
 
 [↑ Index](#question-index)
 
 ### O032
 
 **Constructor return overrides instance**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 function A(){this.n=1;return {n:2}} return new A().n;
@@ -6437,17 +6371,15 @@ function A(){this.n=1;return {n:2}} return new A().n;
 2
 ```
 
-Ordinary constructor explicit object returns can replace the constructed instance.
+**English:** Ordinary constructor explicit object returns can replace the constructed instance.
+
+**Hinglish:** Constructor this.n=1 assign karta hai, but explicit returned object {n:2} actual result replace karta hai.
 
 [↑ Index](#question-index)
 
 ### O033
 
 **Bound constructor ignores bound receiver**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 function User(name){this.name=name} const other={}; const Bound=User.bind(other,'Asha'); const u=new Bound(); return [u.name,other.name===undefined,u instanceof User];
@@ -6459,17 +6391,15 @@ function User(name){this.name=name} const other={}; const Bound=User.bind(other,
 ["Asha",true,true]
 ```
 
-Construction uses a newly created receiver; bound leading arguments still apply.
+**English:** Construction uses a newly created receiver; bound leading arguments still apply.
+
+**Hinglish:** new Bound bound receiver other ko ignore karta hai; name Asha bound argument se milta hai, new instance User ka hai.
 
 [↑ Index](#question-index)
 
 ### O034
 
 **Closure per factory**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),b(),a()];
@@ -6481,17 +6411,15 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 [1,2,1,3]
 ```
 
-Each factory invocation establishes a separate captured environment.
+**English:** Each factory invocation establishes a separate captured environment.
+
+**Hinglish:** a aur b separate closure counters hain: a 1,2; b first 1; a again 3.
 
 [↑ Index](#question-index)
 
 ### O035
 
 **Shared outer binding**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let score=1; const get=()=>score; score=9; return get();
@@ -6503,17 +6431,15 @@ let score=1; const get=()=>score; score=9; return get();
 9
 ```
 
-Closures read the binding's current value, not its original snapshot.
+**English:** Closures read the binding's current value, not its original snapshot.
+
+**Hinglish:** Closure score binding ko live read karta hai, initial snapshot 1 nahi; assignment ke baad 9 return.
 
 [↑ Index](#question-index)
 
 ### O036
 
 **Loop lexical bindings**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
@@ -6525,17 +6451,15 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 [[3,3,3],[0,1,2]]
 ```
 
-Var shares a function binding while let provides per-iteration bindings.
+**English:** Var shares a function binding while let provides per-iteration bindings.
+
+**Hinglish:** var callbacks ek i binding share karte hain jo loop end par 3. let callbacks har j binding se 0,1,2.
 
 [↑ Index](#question-index)
 
 ### O037
 
 **Named function expression recursion**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),typeof recur];
@@ -6547,17 +6471,15 @@ const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),t
 [8,"undefined"]
 ```
 
-The inner function name is available recursively but not as an outer binding.
+**English:** The inner function name is available recursively but not as an outer binding.
+
+**Hinglish:** Inner recur name recursion mein visible hai; fib(6)=8. Outer scope mein recur undeclared hai, typeof undefined.
 
 [↑ Index](#question-index)
 
 ### O038
 
 **Bound arguments precedence**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f.bind({base:99},3); return [f(4),g()];
@@ -6569,17 +6491,15 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 [16,15]
 ```
 
-Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
+**English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
+
+**Hinglish:** f initial base 10 aur a=2 retain karta hai; f(4)=16. g additional b=3 bind karta hai, new receiver ignored; 15.
 
 [↑ Index](#question-index)
 
 ### O039
 
 **Arrow call receiver ignored**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({n:9});
@@ -6591,17 +6511,15 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 4
 ```
 
-The arrow captures the surrounding method call receiver.
+**English:** The arrow captures the surrounding method call receiver.
+
+**Hinglish:** Arrow this original obj.make call se capture karta hai. fn.call({n:9}) receiver change nahi karta, output 4.
 
 [↑ Index](#question-index)
 
 ### O040
 
 **Rest parameter length**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
@@ -6613,17 +6531,15 @@ function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 [1,1,2,[3,4]]
 ```
 
-Function.length stops before the first default parameter and excludes rest parameters.
+**English:** Function.length stops before the first default parameter and excludes rest parameters.
+
+**Hinglish:** Function.length first default se pehle sirf a count karta hai. b default 2, rest [3,4].
 
 [↑ Index](#question-index)
 
 ### O041
 
 **Default parameter environment**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 const x=4; function f(a=x){let x=8;return a} return f();
@@ -6635,17 +6551,15 @@ const x=4; function f(a=x){let x=8;return a} return f();
 4
 ```
 
-Default evaluation sees its surrounding lexical environment, not later body bindings.
+**English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
+
+**Hinglish:** Default a=x evaluate hone par body ka let x=8 visible nahi; outer x=4 use hota hai.
 
 [↑ Index](#question-index)
 
 ### O042
 
 **Destructuring lazy default**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
@@ -6657,17 +6571,15 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 [null,1,1]
 ```
 
-Null is retained; only the missing y triggers the default expression.
+**English:** Null is retained; only the missing y triggers the default expression.
+
+**Hinglish:** x null explicitly available hai, default skip. y absent hai toh hits ek baar increment, y=1.
 
 [↑ Index](#question-index)
 
 ### O043
 
 **Object rest drops specified keys**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
@@ -6679,17 +6591,15 @@ const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
 [1,{"b":2,"c":3}]
 ```
 
-Object rest collects remaining own enumerable properties.
+**English:** Object rest collects remaining own enumerable properties.
+
+**Hinglish:** Destructuring a separate 1 leta hai aur rest remaining enumerable {b:2,c:3} collect karta hai.
 
 [↑ Index](#question-index)
 
 ### O044
 
 **Rest and spread iteration**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4,5]));
@@ -6701,17 +6611,15 @@ function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4
 11
 ```
 
-Set removes the duplicate and spread passes the iterable values as arguments.
+**English:** Set removes the duplicate and spread passes the iterable values as arguments.
+
+**Hinglish:** Set duplicate 2 remove karta hai. Spread 2,4,5 arguments banata hai aur reduce total 11.
 
 [↑ Index](#question-index)
 
 ### O045
 
 **Nullish assignment lazy evaluation**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
@@ -6723,17 +6631,15 @@ let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
 [0,1,1]
 ```
 
-Only b is nullish, so the right operand is evaluated once.
+**English:** Only b is nullish, so the right operand is evaluated once.
+
+**Hinglish:** a=0 nullish nahi, increment skip. b=null ke liye ++n evaluate hokar b=1, n=1.
 
 [↑ Index](#question-index)
 
 ### O046
 
 **Short-circuit with truthy data**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return [0||8,0??8,'ok'&&6,false&&6];
@@ -6745,17 +6651,15 @@ return [0||8,0??8,'ok'&&6,false&&6];
 [8,0,6,false]
 ```
 
-Logical operators can return their operands instead of a boolean.
+**English:** Logical operators can return their operands instead of a boolean.
+
+**Hinglish:** OR 0 ko falsy maan kar 8; ?? 0 preserve. 'ok' truthy toh AND 6, false par false hi.
 
 [↑ Index](#question-index)
 
 ### O047
 
 **Optional chaining side effects**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
@@ -6767,17 +6671,15 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 [true,0]
 ```
 
-The optional access short-circuits without evaluating its computed key.
+**English:** The optional access short-circuits without evaluating its computed key.
+
+**Hinglish:** o null hone se computed key ++n evaluate nahi hota. v undefined aur n=0.
 
 [↑ Index](#question-index)
 
 ### O048
 
 **Object string coercion hint**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}}; return [obj+2,String(obj),seen];
@@ -6789,17 +6691,15 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 [5,"3",["default","string"]]
 ```
 
-Addition requests default primitive conversion; String requests the string hint.
+**English:** Addition requests default primitive conversion; String requests the string hint.
+
+**Hinglish:** Addition default hint se primitive 3 lekar 5, String string hint se '3'. seen dono hints capture karta hai.
 
 [↑ Index](#question-index)
 
 ### O049
 
 **Loose equality empty string**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [''==0,''===0,null==undefined,null==0];
@@ -6811,17 +6711,15 @@ return [''==0,''===0,null==undefined,null==0];
 [true,false,true,false]
 ```
 
-Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
+**English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
+
+**Hinglish:** Loose equality empty string ko 0 bana deti hai; strict coercion nahi. null==undefined special true, null==0 false.
 
 [↑ Index](#question-index)
 
 ### O050
 
 **Object.is signed zero**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
@@ -6833,17 +6731,15 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 [true,false,true,false]
 ```
 
-Object.is differs from strict equality for NaN and signed zero.
+**English:** Object.is differs from strict equality for NaN and signed zero.
+
+**Hinglish:** Strict equality signed zeros same aur NaN unequal; Object.is exact opposite in dono corner cases.
 
 [↑ Index](#question-index)
 
 ### O051
 
 **Boolean object truthiness**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
@@ -6855,17 +6751,15 @@ const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 [true,false,false]
 ```
 
-The wrapper object is truthy even when its held primitive is false.
+**English:** The wrapper object is truthy even when its held primitive is false.
+
+**Hinglish:** new Boolean(false) object truthy hai. valueOf false primitive deta hai, object itself false primitive ke strict equal nahi.
 
 [↑ Index](#question-index)
 
 ### O052
 
 **Safe integer boundary**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
@@ -6877,17 +6771,15 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 [true,true,false]
 ```
 
-Beyond the safe boundary, distinct integer intentions can round to the same Number.
+**English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
+
+**Hinglish:** Safe limit ke baad n+1 aur n+2 same representable Number ho sakte hain; n safe, n+1 unsafe.
 
 [↑ Index](#question-index)
 
 ### O053
 
 **BigInt quotient and remainder**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [String(-11n/4n),String(-11n%4n)];
@@ -6899,17 +6791,15 @@ return [String(-11n/4n),String(-11n%4n)];
 ["-2","-3"]
 ```
 
-BigInt division truncates toward zero; its remainder retains the dividend's sign.
+**English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
+
+**Hinglish:** -11n/4n truncate toward zero se -2n, remainder -3n. String conversion n suffix hata kar text output deta hai.
 
 [↑ Index](#question-index)
 
 ### O054
 
 **Number conversion selection**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
@@ -6921,17 +6811,15 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 [0,16,true,5]
 ```
 
-Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
+**English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
+
+**Hinglish:** Number spaces ko 0; parseInt 16px prefix 16; Number invalid whole syntax NaN; binary 101 =5.
 
 [↑ Index](#question-index)
 
 ### O055
 
 **Signed modulo correction**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const n=-13,m=5; return [n%m,((n%m)+m)%m];
@@ -6943,17 +6831,15 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 [-3,2]
 ```
 
-Remainder may be negative; the second expression normalizes it for positive m.
+**English:** Remainder may be negative; the second expression normalizes it for positive m.
+
+**Hinglish:** -13 remainder 5 se -3. Positive modulo correction ((-3+5)%5) se 2.
 
 [↑ Index](#question-index)
 
 ### O056
 
 **Unsigned shift**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [-2>>1,-2>>>1];
@@ -6965,17 +6851,15 @@ return [-2>>1,-2>>>1];
 [-1,2147483647]
 ```
 
-Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
+**English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
+
+**Hinglish:** Signed right shift negative sign extend karta hai -1; unsigned zero-fill se 2147483647 ka positive 32-bit result.
 
 [↑ Index](#question-index)
 
 ### O057
 
 **Floating rounding formatting**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
@@ -6987,17 +6871,15 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 [false,"0.30"]
 ```
 
-Formatting displays rounded text but doesn't change equality of underlying numeric results.
+**English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
+
+**Hinglish:** 0.1+0.2 binary rounded Number 0.3 ke strictly equal nahi. toFixed(2) sirf text '0.30' format karta hai.
 
 [↑ Index](#question-index)
 
 ### O058
 
 **UTF-16 versus code points**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
@@ -7009,17 +6891,15 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 [3,2,128512]
 ```
 
-The emoji spans two UTF-16 code units but one Unicode code point.
+**English:** The emoji spans two UTF-16 code units but one Unicode code point.
+
+**Hinglish:** 'A' ek UTF-16 unit aur emoji do units; length 3, spread do code points, emoji 128512.
 
 [↑ Index](#question-index)
 
 ### O059
 
 **Canonical Unicode forms**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
@@ -7031,17 +6911,15 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 [false,true]
 ```
 
-Visually equivalent strings may have different encodings; NFC normalization aligns this example.
+**English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
+
+**Hinglish:** Combining e+accent aur precomposed é binary strings different. NFC normalization equivalent canonical form banati hai.
 
 [↑ Index](#question-index)
 
 ### O060
 
 **Well-formed string repair**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
@@ -7053,17 +6931,15 @@ const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 [false,"�x"]
 ```
 
-A lone surrogate is ill-formed and replaced by U+FFFD.
+**English:** A lone surrogate is ill-formed and replaced by U+FFFD.
+
+**Hinglish:** Lone high surrogate valid pair mein nahi, isWellFormed false. toWellFormed replacement character plus x deta hai.
 
 [↑ Index](#question-index)
 
 ### O061
 
 **Global regex state**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
@@ -7075,17 +6951,15 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 [true,1,false,0]
 ```
 
-The next search begins at lastIndex; a failed global match resets it.
+**English:** The next search begins at lastIndex; a failed global match resets it.
+
+**Hinglish:** Global regex pehla a match karke lastIndex=1, next search fail aur reset 0.
 
 [↑ Index](#question-index)
 
 ### O062
 
 **Sticky regex position**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
@@ -7097,17 +6971,15 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 [false,true]
 ```
 
-Sticky matching cannot scan ahead of lastIndex.
+**English:** Sticky matching cannot scan ahead of lastIndex.
+
+**Hinglish:** Sticky match exactly index 1 par b ko x se match nahi kar sakta; index 2 par x match true.
 
 [↑ Index](#question-index)
 
 ### O063
 
 **Regex match indices**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
@@ -7119,17 +6991,15 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 [5,8]
 ```
 
-The d flag exposes start and exclusive end offsets for captures.
+**English:** The d flag exposes start and exclusive end offsets for captures.
+
+**Hinglish:** 'iced tea' mein tea index 5 se shuru, exclusive end 8. d flag named group offset directly deta hai.
 
 [↑ Index](#question-index)
 
 ### O064
 
 **String replacement callback**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
@@ -7141,17 +7011,15 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 "x3 y10"
 ```
 
-Each matched digit is converted and independently replaced by the callback.
+**English:** Each matched digit is converted and independently replaced by the callback.
+
+**Hinglish:** Digit 2 ko callback 3 aur 9 ko 10 banata hai; replacements independently, resulting x3 y10.
 
 [↑ Index](#question-index)
 
 ### O065
 
 **String split limit**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return 'a:b:c:d'.split(':',2);
@@ -7163,17 +7031,15 @@ return 'a:b:c:d'.split(':',2);
 ["a","b"]
 ```
 
-Limit caps the returned substrings; it does not retain the unprocessed remainder.
+**English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
+
+**Hinglish:** split limit 2 sirf first do pieces a,b deta hai; c:d remainder retained nahi.
 
 [↑ Index](#question-index)
 
 ### O066
 
 **Intl grapheme clusters**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment('e\u0301🙂')].map(p=>p.segment);
@@ -7185,17 +7051,15 @@ const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment
 ["é","🙂"]
 ```
 
-Grapheme segmentation retains the combining mark with its base letter.
+**English:** Grapheme segmentation retains the combining mark with its base letter.
+
+**Hinglish:** Segmenter e aur combining accent ko ek grapheme, smile emoji ko doosra grapheme rakhta hai.
 
 [↑ Index](#question-index)
 
 ### O067
 
 **JSON omission and array nulls**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5])];
@@ -7207,17 +7071,15 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 ["{\"b\":null,\"c\":5}","[null,null,5]"]
 ```
 
-Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
+**English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
+
+**Hinglish:** Object undefined key a omit, NaN b null. Array mein undefined position null aur NaN bhi null.
 
 [↑ Index](#question-index)
 
 ### O068
 
 **JSON replacer omit key**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?undefined:v);
@@ -7229,17 +7091,15 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 "{\"id\":7,\"active\":true}"
 ```
 
-The replacer returns undefined to omit an object property.
+**English:** The replacer returns undefined to omit an object property.
+
+**Hinglish:** Replacer token key par undefined return karta hai, property omit; id aur active preserved.
 
 [↑ Index](#question-index)
 
 ### O069
 
 **JSON reviver removes field**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
@@ -7251,17 +7111,15 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 {"y":4}
 ```
 
-An undefined reviver return removes that property from the reconstructed object.
+**English:** An undefined reviver return removes that property from the reconstructed object.
+
+**Hinglish:** Reviver x par undefined return karne se x delete hota hai; y=4 remain.
 
 [↑ Index](#question-index)
 
 ### O070
 
 **JSON date conversion**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.parse(JSON.stringify(x))];
@@ -7273,17 +7131,15 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 ["\"2027-01-01T00:00:00.000Z\"","string"]
 ```
 
-Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
+**English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
+
+**Hinglish:** Date.toJSON ISO UTC string deta hai. JSON.parse usko plain string banata hai, automatically Date constructor nahi.
 
 [↑ Index](#question-index)
 
 ### O071
 
 **UTC calendar rollover**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()];
@@ -7295,17 +7151,15 @@ const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getU
 [2027,0,1]
 ```
 
-The explicit offset shifts the instant into January in UTC; months are zero-based.
+**English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
+
+**Hinglish:** -02:00 offset wala 23:30 UTC mein next day 01:30 hai, so year 2027, month zero-based 0, day 1.
 
 [↑ Index](#question-index)
 
 ### O072
 
 **Invalid Date detection**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return Number.isNaN(new Date('not-a-date').getTime());
@@ -7317,17 +7171,15 @@ return Number.isNaN(new Date('not-a-date').getTime());
 true
 ```
 
-An invalid date has a NaN time value.
+**English:** An invalid date has a NaN time value.
+
+**Hinglish:** Invalid date ka getTime NaN hota hai, Number.isNaN true.
 
 [↑ Index](#question-index)
 
 ### O073
 
 **Typed array wrap and clamp**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
@@ -7339,17 +7191,15 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 [[4,255,2],[255,0,3]]
 ```
 
-Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
+**English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
+
+**Hinglish:** Uint8 260 ko modulo 256 se 4, -1 ko 255, 2.9 truncate 2. Clamped array boundaries 255,0 aur round 3.
 
 [↑ Index](#question-index)
 
 ### O074
 
 **DataView endian reading**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
@@ -7361,17 +7211,15 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 [4660,13330]
 ```
 
-Little-endian reading reverses the byte significance for this two-byte value.
+**English:** Little-endian reading reverses the byte significance for this two-byte value.
+
+**Hinglish:** Bytes 0x12,0x34 hain. Big endian mein 0x1234=4660; little endian reverse byte significance se 0x3412=13330.
 
 [↑ Index](#question-index)
 
 ### O075
 
 **Typed array view shares buffer**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
@@ -7383,17 +7231,15 @@ const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
 [4,9,6]
 ```
 
-Subarray creates another view over the same backing buffer.
+**English:** Subarray creates another view over the same backing buffer.
+
+**Hinglish:** subarray same buffer share karta hai; b[0] original a[1] ko 9 banata hai.
 
 [↑ Index](#question-index)
 
 ### O076
 
 **Typed array slice copies**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
@@ -7405,17 +7251,15 @@ const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
 [4,5,6]
 ```
 
-Slice allocates new storage instead of preserving sharing.
+**English:** Slice allocates new storage instead of preserving sharing.
+
+**Hinglish:** slice new copied buffer deta hai, b[0] update a ke [4,5,6] ko affect nahi.
 
 [↑ Index](#question-index)
 
 ### O077
 
 **ArrayBuffer transfer detaches**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
@@ -7427,17 +7271,15 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 [0,4]
 ```
 
-Transfer moves the buffer's backing memory and detaches the original.
+**English:** Transfer moves the buffer's backing memory and detaches the original.
+
+**Hinglish:** Transfer source buffer detach karta hai, byteLength 0; destination bytes length 4.
 
 [↑ Index](#question-index)
 
 ### O078
 
 **Generator receive value**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
@@ -7449,17 +7291,15 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 [{"value":2,"done":false},{"value":15,"done":true}]
 ```
 
-First next starts evaluation; the second supplies the suspended yield's result.
+**English:** First next starts evaluation; the second supplies the suspended yield's result.
+
+**Hinglish:** First next(100) generator start karke yield 2; 100 ignored. Next(5) suspended yield ko 5 deta hai, return 15 done true.
 
 [↑ Index](#question-index)
 
 ### O079
 
 **Iterator close via break**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(const n of g()){break}return closed;
@@ -7471,17 +7311,15 @@ let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(cons
 true
 ```
 
-For-of early exit closes a generator, allowing its finally cleanup.
+**English:** For-of early exit closes a generator, allowing its finally cleanup.
+
+**Hinglish:** for-of break generator close invoke karta hai, finally closed=true run kar deta hai.
 
 [↑ Index](#question-index)
 
 ### O080
 
 **Generator delegation result**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [...b()];
@@ -7493,17 +7331,15 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 [1,9]
 ```
 
-Yield* yields delegate values and evaluates to its completion value.
+**English:** Yield* yields delegate values and evaluates to its completion value.
+
+**Hinglish:** yield* a se 1 outer yield hota hai; inner return 9 expression result n ban kar outer generator 9 bhi yield karta hai.
 
 [↑ Index](#question-index)
 
 ### O081
 
 **Iterator laziness**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const before=visits,v=it.next().value;return [before,v,visits];
@@ -7515,17 +7351,15 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 [0,2,1]
 ```
 
-Iterator helpers apply mapping on demand as next advances the pipeline.
+**English:** Iterator helpers apply mapping on demand as next advances the pipeline.
+
+**Hinglish:** Map helper lazy hai; next se pehle visits=0. Pehla next 1*2=2 aur visits=1.
 
 [↑ Index](#question-index)
 
 ### O082
 
 **Async iterator sequence**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(const n of g())out.push(n);return out;
@@ -7537,17 +7371,15 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 [2,3]
 ```
 
-Async iteration awaits the produced values in sequence.
+**English:** Async iteration awaits the produced values in sequence.
+
+**Hinglish:** Async generator 2 aur resolved 3 yield karta hai, for-await dono awaited values sequence mein collect karta hai.
 
 [↑ Index](#question-index)
 
 ### O083
 
 **Promise executor scheduling**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
@@ -7559,17 +7391,15 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 ["executor","sync",7]
 ```
 
-The executor runs synchronously and then handlers are jobs queued after the current body.
+**English:** The executor runs synchronously and then handlers are jobs queued after the current body.
+
+**Hinglish:** Executor sync push hota hai, phir sync; then reaction stack ke baad 7 push karti hai.
 
 [↑ Index](#question-index)
 
 ### O084
 
 **Promise continuation return**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
@@ -7581,17 +7411,15 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 14
 ```
 
-A callback return determines the next promise's fulfillment value.
+**English:** A callback return determines the next promise's fulfillment value.
+
+**Hinglish:** Resolved 3 pehla then 7 produce, next double 14. Return value downstream promise fulfillment banta hai.
 
 [↑ Index](#question-index)
 
 ### O085
 
 **Recovering from rejected promise**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
@@ -7603,17 +7431,15 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 8
 ```
 
-The catch returns a fulfillment value, so the following then runs.
+**English:** The catch returns a fulfillment value, so the following then runs.
+
+**Hinglish:** Reject 'missing' catch mein string length 7 ban jata hai, subsequent then +1 se 8.
 
 [↑ Index](#question-index)
 
 ### O086
 
 **Finally preserving result**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return await Promise.resolve(4).finally(()=>99);
@@ -7625,17 +7451,15 @@ return await Promise.resolve(4).finally(()=>99);
 4
 ```
 
-Normal finally completion preserves the original fulfillment value.
+**English:** Normal finally completion preserves the original fulfillment value.
+
+**Hinglish:** Finally callback 99 return karta hai but normal cleanup original fulfillment 4 preserve karta hai.
 
 [↑ Index](#question-index)
 
 ### O087
 
 **Finally changing failure**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e.message);
@@ -7647,17 +7471,15 @@ return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e
 "cleanup"
 ```
 
-A thrown cleanup error rejects the downstream promise.
+**English:** A thrown cleanup error rejects the downstream promise.
+
+**Hinglish:** Finally throw cleanup downstream rejection bana deta hai; catch message 'cleanup' return karta hai.
 
 [↑ Index](#question-index)
 
 ### O088
 
 **All result input order**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
@@ -7669,17 +7491,15 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 ["slow","fast",7]
 ```
 
-All preserves input order even when one promise finishes later.
+**English:** All preserves input order even when one promise finishes later.
+
+**Hinglish:** Slow promise baad mein complete ho, result input positions mein slow,fast,7 hi aate hain.
 
 [↑ Index](#question-index)
 
 ### O089
 
 **AllSettled records**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
@@ -7691,17 +7511,15 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 [{"status":"fulfilled","value":2},{"status":"rejected","reason":"bad"}]
 ```
 
-Each settled result describes its individual outcome.
+**English:** Each settled result describes its individual outcome.
+
+**Hinglish:** allSettled failure ko reject nahi karta; fulfilled value 2 aur rejected reason bad records deta hai.
 
 [↑ Index](#question-index)
 
 ### O090
 
 **Any tolerates early rejection**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
@@ -7713,17 +7531,15 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 "yes"
 ```
 
-Rejection does not decide Promise.any if another input fulfills.
+**English:** Rejection does not decide Promise.any if another input fulfills.
+
+**Hinglish:** Any pehli rejection no ignore karta hai, kyunki yes fulfill hota hai. Result yes.
 
 [↑ Index](#question-index)
 
 ### O091
 
 **Any empty aggregate**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.length]);
@@ -7735,17 +7551,15 @@ return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.leng
 [true,0]
 ```
 
-An empty collection has no fulfillment and rejects with an empty AggregateError.
+**English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
+
+**Hinglish:** Empty any mein koi fulfill nahi kar sakta; AggregateError reject hota hai jiske errors empty.
 
 [↑ Index](#question-index)
 
 ### O092
 
 **Race's empty pending status**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
@@ -7757,17 +7571,15 @@ const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>set
 false
 ```
 
-Without inputs, no settlement can win.
+**English:** Without inputs, no settlement can win.
+
+**Hinglish:** Empty race mein settle karne wala input nahi, microtask checkpoint ke baad settled flag false.
 
 [↑ Index](#question-index)
 
 ### O093
 
 **External resolver once only**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
@@ -7779,17 +7591,15 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 4
 ```
 
-Only the first settlement attempt fixes the outcome.
+**English:** Only the first settlement attempt fixes the outcome.
+
+**Hinglish:** Resolver pehli resolve(4) se fixed; later reject aur resolve attempts ignored, output 4.
 
 [↑ Index](#question-index)
 
 ### O094
 
 **Async returning promise identity**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
@@ -7801,17 +7611,15 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 [false,3]
 ```
 
-Async functions return their own promise adopting the result.
+**English:** Async functions return their own promise adopting the result.
+
+**Hinglish:** Async function apna promise q create karti hai, p ki settlement adopt karti hai, q===p false while await=3.
 
 [↑ Index](#question-index)
 
 ### O095
 
 **Await in try catches rejection**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
@@ -7823,17 +7631,15 @@ async function f(){try{return await Promise.reject('fail')}catch(e){return 'caug
 "caught fail"
 ```
 
-Await converts rejection into a throw inside the surrounding try block.
+**English:** Await converts rejection into a throw inside the surrounding try block.
+
+**Hinglish:** return await rejection ko local try ke andar throw jaisa karta hai; catch 'caught fail' return.
 
 [↑ Index](#question-index)
 
 ### O096
 
 **No await bypasses local catch**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}return await f().catch(x=>x);
@@ -7845,17 +7651,15 @@ async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}r
 "fail"
 ```
 
-Returning the rejected promise adopts its eventual state after the local try body has returned.
+**English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
+
+**Hinglish:** Direct return rejected promise local try se exit ke baad adoption karta hai; local catch nahi, outer catch 'fail'.
 
 [↑ Index](#question-index)
 
 ### O097
 
 **Microtask queued during reaction**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push('nested'))});queueMicrotask(()=>a.push('second'));await new Promise(r=>setTimeout(r,0));return a;
@@ -7867,17 +7671,15 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 ["first","second","nested"]
 ```
 
-A new microtask joins the tail after already queued jobs.
+**English:** A new microtask joins the tail after already queued jobs.
+
+**Hinglish:** First reaction pehle nested microtask queue karti hai, lekin second already queued hai; order first,second,nested.
 
 [↑ Index](#question-index)
 
 ### O098
 
 **Timer versus microtask**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'));a.push('sync');await new Promise(r=>setTimeout(r,10));return a;
@@ -7889,17 +7691,15 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 ["sync","micro","timer"]
 ```
 
-Current synchronous work finishes, then pending microtasks run before later timers.
+**English:** Current synchronous work finishes, then pending microtasks run before later timers.
+
+**Hinglish:** Synchronous push pehle, microtask checkpoint next aur timer task last: sync,micro,timer.
 
 [↑ Index](#question-index)
 
 ### O099
 
 **Abort reason state**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>hits++);c.abort('done');c.abort('again');return [c.signal.aborted,c.signal.reason,hits];
@@ -7911,17 +7711,15 @@ const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>h
 [true,"done",1]
 ```
 
-Aborting fixes the signal's reason and dispatches the abort event once.
+**English:** Aborting fixes the signal's reason and dispatches the abort event once.
+
+**Hinglish:** abort first reason done set karke event ek baar fire; subsequent abort('again') ignored.
 
 [↑ Index](#question-index)
 
 ### O100
 
 **URL relative resolution**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 return new URL('../x','https://example.com/a/b/').href;
@@ -7933,17 +7731,15 @@ return new URL('../x','https://example.com/a/b/').href;
 "https://example.com/a/x"
 ```
 
-The relative reference resolves against the base URL's path.
+**English:** The relative reference resolves against the base URL's path.
+
+**Hinglish:** Base /a/b/ se ../ parent /a/ tak, x append; resulting absolute https://example.com/a/x.
 
 [↑ Index](#question-index)
 
 ### O101
 
 **Repeated query values**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
@@ -7955,17 +7751,15 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 ["js",["js","web","api"]]
 ```
 
-Get selects the first value; getAll returns every occurrence.
+**English:** Get selects the first value; getAll returns every occurrence.
+
+**Hinglish:** URLSearchParams get pehla js deta hai; append api ke baad getAll original js,web aur api return karta hai.
 
 [↑ Index](#question-index)
 
 ### O102
 
 **URLSearchParams space encoding**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
@@ -7977,17 +7771,15 @@ const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
 "q=a+b%2Bc"
 ```
 
-Form-style serialization writes spaces as plus and encodes literal plus signs.
+**English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
+
+**Hinglish:** Form encoding space ko + aur literal plus ko %2B banata hai; q=a+b%2Bc.
 
 [↑ Index](#question-index)
 
 ### O103
 
 **Response status handling**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
@@ -7999,17 +7791,15 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 [false,404,"missing"]
 ```
 
-Response status is independent of successfully reading its body.
+**English:** Response status is independent of successfully reading its body.
+
+**Hinglish:** 404 status se ok false, but Response body read valid hai. Text missing milta hai.
 
 [↑ Index](#question-index)
 
 ### O104
 
 **Response body consumed**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
@@ -8021,17 +7811,15 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 ["ok",true,true]
 ```
 
-The stream is consumed after the first read; a second direct read fails.
+**English:** The stream is consumed after the first read; a second direct read fails.
+
+**Hinglish:** First text body consume karti hai, bodyUsed true. Second text read rejects, catch second=true.
 
 [↑ Index](#question-index)
 
 ### O105
 
 **TextDecoder split UTF-8**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
@@ -8043,17 +7831,15 @@ const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.d
 ["","é"]
 ```
 
-Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
+**English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
+
+**Hinglish:** Pehla byte incomplete UTF-8 sequence hai, streaming decode empty string deta hai; next byte complete é banata hai.
 
 [↑ Index](#question-index)
 
 ### O106
 
 **Error cause chain**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const root=new Error('disk');const err=new Error('save failed',{cause:root});return [err.message,err.cause.message];
@@ -8065,17 +7851,15 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 ["save failed","disk"]
 ```
 
-Cause retains the original error while the outer error adds context.
+**English:** Cause retains the original error while the outer error adds context.
+
+**Hinglish:** Outer error message save failed aur cause inner disk error retain karta hai. Context aur source failure dono available.
 
 [↑ Index](#question-index)
 
 ### O107
 
 **Optional catch binding**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
@@ -8087,17 +7871,15 @@ let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
 true
 ```
 
-A catch binding isn't required when the error value is not used; finally still runs.
+**English:** A catch binding isn't required when the error value is not used; finally still runs.
+
+**Hinglish:** catch error binding optional hai; thrown 7 discard, done true; finally true maintain karta hai.
 
 [↑ Index](#question-index)
 
 ### O108
 
 **Try return overridden by finally**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 function f(){try{return 1}finally{return 2}}return f();
@@ -8109,17 +7891,15 @@ function f(){try{return 1}finally{return 2}}return f();
 2
 ```
 
-An abrupt completion of finally overrides the earlier return, often an unintended bug.
+**English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
+
+**Hinglish:** Finally ka explicit return 2 earlier try return 1 override karta hai, result 2.
 
 [↑ Index](#question-index)
 
 ### O109
 
 **Reflect.set readonly failure**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect.set(o,'x',9),o.x];
@@ -8131,17 +7911,15 @@ const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect
 [false,1]
 ```
 
-Reflect.set reports inability to write without strict-assignment syntax throwing here.
+**English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
+
+**Hinglish:** Readonly x assign Reflect.set false return karta hai; value 1 unchanged without assignment syntax throw.
 
 [↑ Index](#question-index)
 
 ### O110
 
 **Proxy receiver preservation**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,k,r){if(k==='x')return 5;return Reflect.get(t,k,r)}});return [p.total,target.total];
@@ -8153,17 +7931,15 @@ const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,
 [15,6]
 ```
 
-Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
+**English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
+
+**Hinglish:** Reflect.get getter ka receiver proxy rakhta hai, this.x trap 5 deta hai; proxy total 15, target 6.
 
 [↑ Index](#question-index)
 
 ### O111
 
 **Revocable proxy state**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;try{proxy.x;b=false}catch{b=true}return [a,b];
@@ -8175,17 +7951,15 @@ const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;tr
 [1,true]
 ```
 
-After revocation, the proxy no longer delegates operations and access throws.
+**English:** After revocation, the proxy no longer delegates operations and access throws.
+
+**Hinglish:** Revocation se pehle proxy.x 1; revoke ke baad lookup TypeError, caught flag true.
 
 [↑ Index](#question-index)
 
 ### O112
 
 **Symbol registry identity**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFor(Symbol.for('x'))];
@@ -8197,17 +7971,15 @@ return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFo
 [false,true,"x"]
 ```
 
-Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
+**English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
+
+**Hinglish:** Symbol('x') calls different identities; Symbol.for registry same symbol; keyFor se x.
 
 [↑ Index](#question-index)
 
 ### O113
 
 **Symbol.iterator custom object**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
@@ -8219,17 +7991,15 @@ const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
 [4,9]
 ```
 
-Spread invokes the iterable's iterator protocol.
+**English:** Spread invokes the iterable's iterator protocol.
+
+**Hinglish:** Spread custom Symbol.iterator generator se 4,9 consume karta hai, ordinary object properties iterate nahi.
 
 [↑ Index](#question-index)
 
 ### O114
 
 **Symbol.hasInstance custom semantics**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}return [4 instanceof Even,3 instanceof Even];
@@ -8241,17 +8011,15 @@ class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}r
 [true,false]
 ```
 
-A custom hasInstance method controls the instanceof result.
+**English:** A custom hasInstance method controls the instanceof result.
+
+**Hinglish:** Custom hasInstance even numbers accept karta hai. 4 true aur 3 false, actual constructed instance hona required nahi.
 
 [↑ Index](#question-index)
 
 ### O115
 
 **WeakMap object identity**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)];
@@ -8263,17 +8031,15 @@ const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)]
 [true,false,6]
 ```
 
-Different empty objects are different WeakMap keys.
+**English:** Different empty objects are different WeakMap keys.
+
+**Hinglish:** WeakMap key a identity se found, structurally equal-looking b different object; get(a)=6.
 
 [↑ Index](#question-index)
 
 ### O116
 
 **Destructuring swap**
-
-**Level:** Beginner
-
-What value does this standalone async function return?
 
 ```js
 let a=2,b=5;[a,b]=[b,a];return [a,b];
@@ -8285,17 +8051,15 @@ let a=2,b=5;[a,b]=[b,a];return [a,b];
 [5,2]
 ```
 
-The right-side array is evaluated before destructuring assignments.
+**English:** The right-side array is evaluated before destructuring assignments.
+
+**Hinglish:** Right array [5,2] pehle evaluate hota hai, then assignments simultaneous-style swap karte hain.
 
 [↑ Index](#question-index)
 
 ### O117
 
 **Computed property with missing key**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,rest.score];
@@ -8307,17 +8071,15 @@ const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,
 [1,8]
 ```
 
-Computed keys use evaluated values; missing binding gets a default.
+**English:** Computed keys use evaluated values; missing binding gets a default.
+
+**Hinglish:** Computed key score value 8 store karta hai. Missing default 1; rest mein score 8 retained.
 
 [↑ Index](#question-index)
 
 ### O118
 
 **NaN sorting comparator pitfall**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
@@ -8329,17 +8091,15 @@ const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
 [false,true,false]
 ```
 
-One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
+**English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
+
+**Hinglish:** 'x' Number conversion NaN hai; sort comparator se pehle detect karo. NaN flags false,true,false.
 
 [↑ Index](#question-index)
 
 ### O119
 
 **Delete object versus prototype**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
@@ -8351,17 +8111,15 @@ const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
 [4,false]
 ```
 
-Deleting the own property reveals the inherited value.
+**English:** Deleting the own property reveals the inherited value.
+
+**Hinglish:** Own x=7 delete karne par prototype x=4 visible ho jata hai; own property false.
 
 [↑ Index](#question-index)
 
 ### O120
 
 **Freeze failure in strict code**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2})()}catch{threw=true}return [o.x,threw];
@@ -8373,17 +8131,15 @@ const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2}
 [1,true]
 ```
 
-Strict code throws on writing the nonwritable frozen property.
+**English:** Strict code throws on writing the nonwritable frozen property.
+
+**Hinglish:** Frozen x strict assignment throw karta hai; x=1 intact aur threw=true.
 
 [↑ Index](#question-index)
 
 ### O121
 
 **Map callback parseInt radix trap**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)?'NaN':n});
@@ -8395,17 +8151,15 @@ return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)
 [10,"NaN",2]
 ```
 
-A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
+**English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
+
+**Hinglish:** map index as radix 0,1,2 pass hota hai; '10' decimal 10, invalid base 1 NaN, binary 2.
 
 [↑ Index](#question-index)
 
 ### O122
 
 **Function declaration duplicate in body**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 function scope(){function f(){return 1} function f(){return 2}return f()}return scope();
@@ -8417,17 +8171,15 @@ function scope(){function f(){return 1} function f(){return 2}return f()}return 
 2
 ```
 
-Same-scope function declarations at function-body level can resolve to the later declaration.
+**English:** Same-scope function declarations at function-body level can resolve to the later declaration.
+
+**Hinglish:** Same function body mein second declaration f return 2 effective binding hai, scope()=2.
 
 [↑ Index](#question-index)
 
 ### O123
 
 **TDZ under typeof**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
@@ -8439,17 +8191,15 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 "ReferenceError"
 ```
 
-Typeof does not bypass a lexical binding's uninitialized state.
+**English:** Typeof does not bypass a lexical binding's uninitialized state.
+
+**Hinglish:** n lexical binding TDZ mein hai, typeof bhi ReferenceError, caught error name wahi.
 
 [↑ Index](#question-index)
 
 ### O124
 
 **JSON circular throw**
-
-**Level:** Intermediate
-
-What value does this standalone async function return?
 
 ```js
 const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return n;
@@ -8461,17 +8211,15 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 "TypeError"
 ```
 
-Ordinary JSON serialization cannot represent a cycle and throws.
+**English:** Ordinary JSON serialization cannot represent a cycle and throws.
+
+**Hinglish:** obj.self cycle JSON tree mein represent nahi ho sakti; stringify TypeError throw.
 
 [↑ Index](#question-index)
 
 ### O125
 
 **Number.isInteger precision caveat**
-
-**Level:** Advanced
-
-What value does this standalone async function return?
 
 ```js
 return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(9007199254740992)];
@@ -8483,7 +8231,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 [true,false]
 ```
 
-The first literal rounds to the representable integer 5; the second exceeds the safe range.
+**English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
+
+**Hinglish:** 5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.
 
 [↑ Index](#question-index)
 
@@ -8493,26 +8243,11 @@ The first literal rounds to the representable integer 5; the second exceeds the 
 
 **Implement Debounce Utility**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-debounce-utility.md)
+**English:** Reset the timer on every call; capture the last receiver and arguments and invoke after inactivity.
 
-Write a `debounce(fn, delay)` function that returns a wrapped version of `fn`. Calling it repeatedly resets the timer so `fn` executes only once after `delay` milliseconds of inactivity, preserving `this` context and latest arguments.
+**Hinglish:** Har call purana timer cancel karti hai. Latest args aur this save karke delay ke baad fn call karo, jaise search typing rukne par.
 
-**Solution:**
-
-```js
-function debounce(fn, delay = 100) {
-  let timerId = null;
-  return function (...args) {
-    const context = this;
-    if (timerId) clearTimeout(timerId);
-    timerId = setTimeout(() => {
-      fn.apply(context, args);
-    }, delay);
-  };
-}
-
-module.exports = { debounce };
-```
+[Full problem, code & test cases](exercises/problems/implement-debounce-utility.md)
 
 [↑ Index](#question-index)
 
@@ -8520,19 +8255,11 @@ module.exports = { debounce };
 
 **Two Sum (Indices)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/two-sum-indices.md)
+**English:** Store previous values and indices in a Map; find target minus current value before inserting it.
 
-Return indices of two numbers adding up to `target`. Implement `twoSum(nums, target)` and export `{ twoSum }`.
+**Hinglish:** Har number ke liye target-current Map mein dhoondho. Pehle mila index aur current index answer hain, same element reuse nahi.
 
-**Solution:**
-
-```js
-function twoSum(nums, target) {
-  const seen=new Map(); for(let i=0;i<nums.length;i++){ const need=target-nums[i]; if(seen.has(need)) return [seen.get(need), i]; seen.set(nums[i], i); } return [];
-}
-
-module.exports = { twoSum };
-```
+[Full problem, code & test cases](exercises/problems/two-sum-indices.md)
 
 [↑ Index](#question-index)
 
@@ -8540,28 +8267,11 @@ module.exports = { twoSum };
 
 **Implement Throttle Utility**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-throttle-utility.md)
+**English:** Run the first call, set a throttle flag, and reopen the gate after the interval.
 
-Implement `throttle(fn, limit)` so `fn` executes immediately on the first call and then ignores subsequent calls until `limit` ms have passed.
+**Hinglish:** Pehli call immediately chalao, flag laga do. Timer khatam hone tak calls ignore karo; ye leading-only throttle hai.
 
-**Solution:**
-
-```js
-function throttle(fn, limit = 100) {
-  let inThrottle = false;
-  return function (...args) {
-    if (!inThrottle) {
-      fn.apply(this, args);
-      inThrottle = true;
-      setTimeout(() => {
-        inThrottle = false;
-      }, limit);
-    }
-  };
-}
-
-module.exports = { throttle };
-```
+[Full problem, code & test cases](exercises/problems/implement-throttle-utility.md)
 
 [↑ Index](#question-index)
 
@@ -8569,19 +8279,11 @@ module.exports = { throttle };
 
 **Maximum Subarray (Kadane's)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/maximum-subarray-kadane-s.md)
+**English:** Track best subarray ending here as max(current, previous plus current); track global maximum.
 
-Find the contiguous subarray with the largest sum. Implement `maxSubArray(nums)` and export `{ maxSubArray }`.
+**Hinglish:** Har index par decide karo naya subarray shuru ya existing continue. Sabse bada running sum answer hai, negative-only input bhi handle.
 
-**Solution:**
-
-```js
-function maxSubArray(nums) {
-  let cur=nums[0], best=nums[0]; for(let i=1;i<nums.length;i++){ cur=Math.max(nums[i], cur+nums[i]); best=Math.max(best, cur); } return best;
-}
-
-module.exports = { maxSubArray };
-```
+[Full problem, code & test cases](exercises/problems/maximum-subarray-kadane-s.md)
 
 [↑ Index](#question-index)
 
@@ -8589,28 +8291,11 @@ module.exports = { maxSubArray };
 
 **Flatten Deeply Nested Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/flatten-deeply-nested-array.md)
+**English:** Recursively expand nested arrays until the requested depth is exhausted; preserve other elements.
 
-Write `flattenArray(arr, depth = Infinity)` that flattens nested arrays up to `depth` levels deep without calling `.flat()`.
+**Hinglish:** Array item nested ho toh depth decrement karke recursively flatten karo; depth zero par remaining nesting preserve.
 
-**Solution:**
-
-```js
-function flattenArray(arr, depth = Infinity) {
-  if (!Array.isArray(arr) || depth <= 0) return Array.isArray(arr) ? arr.slice() : [arr];
-  const result = [];
-  for (const item of arr) {
-    if (Array.isArray(item)) {
-      result.push(...flattenArray(item, depth - 1));
-    } else {
-      result.push(item);
-    }
-  }
-  return result;
-}
-
-module.exports = { flattenArray };
-```
+[Full problem, code & test cases](exercises/problems/flatten-deeply-nested-array.md)
 
 [↑ Index](#question-index)
 
@@ -8618,19 +8303,11 @@ module.exports = { flattenArray };
 
 **Valid Parentheses**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/valid-parentheses.md)
+**English:** Push opening brackets; pop and match the expected opening for each closer, then ensure stack empty.
 
-Determine if `()[]{}` brackets close in valid nested order. Implement `isValidBrackets(s)` and export `{ isValidBrackets }`.
+**Hinglish:** Opening brackets stack mein push; closing bracket top se match hona chahiye. Aakhir mein stack empty ho toh balanced.
 
-**Solution:**
-
-```js
-function isValidBrackets(s) {
-  const st=[], m={')':'(',']':'[','}':'{'}; for(const c of s){ if(c==='('||c==='['||c==='{') st.push(c); else if(st.pop()!==m[c]) return false; } return st.length===0;
-}
-
-module.exports = { isValidBrackets };
-```
+[Full problem, code & test cases](exercises/problems/valid-parentheses.md)
 
 [↑ Index](#question-index)
 
@@ -8638,31 +8315,11 @@ module.exports = { isValidBrackets };
 
 **Implement Promise.all Practice implementation of**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-promise-all-practice-implementation-of.md)
+**English:** Resolve each input, write its result at original index, count completions, and reject on failure.
 
-Implement `myPromiseAll(promises)` that accepts an iterable of promises or plain values, resolves with an array in the **exact input order**, and rejects immediately if any promise rejects.
+**Hinglish:** Completion order alag ho sakti hai; index ke hisab se result rakho. Sab resolve par array return, ek reject par overall reject.
 
-**Solution:**
-
-```js
-function myPromiseAll(promises) {
-  return new Promise((resolve, reject) => {
-    const items = Array.from(promises);
-    if (items.length === 0) return resolve([]);
-    const results = new Array(items.length);
-    let completed = 0;
-    items.forEach((p, index) => {
-      Promise.resolve(p).then((val) => {
-        results[index] = val;
-        completed += 1;
-        if (completed === items.length) resolve(results);
-      }).catch(reject);
-    });
-  });
-}
-
-module.exports = { myPromiseAll };
-```
+[Full problem, code & test cases](exercises/problems/implement-promise-all-practice-implementation-of.md)
 
 [↑ Index](#question-index)
 
@@ -8670,19 +8327,11 @@ module.exports = { myPromiseAll };
 
 **Best Time to Buy and Sell Stock**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/best-time-to-buy-and-sell-stock.md)
+**English:** Scan prices once, retaining the lowest prior purchase price and best profit so far.
 
-Maximize single buy-sell stock profit from daily price array. Implement `maxProfit(prices)` and export `{ maxProfit }`.
+**Hinglish:** Har din minimum buying price update karo aur current-min ka maximum track karo. Loss hi mile toh profit zero.
 
-**Solution:**
-
-```js
-function maxProfit(prices) {
-  let min=Infinity, best=0; for(const p of prices){ min=Math.min(min,p); best=Math.max(best, p-min); } return best;
-}
-
-module.exports = { maxProfit };
-```
+[Full problem, code & test cases](exercises/problems/best-time-to-buy-and-sell-stock.md)
 
 [↑ Index](#question-index)
 
@@ -8690,31 +8339,11 @@ module.exports = { maxProfit };
 
 **Implement Deep Clone Object**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-deep-clone-object.md)
+**English:** Use WeakMap to preserve cycles/shared references; recreate arrays, Dates and plain object properties.
 
-Write `deepClone(value)` that recursively clones plain objects, arrays, and Dates while keeping primitives intact.
+**Hinglish:** Nested objects recurse se copy karo; WeakMap pehle se cloned reference reuse karti hai, cycle infinite recursion nahi banegi.
 
-**Solution:**
-
-```js
-function deepClone(value) {
-  const seen = new WeakMap();
-  function visit(v) {
-    if (v === null || typeof v !== 'object') return v;
-    if (seen.has(v)) return seen.get(v);
-    if (v instanceof Date) {
-      const date = new Date(v.getTime()); seen.set(v,date); return date;
-    }
-    const out = Array.isArray(v) ? new Array(v.length) : Object.create(Object.getPrototypeOf(v));
-    seen.set(v,out);
-    for (const key of Object.keys(v)) Object.defineProperty(out,key,{value:visit(v[key]),enumerable:true,writable:true,configurable:true});
-    return out;
-  }
-  return visit(value);
-}
-
-module.exports = { deepClone };
-```
+[Full problem, code & test cases](exercises/problems/implement-deep-clone-object.md)
 
 [↑ Index](#question-index)
 
@@ -8722,19 +8351,11 @@ module.exports = { deepClone };
 
 **Contains Duplicate Element**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/contains-duplicate-element.md)
+**English:** Compare unique Set size with original length.
 
-Return true if any integer appears at least twice. Implement `containsDuplicate(nums)` and export `{ containsDuplicate }`.
+**Hinglish:** Set duplicates hata deta hai. Agar size length se kam hai toh repeated element mila.
 
-**Solution:**
-
-```js
-function containsDuplicate(nums) {
-  return new Set(nums).size !== nums.length;
-}
-
-module.exports = { containsDuplicate };
-```
+[Full problem, code & test cases](exercises/problems/contains-duplicate-element.md)
 
 [↑ Index](#question-index)
 
@@ -8742,21 +8363,11 @@ module.exports = { containsDuplicate };
 
 **Implement Infinite/Fixed Currying**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-infinite-fixed-currying.md)
+**English:** Accumulate arguments through successive calls until the function's declared arity is met.
 
-Write `curry(fn)` so calling `curry((a, b, c) => a + b + c)(1)(2)(3)` or `(1, 2)(3)` returns `6` once `fn.length` arguments are collected.
+**Hinglish:** Har partial call arguments jodti hai. Jab fn.length jitne args ho jayein toh original function invoke karo.
 
-**Solution:**
-
-```js
-function curry(fn) {
-  return function curried(...args) {
-    if (args.length >= fn.length) return fn.apply(this, args);
-    return (...nextArgs) => curried.apply(this, [...args, ...nextArgs]);
-  };
-}
-module.exports = { curry };
-```
+[Full problem, code & test cases](exercises/problems/implement-infinite-fixed-currying.md)
 
 [↑ Index](#question-index)
 
@@ -8764,19 +8375,11 @@ module.exports = { curry };
 
 **Product of Array Except Self**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/product-of-array-except-self.md)
+**English:** Write prefix products then multiply by suffix products, avoiding division.
 
-Return array where `out[i]` equals product of all other elements without division. Implement `productExceptSelf(nums)` and export `{ productExceptSelf }`.
+**Hinglish:** Har index par left ka product store aur right se suffix multiply. Zero values ke liye bhi division ki zarurat nahi.
 
-**Solution:**
-
-```js
-function productExceptSelf(nums) {
-  const res=new Array(nums.length).fill(1); let pre=1; for(let i=0;i<nums.length;i++){ res[i]=pre; pre*=nums[i]; } let suf=1; for(let i=nums.length-1;i>=0;i--){ res[i]*=suf; suf*=nums[i]; } return res;
-}
-
-module.exports = { productExceptSelf };
-```
+[Full problem, code & test cases](exercises/problems/product-of-array-except-self.md)
 
 [↑ Index](#question-index)
 
@@ -8784,25 +8387,11 @@ module.exports = { productExceptSelf };
 
 **Implement Function Memoization**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-function-memoization.md)
+**English:** Serialize arguments into a Map key and cache computed results for supported input contracts.
 
-Create `memoize(fn)` that caches results based on serialized arguments so repeated calls with identical args return the cached output without re-executing `fn`.
+**Hinglish:** Arguments ka JSON key banao, pehle computed result reuse karo. Nonserializable args aur differing receivers ke limitations samjho.
 
-**Solution:**
-
-```js
-function memoize(fn) {
-  const cache = new Map();
-  return function (...args) {
-    const key = JSON.stringify(args);
-    if (cache.has(key)) return cache.get(key);
-    const result = fn.apply(this, args);
-    cache.set(key, result);
-    return result;
-  };
-}
-module.exports = { memoize };
-```
+[Full problem, code & test cases](exercises/problems/implement-function-memoization.md)
 
 [↑ Index](#question-index)
 
@@ -8810,19 +8399,11 @@ module.exports = { memoize };
 
 **Move Zeroes to End In-Place**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/move-zeroes-to-end-in-place.md)
+**English:** Compact nonzero elements forward in their original order; fill the remaining positions with zero.
 
-Move all 0s to the end while keeping relative order of non-zeros. Implement `moveZeroes(nums)` and export `{ moveZeroes }`.
+**Hinglish:** Write pointer se nonzero values aage copy karo, baaki positions zero. Original array mutate hota hai.
 
-**Solution:**
-
-```js
-function moveZeroes(nums) {
-  let w=0; for(let i=0;i<nums.length;i++) if(nums[i]!==0) nums[w++]=nums[i]; while(w<nums.length) nums[w++]=0; return nums;
-}
-
-module.exports = { moveZeroes };
-```
+[Full problem, code & test cases](exercises/problems/move-zeroes-to-end-in-place.md)
 
 [↑ Index](#question-index)
 
@@ -8830,26 +8411,11 @@ module.exports = { moveZeroes };
 
 **Implement Once Wrapper**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-once-wrapper.md)
+**English:** Close over a called flag and saved result; invoke the wrapped function only initially.
 
-Write `once(fn)` that calls `fn` at most once and caches its initial return value for all subsequent invocations.
+**Hinglish:** Closure flag first call mark karta hai aur result cache hota hai. Baad ke calls original function dobara execute nahi karte.
 
-**Solution:**
-
-```js
-function once(fn) {
-  let called = false;
-  let result;
-  return function (...args) {
-    if (!called) {
-      called = true;
-      result = fn.apply(this, args);
-    }
-    return result;
-  };
-}
-module.exports = { once };
-```
+[Full problem, code & test cases](exercises/problems/implement-once-wrapper.md)
 
 [↑ Index](#question-index)
 
@@ -8857,19 +8423,11 @@ module.exports = { once };
 
 **Longest Substring Without Repeating Characters**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-substring-without-repeating-characters.md)
+**English:** Use a sliding window and last-seen indices to move its start past repeated characters.
 
-Find length of longest substring without duplicate characters. Implement `lengthOfLongestSubstring(s)` and export `{ lengthOfLongestSubstring }`.
+**Hinglish:** Duplicate character mile toh left pointer last occurrence ke aage. Har valid window ki length ka maximum track karo.
 
-**Solution:**
-
-```js
-function lengthOfLongestSubstring(s) {
-  const seen=new Map(); let l=0, best=0; for(let r=0;r<s.length;r++){ if(seen.has(s[r])&&seen.get(s[r])>=l) l=seen.get(s[r])+1; seen.set(s[r], r); best=Math.max(best, r-l+1); } return best;
-}
-
-module.exports = { lengthOfLongestSubstring };
-```
+[Full problem, code & test cases](exercises/problems/longest-substring-without-repeating-characters.md)
 
 [↑ Index](#question-index)
 
@@ -8877,38 +8435,11 @@ module.exports = { lengthOfLongestSubstring };
 
 **Implement Pub/Sub EventEmitter**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-pub-sub-eventemitter.md)
+**English:** Map event names to listener sets; snapshot on emit and unregister once-listeners before running.
 
-Implement `createEmitter()` returning `{ on, off, once, emit }` to subscribe, unsubscribe, emit arguments to listeners, and run `once` listeners only once.
+**Hinglish:** Event ke hisab se callback Set rakho; emit snapshot call karta hai. once callback apne aap remove hota hai.
 
-**Solution:**
-
-```js
-function createEmitter() {
-  const map = new Map();
-  function on(event, cb) {
-    if (!map.has(event)) map.set(event, new Set());
-    map.get(event).add(cb);
-    return () => off(event, cb);
-  }
-  function off(event, cb) {
-    map.get(event)?.delete(cb);
-  }
-  function once(event, cb) {
-    const wrapper = (...args) => {
-      off(event, wrapper);
-      cb(...args);
-    };
-    on(event, wrapper);
-  }
-  function emit(event, ...args) {
-    const listeners = Array.from(map.get(event) || []);
-    listeners.forEach((cb) => cb(...args));
-  }
-  return { on, off, once, emit };
-}
-module.exports = { createEmitter };
-```
+[Full problem, code & test cases](exercises/problems/implement-pub-sub-eventemitter.md)
 
 [↑ Index](#question-index)
 
@@ -8916,19 +8447,11 @@ module.exports = { createEmitter };
 
 **Container With Most Water**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/container-with-most-water.md)
+**English:** Evaluate the two-endpoint area, then move the smaller height inward because it limits capacity.
 
-Maximize area formed by two vertical lines and the x-axis. Implement `maxArea(height)` and export `{ maxArea }`.
+**Hinglish:** Left-right height ka minimum times width area hai. Chhoti height wala pointer move karke maximum search karo.
 
-**Solution:**
-
-```js
-function maxArea(height) {
-  let l=0, r=height.length-1, best=0; while(l<r){ best=Math.max(best, Math.min(height[l],height[r])*(r-l)); if(height[l]<height[r]) l++; else r--; } return best;
-}
-
-module.exports = { maxArea };
-```
+[Full problem, code & test cases](exercises/problems/container-with-most-water.md)
 
 [↑ Index](#question-index)
 
@@ -8936,35 +8459,11 @@ module.exports = { maxArea };
 
 **Implement LRU Cache (O(1))**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/implement-lru-cache-o-1.md)
+**English:** Use Map insertion order for recency; refresh accessed entries and remove the oldest on overflow.
 
-Write `createLRUCache(capacity)` with `get(key)` (returning `-1` if missing) and `put(key, value)` (evicting least recently used entry when over capacity).
+**Hinglish:** get/put existing key delete-reinsert karke recent banata hai; capacity cross ho toh first Map key evict.
 
-**Solution:**
-
-```js
-function createLRUCache(capacity) {
-  const cache = new Map();
-  return {
-    get(key) {
-      if (!cache.has(key)) return -1;
-      const val = cache.get(key);
-      cache.delete(key);
-      cache.set(key, val);
-      return val;
-    },
-    put(key, value) {
-      if (cache.has(key)) cache.delete(key);
-      cache.set(key, value);
-      if (cache.size > capacity) {
-        const oldest = cache.keys().next().value;
-        cache.delete(oldest);
-      }
-    },
-  };
-}
-module.exports = { createLRUCache };
-```
+[Full problem, code & test cases](exercises/problems/implement-lru-cache-o-1.md)
 
 [↑ Index](#question-index)
 
@@ -8972,19 +8471,11 @@ module.exports = { createLRUCache };
 
 **Trapping Rain Water**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/trapping-rain-water.md)
+**English:** Advance the smaller boundary while tracking maximum walls on either side and accumulating trapped depth.
 
-Compute total units of rainwater trapped between elevation bars. Implement `trap(height)` and export `{ trap }`.
+**Hinglish:** Left/right boundary max track karo; chhoti side par max-height difference water hai, pointer aage badhao.
 
-**Solution:**
-
-```js
-function trap(height) {
-  let l=0, r=height.length-1, lMax=0, rMax=0, water=0; while(l<r){ if(height[l]<height[r]){ lMax=Math.max(lMax,height[l]); water+=lMax-height[l++]; } else { rMax=Math.max(rMax,height[r]); water+=rMax-height[r--]; } } return water;
-}
-
-module.exports = { trap };
-```
+[Full problem, code & test cases](exercises/problems/trapping-rain-water.md)
 
 [↑ Index](#question-index)
 
@@ -8992,24 +8483,11 @@ module.exports = { trap };
 
 **Implement GroupBy Utility**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-groupby-utility.md)
+**English:** Derive a key for each item and append to a bucket in a null-prototype dictionary.
 
-Group array items by a property name or iteratee function. Implement `groupBy(arr, key)` and export `{ groupBy }`.
+**Hinglish:** Property ya callback se group key nikalo, corresponding array mein item push. Null prototype special keys safely store karta hai.
 
-**Solution:**
-
-```js
-function groupBy(arr, key) {
-  const out = Object.create(null);
-  for (const item of arr) {
-    const k = typeof key === 'function' ? key(item) : item[key];
-    (out[k] ??= []).push(item);
-  }
-  return out;
-}
-
-module.exports = { groupBy };
-```
+[Full problem, code & test cases](exercises/problems/implement-groupby-utility.md)
 
 [↑ Index](#question-index)
 
@@ -9017,19 +8495,11 @@ module.exports = { groupBy };
 
 **Merge Overlapping Intervals**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/merge-overlapping-intervals.md)
+**English:** Sort by interval start; merge into the last result if overlapping, otherwise append.
 
-Merge all overlapping `[start, end]` intervals and return sorted result. Implement `mergeIntervals(intervals)` and export `{ mergeIntervals }`.
+**Hinglish:** Start time sort karo. Current start last end tak hai toh end maximum se extend, nahi toh naya interval.
 
-**Solution:**
-
-```js
-function mergeIntervals(intervals) {
-  if(!intervals.length) return []; const s=[...intervals].sort((a,b)=>a[0]-b[0]); const out=[s[0].slice()]; for(let i=1;i<s.length;i++){ const last=out[out.length-1]; if(s[i][0]<=last[1]) last[1]=Math.max(last[1], s[i][1]); else out.push(s[i].slice()); } return out;
-}
-
-module.exports = { mergeIntervals };
-```
+[Full problem, code & test cases](exercises/problems/merge-overlapping-intervals.md)
 
 [↑ Index](#question-index)
 
@@ -9037,19 +8507,11 @@ module.exports = { mergeIntervals };
 
 **Chunk Array Into Sizes**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/chunk-array-into-sizes.md)
+**English:** Advance by a positive chunk size and slice each consecutive segment.
 
-Split an array into groups of length `size`. Implement `chunk(arr, size = 1)` and export `{ chunk }`.
+**Hinglish:** Index size-size badhao aur slice lo. Last chunk chhota ho sakta hai, nonpositive size par empty output.
 
-**Solution:**
-
-```js
-function chunk(arr, size = 1) {
-  if (size <= 0) return []; const res = []; for (let i = 0; i < arr.length; i += size) res.push(arr.slice(i, i + size)); return res;
-}
-
-module.exports = { chunk };
-```
+[Full problem, code & test cases](exercises/problems/chunk-array-into-sizes.md)
 
 [↑ Index](#question-index)
 
@@ -9057,19 +8519,11 @@ module.exports = { chunk };
 
 **Three Sum Unique Triplets**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/three-sum-unique-triplets.md)
+**English:** Sort, fix one element, and scan remaining pair with two pointers while skipping duplicates.
 
-Find all unique `[a,b,c]` triplets summing to 0. Implement `threeSum(nums)` and export `{ threeSum }`.
+**Hinglish:** Ek number fix, left/right se zero sum search. Sorted duplicate values skip karo taaki unique triplets milen.
 
-**Solution:**
-
-```js
-function threeSum(nums) {
-  const s=[...nums].sort((a,b)=>a-b), out=[]; for(let i=0;i<s.length-2;i++){ if(i>0&&s[i]===s[i-1]) continue; let l=i+1, r=s.length-1; while(l<r){ const sum=s[i]+s[l]+s[r]; if(sum===0){ out.push([s[i],s[l],s[r]]); while(l<r&&s[l]===s[l+1])l++; while(l<r&&s[r]===s[r-1])r--; l++; r--; } else if(sum<0) l++; else r--; } } return out;
-}
-
-module.exports = { threeSum };
-```
+[Full problem, code & test cases](exercises/problems/three-sum-unique-triplets.md)
 
 [↑ Index](#question-index)
 
@@ -9077,19 +8531,11 @@ module.exports = { threeSum };
 
 **Implement Left-to-Right Pipe**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-left-to-right-pipe.md)
+**English:** Reduce through supplied functions from left to right.
 
-Compose functions from left to right starting with initial input. Implement `pipe(...fns)` and export `{ pipe }`.
+**Hinglish:** Input first function ko, output second ko. reduce accumulator chain se next transform milta hai.
 
-**Solution:**
-
-```js
-function pipe(...fns) {
-  return (val) => fns.reduce((acc, fn) => fn(acc), val);
-}
-
-module.exports = { pipe };
-```
+[Full problem, code & test cases](exercises/problems/implement-left-to-right-pipe.md)
 
 [↑ Index](#question-index)
 
@@ -9097,19 +8543,11 @@ module.exports = { pipe };
 
 **Climbing Stairs Ways**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/climbing-stairs-ways.md)
+**English:** Compute the number of ways using the previous one-step and two-step totals.
 
-Count distinct ways to reach step `n` taking 1 or 2 steps at a time. Implement `climbStairs(n)` and export `{ climbStairs }`.
+**Hinglish:** n tak last move 1 ya 2 step ho sakta hai, so previous two counts add karo. Rolling variables enough.
 
-**Solution:**
-
-```js
-function climbStairs(n) {
-  if(n<=2) return Math.max(0,n); let a=1,b=2; for(let i=3;i<=n;i++){ [a,b]=[b,a+b]; } return b;
-}
-
-module.exports = { climbStairs };
-```
+[Full problem, code & test cases](exercises/problems/climbing-stairs-ways.md)
 
 [↑ Index](#question-index)
 
@@ -9117,19 +8555,11 @@ module.exports = { climbStairs };
 
 **Implement Right-to-Left Compose**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-right-to-left-compose.md)
+**English:** Evaluate the function sequence with reduceRight to compose right-to-left.
 
-Compose functions from right to left. Implement `compose(...fns)` and export `{ compose }`.
+**Hinglish:** Last function input pe apply, phir uska output left wale function ko; isi order mein compose execute hota hai.
 
-**Solution:**
-
-```js
-function compose(...fns) {
-  return (val) => fns.reduceRight((acc, fn) => fn(acc), val);
-}
-
-module.exports = { compose };
-```
+[Full problem, code & test cases](exercises/problems/implement-right-to-left-compose.md)
 
 [↑ Index](#question-index)
 
@@ -9137,19 +8567,11 @@ module.exports = { compose };
 
 **Coin Change (Minimum Coins)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/coin-change-minimum-coins.md)
+**English:** Initialize dp[0]=0, minimize each reachable amount using one extra coin, and return -1 if unreachable.
 
-Return fewest coins required to make `amount`, or `-1` if impossible. Implement `coinChange(coins, amount)` and export `{ coinChange }`.
+**Hinglish:** Har amount ke liye dp[amount-coin]+1 compare karo. Infinity remain kare toh exact amount possible nahi.
 
-**Solution:**
-
-```js
-function coinChange(coins, amount) {
-  const dp=new Array(amount+1).fill(Infinity); dp[0]=0; for(let a=1;a<=amount;a++) for(const c of coins) if(a>=c) dp[a]=Math.min(dp[a], dp[a-c]+1); return dp[amount]===Infinity ? -1 : dp[amount];
-}
-
-module.exports = { coinChange };
-```
+[Full problem, code & test cases](exercises/problems/coin-change-minimum-coins.md)
 
 [↑ Index](#question-index)
 
@@ -9157,32 +8579,11 @@ module.exports = { coinChange };
 
 **Deep Equal Comparison**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/deep-equal-comparison.md)
+**English:** Compare types, own keys and recursively paired values; track object pairs for cycles and alias relationships.
 
-Compare two values deeply including arrays and nested objects. Implement `deepEqual(a, b)` and export `{ deepEqual }`.
+**Hinglish:** Nested objects ki keys/values compare; WeakMaps repeated pair aur cycle match karte hain. Array holes/length aur Date timestamp alag check.
 
-**Solution:**
-
-```js
-function deepEqual(a, b) {
-  const left=new WeakMap(), right=new WeakMap();
-  function equal(x,y){
-    if(Object.is(x,y))return true;
-    if(!x||!y||typeof x!=='object'||typeof y!=='object')return false;
-    if(Array.isArray(x)!==Array.isArray(y)||Object.getPrototypeOf(x)!==Object.getPrototypeOf(y))return false;
-    if(x instanceof Date)return Object.is(x.getTime(),y.getTime());
-    if(Array.isArray(x)&&x.length!==y.length)return false;
-    if(!Array.isArray(x)&&Object.getPrototypeOf(x)!==Object.prototype&&Object.getPrototypeOf(x)!==null)return false;
-    if(left.has(x)||right.has(y))return left.get(x)===y&&right.get(y)===x;
-    left.set(x,y);right.set(y,x);
-    const kx=Object.keys(x),ky=Object.keys(y);
-    return kx.length===ky.length&&kx.every(k=>Object.hasOwn(y,k)&&equal(x[k],y[k]));
-  }
-  return equal(a,b);
-}
-
-module.exports = { deepEqual };
-```
+[Full problem, code & test cases](exercises/problems/deep-equal-comparison.md)
 
 [↑ Index](#question-index)
 
@@ -9190,19 +8591,11 @@ module.exports = { deepEqual };
 
 **House Robber Maximum Loot**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/house-robber-maximum-loot.md)
+**English:** Maintain maximum loot with and without the previous house; never pick adjacent houses.
 
-Maximize sum of non-adjacent elements in array. Implement `rob(nums)` and export `{ rob }`.
+**Hinglish:** Har house par skip ka total vs current+two-back ka total maximum lo. Adjacent house select nahi hoga.
 
-**Solution:**
-
-```js
-function rob(nums) {
-  let prev2=0, prev1=0; for(const n of nums){ const cur=Math.max(prev1, prev2+n); prev2=prev1; prev1=cur; } return prev1;
-}
-
-module.exports = { rob };
-```
+[Full problem, code & test cases](exercises/problems/house-robber-maximum-loot.md)
 
 [↑ Index](#question-index)
 
@@ -9210,19 +8603,11 @@ module.exports = { rob };
 
 **Flatten Object to Dot Keys**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/flatten-object-to-dot-keys.md)
+**English:** Traverse nested plain records, joining parent and child key with dots; keep leaves as values.
 
-Convert nested object into flat key-value pairs using dot notation. Implement `flattenObject(obj, prefix = '')` and export `{ flattenObject }`.
+**Hinglish:** Object andar object ho toh dot path extend karte jao. Primitive ya array leaf ko path key par store karo.
 
-**Solution:**
-
-```js
-function flattenObject(obj, prefix = '') {
-  const res = {}; for (const [k, v] of Object.entries(obj)) { const path = prefix ? prefix + '.' + k : k; if (v && typeof v === 'object' && !Array.isArray(v)) Object.assign(res, flattenObject(v, path)); else res[path] = v; } return res;
-}
-
-module.exports = { flattenObject };
-```
+[Full problem, code & test cases](exercises/problems/flatten-object-to-dot-keys.md)
 
 [↑ Index](#question-index)
 
@@ -9230,19 +8615,11 @@ module.exports = { flattenObject };
 
 **Search in Rotated Sorted Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/search-in-rotated-sorted-array.md)
+**English:** Use modified binary search: one half remains sorted, so decide whether target lies in that half.
 
-Find index of `target` in rotated sorted array in O(log n), else `-1`. Implement `searchRotated(nums, target)` and export `{ searchRotated }`.
+**Hinglish:** Rotated array mein at least ek half sorted hai; target range check se wrong half discard, result index ya -1.
 
-**Solution:**
-
-```js
-function searchRotated(nums, target) {
-  let l=0,r=nums.length-1; while(l<=r){ const m=(l+r)>>1; if(nums[m]===target) return m; if(nums[l]<=nums[m]){ if(target>=nums[l]&&target<nums[m]) r=m-1; else l=m+1; } else { if(target>nums[m]&&target<=nums[r]) l=m+1; else r=m-1; } } return -1;
-}
-
-module.exports = { searchRotated };
-```
+[Full problem, code & test cases](exercises/problems/search-in-rotated-sorted-array.md)
 
 [↑ Index](#question-index)
 
@@ -9250,19 +8627,11 @@ module.exports = { searchRotated };
 
 **Find Minimum in Rotated Sorted Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-minimum-in-rotated-sorted-array.md)
+**English:** Compare midpoint with right endpoint to locate the rotation minimum.
 
-Find minimum element in a rotated sorted array in O(log n). Implement `findMinRotated(nums)` and export `{ findMinRotated }`.
+**Hinglish:** Mid value right se bada toh minimum right half mein; otherwise mid include left half. Final index minimum.
 
-**Solution:**
-
-```js
-function findMinRotated(nums) {
-  let l=0,r=nums.length-1; while(l<r){ const m=(l+r)>>1; if(nums[m]>nums[r]) l=m+1; else r=m; } return nums[l];
-}
-
-module.exports = { findMinRotated };
-```
+[Full problem, code & test cases](exercises/problems/find-minimum-in-rotated-sorted-array.md)
 
 [↑ Index](#question-index)
 
@@ -9270,19 +8639,11 @@ module.exports = { findMinRotated };
 
 **Daily Temperatures Wait Days**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/daily-temperatures-wait-days.md)
+**English:** Keep unresolved day indices in a decreasing stack; a warmer day resolves prior indices.
 
-For each day, compute days until a warmer temperature. Implement `dailyTemperatures(temps)` and export `{ dailyTemperatures }`.
+**Hinglish:** Temperature higher aaye toh stack ke cooler days pop aur current-day difference answer mein store. Unresolved days zero.
 
-**Solution:**
-
-```js
-function dailyTemperatures(temps) {
-  const res=new Array(temps.length).fill(0), st=[]; for(let i=0;i<temps.length;i++){ while(st.length && temps[i]>temps[st[st.length-1]]){ const idx=st.pop(); res[idx]=i-idx; } st.push(i); } return res;
-}
-
-module.exports = { dailyTemperatures };
-```
+[Full problem, code & test cases](exercises/problems/daily-temperatures-wait-days.md)
 
 [↑ Index](#question-index)
 
@@ -9290,19 +8651,11 @@ module.exports = { dailyTemperatures };
 
 **Implement Pick Object Utility**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-pick-object-utility.md)
+**English:** Copy only requested own keys into a new object.
 
-Return a shallow object composed of picked keys. Implement `pick(obj, keys)` and export `{ pick }`.
+**Hinglish:** Keys list iterate karke hasOwn true wali property copy karo. Missing/inherited keys skip.
 
-**Solution:**
-
-```js
-function pick(obj, keys) {
-  const out = {}; for (const k of keys) if (Object.prototype.hasOwnProperty.call(obj, k)) out[k] = obj[k]; return out;
-}
-
-module.exports = { pick };
-```
+[Full problem, code & test cases](exercises/problems/implement-pick-object-utility.md)
 
 [↑ Index](#question-index)
 
@@ -9310,19 +8663,11 @@ module.exports = { pick };
 
 **Group Anagrams Together**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/group-anagrams-together.md)
+**English:** Sort letters of each word to form a canonical signature, then group by signature.
 
-Group strings that are anagrams of each other. Implement `groupAnagrams(strs)` and export `{ groupAnagrams }`.
+**Hinglish:** Anagram ke letters sort hone par same key milti hai; Map mein same key ke words collect karo.
 
-**Solution:**
-
-```js
-function groupAnagrams(strs) {
-  const map=new Map(); for(const s of strs){ const k=s.split('').sort().join(''); if(!map.has(k)) map.set(k,[]); map.get(k).push(s); } return Array.from(map.values());
-}
-
-module.exports = { groupAnagrams };
-```
+[Full problem, code & test cases](exercises/problems/group-anagrams-together.md)
 
 [↑ Index](#question-index)
 
@@ -9330,19 +8675,11 @@ module.exports = { groupAnagrams };
 
 **Implement Omit Object Utility**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-omit-object-utility.md)
+**English:** Make a Set of omitted keys and copy all remaining own enumerable entries.
 
-Return a new object omitting specified keys. Implement `omit(obj, keys)` and export `{ omit }`.
+**Hinglish:** Remove list Set mein rakho, Object.entries se usme nahi aane wali properties new object mein copy.
 
-**Solution:**
-
-```js
-function omit(obj, keys) {
-  const drop = new Set(keys); const out = {}; for (const [k, v] of Object.entries(obj)) if (!drop.has(k)) out[k] = v; return out;
-}
-
-module.exports = { omit };
-```
+[Full problem, code & test cases](exercises/problems/implement-omit-object-utility.md)
 
 [↑ Index](#question-index)
 
@@ -9350,19 +8687,11 @@ module.exports = { omit };
 
 **Top K Frequent Elements**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/top-k-frequent-elements.md)
+**English:** Count each number, sort frequency entries descending, and take the first k keys.
 
-Return the `k` most frequent elements sorted by frequency descending. Implement `topKFrequent(nums, k)` and export `{ topKFrequent }`.
+**Hinglish:** Map frequencies count karke highest counts sort karo. First k numbers answer, equal frequency ka tie order contract par.
 
-**Solution:**
-
-```js
-function topKFrequent(nums, k) {
-  const freq=new Map(); for(const n of nums) freq.set(n,(freq.get(n)||0)+1); return [...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,k).map(e=>e[0]);
-}
-
-module.exports = { topKFrequent };
-```
+[Full problem, code & test cases](exercises/problems/top-k-frequent-elements.md)
 
 [↑ Index](#question-index)
 
@@ -9370,19 +8699,11 @@ module.exports = { topKFrequent };
 
 **Array Intersection (Unique)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/array-intersection-unique.md)
+**English:** Build membership Set for second array, then emit each common first-array item once.
 
-Find unique elements shared by two arrays. Implement `intersection(a, b)` and export `{ intersection }`.
+**Hinglish:** Second array Set se membership check karo. Seen Set duplicate common values skip karta hai, first-array order preserve.
 
-**Solution:**
-
-```js
-function intersection(a, b) {
-  const setB = new Set(b); const out = []; const seen = new Set(); for (const x of a) if (setB.has(x) && !seen.has(x)) { seen.add(x); out.push(x); } return out;
-}
-
-module.exports = { intersection };
-```
+[Full problem, code & test cases](exercises/problems/array-intersection-unique.md)
 
 [↑ Index](#question-index)
 
@@ -9390,19 +8711,11 @@ module.exports = { intersection };
 
 **Subarray Sum Equals K Count**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/subarray-sum-equals-k-count.md)
+**English:** Accumulate prefix sums; each previously seen sum-k contributes a target-sum subarray.
 
-Count total continuous subarrays whose sum equals `k`. Implement `subarraySum(nums, k)` and export `{ subarraySum }`.
+**Hinglish:** Current prefix minus k agar pehle mila tha toh uske baad ka subarray sum k hai. Map count se sab matches add.
 
-**Solution:**
-
-```js
-function subarraySum(nums, k) {
-  const map=new Map([[0,1]]); let sum=0, count=0; for(const n of nums){ sum+=n; count+=map.get(sum-k)||0; map.set(sum,(map.get(sum)||0)+1); } return count;
-}
-
-module.exports = { subarraySum };
-```
+[Full problem, code & test cases](exercises/problems/subarray-sum-equals-k-count.md)
 
 [↑ Index](#question-index)
 
@@ -9410,19 +8723,11 @@ module.exports = { subarraySum };
 
 **Array Difference**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/array-difference.md)
+**English:** Filter the first array against a membership Set of the second.
 
-Return values from array A not present in array B. Implement `difference(a, b)` and export `{ difference }`.
+**Hinglish:** B ka Set banao aur A mein jo B mein nahi unhe retain karo; A ke remaining duplicates preserve.
 
-**Solution:**
-
-```js
-function difference(a, b) {
-  const setB = new Set(b); return a.filter((x) => !setB.has(x));
-}
-
-module.exports = { difference };
-```
+[Full problem, code & test cases](exercises/problems/array-difference.md)
 
 [↑ Index](#question-index)
 
@@ -9430,19 +8735,11 @@ module.exports = { difference };
 
 **Longest Common Prefix**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/longest-common-prefix.md)
+**English:** Shrink the initial word's prefix until every subsequent word starts with it.
 
-Find longest shared prefix among an array of strings. Implement `longestCommonPrefix(strs)` and export `{ longestCommonPrefix }`.
+**Hinglish:** First string prefix maan kar next words test karo; mismatch par last character hatao until common.
 
-**Solution:**
-
-```js
-function longestCommonPrefix(strs) {
-  if(!strs.length) return ''; let pre=strs[0]; for(let i=1;i<strs.length;i++) while(!strs[i].startsWith(pre)) pre=pre.slice(0,-1); return pre;
-}
-
-module.exports = { longestCommonPrefix };
-```
+[Full problem, code & test cases](exercises/problems/longest-common-prefix.md)
 
 [↑ Index](#question-index)
 
@@ -9450,19 +8747,11 @@ module.exports = { longestCommonPrefix };
 
 **Unique Array Elements By Key**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/unique-array-elements-by-key.md)
+**English:** Derive a deduplication key for each value; retain the first occurrence of each key.
 
-Deduplicate an array using a selector key or callback. Implement `uniqBy(arr, by)` and export `{ uniqBy }`.
+**Hinglish:** Callback/property se unique key banao. Seen Set mein absent key ki first item output mein push.
 
-**Solution:**
-
-```js
-function uniqBy(arr, by) {
-  const seen = new Set(); const res = []; for (const item of arr) { const k = typeof by === 'function' ? by(item) : item[by]; if (!seen.has(k)) { seen.add(k); res.push(item); } } return res;
-}
-
-module.exports = { uniqBy };
-```
+[Full problem, code & test cases](exercises/problems/unique-array-elements-by-key.md)
 
 [↑ Index](#question-index)
 
@@ -9470,19 +8759,11 @@ module.exports = { uniqBy };
 
 **Find Missing Number in 0..N**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-missing-number-in-0-n.md)
+**English:** Compute sum of integers 0 through n, subtract every input, and return the difference.
 
-Return the single missing number from range `[0, n]`. Implement `missingNumber(nums)` and export `{ missingNumber }`.
+**Hinglish:** Expected n*(n+1)/2 se array ka actual sum subtract karne par missing number milta hai.
 
-**Solution:**
-
-```js
-function missingNumber(nums) {
-  const n=nums.length; let expected=(n*(n+1))/2; for(const x of nums) expected-=x; return expected;
-}
-
-module.exports = { missingNumber };
-```
+[Full problem, code & test cases](exercises/problems/find-missing-number-in-0-n.md)
 
 [↑ Index](#question-index)
 
@@ -9490,23 +8771,11 @@ module.exports = { missingNumber };
 
 **Practice implementation of Array Map Function**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-array-map-function.md)
+**English:** Snapshot initial length and map only present indices into a fresh sparse array.
 
-Write `myMap(arr, cb)` mirroring `Array.prototype.map` behavior. Implement `myMap(arr, cb)` and export `{ myMap }`.
+**Hinglish:** arr length pehle save karo, holes skip aur corresponding output indices preserve. Callback result same position par.
 
-**Solution:**
-
-```js
-function myMap(arr, cb) {
-  const length = arr.length;
-  const out = new Array(length);
-  if (typeof cb !== 'function') throw new TypeError('Callback required');
-  for (let i=0;i<length;i++) if (i in arr) out[i]=cb(arr[i],i,arr);
-  return out;
-}
-
-module.exports = { myMap };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-array-map-function.md)
 
 [↑ Index](#question-index)
 
@@ -9514,19 +8783,11 @@ module.exports = { myMap };
 
 **Find Single Unique Element (XOR)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-single-unique-element-xor.md)
+**English:** XOR all integers; equal pairs cancel and remaining value survives.
 
-Every element appears twice except one — find it in O(1) space. Implement `singleNumber(nums)` and export `{ singleNumber }`.
+**Hinglish:** a XOR a =0 aur a XOR 0=a, isliye pair values cancel hoke unique 32-bit number bachta hai.
 
-**Solution:**
-
-```js
-function singleNumber(nums) {
-  return nums.reduce((a,b)=>a^b, 0);
-}
-
-module.exports = { singleNumber };
-```
+[Full problem, code & test cases](exercises/problems/find-single-unique-element-xor.md)
 
 [↑ Index](#question-index)
 
@@ -9534,22 +8795,11 @@ module.exports = { singleNumber };
 
 **Practice implementation of Array Filter Function**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-array-filter-function.md)
+**English:** Visit present indices, capture original value before callback, and append accepted items.
 
-Write `myFilter(arr, cb)` returning matching items. Implement `myFilter(arr, cb)` and export `{ myFilter }`.
+**Hinglish:** Array hole skip, value callback se pehle save. Predicate true ho toh wahi captured value result mein push.
 
-**Solution:**
-
-```js
-function myFilter(arr, cb) {
-  const length=arr.length, out=[];
-  if (typeof cb!=='function') throw new TypeError('Callback required');
-  for(let i=0;i<length;i++) if(i in arr) { const v=arr[i]; if(cb(v,i,arr))out.push(v); }
-  return out;
-}
-
-module.exports = { myFilter };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-array-filter-function.md)
 
 [↑ Index](#question-index)
 
@@ -9557,19 +8807,11 @@ module.exports = { myFilter };
 
 **Majority Element (> n/2 Times)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/majority-element-n-2-times.md)
+**English:** Use Boyer-Moore cancellation to retain a majority candidate under the guaranteed-majority contract.
 
-Find the majority element appearing more than floor(n/2) times using Boyer-Moore. Implement `majorityElement(nums)` and export `{ majorityElement }`.
+**Hinglish:** Different value par count decrement, zero count par naya candidate. Guaranteed majority cancellation ke baad candidate hi bachta hai.
 
-**Solution:**
-
-```js
-function majorityElement(nums) {
-  let cand=null, cnt=0; for(const n of nums){ if(cnt===0) cand=n; cnt += (n===cand ? 1 : -1); } return cand;
-}
-
-module.exports = { majorityElement };
-```
+[Full problem, code & test cases](exercises/problems/majority-element-n-2-times.md)
 
 [↑ Index](#question-index)
 
@@ -9577,28 +8819,11 @@ module.exports = { majorityElement };
 
 **Practice implementation of Array Reduce Function**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/practice-implementation-of-array-reduce-function.md)
+**English:** Use explicit initial accumulator or first present element, then invoke callback over remaining present indices.
 
-Implement `myReduce(arr, cb, initialValue)` handling omitted initialValue. Implement `myReduce(arr, cb, init)` and export `{ myReduce }`.
+**Hinglish:** Initial argument ho toh use lo; nahi toh first existing slot. Empty without initial error; holes skip karke accumulator update.
 
-**Solution:**
-
-```js
-function myReduce(arr, cb, init) {
-  const length = arr.length;
-  if (typeof cb!=='function') throw new TypeError('Callback required');
-  let i=0, acc=init;
-  if (arguments.length<3) {
-    while(i<length && !(i in arr)) i++;
-    if(i===length) throw new TypeError('No initial or present element');
-    acc=arr[i++];
-  }
-  for(;i<length;i++) if(i in arr) acc=cb(acc,arr[i],i,arr);
-  return acc;
-}
-
-module.exports = { myReduce };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-array-reduce-function.md)
 
 [↑ Index](#question-index)
 
@@ -9606,19 +8831,11 @@ module.exports = { myReduce };
 
 **Remove Duplicates From Sorted Array Length**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/remove-duplicates-from-sorted-array-length.md)
+**English:** Keep a write pointer for distinct values in sorted array and return the new logical length.
 
-Deduplicate sorted array in-place and return new unique length. Implement `removeDuplicates(nums)` and export `{ removeDuplicates }`.
+**Hinglish:** Sorted adjacent duplicates skip karo; unique value write index par overwrite aur final write count return.
 
-**Solution:**
-
-```js
-function removeDuplicates(nums) {
-  if(!nums.length) return 0; let w=1; for(let i=1;i<nums.length;i++) if(nums[i]!==nums[i-1]) nums[w++]=nums[i]; return w;
-}
-
-module.exports = { removeDuplicates };
-```
+[Full problem, code & test cases](exercises/problems/remove-duplicates-from-sorted-array-length.md)
 
 [↑ Index](#question-index)
 
@@ -9626,19 +8843,11 @@ module.exports = { removeDuplicates };
 
 **Two Sum II (1-Indexed Sorted Array)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/two-sum-ii-1-indexed-sorted-array.md)
+**English:** Use two pointers on sorted input, adjusting based on sum; convert zero-based indices to one-based.
 
-Return 1-based indices `[i, j]` adding to `target` in sorted array. Implement `twoSumSorted(nums, target)` and export `{ twoSumSorted }`.
+**Hinglish:** Sum chhota toh left badhao, bada toh right ghatao. Match par indices mein 1 add karke return.
 
-**Solution:**
-
-```js
-function twoSumSorted(nums, target) {
-  let l=0,r=nums.length-1; while(l<r){ const s=nums[l]+nums[r]; if(s===target) return [l+1,r+1]; if(s<target) l++; else r--; } return [];
-}
-
-module.exports = { twoSumSorted };
-```
+[Full problem, code & test cases](exercises/problems/two-sum-ii-1-indexed-sorted-array.md)
 
 [↑ Index](#question-index)
 
@@ -9646,19 +8855,11 @@ module.exports = { twoSumSorted };
 
 **Build URL Query String**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/build-url-query-string.md)
+**English:** Filter nullish values and URL-encode each key/value pair before joining with separators.
 
-Serialize key-value object pairs into an encoded query string. Implement `buildQuery(obj)` and export `{ buildQuery }`.
+**Hinglish:** Null/undefined ignore, key aur value encodeURIComponent se encode karke name=value format mein & se join.
 
-**Solution:**
-
-```js
-function buildQuery(obj) {
-  return Object.entries(obj).filter(([,v]) => v !== undefined && v !== null).map(([k,v]) => encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
-}
-
-module.exports = { buildQuery };
-```
+[Full problem, code & test cases](exercises/problems/build-url-query-string.md)
 
 [↑ Index](#question-index)
 
@@ -9666,19 +8867,11 @@ module.exports = { buildQuery };
 
 **Squares of a Sorted Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/squares-of-a-sorted-array.md)
+**English:** Compare absolute values at both ends and fill largest squared values from the end.
 
-Return squares of sorted numbers (possibly negative) in sorted order in O(n). Implement `sortedSquares(nums)` and export `{ sortedSquares }`.
+**Hinglish:** Negative side ka square bada ho sakta hai. Dono absolute compare, bigger square last unused position mein.
 
-**Solution:**
-
-```js
-function sortedSquares(nums) {
-  const res=new Array(nums.length); let l=0,r=nums.length-1,p=r; while(l<=r){ if(Math.abs(nums[l])>Math.abs(nums[r])) res[p--]=nums[l]*nums[l++]; else res[p--]=nums[r]*nums[r--]; } return res;
-}
-
-module.exports = { sortedSquares };
-```
+[Full problem, code & test cases](exercises/problems/squares-of-a-sorted-array.md)
 
 [↑ Index](#question-index)
 
@@ -9686,19 +8879,11 @@ module.exports = { sortedSquares };
 
 **Convert camelCase to snake_case**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/convert-camelcase-to-snake-case.md)
+**English:** Insert underscores between lowercase/digit and uppercase transitions, then lowercase.
 
-Convert a camelCase identifier string into snake_case. Implement `toSnakeCase(str)` and export `{ toSnakeCase }`.
+**Hinglish:** Camel case transition par underscore insert aur text lowercase karo; acronym edge cases simplified contract hain.
 
-**Solution:**
-
-```js
-function toSnakeCase(str) {
-  return String(str).replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
-}
-
-module.exports = { toSnakeCase };
-```
+[Full problem, code & test cases](exercises/problems/convert-camelcase-to-snake-case.md)
 
 [↑ Index](#question-index)
 
@@ -9706,19 +8891,11 @@ module.exports = { toSnakeCase };
 
 **Evaluate Reverse Polish Notation**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/evaluate-reverse-polish-notation.md)
+**English:** Push operands; for operators pop right then left, perform arithmetic, truncating integer division.
 
-Evaluate postfix arithmetic expression tokens array. Implement `evalRPN(tokens)` and export `{ evalRPN }`.
+**Hinglish:** Numbers stack mein push. Operator mile toh b phir a pop, a op b push. Division zero ki taraf truncate.
 
-**Solution:**
-
-```js
-function evalRPN(tokens) {
-  const st=[]; for(const t of tokens){ if(t==='+'||t==='-'||t==='*'||t==='/'){ const b=st.pop(), a=st.pop(); if(t==='+') st.push(a+b); else if(t==='-') st.push(a-b); else if(t==='*') st.push(a*b); else st.push(Math.trunc(a/b)); } else st.push(Number(t)); } return st[0];
-}
-
-module.exports = { evalRPN };
-```
+[Full problem, code & test cases](exercises/problems/evaluate-reverse-polish-notation.md)
 
 [↑ Index](#question-index)
 
@@ -9726,19 +8903,11 @@ module.exports = { evalRPN };
 
 **Convert snake_case to camelCase**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/convert-snake-case-to-camelcase.md)
+**English:** Replace underscore followed by a lowercase letter/digit with its uppercase form.
 
-Convert a snake_case identifier into camelCase. Implement `toCamelCase(str)` and export `{ toCamelCase }`.
+**Hinglish:** Regex underscore-next character match karta hai; underscore remove aur character uppercase, snake_case -> snakeCase.
 
-**Solution:**
-
-```js
-function toCamelCase(str) {
-  return String(str).replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
-}
-
-module.exports = { toCamelCase };
-```
+[Full problem, code & test cases](exercises/problems/convert-snake-case-to-camelcase.md)
 
 [↑ Index](#question-index)
 
@@ -9746,19 +8915,11 @@ module.exports = { toCamelCase };
 
 **Jump Game Reachability**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/jump-game-reachability.md)
+**English:** Maintain farthest reachable index; fail if a position exceeds it.
 
-Determine if you can reach the last index from index 0. Implement `canJump(nums)` and export `{ canJump }`.
+**Hinglish:** Har reachable i se i+nums[i] max update karo. i reach se aage hua toh gap cross nahi kar sakte.
 
-**Solution:**
-
-```js
-function canJump(nums) {
-  let reach=0; for(let i=0;i<nums.length;i++){ if(i>reach) return false; reach=Math.max(reach, i+nums[i]); } return true;
-}
-
-module.exports = { canJump };
-```
+[Full problem, code & test cases](exercises/problems/jump-game-reachability.md)
 
 [↑ Index](#question-index)
 
@@ -9766,19 +8927,11 @@ module.exports = { canJump };
 
 **Compact Array (Strip Falsy)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/compact-array-strip-falsy.md)
+**English:** Use Boolean truthiness as the filter predicate.
 
-Remove `false`, `null`, `0`, `""`, `undefined`, and `NaN` from an array. Implement `compact(arr)` and export `{ compact }`.
+**Hinglish:** Boolean false wale 0, false, null, undefined, NaN aur empty string remove; baaki values preserve.
 
-**Solution:**
-
-```js
-function compact(arr) {
-  return arr.filter(Boolean);
-}
-
-module.exports = { compact };
-```
+[Full problem, code & test cases](exercises/problems/compact-array-strip-falsy.md)
 
 [↑ Index](#question-index)
 
@@ -9786,19 +8939,11 @@ module.exports = { compact };
 
 **Spiral Matrix Traversal**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/spiral-matrix-traversal.md)
+**English:** Traverse matrix boundaries clockwise and shrink top/right/bottom/left until they cross.
 
-Return elements of an m×n matrix in clockwise spiral order. Implement `spiralOrder(mat)` and export `{ spiralOrder }`.
+**Hinglish:** Top row, right column, bottom reverse, left reverse visit karo; boundaries update se duplicate traversal avoid.
 
-**Solution:**
-
-```js
-function spiralOrder(mat) {
-  if(!mat.length) return []; const out=[]; let top=0, bot=mat.length-1, left=0, right=mat[0].length-1; while(top<=bot&&left<=right){ for(let c=left;c<=right;c++) out.push(mat[top][c]); top++; for(let r=top;r<=bot;r++) out.push(mat[r][right]); right--; if(top<=bot){ for(let c=right;c>=left;c--) out.push(mat[bot][c]); bot--; } if(left<=right){ for(let r=bot;r>=top;r--) out.push(mat[r][left]); left++; } } return out;
-}
-
-module.exports = { spiralOrder };
-```
+[Full problem, code & test cases](exercises/problems/spiral-matrix-traversal.md)
 
 [↑ Index](#question-index)
 
@@ -9806,19 +8951,11 @@ module.exports = { spiralOrder };
 
 **Implement Array Zip**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-array-zip.md)
+**English:** Pair aligned positions until the longer input ends, filling missing/nullish entries with null.
 
-Combine elements from two arrays index-by-index into pairs. Implement `zip(a, b)` and export `{ zip }`.
+**Hinglish:** Dono arrays max length tak index-wise pair; missing ya undefined/null ke liye null placeholder.
 
-**Solution:**
-
-```js
-function zip(a, b) {
-  const len = Math.max(a.length, b.length); const out = []; for (let i = 0; i < len; i++) out.push([a[i] ?? null, b[i] ?? null]); return out;
-}
-
-module.exports = { zip };
-```
+[Full problem, code & test cases](exercises/problems/implement-array-zip.md)
 
 [↑ Index](#question-index)
 
@@ -9826,19 +8963,11 @@ module.exports = { zip };
 
 **Rotate Square Matrix 90° Clockwise**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/rotate-square-matrix-90-clockwise.md)
+**English:** Transpose square matrix across diagonal, then reverse each row for clockwise rotation.
 
-Rotate an n×n 2D matrix 90 degrees clockwise in-place. Implement `rotateMatrix(m)` and export `{ rotateMatrix }`.
+**Hinglish:** m[i][j] aur m[j][i] swap transpose; har row reverse se 90-degree clockwise rotation in-place.
 
-**Solution:**
-
-```js
-function rotateMatrix(m) {
-  const n=m.length; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) [m[i][j],m[j][i]]=[m[j][i],m[i][j]]; for(let i=0;i<n;i++) m[i].reverse(); return m;
-}
-
-module.exports = { rotateMatrix };
-```
+[Full problem, code & test cases](exercises/problems/rotate-square-matrix-90-clockwise.md)
 
 [↑ Index](#question-index)
 
@@ -9846,19 +8975,11 @@ module.exports = { rotateMatrix };
 
 **Partition Array by Predicate**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/partition-array-by-predicate.md)
+**English:** Evaluate each element once and append to pass or fail array in order.
 
-Split array into `[truthyItems, falsyItems]` using a predicate. Implement `partition(arr, pred)` and export `{ partition }`.
+**Hinglish:** Har element ka predicate check karo; true ho toh first bucket mein, false toh second. Dono mein original relative order same rahega.
 
-**Solution:**
-
-```js
-function partition(arr, pred) {
-  const pass = [], fail = []; for (const x of arr) (pred(x) ? pass : fail).push(x); return [pass, fail];
-}
-
-module.exports = { partition };
-```
+[Full problem, code & test cases](exercises/problems/partition-array-by-predicate.md)
 
 [↑ Index](#question-index)
 
@@ -9866,19 +8987,11 @@ module.exports = { partition };
 
 **Set Matrix Zeroes In-Place**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/set-matrix-zeroes-in-place.md)
+**English:** Collect zero rows/columns before editing; then zero cells whose row or column is marked.
 
-If an element is 0, set its entire row and column to 0. Implement `setZeroes(m)` and export `{ setZeroes }`.
+**Hinglish:** Pehle original zeros ki rows/cols Set mein store. Second pass marked row/col zero karo; new zeros propagation issue avoid.
 
-**Solution:**
-
-```js
-function setZeroes(m) {
-  const rows=new Set(), cols=new Set(); for(let r=0;r<m.length;r++) for(let c=0;c<m[0].length;c++) if(m[r][c]===0){rows.add(r);cols.add(c);} for(let r=0;r<m.length;r++) for(let c=0;c<m[0].length;c++) if(rows.has(r)||cols.has(c)) m[r][c]=0; return m;
-}
-
-module.exports = { setZeroes };
-```
+[Full problem, code & test cases](exercises/problems/set-matrix-zeroes-in-place.md)
 
 [↑ Index](#question-index)
 
@@ -9886,19 +8999,11 @@ module.exports = { setZeroes };
 
 **Clamp Number Within Bounds**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/clamp-number-within-bounds.md)
+**English:** Clamp from below with max and above with min.
 
-Clamp a number inside inclusive `[min, max]` bounds. Implement `clamp(n, min, max)` and export `{ clamp }`.
+**Hinglish:** Math.max(n,min) lower bound ensure, Math.min(...,max) upper bound cap karta hai.
 
-**Solution:**
-
-```js
-function clamp(n, min, max) {
-  return Math.min(Math.max(n, min), max);
-}
-
-module.exports = { clamp };
-```
+[Full problem, code & test cases](exercises/problems/clamp-number-within-bounds.md)
 
 [↑ Index](#question-index)
 
@@ -9906,19 +9011,11 @@ module.exports = { clamp };
 
 **Count Number of Islands (Grid DFS)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/count-number-of-islands-grid-dfs.md)
+**English:** Scan the grid; each unseen land cell starts DFS that marks its connected four-neighbor island.
 
-Count islands of `'1'` connected horizontally/vertically in 2D grid. Implement `numIslands(grid)` and export `{ numIslands }`.
+**Hinglish:** Grid copy par '1' mile toh count++, DFS four directions se connected land '0' mark. Ek island ek count.
 
-**Solution:**
-
-```js
-function numIslands(grid) {
-  const g=grid.map(r=>[...r]); let cnt=0; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!=='1') return; g[r][c]='0'; dfs(r+1,c);dfs(r-1,c);dfs(r,c+1);dfs(r,c-1); } for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]==='1'){cnt++; dfs(r,c);} return cnt;
-}
-
-module.exports = { numIslands };
-```
+[Full problem, code & test cases](exercises/problems/count-number-of-islands-grid-dfs.md)
 
 [↑ Index](#question-index)
 
@@ -9926,24 +9023,11 @@ module.exports = { numIslands };
 
 **Count Occurrences (countBy)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-occurrences-countby.md)
+**English:** Derive the group key per item and increment its frequency in a prototype-less record.
 
-Count frequencies grouped by property or callback. Implement `countBy(arr, by)` and export `{ countBy }`.
+**Hinglish:** Property/callback se key nikaal kar count +1. Null prototype constructor jaise names ko normal keys rakhta hai.
 
-**Solution:**
-
-```js
-function countBy(arr, by) {
-  const counts = Object.create(null);
-  for (const x of arr) {
-    const k = typeof by === 'function' ? by(x) : x[by];
-    counts[k] = (counts[k] ?? 0) + 1;
-  }
-  return counts;
-}
-
-module.exports = { countBy };
-```
+[Full problem, code & test cases](exercises/problems/count-occurrences-countby.md)
 
 [↑ Index](#question-index)
 
@@ -9951,19 +9035,11 @@ module.exports = { countBy };
 
 **Longest Consecutive Sequence**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-consecutive-sequence.md)
+**English:** Put values in a Set; explore runs only from numbers without a predecessor.
 
-Find length of longest consecutive integer sequence in O(n). Implement `longestConsecutive(nums)` and export `{ longestConsecutive }`.
+**Hinglish:** Jiska n-1 absent hai wahi sequence start hai. n+1 consecutive check until missing; longest length track.
 
-**Solution:**
-
-```js
-function longestConsecutive(nums) {
-  const set=new Set(nums); let best=0; for(const n of set){ if(!set.has(n-1)){ let cur=n, len=1; while(set.has(cur+1)){ cur++; len++; } best=Math.max(best, len); } } return best;
-}
-
-module.exports = { longestConsecutive };
-```
+[Full problem, code & test cases](exercises/problems/longest-consecutive-sequence.md)
 
 [↑ Index](#question-index)
 
@@ -9971,19 +9047,11 @@ module.exports = { longestConsecutive };
 
 **Invert Object Keys and Values**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/invert-object-keys-and-values.md)
+**English:** Swap enumerable object values and keys in a new record, with later collisions overwriting.
 
-Swap keys and values of a plain object. Implement `invertObject(obj)` and export `{ invertObject }`.
+**Hinglish:** Har original value string key banao aur original key value. Same value multiple ho toh last mapping wins.
 
-**Solution:**
-
-```js
-function invertObject(obj) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[String(v)] = k; return out;
-}
-
-module.exports = { invertObject };
-```
+[Full problem, code & test cases](exercises/problems/invert-object-keys-and-values.md)
 
 [↑ Index](#question-index)
 
@@ -9991,19 +9059,11 @@ module.exports = { invertObject };
 
 **Convert Roman Numeral to Integer**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/convert-roman-numeral-to-integer.md)
+**English:** Map Roman symbols to values; subtract a symbol when its successor is larger, otherwise add.
 
-Parse Roman numeral string `I, V, X, L, C, D, M` into integer. Implement `romanToInt(s)` and export `{ romanToInt }`.
+**Hinglish:** IV mein I smaller before V hai toh -1+5; general scan next value bada ho toh subtract, otherwise add.
 
-**Solution:**
-
-```js
-function romanToInt(s) {
-  const m={I:1,V:5,X:10,L:50,C:100,D:500,M:1000}; let tot=0; for(let i=0;i<s.length;i++) tot += m[s[i]] < (m[s[i+1]]||0) ? -m[s[i]] : m[s[i]]; return tot;
-}
-
-module.exports = { romanToInt };
-```
+[Full problem, code & test cases](exercises/problems/convert-roman-numeral-to-integer.md)
 
 [↑ Index](#question-index)
 
@@ -10011,19 +9071,11 @@ module.exports = { romanToInt };
 
 **Map Over Object Values**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/map-over-object-values.md)
+**English:** Apply the mapper to each own enumerable value while retaining its key.
 
-Create a new object transforming every value with callback `(val, key)`. Implement `mapValues(obj, fn)` and export `{ mapValues }`.
+**Hinglish:** Object.entries iterate, fn(value,key) result same original key ke under new object mein store.
 
-**Solution:**
-
-```js
-function mapValues(obj, fn) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[k] = fn(v, k); return out;
-}
-
-module.exports = { mapValues };
-```
+[Full problem, code & test cases](exercises/problems/map-over-object-values.md)
 
 [↑ Index](#question-index)
 
@@ -10031,19 +9083,11 @@ module.exports = { mapValues };
 
 **Convert Integer to Roman Numeral**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/convert-integer-to-roman-numeral.md)
+**English:** Greedily emit descending Roman denominations including subtractive pairs.
 
-Convert positive integer (1..3999) into Roman numeral representation. Implement `intToRoman(num)` and export `{ intToRoman }`.
+**Hinglish:** Largest possible Roman unit repeatedly append aur remainder subtract; 900 CM jaise special pairs list mein included.
 
-**Solution:**
-
-```js
-function intToRoman(num) {
-  const pairs=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]; let out=''; for(const [v,sym] of pairs) while(num>=v){ out+=sym; num-=v; } return out;
-}
-
-module.exports = { intToRoman };
-```
+[Full problem, code & test cases](exercises/problems/convert-integer-to-roman-numeral.md)
 
 [↑ Index](#question-index)
 
@@ -10051,19 +9095,11 @@ module.exports = { intToRoman };
 
 **Transform Object Keys**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/transform-object-keys.md)
+**English:** Compute a new key for each entry from its value and key, keeping the original value.
 
-Transform every key in a plain object using callback `(val, key)`. Implement `mapKeys(obj, fn)` and export `{ mapKeys }`.
+**Hinglish:** Callback key map karta hai, value unchanged. Key conflict par later assignment overwrite kar sakta hai.
 
-**Solution:**
-
-```js
-function mapKeys(obj, fn) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[fn(v, k)] = v; return out;
-}
-
-module.exports = { mapKeys };
-```
+[Full problem, code & test cases](exercises/problems/transform-object-keys.md)
 
 [↑ Index](#question-index)
 
@@ -10071,19 +9107,11 @@ module.exports = { mapKeys };
 
 **Find Kth Largest Element**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-kth-largest-element.md)
+**English:** Sort a copy descending and select index k-1.
 
-Return the `k`th largest element (not distinct) in unsorted array. Implement `findKthLargest(nums, k)` and export `{ findKthLargest }`.
+**Hinglish:** Original mutate na ho isliye copy sort descending, k-th item zero-based k-1 par milta hai.
 
-**Solution:**
-
-```js
-function findKthLargest(nums, k) {
-  return [...nums].sort((a,b)=>b-a)[k-1];
-}
-
-module.exports = { findKthLargest };
-```
+[Full problem, code & test cases](exercises/problems/find-kth-largest-element.md)
 
 [↑ Index](#question-index)
 
@@ -10091,19 +9119,11 @@ module.exports = { findKthLargest };
 
 **Escape HTML Special Characters**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/escape-html-special-characters.md)
+**English:** Replace HTML-sensitive characters with their corresponding entity references for text-oriented escaping.
 
-Escape `&`, `<`, `>`, `"`, and `'` to safe HTML entities. Implement `escapeHtml(str)` and export `{ escapeHtml }`.
+**Hinglish:** & < > quotes ko entities mein convert karo taaki text markup jaise interpret na ho; every sink ke liye generic security solution nahi.
 
-**Solution:**
-
-```js
-function escapeHtml(str) {
-  const map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}; return String(str).replace(/[&<>"']/g, (m)=>map[m]);
-}
-
-module.exports = { escapeHtml };
-```
+[Full problem, code & test cases](exercises/problems/escape-html-special-characters.md)
 
 [↑ Index](#question-index)
 
@@ -10111,19 +9131,11 @@ module.exports = { escapeHtml };
 
 **Binary Search Insert Position**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/binary-search-insert-position.md)
+**English:** Binary-search lower bound and return the first index whose value is at least target.
 
-Return index of `target` in sorted array, or sorted insertion index. Implement `searchInsert(nums, target)` and export `{ searchInsert }`.
+**Hinglish:** Sorted array mein left/right narrow karke pehla >=target index locate, missing target ka insertion point bhi wahi.
 
-**Solution:**
-
-```js
-function searchInsert(nums, target) {
-  let l=0,r=nums.length; while(l<r){ const m=(l+r)>>1; if(nums[m]<target) l=m+1; else r=m; } return l;
-}
-
-module.exports = { searchInsert };
-```
+[Full problem, code & test cases](exercises/problems/binary-search-insert-position.md)
 
 [↑ Index](#question-index)
 
@@ -10131,23 +9143,11 @@ module.exports = { searchInsert };
 
 **Format Bytes to Human Size**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/format-bytes-to-human-size.md)
+**English:** Scale a finite nonnegative byte count by powers of 1024 and format it with a bounded unit.
 
-Format byte counts into KB, MB, or GB with 1 decimal. Implement `formatBytes(bytes)` and export `{ formatBytes }`.
+**Hinglish:** 1024 se repeatedly divide jab tak suitable unit na aaye; B integer aur larger unit decimal precision, invalid value error.
 
-**Solution:**
-
-```js
-function formatBytes(bytes) {
-  if(!Number.isFinite(bytes)||bytes<0)throw new RangeError('Expected nonnegative finite bytes');
-  const units=['B','KB','MB','GB','TB','PB','EB','ZB','YB'];
-  let n=bytes,i=0;
-  while(n>=1024&&i<units.length-1){n/=1024;i++;}
-  return n.toFixed(i===0?0:1)+' '+units[i];
-}
-
-module.exports = { formatBytes };
-```
+[Full problem, code & test cases](exercises/problems/format-bytes-to-human-size.md)
 
 [↑ Index](#question-index)
 
@@ -10155,19 +9155,11 @@ module.exports = { formatBytes };
 
 **Find Peak Element Index**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-peak-element-index.md)
+**English:** Compare midpoint to next element and move toward the uphill side until pointers meet.
 
-Return index of any peak element strictly greater than neighbors. Implement `findPeakElement(nums)` and export `{ findPeakElement }`.
+**Hinglish:** m aur m+1 compare, upward slope toh right, downward toh left include mid. Final peak index milta hai.
 
-**Solution:**
-
-```js
-function findPeakElement(nums) {
-  let l=0,r=nums.length-1; while(l<r){ const m=(l+r)>>1; if(nums[m]<nums[m+1]) l=m+1; else r=m; } return l;
-}
-
-module.exports = { findPeakElement };
-```
+[Full problem, code & test cases](exercises/problems/find-peak-element-index.md)
 
 [↑ Index](#question-index)
 
@@ -10175,19 +9167,11 @@ module.exports = { findPeakElement };
 
 **Mask Email Privacy Utility**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/mask-email-privacy-utility.md)
+**English:** Split local part and domain, preserve selected edge characters, replace remaining local characters with asterisks.
 
-Mask email usernames while keeping first/last character and domain visible. Implement `maskEmail(email)` and export `{ maskEmail }`.
+**Hinglish:** Email username ke edges visible aur beech stars; domain retained. Ye display masking hai, anonymization guarantee nahi.
 
-**Solution:**
-
-```js
-function maskEmail(email) {
-  const [user, domain] = String(email).split('@'); if (!domain) return email; if (user.length <= 2) return user[0] + '*@' + domain; return user[0] + '*'.repeat(user.length - 2) + user[user.length - 1] + '@' + domain;
-}
-
-module.exports = { maskEmail };
-```
+[Full problem, code & test cases](exercises/problems/mask-email-privacy-utility.md)
 
 [↑ Index](#question-index)
 
@@ -10195,19 +9179,11 @@ module.exports = { maskEmail };
 
 **Longest Palindromic Substring**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-palindromic-substring.md)
+**English:** Expand around every odd and even center; retain the longest valid slice.
 
-Return the longest palindromic substring in `s`. Implement `longestPalindrome(s)` and export `{ longestPalindrome }`.
+**Hinglish:** Har index se odd center aur adjacent pair even center expand karo while chars equal. Max length/start track karke substring return.
 
-**Solution:**
-
-```js
-function longestPalindrome(s) {
-  let start=0, len=0; const expand=(l,r)=>{ while(l>=0&&r<s.length&&s[l]===s[r]){ if(r-l+1>len){start=l;len=r-l+1;} l--;r++; } }; for(let i=0;i<s.length;i++){ expand(i,i); expand(i,i+1); } return s.slice(start, start+len);
-}
-
-module.exports = { longestPalindrome };
-```
+[Full problem, code & test cases](exercises/problems/longest-palindromic-substring.md)
 
 [↑ Index](#question-index)
 
@@ -10215,35 +9191,11 @@ module.exports = { longestPalindrome };
 
 **Compare Semantic Versions**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/compare-semantic-versions.md)
+**English:** Parse numeric core and prerelease identifiers; compare precedence using integer-safe comparison, ignore build metadata.
 
-Compare `v1` and `v2` (`1.10.0` vs `1.2.0`), returning `-1`, `0`, or `1`. Implement `compareSemver(a, b)` and export `{ compareSemver }`.
+**Hinglish:** Version ke main numbers BigInt se compare, prerelease release se lower aur numeric identifiers lexicographic nahi numeric. Build metadata precedence affect nahi.
 
-**Solution:**
-
-```js
-function compareSemver(a,b) {
-  function parse(s) {
-    const m=/^(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:\.(0|[1-9]\d*))?(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/.exec(s);
-    if(!m)throw new SyntaxError('Invalid version');
-    const pre=m[4]?.split('.')??[];
-    if(pre.some(v=>/^\d+$/.test(v)&&v.length>1&&v[0]==='0'))throw new SyntaxError('Invalid numeric prerelease identifier');
-    return {core:[BigInt(m[1]),BigInt(m[2]??0),BigInt(m[3]??0)],pre};
-  }
-  const x=parse(a),y=parse(b);
-  const cmp=(u,v)=>u===v?0:u>v?1:-1;
-  for(let i=0;i<3;i++){const d=cmp(x.core[i],y.core[i]);if(d)return d;}
-  if(!x.pre.length||!y.pre.length)return cmp(!x.pre.length,!y.pre.length);
-  for(let i=0;i<Math.min(x.pre.length,y.pre.length);i++){
-    const u=x.pre[i],v=y.pre[i],un=/^\d+$/.test(u),vn=/^\d+$/.test(v);
-    const d=un&&vn?cmp(BigInt(u),BigInt(v)):un!==vn?(un?-1:1):cmp(u,v);
-    if(d)return d;
-  }
-  return cmp(x.pre.length,y.pre.length);
-}
-
-module.exports = { compareSemver };
-```
+[Full problem, code & test cases](exercises/problems/compare-semantic-versions.md)
 
 [↑ Index](#question-index)
 
@@ -10251,19 +9203,11 @@ module.exports = { compareSemver };
 
 **Word Break Dictionary Segmentation**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/word-break-dictionary-segmentation.md)
+**English:** Mark dp[i] true if a prior reachable prefix ends before a dictionary word spanning to i.
 
-Return true if string `s` can be segmented into dictionary words. Implement `wordBreak(s, wordDict)` and export `{ wordBreak }`.
+**Hinglish:** String prefix segmentation DP: agar dp[j] true aur s[j:i] dictionary word hai toh dp[i] true. End reachable answer.
 
-**Solution:**
-
-```js
-function wordBreak(s, wordDict) {
-  const set=new Set(wordDict), dp=new Array(s.length+1).fill(false); dp[0]=true; for(let i=1;i<=s.length;i++) for(let j=0;j<i;j++) if(dp[j]&&set.has(s.slice(j,i))){dp[i]=true; break;} return dp[s.length];
-}
-
-module.exports = { wordBreak };
-```
+[Full problem, code & test cases](exercises/problems/word-break-dictionary-segmentation.md)
 
 [↑ Index](#question-index)
 
@@ -10271,19 +9215,11 @@ module.exports = { wordBreak };
 
 **Parse Hex Color to RGB**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/parse-hex-color-to-rgb.md)
+**English:** Expand 3-digit shorthand, parse hex, and extract red, green, blue bytes with shifts/masks.
 
-Convert `#rrggbb` or `#rgb` hex color string into `{ r, g, b }`. Implement `hexToRgb(hex)` and export `{ hexToRgb }`.
+**Hinglish:** #abc ko aabbcc bana kar integer parse; right shift aur 255 mask se teen channel values.
 
-**Solution:**
-
-```js
-function hexToRgb(hex) {
-  let c = String(hex).replace(/^#/, ''); if (c.length === 3) c = c.split('').map(x=>x+x).join(''); const num = parseInt(c, 16); return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
-}
-
-module.exports = { hexToRgb };
-```
+[Full problem, code & test cases](exercises/problems/parse-hex-color-to-rgb.md)
 
 [↑ Index](#question-index)
 
@@ -10291,19 +9227,11 @@ module.exports = { hexToRgb };
 
 **Unique Paths in M×N Grid**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/unique-paths-in-m-n-grid.md)
+**English:** Use one row of DP initialized to one; each cell adds paths from above and left.
 
-Count unique right/down paths from top-left to bottom-right of m×n grid. Implement `uniquePaths(m, n)` and export `{ uniquePaths }`.
+**Hinglish:** Top/left boundaries one path. dp[c] purana upper count aur dp[c-1] current left count add karke total.
 
-**Solution:**
-
-```js
-function uniquePaths(m, n) {
-  const dp=new Array(n).fill(1); for(let r=1;r<m;r++) for(let c=1;c<n;c++) dp[c]+=dp[c-1]; return dp[n-1];
-}
-
-module.exports = { uniquePaths };
-```
+[Full problem, code & test cases](exercises/problems/unique-paths-in-m-n-grid.md)
 
 [↑ Index](#question-index)
 
@@ -10311,19 +9239,11 @@ module.exports = { uniquePaths };
 
 **Convert RGB to Hex Color**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/convert-rgb-to-hex-color.md)
+**English:** Clamp integral channels to 0-255 and emit two hexadecimal digits per channel.
 
-Convert `r, g, b` integers (0–255) into lowercase `#rrggbb` hex. Implement `rgbToHex(r, g, b)` and export `{ rgbToHex }`.
+**Hinglish:** RGB values valid range mein clamp, hex string ko length 2 pad aur '#' ke baad concatenate.
 
-**Solution:**
-
-```js
-function rgbToHex(r, g, b) {
-  const toH = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0'); return '#' + toH(r) + toH(g) + toH(b);
-}
-
-module.exports = { rgbToHex };
-```
+[Full problem, code & test cases](exercises/problems/convert-rgb-to-hex-color.md)
 
 [↑ Index](#question-index)
 
@@ -10331,19 +9251,11 @@ module.exports = { rgbToHex };
 
 **Minimum Path Sum in Grid**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-path-sum-in-grid.md)
+**English:** Accumulate the smallest path total from top or left in a one-dimensional rolling row.
 
-Find path from top-left to bottom-right minimizing sum of visited cells. Implement `minPathSum(grid)` and export `{ minPathSum }`.
+**Hinglish:** First row aur column ka cumulative sum banao. Har next cell mein weight+min(up,left) store karo; aakhri dp lowest path cost hai.
 
-**Solution:**
-
-```js
-function minPathSum(grid) {
-  const r=grid.length, c=grid[0].length, dp=[...grid[0]]; for(let j=1;j<c;j++) dp[j]+=dp[j-1]; for(let i=1;i<r;i++){ dp[0]+=grid[i][0]; for(let j=1;j<c;j++) dp[j]=grid[i][j]+Math.min(dp[j], dp[j-1]); } return dp[c-1];
-}
-
-module.exports = { minPathSum };
-```
+[Full problem, code & test cases](exercises/problems/minimum-path-sum-in-grid.md)
 
 [↑ Index](#question-index)
 
@@ -10351,19 +9263,11 @@ module.exports = { minPathSum };
 
 **Implement Array Paginator**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-array-paginator.md)
+**English:** Calculate page count, clamp page, slice requested segment and report metadata.
 
-Return `{ items, page, totalPages }` for a given `page` and `pageSize`. Implement `paginate(arr, page = 1, pageSize = 5)` and export `{ paginate }`.
+**Hinglish:** Array length/pageSize ceiling se total pages; requested page 1..total bound. Offset se items slice aur page stats.
 
-**Solution:**
-
-```js
-function paginate(arr, page = 1, pageSize = 5) {
-  const totalPages = Math.max(1, Math.ceil(arr.length / pageSize)); const p = Math.min(Math.max(1, page), totalPages); const start = (p - 1) * pageSize; return { items: arr.slice(start, start + pageSize), page: p, totalPages };
-}
-
-module.exports = { paginate };
-```
+[Full problem, code & test cases](exercises/problems/implement-array-paginator.md)
 
 [↑ Index](#question-index)
 
@@ -10371,19 +9275,11 @@ module.exports = { paginate };
 
 **Edit Distance (Levenshtein)**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/edit-distance-levenshtein.md)
+**English:** Compute insertion, deletion, and replacement choices with rolling rows of edit-distance DP.
 
-Compute minimum insert/delete/replace operations to convert `a` into `b`. Implement `minDistance(a, b)` and export `{ minDistance }`.
+**Hinglish:** Matching char par diagonal value unchanged; mismatch par 1+min(delete,insert,replace). Last cell minimum edits.
 
-**Solution:**
-
-```js
-function minDistance(a, b) {
-  const m=a.length, n=b.length; let dp=Array.from({length:n+1}, (_,j)=>j); for(let i=1;i<=m;i++){ const ndp=[i]; for(let j=1;j<=n;j++) ndp[j] = a[i-1]===b[j-1] ? dp[j-1] : 1+Math.min(dp[j], ndp[j-1], dp[j-1]); dp=ndp; } return dp[n];
-}
-
-module.exports = { minDistance };
-```
+[Full problem, code & test cases](exercises/problems/edit-distance-levenshtein.md)
 
 [↑ Index](#question-index)
 
@@ -10391,19 +9287,11 @@ module.exports = { minDistance };
 
 **Count Leaf Values in Nested Object**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/count-leaf-values-in-nested-object.md)
+**English:** Treat primitive/null as one leaf; recursively total children of each nested container.
 
-Count total primitive leaf values inside a nested object. Implement `countLeaves(obj)` and export `{ countLeaves }`.
+**Hinglish:** Object/array values recursively visit karo. Non-object ya null ek leaf, empty container no leaves.
 
-**Solution:**
-
-```js
-function countLeaves(obj) {
-  if (obj === null || typeof obj !== 'object') return 1; let sum = 0; for (const v of Object.values(obj)) sum += countLeaves(v); return sum;
-}
-
-module.exports = { countLeaves };
-```
+[Full problem, code & test cases](exercises/problems/count-leaf-values-in-nested-object.md)
 
 [↑ Index](#question-index)
 
@@ -10411,19 +9299,11 @@ module.exports = { countLeaves };
 
 **Generate Valid Parentheses Combinations**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/generate-valid-parentheses-combinations.md)
+**English:** Backtrack with opening and closing counts, allowing closes only when an unmatched opening exists.
 
-Generate all well-formed combinations of `n` pairs of parentheses. Implement `generateParenthesis(n)` and export `{ generateParenthesis }`.
+**Hinglish:** Open n tak add; close tab possible jab close<open. Length 2n complete par valid string collect.
 
-**Solution:**
-
-```js
-function generateParenthesis(n) {
-  const out=[]; function dfs(s, open, close){ if(s.length===2*n) return out.push(s); if(open<n) dfs(s+'(', open+1, close); if(close<open) dfs(s+')', open, close+1); } dfs('',0,0); return out;
-}
-
-module.exports = { generateParenthesis };
-```
+[Full problem, code & test cases](exercises/problems/generate-valid-parentheses-combinations.md)
 
 [↑ Index](#question-index)
 
@@ -10431,19 +9311,11 @@ module.exports = { generateParenthesis };
 
 **Diff Changed Keys Between Objects**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/diff-changed-keys-between-objects.md)
+**English:** Union both key sets and report the next value for each strict inequality.
 
-Return keys whose values differ between `prev` and `next`. Implement `diffObjects(prev, next)` and export `{ diffObjects }`.
+**Hinglish:** Previous aur new object keys combine; differing values ka new value diff mein store, deleted key undefined ho sakta hai.
 
-**Solution:**
-
-```js
-function diffObjects(prev, next) {
-  const keys = new Set([...Object.keys(prev), ...Object.keys(next)]); const diff = {}; for (const k of keys) if (prev[k] !== next[k]) diff[k] = next[k]; return diff;
-}
-
-module.exports = { diffObjects };
-```
+[Full problem, code & test cases](exercises/problems/diff-changed-keys-between-objects.md)
 
 [↑ Index](#question-index)
 
@@ -10451,19 +9323,11 @@ module.exports = { diffObjects };
 
 **All Subsets (Power Set)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/all-subsets-power-set.md)
+**English:** Start with empty subset and duplicate existing subsets plus each new element.
 
-Return all subsets of a distinct integer array. Implement `subsets(nums)` and export `{ subsets }`.
+**Hinglish:** Har element ke liye previous subsets ka snapshot lo, each mein element add karke nayi subset list append.
 
-**Solution:**
-
-```js
-function subsets(nums) {
-  const out=[[]]; for(const n of nums){ const len=out.length; for(let i=0;i<len;i++) out.push([...out[i], n]); } return out;
-}
-
-module.exports = { subsets };
-```
+[Full problem, code & test cases](exercises/problems/all-subsets-power-set.md)
 
 [↑ Index](#question-index)
 
@@ -10471,19 +9335,11 @@ module.exports = { subsets };
 
 **Run Async Tasks Sequentially**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/run-async-tasks-sequentially.md)
+**English:** Await task functions one by one, storing results in invocation order.
 
-Execute an array of async factory functions one after another and return results array. Implement `runSequential(tasks)` and export `{ runSequential }`.
+**Hinglish:** for-of mein await t() next task start hone se pehle complete karta hai. Result sequence input order.
 
-**Solution:**
-
-```js
-async function runSequential(tasks) {
-  const out = []; for (const t of tasks) out.push(await t()); return out;
-}
-
-module.exports = { runSequential };
-```
+[Full problem, code & test cases](exercises/problems/run-async-tasks-sequentially.md)
 
 [↑ Index](#question-index)
 
@@ -10491,19 +9347,11 @@ module.exports = { runSequential };
 
 **All Permutations of Distinct Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/all-permutations-of-distinct-array.md)
+**English:** Backtrack over unused indices, snapshotting complete arrangements and undoing choices.
 
-Generate all possible permutations of an array of distinct numbers. Implement `permute(nums)` and export `{ permute }`.
+**Hinglish:** Har recursion level unused index choose, push, recurse, pop, mark unused. Full length par permutation copy.
 
-**Solution:**
-
-```js
-function permute(nums) {
-  const out=[]; function dfs(cur, used){ if(cur.length===nums.length) return out.push([...cur]); for(let i=0;i<nums.length;i++){ if(used[i]) continue; used[i]=true; cur.push(nums[i]); dfs(cur,used); cur.pop(); used[i]=false; } } dfs([],[]); return out;
-}
-
-module.exports = { permute };
-```
+[Full problem, code & test cases](exercises/problems/all-permutations-of-distinct-array.md)
 
 [↑ Index](#question-index)
 
@@ -10511,19 +9359,11 @@ module.exports = { permute };
 
 **Practice implementation of Promise.race**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/practice-implementation-of-promise-race.md)
+**English:** Attach resolve/reject handlers to every normalized promise; first settlement wins.
 
-Resolve or reject with the first settled promise in iterable. Implement `myPromiseRace(promises)` and export `{ myPromiseRace }`.
+**Hinglish:** Har promise ko Promise.resolve se normalize aur same resolver attach. First settle output decide; losers continue.
 
-**Solution:**
-
-```js
-async function myPromiseRace(promises) {
-  return new Promise((resolve, reject) => { for (const p of promises) Promise.resolve(p).then(resolve, reject); });
-}
-
-module.exports = { myPromiseRace };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-promise-race.md)
 
 [↑ Index](#question-index)
 
@@ -10531,19 +9371,11 @@ module.exports = { myPromiseRace };
 
 **Combination Sum (Reuse Allowed)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/combination-sum-reuse-allowed.md)
+**English:** Backtrack from the current candidate index, allowing reuse while remaining target stays nonnegative.
 
-Find unique combinations summing to `target` where numbers can be reused. Implement `combinationSum(cands, target)` and export `{ combinationSum }`.
+**Hinglish:** Current candidate subtract karke same index reuse possible. Remaining zero par combination save, negative par stop.
 
-**Solution:**
-
-```js
-function combinationSum(cands, target) {
-  const out=[]; function dfs(idx, rem, cur){ if(rem===0) return out.push([...cur]); if(rem<0) return; for(let i=idx;i<cands.length;i++){ cur.push(cands[i]); dfs(i, rem-cands[i], cur); cur.pop(); } } dfs(0, target, []); return out;
-}
-
-module.exports = { combinationSum };
-```
+[Full problem, code & test cases](exercises/problems/combination-sum-reuse-allowed.md)
 
 [↑ Index](#question-index)
 
@@ -10551,19 +9383,11 @@ module.exports = { combinationSum };
 
 **Practice implementation of Promise.any**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/practice-implementation-of-promise-any.md)
+**English:** Resolve on first fulfillment; retain rejection reasons by input index and reject when all fail.
 
-Resolve with the first fulfilled promise; reject with AggregateError only if all fail. Implement `myPromiseAny(promises)` and export `{ myPromiseAny }`.
+**Hinglish:** Fulfillment immediately success; rejected errors index mein store aur failures count. Sab fail par AggregateError.
 
-**Solution:**
-
-```js
-async function myPromiseAny(promises) {
-  return new Promise((resolve, reject) => { const list = Array.from(promises); if (!list.length) return reject(new AggregateError([], 'All rejected')); const errs = []; let failed = 0; list.forEach((p, i) => Promise.resolve(p).then(resolve, (e) => { errs[i] = e; failed++; if (failed === list.length) reject(new AggregateError(errs, 'All rejected')); })); });
-}
-
-module.exports = { myPromiseAny };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-promise-any.md)
 
 [↑ Index](#question-index)
 
@@ -10571,19 +9395,11 @@ module.exports = { myPromiseAny };
 
 **Maximum Product Subarray**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/maximum-product-subarray.md)
+**English:** Track minimum and maximum products ending at each index because negative multiplication can swap them.
 
-Find contiguous subarray with largest product. Implement `maxProduct(nums)` and export `{ maxProduct }`.
+**Hinglish:** Negative value min ko max bana sakti hai. Current, current*prevMax, current*prevMin compare aur global maximum.
 
-**Solution:**
-
-```js
-function maxProduct(nums) {
-  let min=nums[0], max=nums[0], best=nums[0]; for(let i=1;i<nums.length;i++){ const x=nums[i]; const cands=[x, x*max, x*min]; max=Math.max(...cands); min=Math.min(...cands); best=Math.max(best, max); } return best;
-}
-
-module.exports = { maxProduct };
-```
+[Full problem, code & test cases](exercises/problems/maximum-product-subarray.md)
 
 [↑ Index](#question-index)
 
@@ -10591,19 +9407,11 @@ module.exports = { maxProduct };
 
 **Practice implementation of Promise.allSettled**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/practice-implementation-of-promise-allsettled.md)
+**English:** Convert each result into a fulfilled/rejected record, then aggregate the records in order.
 
-Return an array of `{ status: 'fulfilled'|'rejected', value|reason }` for all promises. Implement `myAllSettled(promises)` and export `{ myAllSettled }`.
+**Hinglish:** Har input ke success/error ko status object bana ke Promise.all combine karta hai, individual rejection outer failure nahi.
 
-**Solution:**
-
-```js
-async function myAllSettled(promises) {
-  return Promise.all(Array.from(promises).map((p) => Promise.resolve(p).then((value) => ({ status: 'fulfilled', value }), (reason) => ({ status: 'rejected', reason }))));
-}
-
-module.exports = { myAllSettled };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-promise-allsettled.md)
 
 [↑ Index](#question-index)
 
@@ -10611,19 +9419,11 @@ module.exports = { myAllSettled };
 
 **House Robber II (Circular Street)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/house-robber-ii-circular-street.md)
+**English:** Solve two linear robber ranges, excluding the first or last house, then take maximum.
 
-Maximize loot when first and last houses are adjacent. Implement `robCircle(nums)` and export `{ robCircle }`.
+**Hinglish:** Circular first aur last adjacent hain, dono together nahi. Two DP passes first exclude aur last exclude.
 
-**Solution:**
-
-```js
-function robCircle(nums) {
-  if(nums.length===1) return nums[0]; const line=a=>{ let p2=0,p1=0; for(const n of a){const c=Math.max(p1,p2+n);p2=p1;p1=c;} return p1; }; return Math.max(line(nums.slice(0,-1)), line(nums.slice(1)));
-}
-
-module.exports = { robCircle };
-```
+[Full problem, code & test cases](exercises/problems/house-robber-ii-circular-street.md)
 
 [↑ Index](#question-index)
 
@@ -10631,19 +9431,11 @@ module.exports = { robCircle };
 
 **Wrap Promise With Timeout**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/wrap-promise-with-timeout.md)
+**English:** Race the source promise against a timer rejection; the winner controls the wrapper result.
 
-Reject with `'Timeout'` if promise does not settle within `ms`. Implement `withTimeout(promise, ms)` and export `{ withTimeout }`.
+**Hinglish:** Timer elapsed par timeout reject, source pehle settle toh uska result. Race underlying operation ko automatically cancel nahi karta.
 
-**Solution:**
-
-```js
-async function withTimeout(promise, ms) {
-  return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error('Timeout')), ms))]);
-}
-
-module.exports = { withTimeout };
-```
+[Full problem, code & test cases](exercises/problems/wrap-promise-with-timeout.md)
 
 [↑ Index](#question-index)
 
@@ -10651,19 +9443,11 @@ module.exports = { withTimeout };
 
 **Longest Increasing Subsequence (O(n log n))**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-increasing-subsequence-o-n-log-n.md)
+**English:** Use binary search over minimum tails for each subsequence length, replacing or extending tails.
 
-Return length of strictly longest increasing subsequence. Implement `lengthOfLIS(nums)` and export `{ lengthOfLIS }`.
+**Hinglish:** tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
 
-**Solution:**
-
-```js
-function lengthOfLIS(nums) {
-  const tails=[]; for(const x of nums){ let l=0,r=tails.length; while(l<r){ const m=(l+r)>>1; if(tails[m]<x) l=m+1; else r=m; } tails[l]=x; } return tails.length;
-}
-
-module.exports = { lengthOfLIS };
-```
+[Full problem, code & test cases](exercises/problems/longest-increasing-subsequence-o-n-log-n.md)
 
 [↑ Index](#question-index)
 
@@ -10671,19 +9455,11 @@ module.exports = { lengthOfLIS };
 
 **Retry Async Operation N Times**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/retry-async-operation-n-times.md)
+**English:** Attempt the operation initially and up to the configured retry count, throwing the last failure.
 
-Retry an async function up to `retries` times until it resolves. Implement `retryAsync(fn, retries = 3)` and export `{ retryAsync }`.
+**Hinglish:** fn await karo, throw par retry count ke andar dobara. Success immediately return; exhausted par last error.
 
-**Solution:**
-
-```js
-async function retryAsync(fn, retries = 3) {
-  let lastErr; for (let i = 0; i <= retries; i++) { try { return await fn(); } catch (e) { lastErr = e; } } throw lastErr;
-}
-
-module.exports = { retryAsync };
-```
+[Full problem, code & test cases](exercises/problems/retry-async-operation-n-times.md)
 
 [↑ Index](#question-index)
 
@@ -10691,19 +9467,11 @@ module.exports = { retryAsync };
 
 **Koko Eating Bananas (Binary Search Answer)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/koko-eating-bananas-binary-search-answer.md)
+**English:** Binary-search eating speed; calculate total hours with ceiling division at each candidate.
 
-Find minimum integer eating speed `k` to finish all piles within `h` hours. Implement `minEatingSpeed(piles, h)` and export `{ minEatingSpeed }`.
+**Hinglish:** Speed m par har pile ceil(pile/m) hour. Sum <=h feasible, smaller speed search; otherwise speed badhao.
 
-**Solution:**
-
-```js
-function minEatingSpeed(piles, h) {
-  let l=1, r=Math.max(...piles); while(l<r){ const m=(l+r)>>1; let hrs=0; for(const p of piles) hrs+=Math.ceil(p/m); if(hrs<=h) r=m; else l=m+1; } return l;
-}
-
-module.exports = { minEatingSpeed };
-```
+[Full problem, code & test cases](exercises/problems/koko-eating-bananas-binary-search-answer.md)
 
 [↑ Index](#question-index)
 
@@ -10711,23 +9479,11 @@ module.exports = { minEatingSpeed };
 
 **Concurrent Async Pool Limit**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/concurrent-async-pool-limit.md)
+**English:** Start a bounded number of workers sharing a next-task index; store each result at its original position.
 
-Execute async task functions with at most `concurrency` running at once. Implement `promisePool(tasks, concurrency = 2)` and export `{ promisePool }`.
+**Hinglish:** Concurrency positive integer validate; workers next index claim karte hain. Completion alag ho sakti hai, result position stable.
 
-**Solution:**
-
-```js
-async function promisePool(tasks, concurrency=2) {
-  if(!Number.isInteger(concurrency)||concurrency<1)throw new RangeError('Positive integer concurrency required');
-  const results=new Array(tasks.length);let idx=0;
-  async function worker(){while(idx<tasks.length){const cur=idx++;results[cur]=await tasks[cur]();}}
-  await Promise.all(Array.from({length:Math.min(concurrency,tasks.length)},worker));
-  return results;
-}
-
-module.exports = { promisePool };
-```
+[Full problem, code & test cases](exercises/problems/concurrent-async-pool-limit.md)
 
 [↑ Index](#question-index)
 
@@ -10735,19 +9491,11 @@ module.exports = { promisePool };
 
 **Minimum Ship Capacity Within D Days**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-ship-capacity-within-d-days.md)
+**English:** Binary-search ship capacity; greedily pack ordered weights and count required days.
 
-Binary search minimum weight capacity of ship to deliver weights in order within `days`. Implement `shipWithinDays(weights, days)` and export `{ shipWithinDays }`.
+**Hinglish:** Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
 
-**Solution:**
-
-```js
-function shipWithinDays(weights, days) {
-  let l=Math.max(...weights), r=weights.reduce((a,b)=>a+b,0); while(l<r){ const m=(l+r)>>1; let d=1, cur=0; for(const w of weights){ if(cur+w>m){ d++; cur=0; } cur+=w; } if(d<=days) r=m; else l=m+1; } return l;
-}
-
-module.exports = { shipWithinDays };
-```
+[Full problem, code & test cases](exercises/problems/minimum-ship-capacity-within-d-days.md)
 
 [↑ Index](#question-index)
 
@@ -10755,19 +9503,11 @@ module.exports = { shipWithinDays };
 
 **Sliding Window Maximum**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/sliding-window-maximum.md)
+**English:** Maintain a deque of indices with decreasing values; expire old indices and report front maximum.
 
-Return maximum value in every contiguous window of size `k` in O(n). Implement `maxSlidingWindow(nums, k)` and export `{ maxSlidingWindow }`.
+**Hinglish:** Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
 
-**Solution:**
-
-```js
-function maxSlidingWindow(nums, k) {
-  const dq=[], res=[]; for(let i=0;i<nums.length;i++){ while(dq.length&&dq[0]<=i-k) dq.shift(); while(dq.length&&nums[dq[dq.length-1]]<=nums[i]) dq.pop(); dq.push(i); if(i>=k-1) res.push(nums[dq[0]]); } return res;
-}
-
-module.exports = { maxSlidingWindow };
-```
+[Full problem, code & test cases](exercises/problems/sliding-window-maximum.md)
 
 [↑ Index](#question-index)
 
@@ -10775,19 +9515,11 @@ module.exports = { maxSlidingWindow };
 
 **Sum All Numbers Recursively**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-all-numbers-recursively.md)
+**English:** Return numeric leaves directly; recursively sum children in arrays and objects, ignoring other primitives.
 
-Sum every number nested at any depth inside arrays/objects. Implement `sumNested(val)` and export `{ sumNested }`.
+**Hinglish:** Number leaf sum mein include, arrays/object children recurse; non-numeric value zero contribute.
 
-**Solution:**
-
-```js
-function sumNested(val) {
-  if (typeof val === 'number') return val; if (!val || typeof val !== 'object') return 0; const items = Array.isArray(val) ? val : Object.values(val); return items.reduce((s, x) => s + sumNested(x), 0);
-}
-
-module.exports = { sumNested };
-```
+[Full problem, code & test cases](exercises/problems/sum-all-numbers-recursively.md)
 
 [↑ Index](#question-index)
 
@@ -10795,19 +9527,11 @@ module.exports = { sumNested };
 
 **Largest Rectangle in Histogram**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/largest-rectangle-in-histogram.md)
+**English:** Maintain increasing heights stack; when a shorter bar arrives, pop and calculate maximal width.
 
-Find maximum rectangular area under histogram bar heights. Implement `largestRectangleArea(heights)` and export `{ largestRectangleArea }`.
+**Hinglish:** Shorter bar par higher bars pop karo; current aur new stack top ke gap se width. End sentinel all remaining pop.
 
-**Solution:**
-
-```js
-function largestRectangleArea(heights) {
-  const st=[-1]; let max=0; for(let i=0;i<=heights.length;i++){ const h=i===heights.length?0:heights[i]; while(st.length>1&&heights[st[st.length-1]]>h){ const ht=heights[st.pop()]; max=Math.max(max, ht*(i-st[st.length-1]-1)); } st.push(i); } return max;
-}
-
-module.exports = { largestRectangleArea };
-```
+[Full problem, code & test cases](exercises/problems/largest-rectangle-in-histogram.md)
 
 [↑ Index](#question-index)
 
@@ -10815,19 +9539,11 @@ module.exports = { largestRectangleArea };
 
 **Insert and Merge New Interval**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/insert-and-merge-new-interval.md)
+**English:** Copy intervals ending before new one; merge overlapping intervals and append remaining ones.
 
-Insert `newInterval` into sorted non-overlapping `intervals` and merge. Implement `insertInterval(intervals, iv)` and export `{ insertInterval }`.
+**Hinglish:** New interval se pehle disjoint copy, overlap start/end expand, phir merged aur later intervals append.
 
-**Solution:**
-
-```js
-function insertInterval(intervals, iv) {
-  const out=[]; let i=0, [s,e]=iv; while(i<intervals.length&&intervals[i][1]<s) out.push(intervals[i++]); while(i<intervals.length&&intervals[i][0]<=e){ s=Math.min(s,intervals[i][0]); e=Math.max(e,intervals[i][1]); i++; } out.push([s,e]); while(i<intervals.length) out.push(intervals[i++]); return out;
-}
-
-module.exports = { insertInterval };
-```
+[Full problem, code & test cases](exercises/problems/insert-and-merge-new-interval.md)
 
 [↑ Index](#question-index)
 
@@ -10835,19 +9551,11 @@ module.exports = { insertInterval };
 
 **Implement Practice implementation of myBind**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-practice-implementation-of-mybind.md)
+**English:** Return a wrapper applying the original function with fixed receiver and preset arguments.
 
-Implement `myBind(fn, ctx, ...preset)` returning a context-bound function. Implement `myBind(fn, ctx, ...preset)` and export `{ myBind }`.
+**Hinglish:** Closure context aur starting args capture karta hai; later args append karke fn.apply. Native bind constructor compatibility claim nahi.
 
-**Solution:**
-
-```js
-function myBind(fn, ctx, ...preset) {
-  return (...later) => fn.apply(ctx, [...preset, ...later]);
-}
-
-module.exports = { myBind };
-```
+[Full problem, code & test cases](exercises/problems/implement-practice-implementation-of-mybind.md)
 
 [↑ Index](#question-index)
 
@@ -10855,19 +9563,11 @@ module.exports = { myBind };
 
 **Minimum Intervals to Erase**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-intervals-to-erase.md)
+**English:** Choose intervals by earliest end; count those overlapping the current selected end.
 
-Return minimum number of intervals to remove so rest do not overlap. Implement `eraseOverlap(intervals)` and export `{ eraseOverlap }`.
+**Hinglish:** End time sort se maximum nonoverlapping intervals keep karte hain. Start<last end ho toh remove count++.
 
-**Solution:**
-
-```js
-function eraseOverlap(intervals) {
-  if(!intervals.length) return 0; const s=[...intervals].sort((a,b)=>a[1]-b[1]); let end=s[0][1], drop=0; for(let i=1;i<s.length;i++){ if(s[i][0]<end) drop++; else end=s[i][1]; } return drop;
-}
-
-module.exports = { eraseOverlap };
-```
+[Full problem, code & test cases](exercises/problems/minimum-intervals-to-erase.md)
 
 [↑ Index](#question-index)
 
@@ -10875,19 +9575,11 @@ module.exports = { eraseOverlap };
 
 **Can Attend All Meetings**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/can-attend-all-meetings.md)
+**English:** Sort meetings by start and check each adjacent pair for overlapping end/start times.
 
-Return true if no two `[start, end]` meeting intervals overlap. Implement `canAttendMeetings(intervals)` and export `{ canAttendMeetings }`.
+**Hinglish:** Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
 
-**Solution:**
-
-```js
-function canAttendMeetings(intervals) {
-  const s=[...intervals].sort((a,b)=>a[0]-b[0]); for(let i=1;i<s.length;i++) if(s[i][0]<s[i-1][1]) return false; return true;
-}
-
-module.exports = { canAttendMeetings };
-```
+[Full problem, code & test cases](exercises/problems/can-attend-all-meetings.md)
 
 [↑ Index](#question-index)
 
@@ -10895,19 +9587,11 @@ module.exports = { canAttendMeetings };
 
 **Sort Objects By Property**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sort-objects-by-property.md)
+**English:** Sort a copied array using the specified property as comparator key.
 
-Return a new sorted copy of an object array by `key` ascending. Implement `sortBy(arr, key)` and export `{ sortBy }`.
+**Hinglish:** Copy sort mein a[key],b[key] compare karke -1,0,1 return. Original sequence untouched.
 
-**Solution:**
-
-```js
-function sortBy(arr, key) {
-  return [...arr].sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0));
-}
-
-module.exports = { sortBy };
-```
+[Full problem, code & test cases](exercises/problems/sort-objects-by-property.md)
 
 [↑ Index](#question-index)
 
@@ -10915,19 +9599,11 @@ module.exports = { sortBy };
 
 **Minimum Meeting Rooms Required**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-meeting-rooms-required.md)
+**English:** Sort start/end times separately; reuse an ended room or allocate another when starts overlap.
 
-Find minimum conference rooms required for overlapping meetings. Implement `minMeetingRooms(intervals)` and export `{ minMeetingRooms }`.
+**Hinglish:** Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
 
-**Solution:**
-
-```js
-function minMeetingRooms(intervals) {
-  const starts=intervals.map(x=>x[0]).sort((a,b)=>a-b), ends=intervals.map(x=>x[1]).sort((a,b)=>a-b); let rooms=0, e=0; for(const s of starts){ if(s<ends[e]) rooms++; else e++; } return rooms;
-}
-
-module.exports = { minMeetingRooms };
-```
+[Full problem, code & test cases](exercises/problems/minimum-meeting-rooms-required.md)
 
 [↑ Index](#question-index)
 
@@ -10935,19 +9611,11 @@ module.exports = { minMeetingRooms };
 
 **Capitalize First Letter of Each Word**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/capitalize-first-letter-of-each-word.md)
+**English:** Split into words, uppercase initial letter, lowercase remainder, then rejoin.
 
-Implement `capitalizeWords(str)` and export `{ capitalizeWords }`.
+**Hinglish:** Whitespace normalize karke har word ka first capital aur baaki small, space se join.
 
-**Solution:**
-
-```js
-function capitalizeWords(str) {
-  return String(str).split(/\s+/).map(w => w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : '').join(' ').trim();
-}
-
-module.exports = { capitalizeWords };
-```
+[Full problem, code & test cases](exercises/problems/capitalize-first-letter-of-each-word.md)
 
 [↑ Index](#question-index)
 
@@ -10955,19 +9623,11 @@ module.exports = { capitalizeWords };
 
 **Rotting Oranges Minimum Minutes**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/rotting-oranges-minimum-minutes.md)
+**English:** Multi-source BFS from all rotten cells; each layer consumes one minute and infects fresh neighbors.
 
-Find minimum minutes for all fresh oranges (1) to rot (2), or -1. Implement `orangesRotting(grid)` and export `{ orangesRotting }`.
+**Hinglish:** Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
 
-**Solution:**
-
-```js
-function orangesRotting(grid) {
-  const g=grid.map(r=>[...r]), q=[]; let fresh=0, mins=0; for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++){ if(g[r][c]===2) q.push([r,c]); else if(g[r][c]===1) fresh++; } while(q.length&&fresh>0){ mins++; const sz=q.length; for(let k=0;k<sz;k++){ const [r,c]=q.shift(); for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nr=r+dr,nc=c+dc; if(nr>=0&&nc>=0&&nr<g.length&&nc<g[0].length&&g[nr][nc]===1){ g[nr][nc]=2; fresh--; q.push([nr,nc]); } } } } return fresh===0?mins:-1;
-}
-
-module.exports = { orangesRotting };
-```
+[Full problem, code & test cases](exercises/problems/rotting-oranges-minimum-minutes.md)
 
 [↑ Index](#question-index)
 
@@ -10975,19 +9635,11 @@ module.exports = { orangesRotting };
 
 **Truncate Text With Ellipsis**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/truncate-text-with-ellipsis.md)
+**English:** Return original short text or the specified leading characters followed by ellipsis.
 
-Implement `truncate(str, maxLen)` and export `{ truncate }`.
+**Hinglish:** Length maxLen cross kare toh first maxLen characters + '...'; total returned length maxLen+3 ho sakti hai.
 
-**Solution:**
-
-```js
-function truncate(str, maxLen) {
-  return str.length > maxLen ? str.slice(0, maxLen) + '...' : str;
-}
-
-module.exports = { truncate };
-```
+[Full problem, code & test cases](exercises/problems/truncate-text-with-ellipsis.md)
 
 [↑ Index](#question-index)
 
@@ -10995,19 +9647,11 @@ module.exports = { truncate };
 
 **Course Schedule Cycle Detection**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/course-schedule-cycle-detection.md)
+**English:** Topologically process zero-indegree courses and compare processed count with total.
 
-Return true if all `numCourses` can be finished given `[course, prereq]` edges. Implement `canFinish(n, prereqs)` and export `{ canFinish }`.
+**Hinglish:** Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
 
-**Solution:**
-
-```js
-function canFinish(n, prereqs) {
-  const adj=Array.from({length:n},()=>[]), ind=new Array(n).fill(0); for(const [a,b] of prereqs){ adj[b].push(a); ind[a]++; } const q=[]; for(let i=0;i<n;i++) if(!ind[i]) q.push(i); let done=0; while(q.length){ const u=q.shift(); done++; for(const v of adj[u]) if(--ind[v]===0) q.push(v); } return done===n;
-}
-
-module.exports = { canFinish };
-```
+[Full problem, code & test cases](exercises/problems/course-schedule-cycle-detection.md)
 
 [↑ Index](#question-index)
 
@@ -11015,19 +9659,11 @@ module.exports = { canFinish };
 
 **Count Vowels in String**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-vowels-in-string.md)
+**English:** Match case-insensitive English vowel characters and return match count.
 
-Implement `countVowels(str)` and export `{ countVowels }`.
+**Hinglish:** Regex a,e,i,o,u uppercase-lowercase count karta hai; no matches toh zero.
 
-**Solution:**
-
-```js
-function countVowels(str) {
-  return (String(str).match(/[aeiou]/gi) || []).length;
-}
-
-module.exports = { countVowels };
-```
+[Full problem, code & test cases](exercises/problems/count-vowels-in-string.md)
 
 [↑ Index](#question-index)
 
@@ -11035,19 +9671,11 @@ module.exports = { countVowels };
 
 **Word Ladder Shortest Transformation**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/word-ladder-shortest-transformation.md)
+**English:** BFS from begin word through one-letter dictionary mutations; remove enqueued words to avoid revisits.
 
-Return shortest transformation length from `begin` to `end` changing 1 char per step. Implement `ladderLength(begin, end, wordList)` and export `{ ladderLength }`.
+**Hinglish:** Har word ke ek character ko a-z replace karo, dictionary valid neighbor queue. Level count shortest transformation.
 
-**Solution:**
-
-```js
-function ladderLength(begin, end, wordList) {
-  const set=new Set(wordList); if(!set.has(end)) return 0; const q=[[begin,1]]; while(q.length){ const [w,steps]=q.shift(); if(w===end) return steps; for(let i=0;i<w.length;i++) for(let c=97;c<=122;c++){ const nw=w.slice(0,i)+String.fromCharCode(c)+w.slice(i+1); if(set.has(nw)){ set.delete(nw); q.push([nw, steps+1]); } } } return 0;
-}
-
-module.exports = { ladderLength };
-```
+[Full problem, code & test cases](exercises/problems/word-ladder-shortest-transformation.md)
 
 [↑ Index](#question-index)
 
@@ -11055,19 +9683,11 @@ module.exports = { ladderLength };
 
 **Reverse Words in Sentence**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reverse-words-in-sentence.md)
+**English:** Trim, split on whitespace, reverse word order, and join with a single space.
 
-Implement `reverseWords(str)` and export `{ reverseWords }`.
+**Hinglish:** Words mein split aur array reverse; letters ka order same, extra spaces normalize hote hain.
 
-**Solution:**
-
-```js
-function reverseWords(str) {
-  return String(str).trim().split(/\s+/).filter(Boolean).reverse().join(' ');
-}
-
-module.exports = { reverseWords };
-```
+[Full problem, code & test cases](exercises/problems/reverse-words-in-sentence.md)
 
 [↑ Index](#question-index)
 
@@ -11075,19 +9695,11 @@ module.exports = { reverseWords };
 
 **Find Duplicate Number (O(1) Space)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-duplicate-number-o-1-space.md)
+**English:** Treat array values as next pointers and use Floyd cycle detection to find the duplicate entry.
 
-Find repeated number in `n+1` integers in `[1..n]` without extra space. Implement `findDuplicate(nums)` and export `{ findDuplicate }`.
+**Hinglish:** Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
 
-**Solution:**
-
-```js
-function findDuplicate(nums) {
-  let s=nums[0], f=nums[0]; do{ s=nums[s]; f=nums[nums[f]]; }while(s!==f); s=nums[0]; while(s!==f){ s=nums[s]; f=nums[f]; } return s;
-}
-
-module.exports = { findDuplicate };
-```
+[Full problem, code & test cases](exercises/problems/find-duplicate-number-o-1-space.md)
 
 [↑ Index](#question-index)
 
@@ -11095,19 +9707,11 @@ module.exports = { findDuplicate };
 
 **Find First Non-Repeating Character**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-first-non-repeating-character.md)
+**English:** Count character frequencies, then scan original order for first character with count one.
 
-Implement `firstUniqueChar(str)` and export `{ firstUniqueChar }`.
+**Hinglish:** Pehle Map frequency banao, second scan original order mein count===1 first character return; none par null.
 
-**Solution:**
-
-```js
-function firstUniqueChar(str) {
-  const m = new Map(); for (const c of str) m.set(c, (m.get(c)||0)+1); for (const c of str) if (m.get(c)===1) return c; return null;
-}
-
-module.exports = { firstUniqueChar };
-```
+[Full problem, code & test cases](exercises/problems/find-first-non-repeating-character.md)
 
 [↑ Index](#question-index)
 
@@ -11115,19 +9719,11 @@ module.exports = { firstUniqueChar };
 
 **Sort Colors (Dutch National Flag)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/sort-colors-dutch-national-flag.md)
+**English:** Use three pointers to partition 0s to front, 2s to back, and scan 1s.
 
-Sort array containing only `0`, `1`, and `2` in a single O(n) pass. Implement `sortColors(nums)` and export `{ sortColors }`.
+**Hinglish:** Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
 
-**Solution:**
-
-```js
-function sortColors(nums) {
-  let l=0,m=0,h=nums.length-1; while(m<=h){ if(nums[m]===0){ [nums[l],nums[m]]=[nums[m],nums[l]]; l++; m++; } else if(nums[m]===1) m++; else { [nums[m],nums[h]]=[nums[h],nums[m]]; h--; } } return nums;
-}
-
-module.exports = { sortColors };
-```
+[Full problem, code & test cases](exercises/problems/sort-colors-dutch-national-flag.md)
 
 [↑ Index](#question-index)
 
@@ -11135,19 +9731,11 @@ module.exports = { sortColors };
 
 **Split String Into Equal Chunks**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/split-string-into-equal-chunks.md)
+**English:** Slice the string into consecutive size-length pieces, including a shorter final piece.
 
-Implement `chunkString(str, size)` and export `{ chunkString }`.
+**Hinglish:** Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
 
-**Solution:**
-
-```js
-function chunkString(str, size) {
-  const out = []; for (let i=0;i<str.length;i+=size) out.push(str.slice(i,i+size)); return out;
-}
-
-module.exports = { chunkString };
-```
+[Full problem, code & test cases](exercises/problems/split-string-into-equal-chunks.md)
 
 [↑ Index](#question-index)
 
@@ -11155,19 +9743,11 @@ module.exports = { chunkString };
 
 **Next Lexicographical Permutation**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/next-lexicographical-permutation.md)
+**English:** Find rightmost increasing pivot, swap with next larger suffix element, then reverse suffix.
 
-Rearrange `nums` into the next lexicographically greater permutation in-place. Implement `nextPermutation(nums)` and export `{ nextPermutation }`.
+**Hinglish:** Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
 
-**Solution:**
-
-```js
-function nextPermutation(nums) {
-  let i=nums.length-2; while(i>=0&&nums[i]>=nums[i+1]) i--; if(i>=0){ let j=nums.length-1; while(nums[j]<=nums[i]) j--; [nums[i],nums[j]]=[nums[j],nums[i]]; } let l=i+1, r=nums.length-1; while(l<r){ [nums[l],nums[r]]=[nums[r],nums[l]]; l++; r--; } return nums;
-}
-
-module.exports = { nextPermutation };
-```
+[Full problem, code & test cases](exercises/problems/next-lexicographical-permutation.md)
 
 [↑ Index](#question-index)
 
@@ -11175,19 +9755,11 @@ module.exports = { nextPermutation };
 
 **Safe JSON Validator**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/safe-json-validator.md)
+**English:** Try JSON.parse and return false if syntax parsing throws.
 
-Implement `isValidJson(str)` and export `{ isValidJson }`.
+**Hinglish:** Valid JSON syntax parse success true; invalid JSON catch false. Application data schema separately validate karo.
 
-**Solution:**
-
-```js
-function isValidJson(str) {
-  try { JSON.parse(str); return true; } catch { return false; }
-}
-
-module.exports = { isValidJson };
-```
+[Full problem, code & test cases](exercises/problems/safe-json-validator.md)
 
 [↑ Index](#question-index)
 
@@ -11195,19 +9767,11 @@ module.exports = { isValidJson };
 
 **First Missing Positive Integer**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/first-missing-positive-integer.md)
+**English:** Place each positive n-range value at index value-1, then scan for the first mismatched position.
 
-Find smallest missing positive integer in O(n) time & O(1) space. Implement `firstMissingPositive(nums)` and export `{ firstMissingPositive }`.
+**Hinglish:** In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
 
-**Solution:**
-
-```js
-function firstMissingPositive(nums) {
-  const n=nums.length; for(let i=0;i<n;i++) while(nums[i]>0&&nums[i]<=n&&nums[nums[i]-1]!==nums[i]){ const j=nums[i]-1; [nums[i],nums[j]]=[nums[j],nums[i]]; } for(let i=0;i<n;i++) if(nums[i]!==i+1) return i+1; return n+1;
-}
-
-module.exports = { firstMissingPositive };
-```
+[Full problem, code & test cases](exercises/problems/first-missing-positive-integer.md)
 
 [↑ Index](#question-index)
 
@@ -11215,19 +9779,11 @@ module.exports = { firstMissingPositive };
 
 **Extract All Numbers From String**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/extract-all-numbers-from-string.md)
+**English:** Use a regex for optional minus and digits; convert each match to a Number.
 
-Implement `extractNumbers(str)` and export `{ extractNumbers }`.
+**Hinglish:** Text mein signed integer substrings regex se find karo, Number map return. Decimal/exponent parsing is simplified contract se alag.
 
-**Solution:**
-
-```js
-function extractNumbers(str) {
-  return (String(str).match(/-?\d+/g) || []).map(Number);
-}
-
-module.exports = { extractNumbers };
-```
+[Full problem, code & test cases](exercises/problems/extract-all-numbers-from-string.md)
 
 [↑ Index](#question-index)
 
@@ -11235,19 +9791,11 @@ module.exports = { extractNumbers };
 
 **Minimum Window Substring**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/minimum-window-substring.md)
+**English:** Use required character frequencies and a shrinking window; save shortest window satisfying all counts.
 
-Find smallest substring of `s` containing all characters of `t`. Implement `minWindow(s, t)` and export `{ minWindow }`.
+**Hinglish:** Right expand jab tak t ke counts covered, left shrink karke minimal length track; missing char badhe toh expand again.
 
-**Solution:**
-
-```js
-function minWindow(s, t) {
-  if(!t||s.length<t.length) return ''; const need=new Map(); for(const c of t) need.set(c,(need.get(c)||0)+1); let missing=t.length, l=0, best=[0,Infinity]; for(let r=0;r<s.length;r++){ if(need.has(s[r])){ if(need.get(s[r])>0) missing--; need.set(s[r], need.get(s[r])-1); } while(missing===0){ if(r-l+1<best[1]) best=[l, r-l+1]; if(need.has(s[l])){ need.set(s[l], need.get(s[l])+1); if(need.get(s[l])>0) missing++; } l++; } } return best[1]===Infinity ? '' : s.slice(best[0], best[0]+best[1]);
-}
-
-module.exports = { minWindow };
-```
+[Full problem, code & test cases](exercises/problems/minimum-window-substring.md)
 
 [↑ Index](#question-index)
 
@@ -11255,19 +9803,11 @@ module.exports = { minWindow };
 
 **Convert Title to URL Slug**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/convert-title-to-url-slug.md)
+**English:** Lowercase, trim and collapse non-ASCII-alphanumeric runs into hyphens, then remove edge hyphens.
 
-Implement `slugify(str)` and export `{ slugify }`.
+**Hinglish:** Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
 
-**Solution:**
-
-```js
-function slugify(str) {
-  return String(str).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-module.exports = { slugify };
-```
+[Full problem, code & test cases](exercises/problems/convert-title-to-url-slug.md)
 
 [↑ Index](#question-index)
 
@@ -11275,19 +9815,11 @@ module.exports = { slugify };
 
 **Longest Repeating Character Replacement**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-repeating-character-replacement.md)
+**English:** Maintain window counts and maximum frequency; shrink when window size minus major count exceeds k.
 
-Longest substring after replacing at most `k` characters to make all equal. Implement `characterReplacement(s, k)` and export `{ characterReplacement }`.
+**Hinglish:** Longest same-letter window ke liye replacements=windowLength-maxFreq. Budget k exceed ho toh left move.
 
-**Solution:**
-
-```js
-function characterReplacement(s, k) {
-  const cnt=new Array(26).fill(0); let l=0, maxC=0, best=0; for(let r=0;r<s.length;r++){ const idx=s.charCodeAt(r)-65; maxC=Math.max(maxC, ++cnt[idx]); while(r-l+1-maxC>k) cnt[s.charCodeAt(l++)-65]--; best=Math.max(best, r-l+1); } return best;
-}
-
-module.exports = { characterReplacement };
-```
+[Full problem, code & test cases](exercises/problems/longest-repeating-character-replacement.md)
 
 [↑ Index](#question-index)
 
@@ -11295,19 +9827,11 @@ module.exports = { characterReplacement };
 
 **Union of Multiple Arrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/union-of-multiple-arrays.md)
+**English:** Flatten the input arrays by one level into a Set, then return unique values in encounter order.
 
-Implement `union(...arrays)` and export `{ union }`.
+**Hinglish:** All arrays concat-like flatten karke Set banate hain; duplicates remove aur encounter order se result.
 
-**Solution:**
-
-```js
-function union(...arrays) {
-  return Array.from(new Set(arrays.flat()));
-}
-
-module.exports = { union };
-```
+[Full problem, code & test cases](exercises/problems/union-of-multiple-arrays.md)
 
 [↑ Index](#question-index)
 
@@ -11315,19 +9839,11 @@ module.exports = { union };
 
 **Decode Ways String Counter**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/decode-ways-string-counter.md)
+**English:** Count valid one-digit and two-digit decodings using two rolling DP states.
 
-Count ways to decode numeric string where `'1'->A .. '26'->Z`. Implement `numDecodings(s)` and export `{ numDecodings }`.
+**Hinglish:** Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
 
-**Solution:**
-
-```js
-function numDecodings(s) {
-  if(!s||s[0]==='0') return 0; let p2=1, p1=1; for(let i=1;i<s.length;i++){ let cur=0; if(s[i]!=='0') cur+=p1; const two=Number(s.slice(i-1,i+1)); if(two>=10&&two<=26) cur+=p2; p2=p1; p1=cur; } return p1;
-}
-
-module.exports = { numDecodings };
-```
+[Full problem, code & test cases](exercises/problems/decode-ways-string-counter.md)
 
 [↑ Index](#question-index)
 
@@ -11335,19 +9851,11 @@ module.exports = { numDecodings };
 
 **Remove Specified Values From Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/remove-specified-values-from-array.md)
+**English:** Build a Set of values to remove and filter all matching occurrences.
 
-Implement `without(arr, ...drop)` and export `{ without }`.
+**Hinglish:** Drop values Set mein, arr filter se matching values ke saare occurrences hatao, baaki order preserve.
 
-**Solution:**
-
-```js
-function without(arr, ...drop) {
-  const s = new Set(drop); return arr.filter(x => !s.has(x));
-}
-
-module.exports = { without };
-```
+[Full problem, code & test cases](exercises/problems/remove-specified-values-from-array.md)
 
 [↑ Index](#question-index)
 
@@ -11355,19 +9863,11 @@ module.exports = { without };
 
 **Partition Equal Subset Sum**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/partition-equal-subset-sum.md)
+**English:** If total is even, incrementally build reachable subset sums up to half the total.
 
-Return true if array can be partitioned into two subsets with equal sum. Implement `canPartition(nums)` and export `{ canPartition }`.
+**Hinglish:** Total odd toh impossible; Set of reachable sums mein current number add karke target half check.
 
-**Solution:**
-
-```js
-function canPartition(nums) {
-  const sum=nums.reduce((a,b)=>a+b,0); if(sum%2) return false; const t=sum/2, dp=new Set([0]); for(const n of nums) for(const v of [...dp]) if(v+n<=t) dp.add(v+n); return dp.has(t);
-}
-
-module.exports = { canPartition };
-```
+[Full problem, code & test cases](exercises/problems/partition-equal-subset-sum.md)
 
 [↑ Index](#question-index)
 
@@ -11375,19 +9875,11 @@ module.exports = { canPartition };
 
 **Take Last N Elements Safely**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/take-last-n-elements-safely.md)
+**English:** Return empty for nonpositive n, otherwise use slice with negative offset.
 
-Implement `takeRight(arr, n = 1)` and export `{ takeRight }`.
+**Hinglish:** Last n elements slice(-n) se milte hain; n<=0 explicitly empty, input untouched.
 
-**Solution:**
-
-```js
-function takeRight(arr, n = 1) {
-  if (n <= 0) return []; return arr.slice(-n);
-}
-
-module.exports = { takeRight };
-```
+[Full problem, code & test cases](exercises/problems/take-last-n-elements-safely.md)
 
 [↑ Index](#question-index)
 
@@ -11395,19 +9887,11 @@ module.exports = { takeRight };
 
 **Median of Two Sorted Arrays**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/median-of-two-sorted-arrays.md)
+**English:** Binary-search partition of the shorter array until left-side maxima do not exceed right-side minima.
 
-Find median of two sorted arrays cleanly. Implement `findMedianSortedArrays(a, b)` and export `{ findMedianSortedArrays }`.
+**Hinglish:** Shorter sorted array partition search aur combined half size se second partition. Odd max-left, even average boundary values.
 
-**Solution:**
-
-```js
-function findMedianSortedArrays(a, b) {
-  if(a.length>b.length) [a,b]=[b,a]; const m=a.length,n=b.length; let l=0,r=m; while(l<=r){ const i=(l+r)>>1, j=Math.floor((m+n+1)/2)-i; const aL=i===0?-Infinity:a[i-1], aR=i===m?Infinity:a[i]; const bL=j===0?-Infinity:b[j-1], bR=j===n?Infinity:b[j]; if(aL<=bR&&bL<=aR) return (m+n)%2 ? Math.max(aL,bL) : (Math.max(aL,bL)+Math.min(aR,bR))/2; if(aL>bR) r=i-1; else l=i+1; } return 0;
-}
-
-module.exports = { findMedianSortedArrays };
-```
+[Full problem, code & test cases](exercises/problems/median-of-two-sorted-arrays.md)
 
 [↑ Index](#question-index)
 
@@ -11415,19 +9899,11 @@ module.exports = { findMedianSortedArrays };
 
 **Drop First N Elements**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/drop-first-n-elements.md)
+**English:** Slice from max(0,n) onward, preserving original array.
 
-Implement `drop(arr, n = 1)` and export `{ drop }`.
+**Hinglish:** Positive n first values drop; negative n ko zero clamp karke no drop. New slice result.
 
-**Solution:**
-
-```js
-function drop(arr, n = 1) {
-  return arr.slice(Math.max(0, n));
-}
-
-module.exports = { drop };
-```
+[Full problem, code & test cases](exercises/problems/drop-first-n-elements.md)
 
 [↑ Index](#question-index)
 
@@ -11435,19 +9911,11 @@ module.exports = { drop };
 
 **Search Sorted 2D Matrix**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/search-sorted-2d-matrix.md)
+**English:** Binary-search the conceptual flattened matrix using index-to-row/column conversion.
 
-Search `target` in row-sorted matrix where next row exceeds previous row. Implement `searchMatrix(m, target)` and export `{ searchMatrix }`.
+**Hinglish:** Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
 
-**Solution:**
-
-```js
-function searchMatrix(m, target) {
-  if(!m.length) return false; const rows=m.length, cols=m[0].length; let l=0,r=rows*cols-1; while(l<=r){ const mid=(l+r)>>1, val=m[Math.floor(mid/cols)][mid%cols]; if(val===target) return true; if(val<target) l=mid+1; else r=mid-1; } return false;
-}
-
-module.exports = { searchMatrix };
-```
+[Full problem, code & test cases](exercises/problems/search-sorted-2d-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -11455,19 +9923,11 @@ module.exports = { searchMatrix };
 
 **Flatten Array Exactly One Level**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/flatten-array-exactly-one-level.md)
+**English:** Expand array-valued elements exactly once, leaving deeper arrays nested.
 
-Implement `flattenOnce(arr)` and export `{ flattenOnce }`.
+**Hinglish:** Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
 
-**Solution:**
-
-```js
-function flattenOnce(arr) {
-  const out = []; for (const x of arr) if (Array.isArray(x)) out.push(...x); else out.push(x); return out;
-}
-
-module.exports = { flattenOnce };
-```
+[Full problem, code & test cases](exercises/problems/flatten-array-exactly-one-level.md)
 
 [↑ Index](#question-index)
 
@@ -11475,19 +9935,11 @@ module.exports = { flattenOnce };
 
 **Kth Smallest Element in Sorted Matrix**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/kth-smallest-element-in-sorted-matrix.md)
+**English:** Flatten matrix, numeric-sort all entries, and return index k-1.
 
-Find the `k`th smallest element in row/col sorted matrix. Implement `kthSmallestMatrix(mat, k)` and export `{ kthSmallestMatrix }`.
+**Hinglish:** Matrix values flat aur sort ascending; k-th smallest position k-1. Simpler solution memory/sort cost leta hai.
 
-**Solution:**
-
-```js
-function kthSmallestMatrix(mat, k) {
-  return mat.flat().sort((a,b)=>a-b)[k-1];
-}
-
-module.exports = { kthSmallestMatrix };
-```
+[Full problem, code & test cases](exercises/problems/kth-smallest-element-in-sorted-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -11495,19 +9947,11 @@ module.exports = { kthSmallestMatrix };
 
 **Compute Numeric Average**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/compute-numeric-average.md)
+**English:** Sum values and divide by length; empty input follows zero contract.
 
-Implement `average(arr)` and export `{ average }`.
+**Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
 
-**Solution:**
-
-```js
-function average(arr) {
-  if (!arr.length) return 0; return arr.reduce((a,b)=>a+b, 0) / arr.length;
-}
-
-module.exports = { average };
-```
+[Full problem, code & test cases](exercises/problems/compute-numeric-average.md)
 
 [↑ Index](#question-index)
 
@@ -11515,19 +9959,11 @@ module.exports = { average };
 
 **Maximum Depth of Binary Tree**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-depth-of-binary-tree.md)
+**English:** Recursively return one plus larger depth of left/right subtree, null depth zero.
 
-Compute depth of tree node objects `{ val, left, right }`. Implement `maxDepth(root)` and export `{ maxDepth }`.
+**Hinglish:** Leaf node ki depth 1 aur null ki 0 hai. Har parent par deeper child ki depth+1 se root ka maximum depth milta hai.
 
-**Solution:**
-
-```js
-function maxDepth(root) {
-  if(!root) return 0; return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
-}
-
-module.exports = { maxDepth };
-```
+[Full problem, code & test cases](exercises/problems/maximum-depth-of-binary-tree.md)
 
 [↑ Index](#question-index)
 
@@ -11535,19 +9971,11 @@ module.exports = { maxDepth };
 
 **Find Array Median**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-array-median.md)
+**English:** Sort values; choose center for odd length or mean of two centers for even.
 
-Implement `median(arr)` and export `{ median }`.
+**Hinglish:** Sorted copy ke odd center directly, even middle pair average; empty contract null.
 
-**Solution:**
-
-```js
-function median(arr) {
-  if (!arr.length) return null; const s = [...arr].sort((a,b)=>a-b); const m = Math.floor(s.length/2); return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
-}
-
-module.exports = { median };
-```
+[Full problem, code & test cases](exercises/problems/find-array-median.md)
 
 [↑ Index](#question-index)
 
@@ -11555,19 +9983,11 @@ module.exports = { median };
 
 **Invert Binary Tree**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/invert-binary-tree.md)
+**English:** Recursively construct a new tree swapping left and right branches.
 
-Mirror a binary tree `{ val, left, right }` recursively. Implement `invertTree(root)` and export `{ invertTree }`.
+**Hinglish:** Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
 
-**Solution:**
-
-```js
-function invertTree(root) {
-  if(!root) return null; return { val: root.val, left: invertTree(root.right), right: invertTree(root.left) };
-}
-
-module.exports = { invertTree };
-```
+[Full problem, code & test cases](exercises/problems/invert-binary-tree.md)
 
 [↑ Index](#question-index)
 
@@ -11575,19 +9995,11 @@ module.exports = { invertTree };
 
 **Create Numeric Range Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/create-numeric-range-array.md)
+**English:** Advance by step toward exclusive end, supporting descending ranges and rejecting zero step with empty output.
 
-Implement `range(start, end, step = 1)` and export `{ range }`.
+**Hinglish:** Positive step i<end, negative i>end tak values push. End included nahi, zero step empty.
 
-**Solution:**
-
-```js
-function range(start, end, step = 1) {
-  const out = []; if (step === 0) return out; if (step > 0) for (let i=start;i<end;i+=step) out.push(i); else for (let i=start;i>end;i+=step) out.push(i); return out;
-}
-
-module.exports = { range };
-```
+[Full problem, code & test cases](exercises/problems/create-numeric-range-array.md)
 
 [↑ Index](#question-index)
 
@@ -11595,19 +10007,11 @@ module.exports = { range };
 
 **Binary Tree Level Order Traversal (BFS)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/binary-tree-level-order-traversal-bfs.md)
+**English:** Use BFS queue, consuming one level's node count before appending its child nodes.
 
-Return level-by-level values array from tree `{ val, left, right }`. Implement `levelOrder(root)` and export `{ levelOrder }`.
+**Hinglish:** Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
 
-**Solution:**
-
-```js
-function levelOrder(root) {
-  if(!root) return []; const q=[root], out=[]; while(q.length){ const sz=q.length, lvl=[]; for(let i=0;i<sz;i++){ const n=q.shift(); lvl.push(n.val); if(n.left) q.push(n.left); if(n.right) q.push(n.right); } out.push(lvl); } return out;
-}
-
-module.exports = { levelOrder };
-```
+[Full problem, code & test cases](exercises/problems/binary-tree-level-order-traversal-bfs.md)
 
 [↑ Index](#question-index)
 
@@ -11615,19 +10019,11 @@ module.exports = { levelOrder };
 
 **Sum Array Objects By Key**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-array-objects-by-key.md)
+**English:** Add property or callback values across items, using the exercise's missing-property fallback.
 
-Implement `sumBy(arr, key)` and export `{ sumBy }`.
+**Hinglish:** Object key ya callback se numeric measure nikalo aur reduce total. Missing property zero behavior defined hai.
 
-**Solution:**
-
-```js
-function sumBy(arr, key) {
-  return arr.reduce((s, item) => s + (typeof key === 'function' ? key(item) : item[key] || 0), 0);
-}
-
-module.exports = { sumBy };
-```
+[Full problem, code & test cases](exercises/problems/sum-array-objects-by-key.md)
 
 [↑ Index](#question-index)
 
@@ -11635,19 +10031,11 @@ module.exports = { sumBy };
 
 **Validate Binary Search Tree**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/validate-binary-search-tree.md)
+**English:** Carry valid lower/upper bounds down the tree; each node must be strictly inside its inherited range.
 
-Check whether binary tree `{ val, left, right }` satisfies BST ordering. Implement `isValidBST(root, min=-Infinity, max=Infinity)` and export `{ isValidBST }`.
+**Hinglish:** BST sirf parent compare nahi; ancestors ki min/max range maintain. Left upper=node val, right lower=node val.
 
-**Solution:**
-
-```js
-function isValidBST(root, min=-Infinity, max=Infinity) {
-  if(!root) return true; if(root.val<=min||root.val>=max) return false; return isValidBST(root.left, min, root.val) && isValidBST(root.right, root.val, max);
-}
-
-module.exports = { isValidBST };
-```
+[Full problem, code & test cases](exercises/problems/validate-binary-search-tree.md)
 
 [↑ Index](#question-index)
 
@@ -11655,19 +10043,11 @@ module.exports = { isValidBST };
 
 **Lowest Common Ancestor of BST**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/lowest-common-ancestor-of-bst.md)
+**English:** Walk down the BST while both targets lie on the same side; otherwise current node splits their paths.
 
-Find lowest common ancestor value of nodes `p` and `q` in BST. Implement `lowestCommonAncestorBST(root, p, q)` and export `{ lowestCommonAncestorBST }`.
+**Hinglish:** Dono target values root se chhoti toh left, dono badi toh right. Split ya root match par common ancestor.
 
-**Solution:**
-
-```js
-function lowestCommonAncestorBST(root, p, q) {
-  let cur=root; while(cur){ if(p<cur.val&&q<cur.val) cur=cur.left; else if(p>cur.val&&q>cur.val) cur=cur.right; else return cur.val; } return null;
-}
-
-module.exports = { lowestCommonAncestorBST };
-```
+[Full problem, code & test cases](exercises/problems/lowest-common-ancestor-of-bst.md)
 
 [↑ Index](#question-index)
 
@@ -11675,19 +10055,11 @@ module.exports = { lowestCommonAncestorBST };
 
 **Diameter of Binary Tree**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/diameter-of-binary-tree.md)
+**English:** Compute subtree heights and maximize left-height plus right-height across every node.
 
-Return edge length of longest path between any two tree nodes. Implement `diameterOfTree(root)` and export `{ diameterOfTree }`.
+**Hinglish:** Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
 
-**Solution:**
-
-```js
-function diameterOfTree(root) {
-  let best=0; function h(n){ if(!n) return 0; const l=h(n.left), r=h(n.right); best=Math.max(best, l+r); return 1+Math.max(l,r); } h(root); return best;
-}
-
-module.exports = { diameterOfTree };
-```
+[Full problem, code & test cases](exercises/problems/diameter-of-binary-tree.md)
 
 [↑ Index](#question-index)
 
@@ -11695,21 +10067,11 @@ module.exports = { diameterOfTree };
 
 **Index Object Array By Key**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/index-object-array-by-key.md)
+**English:** Build a null-prototype lookup using derived keys, with later duplicates replacing earlier entries.
 
-Implement `keyBy(arr, key)` and export `{ keyBy }`.
+**Hinglish:** Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
 
-**Solution:**
-
-```js
-function keyBy(arr, key) {
-  const out = Object.create(null);
-  for (const item of arr) out[typeof key === 'function' ? key(item) : item[key]] = item;
-  return out;
-}
-
-module.exports = { keyBy };
-```
+[Full problem, code & test cases](exercises/problems/index-object-array-by-key.md)
 
 [↑ Index](#question-index)
 
@@ -11717,19 +10079,11 @@ module.exports = { keyBy };
 
 **Same Binary Tree Check**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/same-binary-tree-check.md)
+**English:** Compare paired nodes recursively, requiring identical structure and values.
 
-Return true if two binary trees have identical structure and values. Implement `isSameTree(a, b)` and export `{ isSameTree }`.
+**Hinglish:** Dono null true, ek null false; val aur left-left/right-right recursively equal check.
 
-**Solution:**
-
-```js
-function isSameTree(a, b) {
-  if(!a&&!b) return true; if(!a||!b||a.val!==b.val) return false; return isSameTree(a.left,b.left) && isSameTree(a.right,b.right);
-}
-
-module.exports = { isSameTree };
-```
+[Full problem, code & test cases](exercises/problems/same-binary-tree-check.md)
 
 [↑ Index](#question-index)
 
@@ -11737,19 +10091,11 @@ module.exports = { isSameTree };
 
 **Convert Key-Value Pairs to Object**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/convert-key-value-pairs-to-object.md)
+**English:** Convert [key,value] pairs to properties in an object, with duplicate keys overwritten.
 
-Implement `fromPairs(pairs)` and export `{ fromPairs }`.
+**Hinglish:** Pairs destructure k,v aur object mein assign; duplicate key ka last value final.
 
-**Solution:**
-
-```js
-function fromPairs(pairs) {
-  const out = {}; for (const [k, v] of pairs) out[k] = v; return out;
-}
-
-module.exports = { fromPairs };
-```
+[Full problem, code & test cases](exercises/problems/convert-key-value-pairs-to-object.md)
 
 [↑ Index](#question-index)
 
@@ -11757,19 +10103,11 @@ module.exports = { fromPairs };
 
 **Reverse Linked List Nodes**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reverse-linked-list-nodes.md)
+**English:** Reverse each link while retaining the next node, then return the new head.
 
-Reverse a singly linked list `{ val, next }` iteratively. Implement `reverseList(head)` and export `{ reverseList }`.
+**Hinglish:** Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
 
-**Solution:**
-
-```js
-function reverseList(head) {
-  let prev=null, cur=head; while(cur){ const next=cur.next; cur.next=prev; prev=cur; cur=next; } return prev;
-}
-
-module.exports = { reverseList };
-```
+[Full problem, code & test cases](exercises/problems/reverse-linked-list-nodes.md)
 
 [↑ Index](#question-index)
 
@@ -11777,19 +10115,11 @@ module.exports = { reverseList };
 
 **Check Whether Value Is Empty**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-whether-value-is-empty.md)
+**English:** Use the contract-specific length/size/key count for containers and nullish values as empty.
 
-Implement `isEmpty(val)` and export `{ isEmpty }`.
+**Hinglish:** Nullish true; array/string length, Map/Set size aur object keys count zero check karo. Numbers/boolean empty nahi.
 
-**Solution:**
-
-```js
-function isEmpty(val) {
-  if (val == null) return true; if (Array.isArray(val) || typeof val === 'string') return val.length === 0; if (val instanceof Map || val instanceof Set) return val.size === 0; if (typeof val === 'object') return Object.keys(val).length === 0; return false;
-}
-
-module.exports = { isEmpty };
-```
+[Full problem, code & test cases](exercises/problems/check-whether-value-is-empty.md)
 
 [↑ Index](#question-index)
 
@@ -11797,19 +10127,11 @@ module.exports = { isEmpty };
 
 **Merge Two Sorted Linked Lists**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/merge-two-sorted-linked-lists.md)
+**English:** Merge ordered linked-list nodes through a tail pointer, appending the remaining tail after one ends.
 
-Merge two sorted singly linked lists `{ val, next }` into one sorted list. Implement `mergeTwoLists(l1, l2)` and export `{ mergeTwoLists }`.
+**Hinglish:** Dono heads compare aur smaller node link karo. Ek list exhaust par doosri remainder attach.
 
-**Solution:**
-
-```js
-function mergeTwoLists(l1, l2) {
-  const dummy={val:0,next:null}; let tail=dummy; while(l1&&l2){ if(l1.val<=l2.val){tail.next=l1; l1=l1.next;} else {tail.next=l2; l2=l2.next;} tail=tail.next; } tail.next=l1||l2; return dummy.next;
-}
-
-module.exports = { mergeTwoLists };
-```
+[Full problem, code & test cases](exercises/problems/merge-two-sorted-linked-lists.md)
 
 [↑ Index](#question-index)
 
@@ -11817,19 +10139,11 @@ module.exports = { mergeTwoLists };
 
 **Strip Null and Undefined From Object**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/strip-null-and-undefined-from-object.md)
+**English:** Copy only own entries whose values are neither null nor undefined.
 
-Implement `cleanObject(obj)` and export `{ cleanObject }`.
+**Hinglish:** Nullish property skip; false, 0 aur empty string preserve because meaningful values hain.
 
-**Solution:**
-
-```js
-function cleanObject(obj) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) if (v !== null && v !== undefined) out[k] = v; return out;
-}
-
-module.exports = { cleanObject };
-```
+[Full problem, code & test cases](exercises/problems/strip-null-and-undefined-from-object.md)
 
 [↑ Index](#question-index)
 
@@ -11837,19 +10151,11 @@ module.exports = { cleanObject };
 
 **Find Middle of Linked List**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-middle-of-linked-list.md)
+**English:** Advance slow pointer once and fast pointer twice until fast reaches end.
 
-Return middle node value using slow/fast pointers (second middle if even). Implement `middleNodeVal(head)` and export `{ middleNodeVal }`.
+**Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
 
-**Solution:**
-
-```js
-function middleNodeVal(head) {
-  let s=head, f=head; while(f&&f.next){ s=s.next; f=f.next.next; } return s?s.val:null;
-}
-
-module.exports = { middleNodeVal };
-```
+[Full problem, code & test cases](exercises/problems/find-middle-of-linked-list.md)
 
 [↑ Index](#question-index)
 
@@ -11857,19 +10163,11 @@ module.exports = { middleNodeVal };
 
 **Recursively Freeze Object Tree**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/recursively-freeze-object-tree.md)
+**English:** Recursively freeze each object and nested enumerable child under the acyclic plain-tree contract.
 
-Implement `deepFreeze(obj)` and export `{ deepFreeze }`.
+**Hinglish:** Outer freeze alone shallow hai; children recurse karke freeze karo. Cycles is simplified implementation mein supported nahi.
 
-**Solution:**
-
-```js
-function deepFreeze(obj) {
-  if (obj && typeof obj === 'object') { Object.freeze(obj); for (const v of Object.values(obj)) deepFreeze(v); } return obj;
-}
-
-module.exports = { deepFreeze };
-```
+[Full problem, code & test cases](exercises/problems/recursively-freeze-object-tree.md)
 
 [↑ Index](#question-index)
 
@@ -11877,19 +10175,11 @@ module.exports = { deepFreeze };
 
 **Count Palindromic Substrings**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/count-palindromic-substrings.md)
+**English:** Expand around all potential odd and even centers, counting each matching palindrome.
 
-Count how many substrings of `s` are palindromes. Implement `countSubstrings(s)` and export `{ countSubstrings }`.
+**Hinglish:** Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
 
-**Solution:**
-
-```js
-function countSubstrings(s) {
-  let cnt=0; const exp=(l,r)=>{ while(l>=0&&r<s.length&&s[l]===s[r]){cnt++;l--;r++;} }; for(let i=0;i<s.length;i++){exp(i,i);exp(i,i+1);} return cnt;
-}
-
-module.exports = { countSubstrings };
-```
+[Full problem, code & test cases](exercises/problems/count-palindromic-substrings.md)
 
 [↑ Index](#question-index)
 
@@ -11897,19 +10187,11 @@ module.exports = { countSubstrings };
 
 **Merge Two Sorted Arrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/merge-two-sorted-arrays.md)
+**English:** Use two indices to choose smaller next element from sorted arrays and append remaining values.
 
-Implement `mergeSorted(a, b)` and export `{ mergeSorted }`.
+**Hinglish:** Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
 
-**Solution:**
-
-```js
-function mergeSorted(a, b) {
-  const out = []; let i=0, j=0; while(i<a.length && j<b.length) out.push(a[i]<=b[j] ? a[i++] : b[j++]); while(i<a.length) out.push(a[i++]); while(j<b.length) out.push(b[j++]); return out;
-}
-
-module.exports = { mergeSorted };
-```
+[Full problem, code & test cases](exercises/problems/merge-two-sorted-arrays.md)
 
 [↑ Index](#question-index)
 
@@ -11917,19 +10199,11 @@ module.exports = { mergeSorted };
 
 **Counting Bits (0..N Popcount)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/counting-bits-0-n-popcount.md)
+**English:** Reuse dp[i>>1] and add the least significant bit (i & 1) to obtain the popcount for i.
 
-Return array of number of `1` bits for every `i` from `0` to `n`. Implement `countBits(n)` and export `{ countBits }`.
+**Hinglish:** i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
 
-**Solution:**
-
-```js
-function countBits(n) {
-  const dp=new Array(n+1).fill(0); for(let i=1;i<=n;i++) dp[i]=dp[i>>1]+(i&1); return dp;
-}
-
-module.exports = { countBits };
-```
+[Full problem, code & test cases](exercises/problems/counting-bits-0-n-popcount.md)
 
 [↑ Index](#question-index)
 
@@ -11937,19 +10211,11 @@ module.exports = { countBits };
 
 **Binary Search Index Finder**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/binary-search-index-finder.md)
+**English:** Binary-search sorted values, narrowing left or right until target is found or bounds cross.
 
-Implement `binarySearch(arr, target)` and export `{ binarySearch }`.
+**Hinglish:** Mid compare, smaller target left aur bigger right. Match index, no match -1.
 
-**Solution:**
-
-```js
-function binarySearch(arr, target) {
-  let l=0, r=arr.length-1; while(l<=r){ const m=(l+r)>>1; if(arr[m]===target) return m; if(arr[m]<target) l=m+1; else r=m-1; } return -1;
-}
-
-module.exports = { binarySearch };
-```
+[Full problem, code & test cases](exercises/problems/binary-search-index-finder.md)
 
 [↑ Index](#question-index)
 
@@ -11957,19 +10223,11 @@ module.exports = { binarySearch };
 
 **Iterative Factorial Calculator**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/iterative-factorial-calculator.md)
+**English:** Multiply successive integers from 2 to n with accumulator starting at one.
 
-Implement `factorial(n)` and export `{ factorial }`.
+**Hinglish:** 1 se accumulator, 2..n multiply. 0! aur 1! unit value 1.
 
-**Solution:**
-
-```js
-function factorial(n) {
-  let res = 1; for (let i=2; i<=n; i++) res *= i; return res;
-}
-
-module.exports = { factorial };
-```
+[Full problem, code & test cases](exercises/problems/iterative-factorial-calculator.md)
 
 [↑ Index](#question-index)
 
@@ -11977,19 +10235,11 @@ module.exports = { factorial };
 
 **Happy Number Cycle Detection**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/happy-number-cycle-detection.md)
+**English:** Repeatedly sum squares of digits and detect repeated intermediate values to rule out cycles.
 
-Return true if repeatedly summing squared digits eventually reaches `1`. Implement `isHappy(n)` and export `{ isHappy }`.
+**Hinglish:** Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
 
-**Solution:**
-
-```js
-function isHappy(n) {
-  const seen=new Set(); while(n!==1&&!seen.has(n)){ seen.add(n); let s=0; while(n>0){ const d=n%10; s+=d*d; n=Math.floor(n/10); } n=s; } return n===1;
-}
-
-module.exports = { isHappy };
-```
+[Full problem, code & test cases](exercises/problems/happy-number-cycle-detection.md)
 
 [↑ Index](#question-index)
 
@@ -11997,19 +10247,11 @@ module.exports = { isHappy };
 
 **Prime Number Checker**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/prime-number-checker.md)
+**English:** Check candidate divisibility only up to its square root after rejecting numbers below two.
 
-Implement `isPrime(n)` and export `{ isPrime }`.
+**Hinglish:** n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
 
-**Solution:**
-
-```js
-function isPrime(n) {
-  if (n < 2) return false; for (let i=2; i*i<=n; i++) if (n%i===0) return false; return true;
-}
-
-module.exports = { isPrime };
-```
+[Full problem, code & test cases](exercises/problems/prime-number-checker.md)
 
 [↑ Index](#question-index)
 
@@ -12017,19 +10259,11 @@ module.exports = { isPrime };
 
 **Plus One to Big Integer Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/plus-one-to-big-integer-array.md)
+**English:** Carry one from the last digit toward the front; prepend one if all digits overflow.
 
-Increment integer represented as array of decimal digits by 1. Implement `plusOne(digits)` and export `{ plusOne }`.
+**Hinglish:** Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
 
-**Solution:**
-
-```js
-function plusOne(digits) {
-  const d=[...digits]; for(let i=d.length-1;i>=0;i--){ if(d[i]<9){d[i]++; return d;} d[i]=0; } d.unshift(1); return d;
-}
-
-module.exports = { plusOne };
-```
+[Full problem, code & test cases](exercises/problems/plus-one-to-big-integer-array.md)
 
 [↑ Index](#question-index)
 
@@ -12037,19 +10271,11 @@ module.exports = { plusOne };
 
 **Greatest Common Divisor (GCD)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/greatest-common-divisor-gcd.md)
+**English:** Apply Euclid's algorithm, replacing the pair with divisor and remainder until remainder is zero.
 
-Implement `gcd(a, b)` and export `{ gcd }`.
+**Hinglish:** GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
 
-**Solution:**
-
-```js
-function gcd(a, b) {
-  a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a;
-}
-
-module.exports = { gcd };
-```
+[Full problem, code & test cases](exercises/problems/greatest-common-divisor-gcd.md)
 
 [↑ Index](#question-index)
 
@@ -12057,21 +10283,11 @@ module.exports = { gcd };
 
 **Check Power of Two (O(1))**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-power-of-two-o-1.md)
+**English:** Convert a positive safe integer to BigInt and test whether clearing the lowest set bit leaves zero.
 
-Return true if `n` is a positive power of 2 using bit operations. Implement `isPowerOfTwo(n)` and export `{ isPowerOfTwo }`.
+**Hinglish:** Power-of-two mein exactly ek set bit. BigInt x & (x-1n) zero test 32-bit Number truncation avoid karta hai.
 
-**Solution:**
-
-```js
-function isPowerOfTwo(n) {
-  if (!Number.isSafeInteger(n) || n<=0) return false;
-  const x=BigInt(n);
-  return (x & (x-1n))===0n;
-}
-
-module.exports = { isPowerOfTwo };
-```
+[Full problem, code & test cases](exercises/problems/check-power-of-two-o-1.md)
 
 [↑ Index](#question-index)
 
@@ -12079,19 +10295,11 @@ module.exports = { isPowerOfTwo };
 
 **Least Common Multiple (LCM)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/least-common-multiple-lcm.md)
+**English:** Use absolute product divided by greatest common divisor, respecting zero input.
 
-Implement `lcm(a, b)` and export `{ lcm }`.
+**Hinglish:** LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
 
-**Solution:**
-
-```js
-function lcm(a, b) {
-  if (!a || !b) return 0; let x=Math.abs(a), y=Math.abs(b); while(y){ [x,y]=[y,x%y]; } return Math.abs(a*b)/x;
-}
-
-module.exports = { lcm };
-```
+[Full problem, code & test cases](exercises/problems/least-common-multiple-lcm.md)
 
 [↑ Index](#question-index)
 
@@ -12099,19 +10307,11 @@ module.exports = { lcm };
 
 **Generate N×N Spiral Matrix**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/generate-n-n-spiral-matrix.md)
+**English:** Fill square cells in clockwise boundary order while incrementing the next number.
 
-Fill an n×n matrix with integers `1..n^2` in clockwise spiral order. Implement `generateSpiral(n)` and export `{ generateSpiral }`.
+**Hinglish:** 1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
 
-**Solution:**
-
-```js
-function generateSpiral(n) {
-  const m=Array.from({length:n},()=>new Array(n).fill(0)); let top=0,bot=n-1,left=0,right=n-1,v=1; while(top<=bot&&left<=right){ for(let c=left;c<=right;c++) m[top][c]=v++; top++; for(let r=top;r<=bot;r++) m[r][right]=v++; right--; for(let c=right;c>=left;c--) m[bot][c]=v++; bot--; for(let r=bot;r>=top;r--) m[r][left]=v++; left++; } return m;
-}
-
-module.exports = { generateSpiral };
-```
+[Full problem, code & test cases](exercises/problems/generate-n-n-spiral-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -12119,19 +10319,11 @@ module.exports = { generateSpiral };
 
 **Temperature Scale Converter**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/temperature-scale-converter.md)
+**English:** Convert Celsius to Fahrenheit using c*9/5+32, rounded to two decimal places.
 
-Implement `cToF(c)` and export `{ cToF }`.
+**Hinglish:** Celsius ko 9/5 se multiply aur 32 add karo. Result ko two decimal round karke Number return.
 
-**Solution:**
-
-```js
-function cToF(c) {
-  return Number(((c * 9/5) + 32).toFixed(2));
-}
-
-module.exports = { cToF };
-```
+[Full problem, code & test cases](exercises/problems/temperature-scale-converter.md)
 
 [↑ Index](#question-index)
 
@@ -12139,19 +10331,11 @@ module.exports = { cToF };
 
 **Longest Common Subsequence (LCS)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-common-subsequence-lcs.md)
+**English:** Use prefix DP; matching letters extend diagonal LCS, otherwise take max of excluding either last character.
 
-Return length of longest common subsequence between strings `a` and `b`. Implement `lcs(a, b)` and export `{ lcs }`.
+**Hinglish:** Characters match par 1+diagonal, mismatch par max(top,left). DP final cell longest common subsequence length.
 
-**Solution:**
-
-```js
-function lcs(a, b) {
-  const m=a.length,n=b.length; let dp=new Array(n+1).fill(0); for(let i=1;i<=m;i++){ const ndp=new Array(n+1).fill(0); for(let j=1;j<=n;j++) ndp[j]=a[i-1]===b[j-1]?dp[j-1]+1:Math.max(dp[j],ndp[j-1]); dp=ndp; } return dp[n];
-}
-
-module.exports = { lcs };
-```
+[Full problem, code & test cases](exercises/problems/longest-common-subsequence-lcs.md)
 
 [↑ Index](#question-index)
 
@@ -12159,19 +10343,11 @@ module.exports = { lcs };
 
 **Run-Length String Encoding**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/run-length-string-encoding.md)
+**English:** Count consecutive runs of the same character and append character plus run length.
 
-Implement `rleEncode(str)` and export `{ rleEncode }`.
+**Hinglish:** String scan mein same char streak increment; next different aaye toh previous char/count emit. Runs only, global frequency nahi.
 
-**Solution:**
-
-```js
-function rleEncode(str) {
-  if (!str) return ''; let out='', count=1; for (let i=1;i<=str.length;i++) { if (str[i]===str[i-1]) count++; else { out += str[i-1]+count; count=1; } } return out;
-}
-
-module.exports = { rleEncode };
-```
+[Full problem, code & test cases](exercises/problems/run-length-string-encoding.md)
 
 [↑ Index](#question-index)
 
@@ -12179,19 +10355,11 @@ module.exports = { rleEncode };
 
 **Gas Station Circular Tour**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/gas-station-circular-tour.md)
+**English:** Track total net gas and current suffix tank; reset candidate after deficit, return start if total nonnegative.
 
-Find starting gas station index to complete circular route, or `-1`. Implement `canCompleteCircuit(gas, cost)` and export `{ canCompleteCircuit }`.
+**Hinglish:** Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
 
-**Solution:**
-
-```js
-function canCompleteCircuit(gas, cost) {
-  let tot=0, cur=0, start=0; for(let i=0;i<gas.length;i++){ const diff=gas[i]-cost[i]; tot+=diff; cur+=diff; if(cur<0){start=i+1; cur=0;} } return tot>=0 ? start : -1;
-}
-
-module.exports = { canCompleteCircuit };
-```
+[Full problem, code & test cases](exercises/problems/gas-station-circular-tour.md)
 
 [↑ Index](#question-index)
 
@@ -12199,19 +10367,11 @@ module.exports = { canCompleteCircuit };
 
 **Run-Length String Decoding**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/run-length-string-decoding.md)
+**English:** Match letter-plus-decimal-count runs with a regex and repeat each matched letter by its count.
 
-Implement `rleDecode(str)` and export `{ rleDecode }`.
+**Hinglish:** Regex letter aur following digits ko capture karti hai. Count Number mein convert, letter repeat se decoded run.
 
-**Solution:**
-
-```js
-function rleDecode(str) {
-  return String(str).replace(/([a-zA-Z])(\d+)/g, (_, c, n) => c.repeat(Number(n)));
-}
-
-module.exports = { rleDecode };
-```
+[Full problem, code & test cases](exercises/problems/run-length-string-decoding.md)
 
 [↑ Index](#question-index)
 
@@ -12219,26 +10379,11 @@ module.exports = { rleDecode };
 
 **Minimum Jumps to Reach End**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-jumps-to-reach-end.md)
+**English:** Greedily track reachable frontier per jump; return -1 when unable to extend it.
 
-Return minimum number of jumps to reach last index. Implement `minJumps(nums)` and export `{ minJumps }`.
+**Hinglish:** Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
 
-**Solution:**
-
-```js
-function minJumps(nums) {
-  if(nums.length<2)return 0;
-  let jumps=0,end=0,far=0;
-  for(let i=0;i<nums.length-1;i++){
-    if(i>far)return -1;
-    far=Math.max(far,i+nums[i]);
-    if(i===end){if(far===end)return -1;jumps++;end=far;if(end>=nums.length-1)return jumps;}
-  }
-  return -1;
-}
-
-module.exports = { minJumps };
-```
+[Full problem, code & test cases](exercises/problems/minimum-jumps-to-reach-end.md)
 
 [↑ Index](#question-index)
 
@@ -12246,19 +10391,11 @@ module.exports = { minJumps };
 
 **Find Pivot Equilibrium Index**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-pivot-equilibrium-index.md)
+**English:** Maintain left sum while deriving right sum from total minus current and left; return matching index.
 
-Return leftmost index where left sum equals right sum, else `-1`. Implement `pivotIndex(nums)` and export `{ pivotIndex }`.
+**Hinglish:** Total sum calculate, har i par right=total-left-current. Equal left/right par pivot return.
 
-**Solution:**
-
-```js
-function pivotIndex(nums) {
-  const tot=nums.reduce((a,b)=>a+b,0); let left=0; for(let i=0;i<nums.length;i++){ if(left===tot-left-nums[i]) return i; left+=nums[i]; } return -1;
-}
-
-module.exports = { pivotIndex };
-```
+[Full problem, code & test cases](exercises/problems/find-pivot-equilibrium-index.md)
 
 [↑ Index](#question-index)
 
@@ -12266,19 +10403,11 @@ module.exports = { pivotIndex };
 
 **Practice implementation of Array flatMap**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-array-flatmap.md)
+**English:** Invoke mapper per index and expand array results by one level; append scalar results directly.
 
-Implement `myFlatMap(arr, fn)` and export `{ myFlatMap }`.
+**Hinglish:** Callback output array ho toh spread push, scalar normal push. Ye simplified dense-array implementation hai, sparse native fidelity claim nahi.
 
-**Solution:**
-
-```js
-function myFlatMap(arr, fn) {
-  const out = []; for (let i=0;i<arr.length;i++) { const r = fn(arr[i], i, arr); if (Array.isArray(r)) out.push(...r); else out.push(r); } return out;
-}
-
-module.exports = { myFlatMap };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-array-flatmap.md)
 
 [↑ Index](#question-index)
 
@@ -12286,19 +10415,11 @@ module.exports = { myFlatMap };
 
 **Maximum Average Subarray of Length K**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-average-subarray-of-length-k.md)
+**English:** Maintain rolling sum of k consecutive elements and maximize sum/k.
 
-Find contiguous subarray of length `k` having maximum average value. Implement `findMaxAverage(nums, k)` and export `{ findMaxAverage }`.
+**Hinglish:** First k ka sum; next window mein entering add aur leaving subtract. Maximum sum divided by k answer.
 
-**Solution:**
-
-```js
-function findMaxAverage(nums, k) {
-  let sum=0; for(let i=0;i<k;i++) sum+=nums[i]; let best=sum; for(let i=k;i<nums.length;i++){ sum+=nums[i]-nums[i-k]; best=Math.max(best, sum); } return best/k;
-}
-
-module.exports = { findMaxAverage };
-```
+[Full problem, code & test cases](exercises/problems/maximum-average-subarray-of-length-k.md)
 
 [↑ Index](#question-index)
 
@@ -12306,22 +10427,11 @@ module.exports = { findMaxAverage };
 
 **Practice implementation of Array Every**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-array-every.md)
+**English:** Snapshot length, skip absent indices, and terminate on first false predicate result.
 
-Implement `myEvery(arr, pred)` and export `{ myEvery }`.
+**Hinglish:** Har present element test karo; predicate false mila toh immediately false. Empty ya only holes hain toh true.
 
-**Solution:**
-
-```js
-function myEvery(arr, pred) {
-  const length=arr.length;
-  if(typeof pred!=='function') throw new TypeError('Callback required');
-  for(let i=0;i<length;i++) if(i in arr && !pred(arr[i],i,arr)) return false;
-  return true;
-}
-
-module.exports = { myEvery };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-array-every.md)
 
 [↑ Index](#question-index)
 
@@ -12329,22 +10439,11 @@ module.exports = { myEvery };
 
 **Practice implementation of Array Some**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-array-some.md)
+**English:** Snapshot length, skip holes, and return true as soon as an element satisfies predicate.
 
-Implement `mySome(arr, pred)` and export `{ mySome }`.
+**Hinglish:** Present elements mein koi predicate true toh return true; empty ya all false par false.
 
-**Solution:**
-
-```js
-function mySome(arr, pred) {
-  const length=arr.length;
-  if(typeof pred!=='function') throw new TypeError('Callback required');
-  for(let i=0;i<length;i++) if(i in arr && pred(arr[i],i,arr)) return true;
-  return false;
-}
-
-module.exports = { mySome };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-array-some.md)
 
 [↑ Index](#question-index)
 
@@ -12352,19 +10451,11 @@ module.exports = { mySome };
 
 **Asteroid Collision Simulation**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/asteroid-collision-simulation.md)
+**English:** Use a stack; only positive previous asteroid and negative current asteroid can collide, cancel smaller magnitudes.
 
-Simulate positive (right) and negative (left) asteroids colliding by magnitude. Implement `asteroidCollision(asts)` and export `{ asteroidCollision }`.
+**Hinglish:** Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
 
-**Solution:**
-
-```js
-function asteroidCollision(asts) {
-  const st=[]; for(const a of asts){ let alive=true; while(alive && a<0 && st.length && st[st.length-1]>0){ if(st[st.length-1]<-a) st.pop(); else if(st[st.length-1]===-a){ st.pop(); alive=false; } else alive=false; } if(alive) st.push(a); } return st;
-}
-
-module.exports = { asteroidCollision };
-```
+[Full problem, code & test cases](exercises/problems/asteroid-collision-simulation.md)
 
 [↑ Index](#question-index)
 
@@ -12372,19 +10463,11 @@ module.exports = { asteroidCollision };
 
 **Practice implementation of Array findIndex**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-array-findindex.md)
+**English:** Scan initial length and return the index of the first predicate success, or -1.
 
-Implement `myFindIndex(arr, pred)` and export `{ myFindIndex }`.
+**Hinglish:** Callback index order mein run, first truthy result ka index. findIndex holes ko undefined access de sakta hai.
 
-**Solution:**
-
-```js
-function myFindIndex(arr, pred) {
-  for (let i=0;i<arr.length;i++) if (pred(arr[i], i, arr)) return i; return -1;
-}
-
-module.exports = { myFindIndex };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-array-findindex.md)
 
 [↑ Index](#question-index)
 
@@ -12392,19 +10475,11 @@ module.exports = { myFindIndex };
 
 **Next Greater Element in Subset**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/next-greater-element-in-subset.md)
+**English:** Map each relevant number to its next greater value using a monotonic stack over reference array.
 
-For each element in `sub`, find its next greater element in `nums`, else `-1`. Implement `nextGreaterElement(sub, nums)` and export `{ nextGreaterElement }`.
+**Hinglish:** Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
 
-**Solution:**
-
-```js
-function nextGreaterElement(sub, nums) {
-  const map=new Map(), st=[]; for(const n of nums){ while(st.length&&st[st.length-1]<n) map.set(st.pop(), n); st.push(n); } return sub.map(x=>map.get(x)??-1);
-}
-
-module.exports = { nextGreaterElement };
-```
+[Full problem, code & test cases](exercises/problems/next-greater-element-in-subset.md)
 
 [↑ Index](#question-index)
 
@@ -12412,19 +10487,11 @@ module.exports = { nextGreaterElement };
 
 **Practice implementation of Object.entries**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-object-entries.md)
+**English:** Collect pairs of each own enumerable string key and its value.
 
-Implement `myEntries(obj)` and export `{ myEntries }`.
+**Hinglish:** Object.keys se enumerable own keys, har key ke value ko [key,value] array mein add.
 
-**Solution:**
-
-```js
-function myEntries(obj) {
-  const out = []; for (const k of Object.keys(obj)) out.push([k, obj[k]]); return out;
-}
-
-module.exports = { myEntries };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-object-entries.md)
 
 [↑ Index](#question-index)
 
@@ -12432,19 +10499,11 @@ module.exports = { myEntries };
 
 **Decode `3[a2[c]]` Nested String**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/decode-3-a2-c-nested-string.md)
+**English:** Maintain nested count/string stack and expand bracketed segment on closing bracket.
 
-Decode nested `k[encoded_string]` format strings. Implement `decodeString(s)` and export `{ decodeString }`.
+**Hinglish:** Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
 
-**Solution:**
-
-```js
-function decodeString(s) {
-  const st=[]; let cur='', k=0; for(const c of s){ if(c>='0'&&c<='9') k=k*10+Number(c); else if(c==='['){ st.push([cur,k]); cur=''; k=0; } else if(c===']'){ const [prev,n]=st.pop(); cur=prev+cur.repeat(n); } else cur+=c; } return cur;
-}
-
-module.exports = { decodeString };
-```
+[Full problem, code & test cases](exercises/problems/decode-3-a2-c-nested-string.md)
 
 [↑ Index](#question-index)
 
@@ -12452,24 +10511,11 @@ module.exports = { decodeString };
 
 **Practice implementation of Object.fromEntries**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/practice-implementation-of-object-fromentries.md)
+**English:** Iterate entry objects and create own enumerable data properties using defineProperty, including special keys.
 
-Implement `myFromEntries(iter)` and export `{ myFromEntries }`.
+**Hinglish:** Pairs se key/value read aur defineProperty se write; '__proto__' setter invoke kiye bina normal own key create.
 
-**Solution:**
-
-```js
-function myFromEntries(iter) {
-  const out = {};
-  for (const entry of iter) {
-    if (entry===null || (typeof entry!=='object' && typeof entry!=='function')) throw new TypeError('Expected an entry object');
-    Object.defineProperty(out, entry[0], {value:entry[1], writable:true, enumerable:true, configurable:true});
-  }
-  return out;
-}
-
-module.exports = { myFromEntries };
-```
+[Full problem, code & test cases](exercises/problems/practice-implementation-of-object-fromentries.md)
 
 [↑ Index](#question-index)
 
@@ -12477,19 +10523,11 @@ module.exports = { myFromEntries };
 
 **Check Isomorphic Strings**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-isomorphic-strings.md)
+**English:** Maintain character maps in both directions to ensure a one-to-one mapping between strings.
 
-Return true if characters in `s` map one-to-one preserving order to `t`. Implement `isIsomorphic(s, t)` and export `{ isIsomorphic }`.
+**Hinglish:** s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
 
-**Solution:**
-
-```js
-function isIsomorphic(s, t) {
-  if(s.length!==t.length) return false; const m1=new Map(), m2=new Map(); for(let i=0;i<s.length;i++){ if(m1.get(s[i])!==m2.get(t[i])) return false; m1.set(s[i],i); m2.set(t[i],i); } return true;
-}
-
-module.exports = { isIsomorphic };
-```
+[Full problem, code & test cases](exercises/problems/check-isomorphic-strings.md)
 
 [↑ Index](#question-index)
 
@@ -12497,19 +10535,11 @@ module.exports = { isIsomorphic };
 
 **Negate Higher-Order Predicate**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/negate-higher-order-predicate.md)
+**English:** Return a wrapper that calls a supplied predicate and negates its truthiness.
 
-Implement `negate(pred)` and export `{ negate }`.
+**Hinglish:** Higher-order negate callback ke args forward karta hai aur predicate result ka boolean opposite return.
 
-**Solution:**
-
-```js
-function negate(pred) {
-  return function(...args){ return !pred.apply(this, args); };
-}
-
-module.exports = { negate };
-```
+[Full problem, code & test cases](exercises/problems/negate-higher-order-predicate.md)
 
 [↑ Index](#question-index)
 
@@ -12517,19 +10547,11 @@ module.exports = { negate };
 
 **Word Pattern Bijection Match**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/word-pattern-bijection-match.md)
+**English:** Split words and map pattern symbols to words bijectively, rejecting conflicts in either direction.
 
-Verify bijection between pattern letters and space-separated words. Implement `wordPattern(pat, s)` and export `{ wordPattern }`.
+**Hinglish:** Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
 
-**Solution:**
-
-```js
-function wordPattern(pat, s) {
-  const w=s.split(' '); if(pat.length!==w.length) return false; const m1=new Map(), m2=new Map(); for(let i=0;i<pat.length;i++){ const ch=pat[i], wd=w[i]; if((m1.has(ch)&&m1.get(ch)!==wd)||(m2.has(wd)&&m2.get(wd)!==ch)) return false; m1.set(ch,wd); m2.set(wd,ch); } return true;
-}
-
-module.exports = { wordPattern };
-```
+[Full problem, code & test cases](exercises/problems/word-pattern-bijection-match.md)
 
 [↑ Index](#question-index)
 
@@ -12537,19 +10559,11 @@ module.exports = { wordPattern };
 
 **Implement Partial Function Application**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-partial-function-application.md)
+**English:** Capture initial arguments and return a wrapper appending the later arguments when called.
 
-Implement `partial(fn, ...bound)` and export `{ partial }`.
+**Hinglish:** Preset args closure mein retain; next call args concatenate karke original function apply. Partial application all arguments curry chain nahi.
 
-**Solution:**
-
-```js
-function partial(fn, ...bound) {
-  return function(...rest){ return fn.apply(this, [...bound, ...rest]); };
-}
-
-module.exports = { partial };
-```
+[Full problem, code & test cases](exercises/problems/implement-partial-function-application.md)
 
 [↑ Index](#question-index)
 
@@ -12557,19 +10571,11 @@ module.exports = { partial };
 
 **Rotate Array Right K Steps O(1) Space**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/rotate-array-right-k-steps-o-1-space.md)
+**English:** Normalize rotation count and reverse entire array and the two segments to rotate right.
 
-Rotate array right by `k` steps using reversal trick. Implement `rotateArr(nums, k)` and export `{ rotateArr }`.
+**Hinglish:** k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
 
-**Solution:**
-
-```js
-function rotateArr(nums, k) {
-  if(!nums.length) return nums; k%=nums.length; const rev=(l,r)=>{while(l<r){[nums[l],nums[r]]=[nums[r],nums[l]];l++;r--;}}; rev(0,nums.length-1); rev(0,k-1); rev(k,nums.length-1); return nums;
-}
-
-module.exports = { rotateArr };
-```
+[Full problem, code & test cases](exercises/problems/rotate-array-right-k-steps-o-1-space.md)
 
 [↑ Index](#question-index)
 
@@ -12577,19 +10583,11 @@ module.exports = { rotateArr };
 
 **Repeat Callback N Times**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/repeat-callback-n-times.md)
+**English:** Invoke a callback n times with successive indices and collect its return values.
 
-Implement `times(n, fn)` and export `{ times }`.
+**Hinglish:** Loop i=0..n-1 callback(i) call karke results collect. n repeats exactly.
 
-**Solution:**
-
-```js
-function times(n, fn) {
-  const out = []; for (let i=0;i<n;i++) out.push(fn(i)); return out;
-}
-
-module.exports = { times };
-```
+[Full problem, code & test cases](exercises/problems/repeat-callback-n-times.md)
 
 [↑ Index](#question-index)
 
@@ -12597,19 +10595,11 @@ module.exports = { times };
 
 **Maximum Sum Circular Subarray**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/maximum-sum-circular-subarray.md)
+**English:** Compute maximum and minimum linear subarray sums; wrapping candidate is total minus minimum, handling all-negative input.
 
-Find maximum possible sum of a non-empty circular subarray. Implement `maxSubarraySumCircular(nums)` and export `{ maxSubarraySumCircular }`.
+**Hinglish:** Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
 
-**Solution:**
-
-```js
-function maxSubarraySumCircular(nums) {
-  let tot=0,curMax=0,maxS=-Infinity,curMin=0,minS=Infinity; for(const n of nums){ curMax=Math.max(curMax+n,n); maxS=Math.max(maxS,curMax); curMin=Math.min(curMin+n,n); minS=Math.min(minS,curMin); tot+=n; } return maxS>0 ? Math.max(maxS, tot-minS) : maxS;
-}
-
-module.exports = { maxSubarraySumCircular };
-```
+[Full problem, code & test cases](exercises/problems/maximum-sum-circular-subarray.md)
 
 [↑ Index](#question-index)
 
@@ -12617,19 +10607,11 @@ module.exports = { maxSubarraySumCircular };
 
 **Combine Keys and Values Arrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/combine-keys-and-values-arrays.md)
+**English:** Pair keys with values by index, substituting null for missing or nullish values.
 
-Implement `zipObject(keys, vals)` and export `{ zipObject }`.
+**Hinglish:** Keys list iterate karo aur corresponding vals[i] assign karo. Missing/nullish value ki jagah null; duplicate key par last wins.
 
-**Solution:**
-
-```js
-function zipObject(keys, vals) {
-  const out = {}; keys.forEach((k, i) => { out[k] = vals[i] ?? null; }); return out;
-}
-
-module.exports = { zipObject };
-```
+[Full problem, code & test cases](exercises/problems/combine-keys-and-values-arrays.md)
 
 [↑ Index](#question-index)
 
@@ -12637,19 +10619,11 @@ module.exports = { zipObject };
 
 **Valid Anagram (O(n) Frequency)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/valid-anagram-o-n-frequency.md)
+**English:** Count characters in one string and consume counts while scanning the other; lengths must match.
 
-Return true if `t` is an anagram of `s`. Implement `isAnagram(s, t)` and export `{ isAnagram }`.
+**Hinglish:** Frequency count characters add, second string subtract. Extra/missing char par anagram false.
 
-**Solution:**
-
-```js
-function isAnagram(s, t) {
-  if(s.length!==t.length) return false; const cnt={}; for(const c of s) cnt[c]=(cnt[c]||0)+1; for(const c of t){ if(!cnt[c]) return false; cnt[c]--; } return true;
-}
-
-module.exports = { isAnagram };
-```
+[Full problem, code & test cases](exercises/problems/valid-anagram-o-n-frequency.md)
 
 [↑ Index](#question-index)
 
@@ -12657,19 +10631,11 @@ module.exports = { isAnagram };
 
 **Find First and Last Position in Sorted Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-first-and-last-position-in-sorted-array.md)
+**English:** Find target's first and last positions using two binary-search boundary scans.
 
-Return `[firstIdx, lastIdx]` of `target`, or `[-1,-1]`. Implement `searchRange(nums, target)` and export `{ searchRange }`.
+**Hinglish:** Lower/upper bound search se first >=target aur last <=target. Target absent [-1,-1].
 
-**Solution:**
-
-```js
-function searchRange(nums, target) {
-  const find=first=>{ let l=0,r=nums.length-1,ans=-1; while(l<=r){ const m=(l+r)>>1; if(nums[m]===target){ ans=m; if(first) r=m-1; else l=m+1; } else if(nums[m]<target) l=m+1; else r=m-1; } return ans; }; return [find(true), find(false)];
-}
-
-module.exports = { searchRange };
-```
+[Full problem, code & test cases](exercises/problems/find-first-and-last-position-in-sorted-array.md)
 
 [↑ Index](#question-index)
 
@@ -12677,19 +10643,11 @@ module.exports = { searchRange };
 
 **Integer Square Root (Binary Search)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/integer-square-root-binary-search.md)
+**English:** Binary-search largest integer whose square is no greater than the input.
 
-Compute `Math.floor(sqrt(x))` without calling `Math.sqrt`. Implement `mySqrt(x)` and export `{ mySqrt }`.
+**Hinglish:** Mid squared ko n se compare karo. Feasible mid store karke higher search karo; otherwise lower. Integer floor root milega.
 
-**Solution:**
-
-```js
-function mySqrt(x) {
-  if(x<2) return x; let l=1,r=Math.floor(x/2),ans=1; while(l<=r){ const m=Math.floor((l+r)/2); if(m*m<=x){ans=m;l=m+1;} else r=m-1; } return ans;
-}
-
-module.exports = { mySqrt };
-```
+[Full problem, code & test cases](exercises/problems/integer-square-root-binary-search.md)
 
 [↑ Index](#question-index)
 
@@ -12697,19 +10655,11 @@ module.exports = { mySqrt };
 
 **Check Prefix Match Against Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-prefix-match-against-array.md)
+**English:** Use some over prefixes with startsWith, testing whether any candidate matches the beginning.
 
-Implement `startsWithAny(str, prefixes)` and export `{ startsWithAny }`.
+**Hinglish:** Prefixes list mein at least ek str.startsWith(prefix) true ho toh success; empty list false.
 
-**Solution:**
-
-```js
-function startsWithAny(str, prefixes) {
-  return prefixes.some(p => str.startsWith(p));
-}
-
-module.exports = { startsWithAny };
-```
+[Full problem, code & test cases](exercises/problems/check-prefix-match-against-array.md)
 
 [↑ Index](#question-index)
 
@@ -12717,19 +10667,11 @@ module.exports = { startsWithAny };
 
 **Valid Perfect Square Check**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/valid-perfect-square-check.md)
+**English:** Binary-search positive integer candidates, comparing their square with n until equal or exhausted.
 
-Return true if positive integer `num` is a perfect square without `Math.sqrt`. Implement `isPerfectSquare(n)` and export `{ isPerfectSquare }`.
+**Hinglish:** Mid ka square compare karo; chhota toh higher candidate, bada toh lower. Exact match true, otherwise false.
 
-**Solution:**
-
-```js
-function isPerfectSquare(n) {
-  let l=1,r=n; while(l<=r){ const m=Math.floor((l+r)/2), sq=m*m; if(sq===n) return true; if(sq<n) l=m+1; else r=m-1; } return false;
-}
-
-module.exports = { isPerfectSquare };
-```
+[Full problem, code & test cases](exercises/problems/valid-perfect-square-check.md)
 
 [↑ Index](#question-index)
 
@@ -12737,19 +10679,11 @@ module.exports = { isPerfectSquare };
 
 **Find Longest Word in Sentence**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-longest-word-in-sentence.md)
+**English:** Match alphanumeric word tokens and retain the first strictly longest one.
 
-Implement `longestWord(str)` and export `{ longestWord }`.
+**Hinglish:** Regex letters/digits wale words nikalti hai, reduce mein strict longer word hi replace karta hai. Tie pe pehla word.
 
-**Solution:**
-
-```js
-function longestWord(str) {
-  const words = String(str).match(/[a-zA-Z0-9]+/g) || []; return words.reduce((best, w) => w.length > best.length ? w : best, '');
-}
-
-module.exports = { longestWord };
-```
+[Full problem, code & test cases](exercises/problems/find-longest-word-in-sentence.md)
 
 [↑ Index](#question-index)
 
@@ -12757,19 +10691,11 @@ module.exports = { longestWord };
 
 **Reverse 32-bit Signed Integer**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/reverse-32-bit-signed-integer.md)
+**English:** Reverse signed integer digits, reapply sign and reject results outside the 32-bit signed range.
 
-Reverse decimal digits of signed integer `x`, returning `0` on 32-bit overflow. Implement `reverseInt(x)` and export `{ reverseInt }`.
+**Hinglish:** Absolute digits reverse aur sign restore; -2^31..2^31-1 ke outside result 0 contract.
 
-**Solution:**
-
-```js
-function reverseInt(x) {
-  const sign=x<0?-1:1; const r=Number(String(Math.abs(x)).split('').reverse().join(''))*sign; return (r < -2147483648 || r > 2147483647) ? 0 : r;
-}
-
-module.exports = { reverseInt };
-```
+[Full problem, code & test cases](exercises/problems/reverse-32-bit-signed-integer.md)
 
 [↑ Index](#question-index)
 
@@ -12777,19 +10703,11 @@ module.exports = { reverseInt };
 
 **Word Frequency Map**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/word-frequency-map.md)
+**English:** Lowercase text, tokenize alphanumeric words, and count occurrences by word.
 
-Implement `wordFrequency(str)` and export `{ wordFrequency }`.
+**Hinglish:** Text lowercase aur regex words extract; frequency dictionary each word +1. Punctuation separate hota hai.
 
-**Solution:**
-
-```js
-function wordFrequency(str) {
-  const out = {}; for (const w of String(str).toLowerCase().match(/[a-z0-9]+/g) || []) out[w] = (out[w]||0)+1; return out;
-}
-
-module.exports = { wordFrequency };
-```
+[Full problem, code & test cases](exercises/problems/word-frequency-map.md)
 
 [↑ Index](#question-index)
 
@@ -12797,19 +10715,11 @@ module.exports = { wordFrequency };
 
 **Fibonacci Number (O(1) Space)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/fibonacci-number-o-1-space.md)
+**English:** Start with the two base Fibonacci values and roll the pair n times.
 
-Compute the Nth Fibonacci number cleanly in O(n) time & O(1) space. Implement `fib(n)` and export `{ fib }`.
+**Hinglish:** Previous a,b se next a+b; pair update se O(1) variables mein nth Fibonacci.
 
-**Solution:**
-
-```js
-function fib(n) {
-  if(n<=1) return n; let a=0,b=1; for(let i=2;i<=n;i++) [a,b]=[b,a+b]; return b;
-}
-
-module.exports = { fib };
-```
+[Full problem, code & test cases](exercises/problems/fibonacci-number-o-1-space.md)
 
 [↑ Index](#question-index)
 
@@ -12817,19 +10727,11 @@ module.exports = { fib };
 
 **Alphanumeric Palindrome Check**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/alphanumeric-palindrome-check.md)
+**English:** Normalize to lowercase alphanumeric characters and compare from both ends.
 
-Implement `isPalindromeStr(str)` and export `{ isPalindromeStr }`.
+**Hinglish:** Punctuation/spaces hatao aur case normalize karo. Left/right se chars match till center; dono match hon toh palindrome.
 
-**Solution:**
-
-```js
-function isPalindromeStr(str) {
-  const clean = String(str).toLowerCase().replace(/[^a-z0-9]/g, ''); return clean === clean.split('').reverse().join('');
-}
-
-module.exports = { isPalindromeStr };
-```
+[Full problem, code & test cases](exercises/problems/alphanumeric-palindrome-check.md)
 
 [↑ Index](#question-index)
 
@@ -12837,19 +10739,11 @@ module.exports = { isPalindromeStr };
 
 **N-th Tribonacci Number**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/n-th-tribonacci-number.md)
+**English:** Track previous three Tribonacci values and replace them with next total.
 
-T(n) = T(n-1) + T(n-2) + T(n-3) starting `0, 1, 1`. Implement `tribonacci(n)` and export `{ tribonacci }`.
+**Hinglish:** T(n)=T(n-1)+T(n-2)+T(n-3); fixed three variables se nth result.
 
-**Solution:**
-
-```js
-function tribonacci(n) {
-  if(n===0) return 0; if(n<=2) return 1; let a=0,b=1,c=1; for(let i=3;i<=n;i++){ const d=a+b+c; a=b; b=c; c=d; } return c;
-}
-
-module.exports = { tribonacci };
-```
+[Full problem, code & test cases](exercises/problems/n-th-tribonacci-number.md)
 
 [↑ Index](#question-index)
 
@@ -12857,19 +10751,11 @@ module.exports = { tribonacci };
 
 **Min Cost Climbing Stairs**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/min-cost-climbing-stairs.md)
+**English:** For each stair endpoint, choose the cheaper arrival from previous one or two paid stairs.
 
-Compute minimum cost to reach top of stair array starting at index 0 or 1. Implement `minCostClimbingStairs(cost)` and export `{ minCostClimbingStairs }`.
+**Hinglish:** DP mein cost to reach step previous two path costs plus respective step fee ka min. Top tak min cost.
 
-**Solution:**
-
-```js
-function minCostClimbingStairs(cost) {
-  let a=0,b=0; for(let i=2;i<=cost.length;i++){ const c=Math.min(b+cost[i-1], a+cost[i-2]); a=b; b=c; } return b;
-}
-
-module.exports = { minCostClimbingStairs };
-```
+[Full problem, code & test cases](exercises/problems/min-cost-climbing-stairs.md)
 
 [↑ Index](#question-index)
 
@@ -12877,19 +10763,11 @@ module.exports = { minCostClimbingStairs };
 
 **Recursively Remove Undefined Keys**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/recursively-remove-undefined-keys.md)
+**English:** Walk arrays and records recursively, omitting undefined record properties while retaining other values.
 
-Implement `stripUndefinedDeep(obj)` and export `{ stripUndefinedDeep }`.
+**Hinglish:** Undefined object fields drop, nested object/array recursively transform. Array positions remove karne ki claim nahi.
 
-**Solution:**
-
-```js
-function stripUndefinedDeep(obj) {
-  if (Array.isArray(obj)) return obj.map(stripUndefinedDeep); if (!obj || typeof obj !== 'object') return obj; const out = {}; for (const [k, v] of Object.entries(obj)) if (v !== undefined) out[k] = stripUndefinedDeep(v); return out;
-}
-
-module.exports = { stripUndefinedDeep };
-```
+[Full problem, code & test cases](exercises/problems/recursively-remove-undefined-keys.md)
 
 [↑ Index](#question-index)
 
@@ -12897,19 +10775,11 @@ module.exports = { stripUndefinedDeep };
 
 **Target Sum With +/- Signs**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/target-sum-with-signs.md)
+**English:** Count reachable signed sums by extending each prior sum with both +n and -n.
 
-Count ways to assign `+` or `-` before each element to sum to `target`. Implement `findTargetSumWays(nums, target)` and export `{ findTargetSumWays }`.
+**Hinglish:** DP Map sum->ways. Har number se plus aur minus new sums, same sum ke ways accumulate; target count.
 
-**Solution:**
-
-```js
-function findTargetSumWays(nums, target) {
-  let dp=new Map([[0,1]]); for(const n of nums){ const next=new Map(); for(const [s,cnt] of dp){ next.set(s+n,(next.get(s+n)||0)+cnt); next.set(s-n,(next.get(s-n)||0)+cnt); } dp=next; } return dp.get(target)||0;
-}
-
-module.exports = { findTargetSumWays };
-```
+[Full problem, code & test cases](exercises/problems/target-sum-with-signs.md)
 
 [↑ Index](#question-index)
 
@@ -12917,19 +10787,11 @@ module.exports = { findTargetSumWays };
 
 **Implement Promise Sleep Helper**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-promise-sleep-helper.md)
+**English:** Wrap setTimeout in a promise resolving after the given delay.
 
-Implement `sleep(ms)` and export `{ sleep }`.
+**Hinglish:** Promise executor timer set karta hai; await sleep se current async function pause, thread block nahi.
 
-**Solution:**
-
-```js
-async function sleep(ms) {
-  return new Promise(r => setTimeout(() => r(ms), ms));
-}
-
-module.exports = { sleep };
-```
+[Full problem, code & test cases](exercises/problems/implement-promise-sleep-helper.md)
 
 [↑ Index](#question-index)
 
@@ -12937,19 +10799,11 @@ module.exports = { sleep };
 
 **Word Search in 2D Character Board**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/word-search-in-2d-character-board.md)
+**English:** Search board with DFS from candidate first-letter cells, remembering visited cells and backtracking.
 
-Return true if `word` exists sequentially in adjacent horizontal/vertical grid cells. Implement `existWord(board, word)` and export `{ existWord }`.
+**Hinglish:** Word char match par four neighbors recurse without reusing cell. Fail par visited undo; full word matched true.
 
-**Solution:**
-
-```js
-function existWord(board, word) {
-  const R=board.length,C=board[0].length; function dfs(r,c,i){ if(i===word.length) return true; if(r<0||c<0||r>=R||c>=C||board[r][c]!==word[i]) return false; const tmp=board[r][c]; board[r][c]='#'; const ok=dfs(r+1,c,i+1)||dfs(r-1,c,i+1)||dfs(r,c+1,i+1)||dfs(r,c-1,i+1); board[r][c]=tmp; return ok; } for(let r=0;r<R;r++) for(let c=0;c<C;c++) if(dfs(r,c,0)) return true; return false;
-}
-
-module.exports = { existWord };
-```
+[Full problem, code & test cases](exercises/problems/word-search-in-2d-character-board.md)
 
 [↑ Index](#question-index)
 
@@ -12957,19 +10811,11 @@ module.exports = { existWord };
 
 **Memoize Concurrent Async Promises**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/memoize-concurrent-async-promises.md)
+**English:** Cache in-flight promises keyed by serialized arguments and remove rejected entries for retry.
 
-Implement `memoizeAsync(fn)` and export `{ memoizeAsync }`.
+**Hinglish:** Concurrent same args same promise share karte hain; failure par cache delete so future retry possible.
 
-**Solution:**
-
-```js
-function memoizeAsync(fn) {
-  const cache = new Map(); return (...args) => { const k = JSON.stringify(args); if (!cache.has(k)) { const p = Promise.resolve().then(() => fn(...args)).catch((e) => { cache.delete(k); throw e; }); cache.set(k, p); } return cache.get(k); };
-}
-
-module.exports = { memoizeAsync };
-```
+[Full problem, code & test cases](exercises/problems/memoize-concurrent-async-promises.md)
 
 [↑ Index](#question-index)
 
@@ -12977,19 +10823,11 @@ module.exports = { memoizeAsync };
 
 **Generate Pascal's Triangle Rows**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/generate-pascal-s-triangle-rows.md)
+**English:** Build each Pascal row from adjacent values in the previous row, keeping edge ones.
 
-Return the first `numRows` of Pascal's triangle. Implement `generatePascal(rows)` and export `{ generatePascal }`.
+**Hinglish:** First/last 1; interior previous row ke do adjacent terms sum. Requested rows collect.
 
-**Solution:**
-
-```js
-function generatePascal(rows) {
-  const out=[]; for(let i=0;i<rows;i++){ const r=new Array(i+1).fill(1); for(let j=1;j<i;j++) r[j]=out[i-1][j-1]+out[i-1][j]; out.push(r); } return out;
-}
-
-module.exports = { generatePascal };
-```
+[Full problem, code & test cases](exercises/problems/generate-pascal-s-triangle-rows.md)
 
 [↑ Index](#question-index)
 
@@ -12997,19 +10835,11 @@ module.exports = { generatePascal };
 
 **Async Left-to-Right Pipe**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/async-left-to-right-pipe.md)
+**English:** Pass resolved output from each asynchronous step into the next using await.
 
-Implement `pipeAsync(...fns)` and export `{ pipeAsync }`.
+**Hinglish:** Async pipe har fn(current) ko sequentially await karta hai. Previous step ka resolved result agle step ka input banta hai.
 
-**Solution:**
-
-```js
-function pipeAsync(...fns) {
-  return async (init) => { let acc = init; for (const fn of fns) acc = await fn(acc); return acc; };
-}
-
-module.exports = { pipeAsync };
-```
+[Full problem, code & test cases](exercises/problems/async-left-to-right-pipe.md)
 
 [↑ Index](#question-index)
 
@@ -13017,19 +10847,11 @@ module.exports = { pipeAsync };
 
 **Find All Numbers Appearing Twice**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-all-numbers-appearing-twice.md)
+**English:** Use values in 1..n as indices; negate their indexed markers, reporting a value when its marker is already negative.
 
-Given values in `[1..n]`, return integers that appear twice. Implement `findDuplicates(nums)` and export `{ findDuplicates }`.
+**Hinglish:** Absolute value se index=value-1 nikalo. Marker pehle negative ho toh repeated value, warna negate karo. Input in-place mutate hota hai.
 
-**Solution:**
-
-```js
-function findDuplicates(nums) {
-  const res=[]; for(let i=0;i<nums.length;i++){ const idx=Math.abs(nums[i])-1; if(nums[idx]<0) res.push(idx+1); else nums[idx]=-nums[idx]; } return res;
-}
-
-module.exports = { findDuplicates };
-```
+[Full problem, code & test cases](exercises/problems/find-all-numbers-appearing-twice.md)
 
 [↑ Index](#question-index)
 
@@ -13037,19 +10859,11 @@ module.exports = { findDuplicates };
 
 **Process Items in Async Batches**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/process-items-in-async-batches.md)
+**English:** Split items into fixed-size groups, await parallel results within each group, and append in order.
 
-Implement `batchAsync(items, size, fn)` and export `{ batchAsync }`.
+**Hinglish:** Batch slice par Promise.all simultaneous mapping; next batch tab start jab current complete, output original order.
 
-**Solution:**
-
-```js
-async function batchAsync(items, size, fn) {
-  const out = []; for (let i=0;i<items.length;i+=size) { const part = await Promise.all(items.slice(i,i+size).map(fn)); out.push(...part); } return out;
-}
-
-module.exports = { batchAsync };
-```
+[Full problem, code & test cases](exercises/problems/process-items-in-async-batches.md)
 
 [↑ Index](#question-index)
 
@@ -13057,19 +10871,11 @@ module.exports = { batchAsync };
 
 **Find All Missing Numbers in 1..N**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-all-missing-numbers-in-1-n.md)
+**English:** Identify expected numbers in 1..n not present in input using membership or marked positions.
 
-Return all integers in `[1..n]` absent from array. Implement `findDisappearedNumbers(nums)` and export `{ findDisappearedNumbers }`.
+**Hinglish:** Input presence track karo; 1 se n tak absent values output list. Duplicate visits missing count alter nahi.
 
-**Solution:**
-
-```js
-function findDisappearedNumbers(nums) {
-  const set=new Set(nums), out=[]; for(let i=1;i<=nums.length;i++) if(!set.has(i)) out.push(i); return out;
-}
-
-module.exports = { findDisappearedNumbers };
-```
+[Full problem, code & test cases](exercises/problems/find-all-missing-numbers-in-1-n.md)
 
 [↑ Index](#question-index)
 
@@ -13077,19 +10883,11 @@ module.exports = { findDisappearedNumbers };
 
 **Implement Prefix Trie Store**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/implement-prefix-trie-store.md)
+**English:** Insert characters along nested trie nodes and mark word ends; prefix queries stop after traversed prefix.
 
-Implement `createTrie()` and export `{ createTrie }`.
+**Hinglish:** Har char child node, complete word terminal marker. Prefix exists means traversal success, exact word ke liye marker.
 
-**Solution:**
-
-```js
-function createTrie() {
-  const root = {}; return { insert(w){ let n=root; for(const c of w){ n[c]||={}; n=n[c]; } n.$=true; }, startsWith(p){ let n=root; for(const c of p){ if(!n[c]) return false; n=n[c]; } return true; }, has(w){ let n=root; for(const c of w){ if(!n[c]) return false; n=n[c]; } return !!n.$; } };
-}
-
-module.exports = { createTrie };
-```
+[Full problem, code & test cases](exercises/problems/implement-prefix-trie-store.md)
 
 [↑ Index](#question-index)
 
@@ -13097,19 +10895,11 @@ module.exports = { createTrie };
 
 **Max Sum of Subarray Size K**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/max-sum-of-subarray-size-k.md)
+**English:** Use a fixed k-length rolling window to maintain maximum sum.
 
-Find maximum sum of any contiguous subarray of exact size `k`. Implement `maxSumSubarrayK(nums, k)` and export `{ maxSumSubarrayK }`.
+**Hinglish:** First k sum, next value add aur outgoing subtract; har window ka largest sum compare.
 
-**Solution:**
-
-```js
-function maxSumSubarrayK(nums, k) {
-  if(nums.length<k) return 0; let s=0; for(let i=0;i<k;i++) s+=nums[i]; let best=s; for(let i=k;i<nums.length;i++){ s+=nums[i]-nums[i-k]; best=Math.max(best,s); } return best;
-}
-
-module.exports = { maxSumSubarrayK };
-```
+[Full problem, code & test cases](exercises/problems/max-sum-of-subarray-size-k.md)
 
 [↑ Index](#question-index)
 
@@ -13117,19 +10907,11 @@ module.exports = { maxSumSubarrayK };
 
 **Minimum Size Subarray With Sum ≥ Target**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-size-subarray-with-sum-target.md)
+**English:** Expand positive-number window until sum reaches target, then shrink to minimize length.
 
-Return minimal length of contiguous subarray summing to `>= target`, else `0`. Implement `minSubArrayLen(target, nums)` and export `{ minSubArrayLen }`.
+**Hinglish:** Right add; sum >=target par left remove karte hue shortest length save. No valid window contract 0.
 
-**Solution:**
-
-```js
-function minSubArrayLen(target, nums) {
-  let l=0,sum=0,best=Infinity; for(let r=0;r<nums.length;r++){ sum+=nums[r]; while(sum>=target){ best=Math.min(best,r-l+1); sum-=nums[l++]; } } return best===Infinity?0:best;
-}
-
-module.exports = { minSubArrayLen };
-```
+[Full problem, code & test cases](exercises/problems/minimum-size-subarray-with-sum-target.md)
 
 [↑ Index](#question-index)
 
@@ -13137,19 +10919,11 @@ module.exports = { minSubArrayLen };
 
 **Sliding Window Rate Limiter**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/sliding-window-rate-limiter.md)
+**English:** Maintain recent timestamps per ID; discard expired ones and reject calls at the limit.
 
-Implement `createRateLimiter(limit, windowMs)` and export `{ createRateLimiter }`.
+**Hinglish:** Har key ke timestamps window se purane filter; count limit reach toh false, allowed par current time store.
 
-**Solution:**
-
-```js
-function createRateLimiter(limit, windowMs) {
-  const hits = new Map(); return (id, now = Date.now()) => { const list = (hits.get(id) || []).filter(t => now - t < windowMs); if (list.length >= limit) { hits.set(id, list); return false; } list.push(now); hits.set(id, list); return true; };
-}
-
-module.exports = { createRateLimiter };
-```
+[Full problem, code & test cases](exercises/problems/sliding-window-rate-limiter.md)
 
 [↑ Index](#question-index)
 
@@ -13157,19 +10931,11 @@ module.exports = { createRateLimiter };
 
 **Fruit Into Baskets (At Most 2 Types)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/fruit-into-baskets-at-most-2-types.md)
+**English:** Keep a sliding window with counts of at most two value types, removing from left on third type.
 
-Find longest contiguous subarray containing at most 2 distinct values. Implement `totalFruit(fruits)` and export `{ totalFruit }`.
+**Hinglish:** Fruit types frequency Map; third unique aaye toh left shrink until only two. Largest valid length.
 
-**Solution:**
-
-```js
-function totalFruit(fruits) {
-  const map=new Map(); let l=0,best=0; for(let r=0;r<fruits.length;r++){ map.set(fruits[r],(map.get(fruits[r])||0)+1); while(map.size>2){ const v=fruits[l++]; map.set(v,map.get(v)-1); if(!map.get(v)) map.delete(v); } best=Math.max(best,r-l+1); } return best;
-}
-
-module.exports = { totalFruit };
-```
+[Full problem, code & test cases](exercises/problems/fruit-into-baskets-at-most-2-types.md)
 
 [↑ Index](#question-index)
 
@@ -13177,19 +10943,11 @@ module.exports = { totalFruit };
 
 **Resolve Task Dependency Order**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/resolve-task-dependency-order.md)
+**English:** Depth-first visit each dependency before its task using visited and visiting sets; throw on a back edge.
 
-Implement `resolveOrder(deps)` and export `{ resolveOrder }`.
+**Hinglish:** DFS mein dependency pehle resolve karo. visiting Set mein current node dobara mila toh cycle error; visited task repeat mat karo.
 
-**Solution:**
-
-```js
-function resolveOrder(deps) {
-  const res = [], visited = new Set(), visiting = new Set(); function dfs(n){ if(visiting.has(n)) throw new Error('Cycle'); if(visited.has(n)) return; visiting.add(n); for(const d of (deps[n]||[])) dfs(d); visiting.delete(n); visited.add(n); res.push(n); } for(const k of Object.keys(deps)) dfs(k); return res;
-}
-
-module.exports = { resolveOrder };
-```
+[Full problem, code & test cases](exercises/problems/resolve-task-dependency-order.md)
 
 [↑ Index](#question-index)
 
@@ -13197,19 +10955,11 @@ module.exports = { resolveOrder };
 
 **Max Consecutive Ones III (Flip K Zeros)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/max-consecutive-ones-iii-flip-k-zeros.md)
+**English:** Count zeroes in a moving window, shrink whenever more than k zeroes require flipping.
 
-Return longest subarray of 1s possible by flipping at most `k` zeros. Implement `longestOnes(nums, k)` and export `{ longestOnes }`.
+**Hinglish:** Ones streak with up to k zero flips: right expand, zeros>k par left remove, max valid window.
 
-**Solution:**
-
-```js
-function longestOnes(nums, k) {
-  let l=0,zeros=0,best=0; for(let r=0;r<nums.length;r++){ if(nums[r]===0) zeros++; while(zeros>k) if(nums[l++]===0) zeros--; best=Math.max(best,r-l+1); } return best;
-}
-
-module.exports = { longestOnes };
-```
+[Full problem, code & test cases](exercises/problems/max-consecutive-ones-iii-flip-k-zeros.md)
 
 [↑ Index](#question-index)
 
@@ -13217,19 +10967,11 @@ module.exports = { longestOnes };
 
 **Express-Style Async Middleware Runner**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/express-style-async-middleware-runner.md)
+**English:** Compose middleware through recursive dispatch with a guarded next callback.
 
-Implement `runMiddlewares(ctx, mws)` and export `{ runMiddlewares }`.
+**Hinglish:** Middleware ctx aur next accept karta hai; await next se downstream run, repeated next same dispatch index error.
 
-**Solution:**
-
-```js
-async function runMiddlewares(ctx, mws) {
-  let index = -1; async function dispatch(i) { if (i <= index) throw new Error('next called twice'); index = i; const fn = mws[i]; if (!fn) return ctx; await fn(ctx, () => dispatch(i + 1)); return ctx; } return dispatch(0);
-}
-
-module.exports = { runMiddlewares };
-```
+[Full problem, code & test cases](exercises/problems/express-style-async-middleware-runner.md)
 
 [↑ Index](#question-index)
 
@@ -13237,19 +10979,11 @@ module.exports = { runMiddlewares };
 
 **Check Subsequence Order**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-subsequence-order.md)
+**English:** Advance subsequence pointer only when a matching character is encountered in the larger string.
 
-Return true if `s` is a subsequence of `t`. Implement `isSubsequence(s, t)` and export `{ isSubsequence }`.
+**Hinglish:** Main string scan, desired next char match toh pointer++. All target chars order mein mile toh true.
 
-**Solution:**
-
-```js
-function isSubsequence(s, t) {
-  let i=0,j=0; while(i<s.length&&j<t.length){ if(s[i]===t[j]) i++; j++; } return i===s.length;
-}
-
-module.exports = { isSubsequence };
-```
+[Full problem, code & test cases](exercises/problems/check-subsequence-order.md)
 
 [↑ Index](#question-index)
 
@@ -13257,19 +10991,11 @@ module.exports = { isSubsequence };
 
 **Finite State Machine Runner**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/finite-state-machine-runner.md)
+**English:** Store current state and lookup an allowed next-state transition for each event.
 
-Implement `createMachine(config)` and export `{ createMachine }`.
+**Hinglish:** Machine initial state closure mein, event send par config[state].on[event] valid ho toh update; unknown event state same.
 
-**Solution:**
-
-```js
-function createMachine(config) {
-  let state = config.initial; return { get: ()=>state, send: (ev)=>{ const next = config.states[state]?.on?.[ev]; if (next) state = next; return state; } };
-}
-
-module.exports = { createMachine };
-```
+[Full problem, code & test cases](exercises/problems/finite-state-machine-runner.md)
 
 [↑ Index](#question-index)
 
@@ -13277,19 +11003,11 @@ module.exports = { createMachine };
 
 **Valid Palindrome After At Most 1 Deletion**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/valid-palindrome-after-at-most-1-deletion.md)
+**English:** Scan inward and at first mismatch test whether skipping either offending character leaves a palindrome.
 
-Check if `s` can become palindrome by deleting at most one character. Implement `validPalindromeII(s)` and export `{ validPalindromeII }`.
+**Hinglish:** Two pointers match. Ek mismatch par left+1 ya right-1 substring palindrome check; at most one deletion.
 
-**Solution:**
-
-```js
-function validPalindromeII(s) {
-  const chk=(l,r)=>{while(l<r)if(s[l++]!==s[r--])return false;return true;}; let l=0,r=s.length-1; while(l<r){ if(s[l]!==s[r]) return chk(l+1,r)||chk(l,r-1); l++;r--; } return true;
-}
-
-module.exports = { validPalindromeII };
-```
+[Full problem, code & test cases](exercises/problems/valid-palindrome-after-at-most-1-deletion.md)
 
 [↑ Index](#question-index)
 
@@ -13297,19 +11015,11 @@ module.exports = { validPalindromeII };
 
 **Mini Dependency Injection Container**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/mini-dependency-injection-container.md)
+**English:** Register factories in a Map and lazily cache their resolved instances.
 
-Implement `createContainer()` and export `{ createContainer }`.
+**Hinglish:** resolve key missing instance par registered factory run, result cache. Missing registration error; singleton-style simplified container.
 
-**Solution:**
-
-```js
-function createContainer() {
-  const regs = new Map(), inst = new Map(); return { register:(k, fn)=>regs.set(k, fn), resolve(k){ if(!inst.has(k)){ const fn = regs.get(k); if(!fn) throw new Error('Missing '+k); inst.set(k, fn(this)); } return inst.get(k); } };
-}
-
-module.exports = { createContainer };
-```
+[Full problem, code & test cases](exercises/problems/mini-dependency-injection-container.md)
 
 [↑ Index](#question-index)
 
@@ -13317,19 +11027,11 @@ module.exports = { createContainer };
 
 **Backspace String Compare**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/backspace-string-compare.md)
+**English:** Process each string using a stack where backspace removes previous surviving character, then compare results.
 
-Compare two strings where `#` represents backspace deletion. Implement `backspaceCompare(s, t)` and export `{ backspaceCompare }`.
+**Hinglish:** '#' aate hi stack pop; normal char push. End strings compare toh same edited text check.
 
-**Solution:**
-
-```js
-function backspaceCompare(s, t) {
-  const build=x=>{const st=[];for(const c of x) if(c==='#') st.pop(); else st.push(c); return st.join('');}; return build(s)===build(t);
-}
-
-module.exports = { backspaceCompare };
-```
+[Full problem, code & test cases](exercises/problems/backspace-string-compare.md)
 
 [↑ Index](#question-index)
 
@@ -13337,19 +11039,11 @@ module.exports = { backspaceCompare };
 
 **Dynamic URL Path Param Matcher**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/dynamic-url-path-param-matcher.md)
+**English:** Split path and pattern into segments; static segments must match and colon segments capture params.
 
-Implement `matchRoute(pattern, path)` and export `{ matchRoute }`.
+**Hinglish:** Segments ki count same chahiye; :id se parameter value capture karo. Static segment mismatch ho toh null, otherwise params object.
 
-**Solution:**
-
-```js
-function matchRoute(pattern, path) {
-  const pParts = pattern.split('/').filter(Boolean), uParts = path.split('/').filter(Boolean); if (pParts.length !== uParts.length) return null; const params = {}; for (let i=0;i<pParts.length;i++) { if (pParts[i].startsWith(':')) params[pParts[i].slice(1)] = uParts[i]; else if (pParts[i] !== uParts[i]) return null; } return params;
-}
-
-module.exports = { matchRoute };
-```
+[Full problem, code & test cases](exercises/problems/dynamic-url-path-param-matcher.md)
 
 [↑ Index](#question-index)
 
@@ -13357,19 +11051,11 @@ module.exports = { matchRoute };
 
 **Simplify Unix File Path**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/simplify-unix-file-path.md)
+**English:** Use a stack of path components, ignoring dot/empty and popping for dot-dot.
 
-Convert absolute Unix path into canonical simplified path. Implement `simplifyPath(path)` and export `{ simplifyPath }`.
+**Hinglish:** Unix path split '/'; '.' ignore, '..' previous directory pop, others push. Root slash se rebuild normalized path.
 
-**Solution:**
-
-```js
-function simplifyPath(path) {
-  const st=[]; for(const p of path.split('/')){ if(p==='..') st.pop(); else if(p&&p!=='.') st.push(p); } return '/' + st.join('/');
-}
-
-module.exports = { simplifyPath };
-```
+[Full problem, code & test cases](exercises/problems/simplify-unix-file-path.md)
 
 [↑ Index](#question-index)
 
@@ -13377,19 +11063,11 @@ module.exports = { simplifyPath };
 
 **Validate Stack Push/Pop Sequences**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/validate-stack-push-pop-sequences.md)
+**English:** Simulate pushes and pop matching desired sequence items as soon as stack top agrees.
 
-Return true if `popped` sequence can result from pushing `pushed`. Implement `validateStackSequences(pushed, popped)` and export `{ validateStackSequences }`.
+**Hinglish:** Each pushed value stack par, while top equals next popped value pop. Entire sequence processed toh valid.
 
-**Solution:**
-
-```js
-function validateStackSequences(pushed, popped) {
-  const st=[]; let j=0; for(const x of pushed){ st.push(x); while(st.length&&st[st.length-1]===popped[j]){st.pop(); j++;} } return j===popped.length;
-}
-
-module.exports = { validateStackSequences };
-```
+[Full problem, code & test cases](exercises/problems/validate-stack-push-pop-sequences.md)
 
 [↑ Index](#question-index)
 
@@ -13397,19 +11075,11 @@ module.exports = { validateStackSequences };
 
 **Sliding Window Subarrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sliding-window-subarrays.md)
+**English:** Enumerate each consecutive k-element slice; reject window sizes outside the array bounds.
 
-Implement `windows(arr, k)` and export `{ windows }`.
+**Hinglish:** i=0..length-k tak k-length slices push. k<=0 ya k>length par [].
 
-**Solution:**
-
-```js
-function windows(arr, k) {
-  if (k <= 0 || k > arr.length) return []; const out = []; for (let i=0;i<=arr.length-k;i++) out.push(arr.slice(i, i+k)); return out;
-}
-
-module.exports = { windows };
-```
+[Full problem, code & test cases](exercises/problems/sliding-window-subarrays.md)
 
 [↑ Index](#question-index)
 
@@ -13417,19 +11087,11 @@ module.exports = { windows };
 
 **Lemonade Change Exact Tender**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/lemonade-change-exact-tender.md)
+**English:** Track five- and ten-dollar bills; make change for each payment greedily with available denominations.
 
-Determine if exact change can be returned to every $5/$10/$20 customer. Implement `lemonadeChange(bills)` and export `{ lemonadeChange }`.
+**Hinglish:** Queue payment order maintain. 10 ke liye 5 return; 20 par 10+5 prefer else 3 five; unavailable false.
 
-**Solution:**
-
-```js
-function lemonadeChange(bills) {
-  let fives=0, tens=0; for(const b of bills){ if(b===5) fives++; else if(b===10){ if(!fives--) return false; tens++; } else { if(tens>0&&fives>0){tens--;fives--;} else if(fives>=3) fives-=3; else return false; } } return true;
-}
-
-module.exports = { lemonadeChange };
-```
+[Full problem, code & test cases](exercises/problems/lemonade-change-exact-tender.md)
 
 [↑ Index](#question-index)
 
@@ -13437,19 +11099,11 @@ module.exports = { lemonadeChange };
 
 **Add Two Binary Strings**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/add-two-binary-strings.md)
+**English:** Add binary digits from right to left with carry, building reversed result then correcting order.
 
-Implement `addBinary(a, b)` and export `{ addBinary }`.
+**Hinglish:** Last bits plus carry sum, sum%2 output bit aur floor(sum/2) carry. Dono strings aur carry finish tak.
 
-**Solution:**
-
-```js
-function addBinary(a, b) {
-  let i=a.length-1, j=b.length-1, carry=0, res=''; while(i>=0||j>=0||carry){ const sum=(i>=0?+a[i--]:0)+(j>=0?+b[j--]:0)+carry; res=(sum%2)+res; carry=Math.floor(sum/2); } return res;
-}
-
-module.exports = { addBinary };
-```
+[Full problem, code & test cases](exercises/problems/add-two-binary-strings.md)
 
 [↑ Index](#question-index)
 
@@ -13457,19 +11111,11 @@ module.exports = { addBinary };
 
 **Assign Cookies Maximize Content Children**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/assign-cookies-maximize-content-children.md)
+**English:** Sort appetites and cookies ascending; match the smallest satisfying cookie to each child.
 
-Maximize children satisfied when cookie `s[j] >= g[i]`. Implement `findContentChildren(g, s)` and export `{ findContentChildren }`.
+**Hinglish:** Smallest acceptable cookie se child satisfy karo; too-small cookies skip. Har satisfied child ka count badhao, greedy maximum milega.
 
-**Solution:**
-
-```js
-function findContentChildren(g, s) {
-  const sg=[...g].sort((a,b)=>a-b), ss=[...s].sort((a,b)=>a-b); let i=0,j=0; while(i<sg.length&&j<ss.length){ if(ss[j]>=sg[i]) i++; j++; } return i;
-}
-
-module.exports = { findContentChildren };
-```
+[Full problem, code & test cases](exercises/problems/assign-cookies-maximize-content-children.md)
 
 [↑ Index](#question-index)
 
@@ -13477,19 +11123,11 @@ module.exports = { findContentChildren };
 
 **Implement Practice implementation of trimString**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-practice-implementation-of-trimstring.md)
+**English:** Remove leading and trailing whitespace with anchored regex replacements.
 
-Implement `trimStr(s)` and export `{ trimStr }`.
+**Hinglish:** Regex start/end whitespace remove; beech ke spaces preserved. String conversion se input contract.
 
-**Solution:**
-
-```js
-function trimStr(s) {
-  return String(s).replace(/^\s+|\s+$/g, '');
-}
-
-module.exports = { trimStr };
-```
+[Full problem, code & test cases](exercises/problems/implement-practice-implementation-of-trimstring.md)
 
 [↑ Index](#question-index)
 
@@ -13497,19 +11135,11 @@ module.exports = { trimStr };
 
 **Can Place N Non-Adjacent Flowers**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/can-place-n-non-adjacent-flowers.md)
+**English:** Scan flowerbed, planting only if current and adjacent positions free; count possible placements.
 
-Return true if `n` new flowers can be planted without two adjacent 1s. Implement `canPlaceFlowers(bed, n)` and export `{ canPlaceFlowers }`.
+**Hinglish:** Empty spot aur neighbors 0/out-of-bound hon toh plant mark. Immediate adjacent future placement prevented.
 
-**Solution:**
-
-```js
-function canPlaceFlowers(bed, n) {
-  const a=[...bed]; let cnt=0; for(let i=0;i<a.length;i++) if(a[i]===0&&(i===0||a[i-1]===0)&&(i===a.length-1||a[i+1]===0)){a[i]=1;cnt++;} return cnt>=n;
-}
-
-module.exports = { canPlaceFlowers };
-```
+[Full problem, code & test cases](exercises/problems/can-place-n-non-adjacent-flowers.md)
 
 [↑ Index](#question-index)
 
@@ -13517,19 +11147,11 @@ module.exports = { canPlaceFlowers };
 
 **Implement String Repeat Practice implementation of**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-string-repeat-practice-implementation-of.md)
+**English:** Repeat-string implementation concatenates the original text count times.
 
-Implement `repeatStr(s, count)` and export `{ repeatStr }`.
+**Hinglish:** Loop count baar s append. Valid nonnegative integer count contract; built-in repeat ki full RangeError semantics nahi.
 
-**Solution:**
-
-```js
-function repeatStr(s, count) {
-  let out=''; for(let i=0;i<count;i++) out+=s; return out;
-}
-
-module.exports = { repeatStr };
-```
+[Full problem, code & test cases](exercises/problems/implement-string-repeat-practice-implementation-of.md)
 
 [↑ Index](#question-index)
 
@@ -13537,19 +11159,11 @@ module.exports = { repeatStr };
 
 **Car Fleet Arrival Groups**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/car-fleet-arrival-groups.md)
+**English:** Sort cars by decreasing starting position and compare arrival times to the fleet in front.
 
-Count car fleets arriving at `target` given positions and speeds. Implement `carFleet(target, pos, speed)` and export `{ carFleet }`.
+**Hinglish:** Target ke nearest se scan; current arrival time front fleet se late ho toh new fleet, else catch existing.
 
-**Solution:**
-
-```js
-function carFleet(target, pos, speed) {
-  const cars=pos.map((p,i)=>[p,(target-p)/speed[i]]).sort((a,b)=>b[0]-a[0]); let fleets=0, slow=0; for(const [,t] of cars) if(t>slow){fleets++; slow=t;} return fleets;
-}
-
-module.exports = { carFleet };
-```
+[Full problem, code & test cases](exercises/problems/car-fleet-arrival-groups.md)
 
 [↑ Index](#question-index)
 
@@ -13557,19 +11171,11 @@ module.exports = { carFleet };
 
 **Implement String padStart Practice implementation of**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-string-padstart-practice-implementation-of.md)
+**English:** Build enough repeated fill text, slice exact required prefix, prepend to original string.
 
-Implement `padLeft(s, targetLen, fill = ' ')` and export `{ padLeft }`.
+**Hinglish:** TargetLen-currentLen pad length; fill repeat until sufficient aur exact prefix slice. Nonempty fill contract.
 
-**Solution:**
-
-```js
-function padLeft(s, targetLen, fill = ' ') {
-  let str = String(s); if (str.length >= targetLen) return str; const padLen = targetLen - str.length; let prefix = ''; while (prefix.length < padLen) prefix += fill; return prefix.slice(0, padLen) + str;
-}
-
-module.exports = { padLeft };
-```
+[Full problem, code & test cases](exercises/problems/implement-string-padstart-practice-implementation-of.md)
 
 [↑ Index](#question-index)
 
@@ -13577,19 +11183,11 @@ module.exports = { padLeft };
 
 **Transpose 2D Matrix**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/transpose-2d-matrix.md)
+**English:** Build columns as rows by reading matrix[row][column] for every coordinate.
 
-Return transpose of an m×n 2D matrix. Implement `transpose(m)` and export `{ transpose }`.
+**Hinglish:** Transpose mein positions swap: new row corresponding original column. Rectangular dimension reverse ho jati hai.
 
-**Solution:**
-
-```js
-function transpose(m) {
-  const R=m.length, C=m[0].length, out=Array.from({length:C},()=>new Array(R)); for(let r=0;r<R;r++) for(let c=0;c<C;c++) out[c][r]=m[r][c]; return out;
-}
-
-module.exports = { transpose };
-```
+[Full problem, code & test cases](exercises/problems/transpose-2d-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -13597,19 +11195,11 @@ module.exports = { transpose };
 
 **Reverse Array In-Place Without .reverse()**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reverse-array-in-place-without-reverse.md)
+**English:** Swap symmetric array positions with two pointers until they meet.
 
-Implement `reverseInPlace(arr)` and export `{ reverseInPlace }`.
+**Hinglish:** Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
 
-**Solution:**
-
-```js
-function reverseInPlace(arr) {
-  let l=0, r=arr.length-1; while(l<r){ [arr[l],arr[r]]=[arr[r],arr[l]]; l++; r--; } return arr;
-}
-
-module.exports = { reverseInPlace };
-```
+[Full problem, code & test cases](exercises/problems/reverse-array-in-place-without-reverse.md)
 
 [↑ Index](#question-index)
 
@@ -13617,19 +11207,11 @@ module.exports = { reverseInPlace };
 
 **Matrix Diagonal Sum**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/matrix-diagonal-sum.md)
+**English:** Sum both diagonal index positions while ensuring odd center contributes only once.
 
-Sum primary and secondary diagonals of square matrix without double counting center. Implement `diagonalSum(m)` and export `{ diagonalSum }`.
+**Hinglish:** Primary [i][i], secondary [i][n-1-i]. Same center index ho toh once add.
 
-**Solution:**
-
-```js
-function diagonalSum(m) {
-  let s=0, n=m.length; for(let i=0;i<n;i++){ s+=m[i][i]; if(i!==n-1-i) s+=m[i][n-1-i]; } return s;
-}
-
-module.exports = { diagonalSum };
-```
+[Full problem, code & test cases](exercises/problems/matrix-diagonal-sum.md)
 
 [↑ Index](#question-index)
 
@@ -13637,19 +11219,11 @@ module.exports = { diagonalSum };
 
 **Sum Even Numbers in Nested Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-even-numbers-in-nested-array.md)
+**English:** Recursively traverse nested arrays, accumulating only even numeric leaves.
 
-Implement `sumNestedEvens(arr)` and export `{ sumNestedEvens }`.
+**Hinglish:** Array nested ho toh values recursively process; number divisible by 2 sum mein, others ignore.
 
-**Solution:**
-
-```js
-function sumNestedEvens(arr) {
-  let s=0; for(const x of arr) s += Array.isArray(x) ? sumNestedEvens(x) : (typeof x==='number' && x%2===0 ? x : 0); return s;
-}
-
-module.exports = { sumNestedEvens };
-```
+[Full problem, code & test cases](exercises/problems/sum-even-numbers-in-nested-array.md)
 
 [↑ Index](#question-index)
 
@@ -13657,19 +11231,11 @@ module.exports = { sumNestedEvens };
 
 **Flood Fill 2D Pixel Grid**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/flood-fill-2d-pixel-grid.md)
+**English:** Flood-fill connected cells of the original color using traversal, marking them new color.
 
-Recolor connected 4-directional region starting at `(sr, sc)` to `color`. Implement `floodFill(img, sr, sc, color)` and export `{ floodFill }`.
+**Hinglish:** Starting color save karo; matching four-neighbor cells nayi color se recolor. Old aur new same hon toh repeat traversal avoid.
 
-**Solution:**
-
-```js
-function floodFill(img, sr, sc, color) {
-  const g=img.map(r=>[...r]), orig=g[sr][sc]; if(orig===color) return g; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!==orig) return; g[r][c]=color; dfs(r+1,c);dfs(r-1,c);dfs(r,c+1);dfs(r,c-1); } dfs(sr,sc); return g;
-}
-
-module.exports = { floodFill };
-```
+[Full problem, code & test cases](exercises/problems/flood-fill-2d-pixel-grid.md)
 
 [↑ Index](#question-index)
 
@@ -13677,19 +11243,11 @@ module.exports = { floodFill };
 
 **Count Target Value Occurrences**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-target-value-occurrences.md)
+**English:** Count array values strictly matching the target.
 
-Implement `countVal(arr, target)` and export `{ countVal }`.
+**Hinglish:** Every occurrence scan karke value===target par counter increment; nonmatches ignore.
 
-**Solution:**
-
-```js
-function countVal(arr, target) {
-  return arr.reduce((c, x) => c + (Object.is(x, target) ? 1 : 0), 0);
-}
-
-module.exports = { countVal };
-```
+[Full problem, code & test cases](exercises/problems/count-target-value-occurrences.md)
 
 [↑ Index](#question-index)
 
@@ -13697,19 +11255,11 @@ module.exports = { countVal };
 
 **Max Area of Island**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/max-area-of-island.md)
+**English:** Traverse each unseen land component, count its cells and retain maximum area.
 
-Find area of largest island of 1s in binary grid. Implement `maxAreaOfIsland(grid)` and export `{ maxAreaOfIsland }`.
+**Hinglish:** Four-neighbor connected 1s ko visit mark karo aur size count. Har island ka largest count area answer hai.
 
-**Solution:**
-
-```js
-function maxAreaOfIsland(grid) {
-  const g=grid.map(r=>[...r]); let best=0; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!==1) return 0; g[r][c]=0; return 1+dfs(r+1,c)+dfs(r-1,c)+dfs(r,c+1)+dfs(r,c-1); } for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]===1) best=Math.max(best,dfs(r,c)); return best;
-}
-
-module.exports = { maxAreaOfIsland };
-```
+[Full problem, code & test cases](exercises/problems/max-area-of-island.md)
 
 [↑ Index](#question-index)
 
@@ -13717,19 +11267,11 @@ module.exports = { maxAreaOfIsland };
 
 **Prefix All Keys in Object**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/prefix-all-keys-in-object.md)
+**English:** Build a new shallow object with the supplied prefix prepended to each own enumerable string key.
 
-Implement `prefixKeys(obj, prefix)` and export `{ prefixKeys }`.
+**Hinglish:** Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
 
-**Solution:**
-
-```js
-function prefixKeys(obj, prefix) {
-  const out={}; for(const [k,v] of Object.entries(obj)) out[prefix+k]=v; return out;
-}
-
-module.exports = { prefixKeys };
-```
+[Full problem, code & test cases](exercises/problems/prefix-all-keys-in-object.md)
 
 [↑ Index](#question-index)
 
@@ -13737,19 +11279,11 @@ module.exports = { prefixKeys };
 
 **Sum of Left Leaves in Binary Tree**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-of-left-leaves-in-binary-tree.md)
+**English:** Walk the binary tree, adding a leaf value only when it is reached as a left child.
 
-Sum values of all left leaves in binary tree `{ val, left, right }`. Implement `sumOfLeftLeaves(root)` and export `{ sumOfLeftLeaves }`.
+**Hinglish:** Left child leaf check (no child). Root/rightness ke leaves add nahi, remaining subtrees traverse.
 
-**Solution:**
-
-```js
-function sumOfLeftLeaves(root) {
-  if(!root) return 0; let s=0; if(root.left&&!root.left.left&&!root.left.right) s+=root.left.val; return s+sumOfLeftLeaves(root.left)+sumOfLeftLeaves(root.right);
-}
-
-module.exports = { sumOfLeftLeaves };
-```
+[Full problem, code & test cases](exercises/problems/sum-of-left-leaves-in-binary-tree.md)
 
 [↑ Index](#question-index)
 
@@ -13757,19 +11291,11 @@ module.exports = { sumOfLeftLeaves };
 
 **Filter Object Keys By Predicate**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/filter-object-keys-by-predicate.md)
+**English:** Use an entry predicate to copy matching object properties into a new record.
 
-Implement `filterObject(obj, pred)` and export `{ filterObject }`.
+**Hinglish:** Callback key/value decide kare retain ya skip. Matching properties output mein same values.
 
-**Solution:**
-
-```js
-function filterObject(obj, pred) {
-  const out={}; for(const [k,v] of Object.entries(obj)) if(pred(v,k)) out[k]=v; return out;
-}
-
-module.exports = { filterObject };
-```
+[Full problem, code & test cases](exercises/problems/filter-object-keys-by-predicate.md)
 
 [↑ Index](#question-index)
 
@@ -13777,19 +11303,11 @@ module.exports = { filterObject };
 
 **Check Symmetric Mirror Tree**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-symmetric-mirror-tree.md)
+**English:** Check two subtrees as mirrors: left-left against right-right and left-right against right-left.
 
-Determine if binary tree `{ val, left, right }` is a mirror of itself. Implement `isSymmetric(root)` and export `{ isSymmetric }`.
+**Hinglish:** Symmetry ke liye roots same value aur opposite sides mirrored; null shapes bhi match.
 
-**Solution:**
-
-```js
-function isSymmetric(root) {
-  const mir=(a,b)=>{ if(!a&&!b) return true; if(!a||!b||a.val!==b.val) return false; return mir(a.left,b.right)&&mir(a.right,b.left); }; return !root || mir(root.left, root.right);
-}
-
-module.exports = { isSymmetric };
-```
+[Full problem, code & test cases](exercises/problems/check-symmetric-mirror-tree.md)
 
 [↑ Index](#question-index)
 
@@ -13797,19 +11315,11 @@ module.exports = { isSymmetric };
 
 **Count Total Keys Across Nested Objects**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/count-total-keys-across-nested-objects.md)
+**English:** Count keys of plain records recursively; return zero for arrays and primitive values under this contract.
 
-Implement `countAllKeys(obj)` and export `{ countAllKeys }`.
+**Hinglish:** Object keys count mein 1 add per entry aur record-valued child recurse. Arrays aur primitives ko skip karta hai.
 
-**Solution:**
-
-```js
-function countAllKeys(obj) {
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 0; let c = 0; for (const [k, v] of Object.entries(obj)) c += 1 + countAllKeys(v); return c;
-}
-
-module.exports = { countAllKeys };
-```
+[Full problem, code & test cases](exercises/problems/count-total-keys-across-nested-objects.md)
 
 [↑ Index](#question-index)
 
@@ -13817,39 +11327,23 @@ module.exports = { countAllKeys };
 
 **Root-to-Leaf Path Sum Equals Target**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/root-to-leaf-path-sum-equals-target.md)
+**English:** Subtract node value from remaining target and accept only at a leaf with zero remainder.
 
-Return true if tree has a root-to-leaf path summing to `target`. Implement `hasPathSum(root, target)` and export `{ hasPathSum }`.
+**Hinglish:** Root-to-leaf path mein node values target se subtract; leaf par balance zero toh true. Intermediate zero enough nahi.
 
-**Solution:**
-
-```js
-function hasPathSum(root, target) {
-  if(!root) return false; if(!root.left&&!root.right) return root.val===target; return hasPathSum(root.left, target-root.val) || hasPathSum(root.right, target-root.val);
-}
-
-module.exports = { hasPathSum };
-```
+[Full problem, code & test cases](exercises/problems/root-to-leaf-path-sum-equals-target.md)
 
 [↑ Index](#question-index)
 
 ### C259
 
-**Async Retry With Delay Backoff**
+**Async Retry With Fixed Delay**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/async-retry-with-delay-backoff.md)
+**English:** Retry after a fixed timer delay until attempts are exhausted; propagate final rejection.
 
-Implement `retryDelay(fn, retries, delayMs)` and export `{ retryDelay }`.
+**Hinglish:** fn fail ho toh configured delay await, phir next try. Ye fixed delay implementation hai, exponential backoff nahi.
 
-**Solution:**
-
-```js
-async function retryDelay(fn, retries, delayMs) {
-  return (async()=>{ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=retries) throw e; await new Promise(r=>setTimeout(r, delayMs)); } } })();
-}
-
-module.exports = { retryDelay };
-```
+[Full problem, code & test cases](exercises/problems/async-retry-with-delay-backoff.md)
 
 [↑ Index](#question-index)
 
@@ -13857,19 +11351,11 @@ module.exports = { retryDelay };
 
 **Kth Smallest Value in BST**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/kth-smallest-value-in-bst.md)
+**English:** Inorder traverse BST in ascending order and identify kth visited node.
 
-Find the `k`th smallest value in BST `{ val, left, right }` using inorder traversal. Implement `kthSmallestBST(root, k)` and export `{ kthSmallestBST }`.
+**Hinglish:** Left-root-right BST sorted values deta hai. k-th visit par required smallest element.
 
-**Solution:**
-
-```js
-function kthSmallestBST(root, k) {
-  const st=[]; let cur=root; while(cur||st.length){ while(cur){st.push(cur); cur=cur.left;} cur=st.pop(); if(--k===0) return cur.val; cur=cur.right; } return null;
-}
-
-module.exports = { kthSmallestBST };
-```
+[Full problem, code & test cases](exercises/problems/kth-smallest-value-in-bst.md)
 
 [↑ Index](#question-index)
 
@@ -13877,19 +11363,11 @@ module.exports = { kthSmallestBST };
 
 **Async Map With Order Preservation**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/async-map-with-order-preservation.md)
+**English:** Map tasks to promises and collect with Promise.all, retaining input order.
 
-Implement `mapAsync(arr, fn)` and export `{ mapAsync }`.
+**Hinglish:** Async callback operations parallel start, Promise.all result input indices maintain karta hai, not completion order.
 
-**Solution:**
-
-```js
-async function mapAsync(arr, fn) {
-  return Promise.all(arr.map((x, i) => fn(x, i)));
-}
-
-module.exports = { mapAsync };
-```
+[Full problem, code & test cases](exercises/problems/async-map-with-order-preservation.md)
 
 [↑ Index](#question-index)
 
@@ -13897,19 +11375,11 @@ module.exports = { mapAsync };
 
 **Check Height-Balanced Binary Tree**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-height-balanced-binary-tree.md)
+**English:** Compute height while detecting any subtree height difference beyond one.
 
-Return true if left and right subtrees of every node differ in height by at most 1. Implement `isBalancedTree(root)` and export `{ isBalancedTree }`.
+**Hinglish:** Recursive left/right heights compare karo. Difference ek se bada ho toh subtree unbalanced hai, failure parent tak propagate karo.
 
-**Solution:**
-
-```js
-function isBalancedTree(root) {
-  function h(n){ if(!n) return 0; const l=h(n.left); if(l===-1) return -1; const r=h(n.right); if(r===-1||Math.abs(l-r)>1) return -1; return 1+Math.max(l,r); } return h(root)!==-1;
-}
-
-module.exports = { isBalancedTree };
-```
+[Full problem, code & test cases](exercises/problems/check-height-balanced-binary-tree.md)
 
 [↑ Index](#question-index)
 
@@ -13917,19 +11387,11 @@ module.exports = { isBalancedTree };
 
 **Debounce Async Function Returning Promise**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/debounce-async-function-returning-promise.md)
+**English:** Debounce asynchronous invocations and settle all waiters for the burst with the latest call result.
 
-Implement `debouncePromise(fn, ms)` and export `{ debouncePromise }`.
+**Hinglish:** Each call promise waiter register aur timer reset. Latest args se fn run, burst ke all promises same value/error receive.
 
-**Solution:**
-
-```js
-function debouncePromise(fn, ms) {
-  let timer, waiters = []; return (...args) => new Promise((resolve, reject) => { clearTimeout(timer); waiters.push({resolve, reject}); timer = setTimeout(async () => { const cur = waiters; waiters = []; try { const v = await fn(...args); cur.forEach(w => w.resolve(v)); } catch (e) { cur.forEach(w => w.reject(e)); } }, ms); });
-}
-
-module.exports = { debouncePromise };
-```
+[Full problem, code & test cases](exercises/problems/debounce-async-function-returning-promise.md)
 
 [↑ Index](#question-index)
 
@@ -13937,19 +11399,11 @@ module.exports = { debouncePromise };
 
 **Maximum Length of Repeated Subarray**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/maximum-length-of-repeated-subarray.md)
+**English:** Dynamic programming tracks matching suffix lengths for pairs of positions, retaining the maximum contiguous match.
 
-Return max length of subarray appearing identically in both `a` and `b`. Implement `findLengthSubarray(a, b)` and export `{ findLengthSubarray }`.
+**Hinglish:** A[i]===B[j] toh diagonal previous length+1, else zero. Maximum contiguous repeated subarray length.
 
-**Solution:**
-
-```js
-function findLengthSubarray(a, b) {
-  let dp=new Array(b.length+1).fill(0), best=0; for(let i=1;i<=a.length;i++){ const ndp=new Array(b.length+1).fill(0); for(let j=1;j<=b.length;j++) if(a[i-1]===b[j-1]){ndp[j]=dp[j-1]+1; best=Math.max(best,ndp[j]);} dp=ndp; } return best;
-}
-
-module.exports = { findLengthSubarray };
-```
+[Full problem, code & test cases](exercises/problems/maximum-length-of-repeated-subarray.md)
 
 [↑ Index](#question-index)
 
@@ -13957,19 +11411,11 @@ module.exports = { findLengthSubarray };
 
 **Implement Stoppable Counter Timer**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-stoppable-counter-timer.md)
+**English:** Start an interval that accumulates tick numbers and clears itself at the requested limit.
 
-Implement `startTick(limit, ms)` and export `{ startTick }`.
+**Hinglish:** Timer har tick number push karta hai, count limit reach par clearInterval aur promise resolve result list.
 
-**Solution:**
-
-```js
-async function startTick(limit, ms) {
-  return new Promise((resolve) => { const ticks = []; const id = setInterval(() => { ticks.push(ticks.length + 1); if (ticks.length >= limit) { clearInterval(id); resolve(ticks); } }, ms); });
-}
-
-module.exports = { startTick };
-```
+[Full problem, code & test cases](exercises/problems/implement-stoppable-counter-timer.md)
 
 [↑ Index](#question-index)
 
@@ -13977,19 +11423,11 @@ module.exports = { startTick };
 
 **Delete and Earn Points**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/delete-and-earn-points.md)
+**English:** Aggregate points by value, then apply nonadjacent-value dynamic programming to choose maximum earnings.
 
-Picking value `x` earns `x` points and deletes `x-1` and `x+1`. Maximize points. Implement `deleteAndEarn(nums)` and export `{ deleteAndEarn }`.
+**Hinglish:** Same values total points combine; value n pick se n-1,n+1 conflict, house robber jaisa select/skip.
 
-**Solution:**
-
-```js
-function deleteAndEarn(nums) {
-  if(!nums.length) return 0; const max=Math.max(...nums), sum=new Array(max+1).fill(0); for(const n of nums) sum[n]+=n; let p2=0,p1=0; for(const v of sum){ const c=Math.max(p1,p2+v); p2=p1; p1=c; } return p1;
-}
-
-module.exports = { deleteAndEarn };
-```
+[Full problem, code & test cases](exercises/problems/delete-and-earn-points.md)
 
 [↑ Index](#question-index)
 
@@ -13997,19 +11435,11 @@ module.exports = { deleteAndEarn };
 
 **Run Initializer Once Per Key**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/run-initializer-once-per-key.md)
+**English:** Memoize initializer result separately per key; future calls for that key return stored value.
 
-Implement `onceByKey(fn)` and export `{ onceByKey }`.
+**Hinglish:** Map key missing par fn(key,rest) execute, stored result later reuse. Different keys independent initialize.
 
-**Solution:**
-
-```js
-function onceByKey(fn) {
-  const seen = new Map(); return (k, ...rest) => { if (!seen.has(k)) seen.set(k, fn(k, ...rest)); return seen.get(k); };
-}
-
-module.exports = { onceByKey };
-```
+[Full problem, code & test cases](exercises/problems/run-initializer-once-per-key.md)
 
 [↑ Index](#question-index)
 
@@ -14017,19 +11447,11 @@ module.exports = { onceByKey };
 
 **Minimum Perfect Squares Summing to N**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-perfect-squares-summing-to-n.md)
+**English:** Use dp[i] as minimum square count and minimize over subtracting each square not exceeding i.
 
-Return fewest perfect squares (`1, 4, 9, ...`) that sum to `n`. Implement `numSquares(n)` and export `{ numSquares }`.
+**Hinglish:** Perfect squares 1,4,9... candidate subtract; dp[i-square]+1 ka minimum. Base dp[0]=0.
 
-**Solution:**
-
-```js
-function numSquares(n) {
-  const dp=new Array(n+1).fill(Infinity); dp[0]=0; for(let i=1;i<=n;i++) for(let s=1;s*s<=i;s++) dp[i]=Math.min(dp[i], dp[i-s*s]+1); return dp[n];
-}
-
-module.exports = { numSquares };
-```
+[Full problem, code & test cases](exercises/problems/minimum-perfect-squares-summing-to-n.md)
 
 [↑ Index](#question-index)
 
@@ -14037,19 +11459,11 @@ module.exports = { numSquares };
 
 **EventBus Supporting Namespace Prefix**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/eventbus-supporting-namespace-prefix.md)
+**English:** Store subscriptions and invoke exact or trailing-wildcard prefix matches when emitting events.
 
-Implement `createBus()` and export `{ createBus }`.
+**Hinglish:** Event name exact match ya prefix ending '*' ho toh callback deliver. Simple prefix matching, arbitrary glob support nahi.
 
-**Solution:**
-
-```js
-function createBus() {
-  const subs = []; return { on:(p, cb)=>subs.push({p,cb}), emit:(ev, data)=>subs.forEach(s=>{ if(s.p===ev || (s.p.endsWith('*') && ev.startsWith(s.p.slice(0,-1)))) s.cb(ev, data); }) };
-}
-
-module.exports = { createBus };
-```
+[Full problem, code & test cases](exercises/problems/eventbus-supporting-namespace-prefix.md)
 
 [↑ Index](#question-index)
 
@@ -14057,39 +11471,23 @@ module.exports = { createBus };
 
 **PubSub With Unsubscribe Function**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/pubsub-with-unsubscribe-function.md)
+**English:** Maintain listener sets per event and return a closure removing the subscriber.
 
-Implement `createPubSub()` and export `{ createPubSub }`.
+**Hinglish:** Subscription Set mein callback add; returned unsubscribe callback delete karta hai. Publish registered listeners ko notification.
 
-**Solution:**
-
-```js
-function createPubSub() {
-  const map = {}; return { sub(ev, fn){ (map[ev] ||= new Set()).add(fn); return ()=>map[ev].delete(fn); }, pub(ev, v){ (map[ev] || []).forEach(fn=>fn(v)); } };
-}
-
-module.exports = { createPubSub };
-```
+[Full problem, code & test cases](exercises/problems/pubsub-with-unsubscribe-function.md)
 
 [↑ Index](#question-index)
 
 ### C271
 
-**Find Kth Largest Distinct String Integer**
+**Maximum Difference Between Observed Frequencies**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-kth-largest-distinct-string-integer.md)
+**English:** Count number frequencies and subtract the minimum observed frequency from the maximum.
 
-Return element with maximum frequency difference (max freq - min freq) in array. Implement `maxMinFreqDiff(nums)` and export `{ maxMinFreqDiff }`.
+**Hinglish:** Map mein frequencies count karo, highest count minus lowest observed count return. Empty array par zero.
 
-**Solution:**
-
-```js
-function maxMinFreqDiff(nums) {
-  if(!nums.length) return 0; const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); const vals=[...m.values()]; return Math.max(...vals)-Math.min(...vals);
-}
-
-module.exports = { maxMinFreqDiff };
-```
+[Full problem, code & test cases](exercises/problems/find-kth-largest-distinct-string-integer.md)
 
 [↑ Index](#question-index)
 
@@ -14097,19 +11495,11 @@ module.exports = { maxMinFreqDiff };
 
 **Toggle Item Presence in Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/toggle-item-presence-in-array.md)
+**English:** If present remove matching items; otherwise append value to a new array.
 
-Implement `toggleItem(arr, val)` and export `{ toggleItem }`.
+**Hinglish:** Membership includes check; already present toh filter remove, absent toh spread se append without mutation.
 
-**Solution:**
-
-```js
-function toggleItem(arr, val) {
-  return arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val];
-}
-
-module.exports = { toggleItem };
-```
+[Full problem, code & test cases](exercises/problems/toggle-item-presence-in-array.md)
 
 [↑ Index](#question-index)
 
@@ -14117,19 +11507,11 @@ module.exports = { toggleItem };
 
 **Find the Town Judge (Graph In/Out Degree)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-the-town-judge-graph-in-out-degree.md)
+**English:** Count incoming and outgoing trust edges; find a person trusted by all others who trusts nobody.
 
-Judge trusts nobody (`out=0`) and everyone else trusts judge (`in=n-1`). Find label or -1. Implement `findJudge(n, trust)` and export `{ findJudge }`.
+**Hinglish:** Judge indegree n-1 aur outdegree 0 hona chahiye. Aisa candidate mile toh label, nahi toh -1.
 
-**Solution:**
-
-```js
-function findJudge(n, trust) {
-  const score=new Array(n+1).fill(0); for(const [a,b] of trust){score[a]--; score[b]++;} for(let i=1;i<=n;i++) if(score[i]===n-1) return i; return -1;
-}
-
-module.exports = { findJudge };
-```
+[Full problem, code & test cases](exercises/problems/find-the-town-judge-graph-in-out-degree.md)
 
 [↑ Index](#question-index)
 
@@ -14137,19 +11519,11 @@ module.exports = { findJudge };
 
 **Move Array Element From Index To Index**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/move-array-element-from-index-to-index.md)
+**English:** Copy array, remove element at source index, insert it at target index with splice.
 
-Implement `moveItem(arr, from, to)` and export `{ moveItem }`.
+**Hinglish:** Original copy karo, from index se item extract, to index par insert. Remaining values relative order retain.
 
-**Solution:**
-
-```js
-function moveItem(arr, from, to) {
-  const copy = [...arr]; const [item] = copy.splice(from, 1); copy.splice(to, 0, item); return copy;
-}
-
-module.exports = { moveItem };
-```
+[Full problem, code & test cases](exercises/problems/move-array-element-from-index-to-index.md)
 
 [↑ Index](#question-index)
 
@@ -14157,19 +11531,11 @@ module.exports = { moveItem };
 
 **Find Center of Star Graph**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-center-of-star-graph.md)
+**English:** Inspect the shared endpoint in first two edges of a valid star graph.
 
-Find center node shared across star graph edges in O(1). Implement `findCenter(edges)` and export `{ findCenter }`.
+**Hinglish:** Star graph ki har edge center share karti hai; first two edges ka common vertex center.
 
-**Solution:**
-
-```js
-function findCenter(edges) {
-  return edges[0][0]===edges[1][0]||edges[0][0]===edges[1][1] ? edges[0][0] : edges[0][1];
-}
-
-module.exports = { findCenter };
-```
+[Full problem, code & test cases](exercises/problems/find-center-of-star-graph.md)
 
 [↑ Index](#question-index)
 
@@ -14177,19 +11543,11 @@ module.exports = { findCenter };
 
 **Group Consecutive Equal Items**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/group-consecutive-equal-items.md)
+**English:** Accumulate adjacent equal values into consecutive groups, starting a new bucket when value changes.
 
-Implement `groupConsecutive(arr)` and export `{ groupConsecutive }`.
+**Hinglish:** Current group ke last value se compare, equal toh same group; different toh new group. Global grouping nahi.
 
-**Solution:**
-
-```js
-function groupConsecutive(arr) {
-  if (!arr.length) return []; const out=[[arr[0]]]; for(let i=1;i<arr.length;i++){ if(arr[i]===arr[i-1]) out[out.length-1].push(arr[i]); else out.push([arr[i]]); } return out;
-}
-
-module.exports = { groupConsecutive };
-```
+[Full problem, code & test cases](exercises/problems/group-consecutive-equal-items.md)
 
 [↑ Index](#question-index)
 
@@ -14197,19 +11555,11 @@ module.exports = { groupConsecutive };
 
 **Check If Path Exists in Undirected Graph**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/check-if-path-exists-in-undirected-graph.md)
+**English:** Build undirected adjacency and perform graph traversal from source to destination.
 
-Determine if valid path exists between `src` and `dst` in `n` vertices. Implement `validPath(n, edges, src, dst)` and export `{ validPath }`.
+**Hinglish:** Dono directions edges store, visited nodes mark karke BFS/DFS. Destination reachable true.
 
-**Solution:**
-
-```js
-function validPath(n, edges, src, dst) {
-  const adj=Array.from({length:n},()=>[]); for(const [u,v] of edges){adj[u].push(v);adj[v].push(u);} const seen=new Set([src]), q=[src]; while(q.length){ const u=q.shift(); if(u===dst) return true; for(const v of adj[u]) if(!seen.has(v)){seen.add(v);q.push(v);} } return false;
-}
-
-module.exports = { validPath };
-```
+[Full problem, code & test cases](exercises/problems/check-if-path-exists-in-undirected-graph.md)
 
 [↑ Index](#question-index)
 
@@ -14217,19 +11567,11 @@ module.exports = { validPath };
 
 **Count Connected Components (Provinces)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/count-connected-components-provinces.md)
+**English:** Traverse each unseen node in adjacency matrix; increment component count at each starting point.
 
-Count connected city groups from n×n adjacency matrix `isConnected`. Implement `findProvinces(mat)` and export `{ findProvinces }`.
+**Hinglish:** Unvisited city par traversal connected cities mark, one new province count. Repeat all nodes until visited.
 
-**Solution:**
-
-```js
-function findProvinces(mat) {
-  const n=mat.length, seen=new Set(); let cnt=0; function dfs(i){ seen.add(i); for(let j=0;j<n;j++) if(mat[i][j]&&!seen.has(j)) dfs(j); } for(let i=0;i<n;i++) if(!seen.has(i)){cnt++; dfs(i);} return cnt;
-}
-
-module.exports = { findProvinces };
-```
+[Full problem, code & test cases](exercises/problems/count-connected-components-provinces.md)
 
 [↑ Index](#question-index)
 
@@ -14237,19 +11579,11 @@ module.exports = { findProvinces };
 
 **Shortest Path in Binary Matrix**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/shortest-path-in-binary-matrix.md)
+**English:** BFS through open grid cells with permitted eight-direction neighbors to find shortest path length.
 
-Find shortest 8-directional clear (0) path from `(0,0)` to `(n-1,n-1)` or `-1`. Implement `shortestPathBinaryMatrix(grid)` and export `{ shortestPathBinaryMatrix }`.
+**Hinglish:** Open start aur end validate karo, phir BFS level-wise eight neighbors visit. Destination pehli baar mile toh shortest path; impossible par -1.
 
-**Solution:**
-
-```js
-function shortestPathBinaryMatrix(grid) {
-  const n=grid.length; if(grid[0][0]||grid[n-1][n-1]) return -1; const g=grid.map(r=>[...r]), q=[[0,0,1]]; g[0][0]=1; while(q.length){ const [r,c,d]=q.shift(); if(r===n-1&&c===n-1) return d; for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){ const nr=r+dr,nc=c+dc; if(nr>=0&&nc>=0&&nr<n&&nc<n&&g[nr][nc]===0){g[nr][nc]=1;q.push([nr,nc,d+1]);} } } return -1;
-}
-
-module.exports = { shortestPathBinaryMatrix };
-```
+[Full problem, code & test cases](exercises/problems/shortest-path-in-binary-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -14257,19 +11591,11 @@ module.exports = { shortestPathBinaryMatrix };
 
 **Peak Index in a Mountain Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/peak-index-in-a-mountain-array.md)
+**English:** Binary-search the rising and falling sides to locate mountain peak.
 
-Return peak index `i` of strictly increasing-then-decreasing array. Implement `peakIndexInMountain(arr)` and export `{ peakIndexInMountain }`.
+**Hinglish:** Mid value next se smaller toh uphill -> right. Else downhill -> left incl mid. Meet at maximum.
 
-**Solution:**
-
-```js
-function peakIndexInMountain(arr) {
-  let l=0,r=arr.length-1; while(l<r){ const m=(l+r)>>1; if(arr[m]<arr[m+1]) l=m+1; else r=m; } return l;
-}
-
-module.exports = { peakIndexInMountain };
-```
+[Full problem, code & test cases](exercises/problems/peak-index-in-a-mountain-array.md)
 
 [↑ Index](#question-index)
 
@@ -14277,19 +11603,11 @@ module.exports = { peakIndexInMountain };
 
 **Generate Two-Letter Avatar Initials**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/generate-two-letter-avatar-initials.md)
+**English:** Trim and split name; use first two letters of single word or first and last initials.
 
-Implement `getInitials(name)` and export `{ getInitials }`.
+**Hinglish:** Single name first 2 uppercase; multi-word first word aur last word ka initial uppercase, empty returns ''.
 
-**Solution:**
-
-```js
-function getInitials(name) {
-  const parts = String(name).trim().split(/\s+/).filter(Boolean); if (!parts.length) return ''; if (parts.length === 1) return parts[0].slice(0,2).toUpperCase(); return (parts[0][0] + parts[parts.length-1][0]).toUpperCase();
-}
-
-module.exports = { getInitials };
-```
+[Full problem, code & test cases](exercises/problems/generate-two-letter-avatar-initials.md)
 
 [↑ Index](#question-index)
 
@@ -14297,19 +11615,11 @@ module.exports = { getInitials };
 
 **Single Element in a Sorted Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/single-element-in-a-sorted-array.md)
+**English:** Binary-search sorted paired values where pairs shift after singleton.
 
-Every element appears twice except one in sorted array. Find it in O(log n). Implement `singleNonDuplicate(nums)` and export `{ singleNonDuplicate }`.
+**Hinglish:** Mid even index ko pair boundary banao; matching pair toh singleton right, nahi toh left incl mid.
 
-**Solution:**
-
-```js
-function singleNonDuplicate(nums) {
-  let l=0,r=nums.length-1; while(l<r){ let m=(l+r)>>1; if(m%2) m--; if(nums[m]===nums[m+1]) l=m+2; else r=m; } return nums[l];
-}
-
-module.exports = { singleNonDuplicate };
-```
+[Full problem, code & test cases](exercises/problems/single-element-in-a-sorted-array.md)
 
 [↑ Index](#question-index)
 
@@ -14317,19 +11627,11 @@ module.exports = { singleNonDuplicate };
 
 **Format Number in Indian Rupee Grouping**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/format-number-in-indian-rupee-grouping.md)
+**English:** Use Indian English number grouping and prepend rupee symbol.
 
-Implement `formatInr(num)` and export `{ formatInr }`.
+**Hinglish:** Intl.NumberFormat('en-IN') lakhs/crores grouping apply, '₹' prepend. Ye display formatter, currency conversion nahi.
 
-**Solution:**
-
-```js
-function formatInr(num) {
-  return '₹' + new Intl.NumberFormat('en-IN').format(num);
-}
-
-module.exports = { formatInr };
-```
+[Full problem, code & test cases](exercises/problems/format-number-in-indian-rupee-grouping.md)
 
 [↑ Index](#question-index)
 
@@ -14337,19 +11639,11 @@ module.exports = { formatInr };
 
 **Arranging Coins Complete Staircase Rows**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/arranging-coins-complete-staircase-rows.md)
+**English:** Determine the largest k with triangular coin count k(k+1)/2 not exceeding available coins.
 
-Count complete rows of `1+2+...+k <= n` coins. Implement `arrangeCoins(n)` and export `{ arrangeCoins }`.
+**Hinglish:** Row lengths 1..k ka sum triangular number. Coins enough hone wale maximum complete rows calculate.
 
-**Solution:**
-
-```js
-function arrangeCoins(n) {
-  let l=0,r=n; while(l<=r){ const m=Math.floor((l+r)/2), need=(m*(m+1))/2; if(need===n) return m; if(need<n) l=m+1; else r=m-1; } return r;
-}
-
-module.exports = { arrangeCoins };
-```
+[Full problem, code & test cases](exercises/problems/arranging-coins-complete-staircase-rows.md)
 
 [↑ Index](#question-index)
 
@@ -14357,19 +11651,11 @@ module.exports = { arrangeCoins };
 
 **Collect All Values for a Deep Key**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/collect-all-values-for-a-deep-key.md)
+**English:** Recursively visit nested records and arrays, gathering each property value with the target key.
 
-Implement `collectKey(obj, targetKey)` and export `{ collectKey }`.
+**Hinglish:** Object entries mein target key equality par value collect, child objects/arrays recurse. Multiple matches output.
 
-**Solution:**
-
-```js
-function collectKey(obj, targetKey) {
-  const out=[]; function walk(x){ if(!x||typeof x!=='object') return; if(Array.isArray(x)) return x.forEach(walk); for(const [k,v] of Object.entries(x)){ if(k===targetKey) out.push(v); walk(v); } } walk(obj); return out;
-}
-
-module.exports = { collectKey };
-```
+[Full problem, code & test cases](exercises/problems/collect-all-values-for-a-deep-key.md)
 
 [↑ Index](#question-index)
 
@@ -14377,19 +11663,11 @@ module.exports = { collectKey };
 
 **Check If N and Its Double Exist**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-if-n-and-its-double-exist.md)
+**English:** Use membership tracking to find two distinct positions whose values are double/half of each other.
 
-Return true if indices `i != j` exist such that `arr[i] == 2 * arr[j]`. Implement `checkIfDoubleExist(arr)` and export `{ checkIfDoubleExist }`.
+**Hinglish:** Current x ke liye prior 2*x ya x/2 check, then current add. Two zeroes special valid pair.
 
-**Solution:**
-
-```js
-function checkIfDoubleExist(arr) {
-  const seen=new Set(); for(const x of arr){ if(seen.has(x*2)||(x%2===0&&seen.has(x/2))) return true; seen.add(x); } return false;
-}
-
-module.exports = { checkIfDoubleExist };
-```
+[Full problem, code & test cases](exercises/problems/check-if-n-and-its-double-exist.md)
 
 [↑ Index](#question-index)
 
@@ -14397,19 +11675,11 @@ module.exports = { checkIfDoubleExist };
 
 **Sort Numeric Array Descending Safely**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sort-numeric-array-descending-safely.md)
+**English:** Sort a copied numeric array with descending comparator.
 
-Implement `sortDesc(arr)` and export `{ sortDesc }`.
+**Hinglish:** b-a comparator se high-to-low numerical order; copy use karke source untouched.
 
-**Solution:**
-
-```js
-function sortDesc(arr) {
-  return [...arr].sort((a,b) => b - a);
-}
-
-module.exports = { sortDesc };
-```
+[Full problem, code & test cases](exercises/problems/sort-numeric-array-descending-safely.md)
 
 [↑ Index](#question-index)
 
@@ -14417,19 +11687,11 @@ module.exports = { sortDesc };
 
 **Array Intersection With Frequencies**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/array-intersection-with-frequencies.md)
+**English:** Count frequencies of one array and consume a count for every match from the other.
 
-Return intersection preserving minimum duplicate counts. Implement `intersectMultiset(a, b)` and export `{ intersectMultiset }`.
+**Hinglish:** Duplicate common values min frequency tak retain. Match par count decrement, zero par skip.
 
-**Solution:**
-
-```js
-function intersectMultiset(a, b) {
-  const m=new Map(), out=[]; for(const x of a) m.set(x,(m.get(x)||0)+1); for(const y of b) if(m.get(y)>0){out.push(y); m.set(y,m.get(y)-1);} return out;
-}
-
-module.exports = { intersectMultiset };
-```
+[Full problem, code & test cases](exercises/problems/array-intersection-with-frequencies.md)
 
 [↑ Index](#question-index)
 
@@ -14437,19 +11699,11 @@ module.exports = { intersectMultiset };
 
 **Find Nth Largest Unique Number**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-nth-largest-unique-number.md)
+**English:** Deduplicate numbers, sort descending and return the requested distinct rank.
 
-Implement `nthLargest(arr, n)` and export `{ nthLargest }`.
+**Hinglish:** Set se unique numbers banao, descending sort aur n-th distinct index n-1 choose karo. Invalid rank contract alag hai.
 
-**Solution:**
-
-```js
-function nthLargest(arr, n) {
-  const u = Array.from(new Set(arr)).sort((a,b)=>b-a); return u[n-1] ?? null;
-}
-
-module.exports = { nthLargest };
-```
+[Full problem, code & test cases](exercises/problems/find-nth-largest-unique-number.md)
 
 [↑ Index](#question-index)
 
@@ -14457,19 +11711,11 @@ module.exports = { nthLargest };
 
 **Ransom Note Letter Budget**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/ransom-note-letter-budget.md)
+**English:** Count available characters and decrement when constructing the requested note; fail on insufficient supply.
 
-Return true if `note` can be constructed from characters of `magazine`. Implement `canConstruct(note, mag)` and export `{ canConstruct }`.
+**Hinglish:** Magazine letters ki frequency count karo, note ke each letter par available count decrease. Missing count zero ho toh false.
 
-**Solution:**
-
-```js
-function canConstruct(note, mag) {
-  const cnt={}; for(const c of mag) cnt[c]=(cnt[c]||0)+1; for(const c of note){ if(!cnt[c]) return false; cnt[c]--; } return true;
-}
-
-module.exports = { canConstruct };
-```
+[Full problem, code & test cases](exercises/problems/ransom-note-letter-budget.md)
 
 [↑ Index](#question-index)
 
@@ -14477,19 +11723,11 @@ module.exports = { canConstruct };
 
 **Digital Root (Repeated Digit Sum)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/digital-root-repeated-digit-sum.md)
+**English:** Use the arithmetic digital-root identity 1+((n-1)%9) for positive integers, with zero handled separately.
 
-Implement `digitalRoot(n)` and export `{ digitalRoot }`.
+**Hinglish:** Digits repeated sum ka equivalent remainder-9 formula hai. n=0 par 0; positive n ke liye 1+((n-1)%9).
 
-**Solution:**
-
-```js
-function digitalRoot(n) {
-  if (n === 0) return 0; return 1 + ((n - 1) % 9);
-}
-
-module.exports = { digitalRoot };
-```
+[Full problem, code & test cases](exercises/problems/digital-root-repeated-digit-sum.md)
 
 [↑ Index](#question-index)
 
@@ -14497,19 +11735,11 @@ module.exports = { digitalRoot };
 
 **Count Jewels Inside Stones**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-jewels-inside-stones.md)
+**English:** Build Set of jewel symbols and count each matching stone occurrence.
 
-Count how many characters in `stones` exist in `jewels`. Implement `numJewelsInStones(jewels, stones)` and export `{ numJewelsInStones }`.
+**Hinglish:** Jewel types ko Set mein rakho, stones scan karo. Har matching stone par count increment, duplicate occurrences included hain.
 
-**Solution:**
-
-```js
-function numJewelsInStones(jewels, stones) {
-  const s=new Set(jewels); let c=0; for(const ch of stones) if(s.has(ch)) c++; return c;
-}
-
-module.exports = { numJewelsInStones };
-```
+[Full problem, code & test cases](exercises/problems/count-jewels-inside-stones.md)
 
 [↑ Index](#question-index)
 
@@ -14517,19 +11747,11 @@ module.exports = { numJewelsInStones };
 
 **Fast Integer Power (x^n)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/fast-integer-power-x-n.md)
+**English:** Exponentiation by squaring halves exponent and multiplies selected powers; invert for negative exponent.
 
-Implement `fastPow(x, n)` and export `{ fastPow }`.
+**Hinglish:** Power binary decomposition se repeatedly square base; odd exponent par product multiply. Negative power reciprocal.
 
-**Solution:**
-
-```js
-function fastPow(x, n) {
-  if (n===0) return 1; if (n<0) return 1/fastPow(x, -n); let res=1, base=x; while(n>0){ if(n%2===1) res*=base; base*=base; n=Math.floor(n/2); } return res;
-}
-
-module.exports = { fastPow };
-```
+[Full problem, code & test cases](exercises/problems/fast-integer-power-x-n.md)
 
 [↑ Index](#question-index)
 
@@ -14537,19 +11759,11 @@ module.exports = { fastPow };
 
 **Classic FizzBuzz Sequence**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/classic-fizzbuzz-sequence.md)
+**English:** Generate integers 1 through n, preferring divisibility by both 3 and 5, then individual rules.
 
-Return array from `1..n` replacing multiples of 3 (`Fizz`), 5 (`Buzz`), 15 (`FizzBuzz`). Implement `fizzBuzz(n)` and export `{ fizzBuzz }`.
+**Hinglish:** 15 ke multiples FizzBuzz, 3 ke Fizz, 5 ke Buzz; warna numeric string. Combined check pehle karna zaroori hai.
 
-**Solution:**
-
-```js
-function fizzBuzz(n) {
-  const out=[]; for(let i=1;i<=n;i++) out.push(i%15===0?'FizzBuzz':i%3===0?'Fizz':i%5===0?'Buzz':String(i)); return out;
-}
-
-module.exports = { fizzBuzz };
-```
+[Full problem, code & test cases](exercises/problems/classic-fizzbuzz-sequence.md)
 
 [↑ Index](#question-index)
 
@@ -14557,19 +11771,11 @@ module.exports = { fizzBuzz };
 
 **Count Primes Strictly Less Than N**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/count-primes-strictly-less-than-n.md)
+**English:** Use sieve marking multiples of primes below n, then count unmarked candidates.
 
-Use Sieve of Eratosthenes to count primes strictly less than `n`. Implement `countPrimes(n)` and export `{ countPrimes }`.
+**Hinglish:** 2 se prime candidates, each prime multiples composite mark. n strictly exclude, remaining count primes.
 
-**Solution:**
-
-```js
-function countPrimes(n) {
-  if(n<3) return 0; const isP=new Uint8Array(n).fill(1); isP[0]=isP[1]=0; for(let i=2;i*i<n;i++) if(isP[i]) for(let j=i*i;j<n;j+=i) isP[j]=0; let c=0; for(let i=2;i<n;i++) c+=isP[i]; return c;
-}
-
-module.exports = { countPrimes };
-```
+[Full problem, code & test cases](exercises/problems/count-primes-strictly-less-than-n.md)
 
 [↑ Index](#question-index)
 
@@ -14577,19 +11783,11 @@ module.exports = { countPrimes };
 
 **Remove All Adjacent Duplicate Chars**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/remove-all-adjacent-duplicate-chars.md)
+**English:** Use stack to cancel adjacent equal characters, including new adjacency formed after removals.
 
-Implement `removeAdjDups(s)` and export `{ removeAdjDups }`.
+**Hinglish:** Current char top equal ho toh pop pair; otherwise push. End stack join after all cascading removals.
 
-**Solution:**
-
-```js
-function removeAdjDups(s) {
-  const st=[]; for(const c of s){ if(st[st.length-1]===c) st.pop(); else st.push(c); } return st.join('');
-}
-
-module.exports = { removeAdjDups };
-```
+[Full problem, code & test cases](exercises/problems/remove-all-adjacent-duplicate-chars.md)
 
 [↑ Index](#question-index)
 
@@ -14597,19 +11795,11 @@ module.exports = { removeAdjDups };
 
 **Check Ugly Number (Only Factors 2, 3, 5)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-ugly-number-only-factors-2-3-5.md)
+**English:** Repeatedly divide positive number by 2,3,5 until no such factor remains; check for one.
 
-Return true if positive integer's prime factors only include 2, 3, and 5. Implement `isUgly(n)` and export `{ isUgly }`.
+**Hinglish:** Allowed prime factors remove karte jao, final n=1 ugly number. Nonpositive false.
 
-**Solution:**
-
-```js
-function isUgly(n) {
-  if(n<=0) return false; for(const p of [2,3,5]) while(n%p===0) n/=p; return n===1;
-}
-
-module.exports = { isUgly };
-```
+[Full problem, code & test cases](exercises/problems/check-ugly-number-only-factors-2-3-5.md)
 
 [↑ Index](#question-index)
 
@@ -14617,19 +11807,11 @@ module.exports = { isUgly };
 
 **Implement Split Utility Without Regex**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-split-utility-without-regex.md)
+**English:** Find successive separator positions with indexOf and slice segments, handling empty separator separately.
 
-Implement `splitBy(str, sep)` and export `{ splitBy }`.
+**Hinglish:** Regex ke bina separator search, previous index se match tak substring push. Match missing par remainder; empty separator spread.
 
-**Solution:**
-
-```js
-function splitBy(str, sep) {
-  if (sep==='') return [...str]; const out=[]; let idx=0; while(true){ const found=str.indexOf(sep, idx); if(found===-1){ out.push(str.slice(idx)); break; } out.push(str.slice(idx, found)); idx=found+sep.length; } return out;
-}
-
-module.exports = { splitBy };
-```
+[Full problem, code & test cases](exercises/problems/implement-split-utility-without-regex.md)
 
 [↑ Index](#question-index)
 
@@ -14637,19 +11819,11 @@ module.exports = { splitBy };
 
 **Check Power of Three**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-power-of-three.md)
+**English:** Divide positive integer repeatedly by three while divisible; accept final one.
 
-Return true if `n` is an integer power of 3. Implement `isPowerOfThree(n)` and export `{ isPowerOfThree }`.
+**Hinglish:** n>0 and divisible by 3 toh n/=3 repeat. Remaining 1 power of three, other false.
 
-**Solution:**
-
-```js
-function isPowerOfThree(n) {
-  if(n<1) return false; while(n%3===0) n/=3; return n===1;
-}
-
-module.exports = { isPowerOfThree };
-```
+[Full problem, code & test cases](exercises/problems/check-power-of-three.md)
 
 [↑ Index](#question-index)
 
@@ -14657,19 +11831,11 @@ module.exports = { isPowerOfThree };
 
 **Convert Flat Array With parentId To Tree**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/convert-flat-array-with-parentid-to-tree.md)
+**English:** Create all ID-indexed nodes first, then attach children to parents and collect root objects.
 
-Implement `buildTree(nodes)` and export `{ buildTree }`.
+**Hinglish:** Pehle har id ke liye node aur empty children banao; parentId se child attach karo. Null parentId root list mein jata hai.
 
-**Solution:**
-
-```js
-function buildTree(nodes) {
-  const map={}, roots=[]; nodes.forEach(n=>{ map[n.id]={...n, children:[]}; }); nodes.forEach(n=>{ if(n.parentId==null) roots.push(map[n.id]); else map[n.parentId]?.children.push(map[n.id]); }); return roots;
-}
-
-module.exports = { buildTree };
-```
+[Full problem, code & test cases](exercises/problems/convert-flat-array-with-parentid-to-tree.md)
 
 [↑ Index](#question-index)
 
@@ -14677,19 +11843,11 @@ module.exports = { buildTree };
 
 **Count Pairs With Difference K**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-pairs-with-difference-k.md)
+**English:** Inspect every distinct index pair i<j and count absolute differences equal to k.
 
-Count distinct pairs `(a,b)` with `|a-b| == k`. Implement `countKDifference(nums, k)` and export `{ countKDifference }`.
+**Hinglish:** Nested loop har pair once visit karta hai; abs(nums[i]-nums[j])===k par count++. Quadratic sample solution.
 
-**Solution:**
-
-```js
-function countKDifference(nums, k) {
-  let c=0; for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) if(Math.abs(nums[i]-nums[j])===k) c++; return c;
-}
-
-module.exports = { countKDifference };
-```
+[Full problem, code & test cases](exercises/problems/count-pairs-with-difference-k.md)
 
 [↑ Index](#question-index)
 
@@ -14697,19 +11855,11 @@ module.exports = { countKDifference };
 
 **Flatten Tree Into Preorder Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/flatten-tree-into-preorder-array.md)
+**English:** Recursively visit each node before its children and append its value in preorder.
 
-Implement `flattenTree(roots)` and export `{ flattenTree }`.
+**Hinglish:** Parent pehle output, phir children recursive order. Tree flatten se traversal sequence milti hai.
 
-**Solution:**
-
-```js
-function flattenTree(roots) {
-  const out=[]; function walk(list){ for(const n of list){ out.push(n.id); if(n.children?.length) walk(n.children); } } walk(roots); return out;
-}
-
-module.exports = { flattenTree };
-```
+[Full problem, code & test cases](exercises/problems/flatten-tree-into-preorder-array.md)
 
 [↑ Index](#question-index)
 
@@ -14717,19 +11867,11 @@ module.exports = { flattenTree };
 
 **Check Monotonic Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-monotonic-array.md)
+**English:** Track whether adjacent elements remain nondecreasing or nonincreasing; accept either.
 
-Return true if array is entirely non-decreasing or non-increasing. Implement `isMonotonic(nums)` and export `{ isMonotonic }`.
+**Hinglish:** Increasing aur decreasing flags rakho; adjacent relation opposite ho toh flag false. Equal values dono directions allow.
 
-**Solution:**
-
-```js
-function isMonotonic(nums) {
-  let inc=true, dec=true; for(let i=1;i<nums.length;i++){ if(nums[i]>nums[i-1]) dec=false; if(nums[i]<nums[i-1]) inc=false; } return inc||dec;
-}
-
-module.exports = { isMonotonic };
-```
+[Full problem, code & test cases](exercises/problems/check-monotonic-array.md)
 
 [↑ Index](#question-index)
 
@@ -14737,19 +11879,11 @@ module.exports = { isMonotonic };
 
 **Find Largest Lucky Integer in Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-largest-lucky-integer-in-array.md)
+**English:** Count integer frequencies, and select the largest value equal to its own count.
 
-Return largest integer whose value equals its frequency, or `-1`. Implement `findLucky(arr)` and export `{ findLucky }`.
+**Hinglish:** Frequency Map mein n ka count n ho toh lucky; largest such number track, no match -1.
 
-**Solution:**
-
-```js
-function findLucky(arr) {
-  const m=new Map(); for(const x of arr) m.set(x,(m.get(x)||0)+1); let best=-1; for(const [k,v] of m) if(k===v) best=Math.max(best,k); return best;
-}
-
-module.exports = { findLucky };
-```
+[Full problem, code & test cases](exercises/problems/find-largest-lucky-integer-in-array.md)
 
 [↑ Index](#question-index)
 
@@ -14757,19 +11891,11 @@ module.exports = { findLucky };
 
 **Closures Countdown Stepper**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/closures-countdown-stepper.md)
+**English:** Close over the current counter; return and decrement until zero, then remain zero.
 
-Implement `countdownFrom(n)` and export `{ countdownFrom }`.
+**Hinglish:** Factory n capture karti hai; each call current number return aur decrement. Zero reach ke baad zero hi.
 
-**Solution:**
-
-```js
-function countdownFrom(n) {
-  let cur = n; return () => cur > 0 ? cur-- : 0;
-}
-
-module.exports = { countdownFrom };
-```
+[Full problem, code & test cases](exercises/problems/closures-countdown-stepper.md)
 
 [↑ Index](#question-index)
 
@@ -14777,19 +11903,11 @@ module.exports = { countdownFrom };
 
 **Maximum Units on a Truck (Greedy)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-units-on-a-truck-greedy.md)
+**English:** Sort box types by units per box descending and greedily fill remaining truck capacity.
 
-Given `[boxes, unitsPerBox]`, pick up to `truckSize` boxes maximizing total units. Implement `maximumUnits(boxTypes, truckSize)` and export `{ maximumUnits }`.
+**Hinglish:** Per-box units highest first choose karo, remaining capacity tak boxes load. Greedy total units maximize karta hai.
 
-**Solution:**
-
-```js
-function maximumUnits(boxTypes, truckSize) {
-  const s=[...boxTypes].sort((a,b)=>b[1]-a[1]); let units=0, rem=truckSize; for(const [b,u] of s){ const take=Math.min(b,rem); units+=take*u; rem-=take; if(!rem) break; } return units;
-}
-
-module.exports = { maximumUnits };
-```
+[Full problem, code & test cases](exercises/problems/maximum-units-on-a-truck-greedy.md)
 
 [↑ Index](#question-index)
 
@@ -14797,19 +11915,11 @@ module.exports = { maximumUnits };
 
 **Scoped Auto-Incrementing ID Maker**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/scoped-auto-incrementing-id-maker.md)
+**English:** Capture a private incrementing counter and return prefix plus incremented number per call.
 
-Implement `idMaker(prefix = 'id')` and export `{ idMaker }`.
+**Hinglish:** Closure mein n private state; next call ++n se prefix_1, prefix_2, etc. Separate factory independent.
 
-**Solution:**
-
-```js
-function idMaker(prefix = 'id') {
-  let n=0; return () => prefix + '_' + (++n);
-}
-
-module.exports = { idMaker };
-```
+[Full problem, code & test cases](exercises/problems/scoped-auto-incrementing-id-maker.md)
 
 [↑ Index](#question-index)
 
@@ -14817,19 +11927,11 @@ module.exports = { idMaker };
 
 **Minimum Time Visiting All 2D Points**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/minimum-time-visiting-all-2d-points.md)
+**English:** Sum Chebyshev distance max(abs(dx),abs(dy)) for each consecutive point.
 
-Using horizontal/vertical/diagonal 1-unit steps, compute min time across points. Implement `minTimeToVisitAllPoints(pts)` and export `{ minTimeToVisitAllPoints }`.
+**Hinglish:** Diagonal movement x/y simultaneously cover karta hai, time max(dx,dy). Har adjacent points ka total add.
 
-**Solution:**
-
-```js
-function minTimeToVisitAllPoints(pts) {
-  let t=0; for(let i=1;i<pts.length;i++) t+=Math.max(Math.abs(pts[i][0]-pts[i-1][0]), Math.abs(pts[i][1]-pts[i-1][1])); return t;
-}
-
-module.exports = { minTimeToVisitAllPoints };
-```
+[Full problem, code & test cases](exercises/problems/minimum-time-visiting-all-2d-points.md)
 
 [↑ Index](#question-index)
 
@@ -14837,19 +11939,11 @@ module.exports = { minTimeToVisitAllPoints };
 
 **Search Nested Objects For Predicate Match**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/search-nested-objects-for-predicate-match.md)
+**English:** Test current value first, then recursively search nested values until a predicate match appears.
 
-Implement `findDeep(obj, pred)` and export `{ findDeep }`.
+**Hinglish:** DFS mein current object pred satisfy toh return; otherwise children search. No match null (null sentinel contract).
 
-**Solution:**
-
-```js
-function findDeep(obj, pred) {
-  if (pred(obj)) return obj; if (!obj || typeof obj !== 'object') return null; const vals = Array.isArray(obj) ? obj : Object.values(obj); for (const v of vals) { const found = findDeep(v, pred); if (found !== null) return found; } return null;
-}
-
-module.exports = { findDeep };
-```
+[Full problem, code & test cases](exercises/problems/search-nested-objects-for-predicate-match.md)
 
 [↑ Index](#question-index)
 
@@ -14857,19 +11951,11 @@ module.exports = { findDeep };
 
 **Running Prefix Sum of 1D Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/running-prefix-sum-of-1d-array.md)
+**English:** Maintain running total and append it for every encountered element.
 
-Return cumulative running sum array. Implement `runningSum(nums)` and export `{ runningSum }`.
+**Hinglish:** Har number accumulator mein add aur current sum output; i-th result first i+1 numbers ka prefix total.
 
-**Solution:**
-
-```js
-function runningSum(nums) {
-  let s=0; return nums.map(x=>(s+=x));
-}
-
-module.exports = { runningSum };
-```
+[Full problem, code & test cases](exercises/problems/running-prefix-sum-of-1d-array.md)
 
 [↑ Index](#question-index)
 
@@ -14877,19 +11963,11 @@ module.exports = { runningSum };
 
 **Format Milliseconds to `mm:ss`**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/format-milliseconds-to-mm-ss.md)
+**English:** Convert milliseconds to whole seconds, split minutes and seconds, and zero-pad both fields.
 
-Implement `formatMs(ms)` and export `{ formatMs }`.
+**Hinglish:** ms/1000 floor, totalSeconds/60 floor minutes aur %60 seconds. Dono 2-digit minimum padding.
 
-**Solution:**
-
-```js
-function formatMs(ms) {
-  const tot = Math.floor(ms/1000); const m = String(Math.floor(tot/60)).padStart(2,'0'); const s = String(tot%60).padStart(2,'0'); return m+':'+s;
-}
-
-module.exports = { formatMs };
-```
+[Full problem, code & test cases](exercises/problems/format-milliseconds-to-mm-ss.md)
 
 [↑ Index](#question-index)
 
@@ -14897,19 +11975,11 @@ module.exports = { formatMs };
 
 **Kids With Greatest Number of Candies**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/kids-with-greatest-number-of-candies.md)
+**English:** Find highest initial candy count and compare every child's candies plus extra against it.
 
-For each kid, return whether `candies[i] + extra >= max(candies)`. Implement `kidsWithCandies(candies, extra)` and export `{ kidsWithCandies }`.
+**Hinglish:** Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
 
-**Solution:**
-
-```js
-function kidsWithCandies(candies, extra) {
-  const max=Math.max(...candies); return candies.map(c=>c+extra>=max);
-}
-
-module.exports = { kidsWithCandies };
-```
+[Full problem, code & test cases](exercises/problems/kids-with-greatest-number-of-candies.md)
 
 [↑ Index](#question-index)
 
@@ -14917,19 +11987,11 @@ module.exports = { kidsWithCandies };
 
 **Symmetric Difference Between Arrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/symmetric-difference-between-arrays.md)
+**English:** Return unique values that occur in one input but not the other.
 
-Implement `symDiff(a, b)` and export `{ symDiff }`.
+**Hinglish:** A aur B ke Set differences concatenate; dono mein common items exclude, unique result order stable by implementation.
 
-**Solution:**
-
-```js
-function symDiff(a, b) {
-  const sa=new Set(a), sb=new Set(b); return [...a.filter(x=>!sb.has(x)), ...b.filter(x=>!sa.has(x))];
-}
-
-module.exports = { symDiff };
-```
+[Full problem, code & test cases](exercises/problems/symmetric-difference-between-arrays.md)
 
 [↑ Index](#question-index)
 
@@ -14937,19 +11999,11 @@ module.exports = { symDiff };
 
 **Shuffle Array `[x1..xn, y1..yn]` Interleaved**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/shuffle-array-x1-xn-y1-yn-interleaved.md)
+**English:** Interleave corresponding elements of first and second halves.
 
-Interleave first half and second half `[x1, y1, x2, y2, ...]`. Implement `shufflePairs(nums, n)` and export `{ shufflePairs }`.
+**Hinglish:** i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
 
-**Solution:**
-
-```js
-function shufflePairs(nums, n) {
-  const out=[]; for(let i=0;i<n;i++) out.push(nums[i], nums[i+n]); return out;
-}
-
-module.exports = { shufflePairs };
-```
+[Full problem, code & test cases](exercises/problems/shuffle-array-x1-xn-y1-yn-interleaved.md)
 
 [↑ Index](#question-index)
 
@@ -14957,19 +12011,11 @@ module.exports = { shufflePairs };
 
 **Toggle All Booleans in Config Object**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/toggle-all-booleans-in-config-object.md)
+**English:** Map each own top-level boolean property to its negation; copy other values unchanged.
 
-Implement `invertFlags(obj)` and export `{ invertFlags }`.
+**Hinglish:** Config entries iterate; typeof boolean ho toh !v. Baaki values same, deep traversal is implementation mein nahi.
 
-**Solution:**
-
-```js
-function invertFlags(obj) {
-  const out={}; for(const [k,v] of Object.entries(obj)) out[k] = typeof v==='boolean' ? !v : v; return out;
-}
-
-module.exports = { invertFlags };
-```
+[Full problem, code & test cases](exercises/problems/toggle-all-booleans-in-config-object.md)
 
 [↑ Index](#question-index)
 
@@ -14977,19 +12023,11 @@ module.exports = { invertFlags };
 
 **Richest Customer Wealth in 2D Matrix**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/richest-customer-wealth-in-2d-matrix.md)
+**English:** Sum each customer's account row and keep highest row total.
 
-Return largest row sum across all customer bank accounts. Implement `maximumWealth(accounts)` and export `{ maximumWealth }`.
+**Hinglish:** 2D accounts mein each row wealth sum, maximum compare. Input row components total one customer.
 
-**Solution:**
-
-```js
-function maximumWealth(accounts) {
-  return Math.max(0, ...accounts.map(r=>r.reduce((a,b)=>a+b,0)));
-}
-
-module.exports = { maximumWealth };
-```
+[Full problem, code & test cases](exercises/problems/richest-customer-wealth-in-2d-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -14997,19 +12035,11 @@ module.exports = { maximumWealth };
 
 **Number of Identical Good Pairs**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/number-of-identical-good-pairs.md)
+**English:** Count equal-value index pairs, either directly or from frequency contributions.
 
-Count pairs `i < j` such that `nums[i] === nums[j]`. Implement `numIdenticalPairs(nums)` and export `{ numIdenticalPairs }`.
+**Hinglish:** Same value ke prior occurrences jitne naye equal pairs current index se bante hain. Count unordered i<j pairs.
 
-**Solution:**
-
-```js
-function numIdenticalPairs(nums) {
-  const m=new Map(); let ans=0; for(const x of nums){ const c=m.get(x)||0; ans+=c; m.set(x,c+1); } return ans;
-}
-
-module.exports = { numIdenticalPairs };
-```
+[Full problem, code & test cases](exercises/problems/number-of-identical-good-pairs.md)
 
 [↑ Index](#question-index)
 
@@ -15017,27 +12047,11 @@ module.exports = { numIdenticalPairs };
 
 **Parse HTTP Cookie String Into Object**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/parse-http-cookie-string-into-object.md)
+**English:** Split cookie pairs on semicolons and first equals, decode valid encoded values and preserve malformed encoding.
 
-Implement `parseCookies(header)` and export `{ parseCookies }`.
+**Hinglish:** Cookie key/value segments trim; decodeURIComponent try, invalid percent text retain. Null-prototype dictionary; auth parser nahi.
 
-**Solution:**
-
-```js
-function parseCookies(header) {
-  const out=Object.create(null);
-  if (!header) return out;
-  for(const p of header.split(';')){
-    const idx=p.indexOf('=');if(idx===-1)continue;
-    const key=p.slice(0,idx).trim(), raw=p.slice(idx+1).trim();
-    if(!key)continue;
-    try{out[key]=decodeURIComponent(raw);}catch{out[key]=raw;}
-  }
-  return out;
-}
-
-module.exports = { parseCookies };
-```
+[Full problem, code & test cases](exercises/problems/parse-http-cookie-string-into-object.md)
 
 [↑ Index](#question-index)
 
@@ -15045,19 +12059,11 @@ module.exports = { parseCookies };
 
 **Check If Sentence Is Pangram**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-if-sentence-is-pangram.md)
+**English:** Collect lowercase English alphabet characters and test whether all 26 occur.
 
-Return true if string contains every English letter `a..z` at least once. Implement `checkIfPangram(s)` and export `{ checkIfPangram }`.
+**Hinglish:** Sentence lowercase karke letters Set mein. Unique 26 a-z hon toh pangram, punctuation irrelevant.
 
-**Solution:**
-
-```js
-function checkIfPangram(s) {
-  return new Set(s.toLowerCase().replace(/[^a-z]/g,'')).size === 26;
-}
-
-module.exports = { checkIfPangram };
-```
+[Full problem, code & test cases](exercises/problems/check-if-sentence-is-pangram.md)
 
 [↑ Index](#question-index)
 
@@ -15065,19 +12071,11 @@ module.exports = { checkIfPangram };
 
 **Reverse Only Alphabetical Letters**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reverse-only-alphabetical-letters.md)
+**English:** Use two pointers to swap only alphabetic characters while keeping other positions fixed.
 
-Reverse English letters while keeping non-letters in original positions. Implement `reverseOnlyLetters(s)` and export `{ reverseOnlyLetters }`.
+**Hinglish:** Left/right non-letter skip; letters swap. Digits/punctuation original indices par unchanged.
 
-**Solution:**
-
-```js
-function reverseOnlyLetters(s) {
-  const a=s.split(''); const isL=c=>/[a-zA-Z]/.test(c); let l=0,r=a.length-1; while(l<r){ if(!isL(a[l])) l++; else if(!isL(a[r])) r--; else { [a[l],a[r]]=[a[r],a[l]]; l++; r--; } } return a.join('');
-}
-
-module.exports = { reverseOnlyLetters };
-```
+[Full problem, code & test cases](exercises/problems/reverse-only-alphabetical-letters.md)
 
 [↑ Index](#question-index)
 
@@ -15085,19 +12083,11 @@ module.exports = { reverseOnlyLetters };
 
 **In-Memory Batch Buffer With Flush**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/in-memory-batch-buffer-with-flush.md)
+**English:** Buffer incoming items, emit a saved batch on reaching capacity, and flush any remainder.
 
-Implement `createBatcher(size)` and export `{ createBatcher }`.
+**Hinglish:** Push buffer mein add; size limit par flushed list mein chunk save aur reset. flush leftover partial batch bhi collect.
 
-**Solution:**
-
-```js
-function createBatcher(size) {
-  let buf=[], flushed=[]; return { push(x){ buf.push(x); if(buf.length>=size){ flushed.push(buf); buf=[]; } }, flush(){ if(buf.length){ flushed.push(buf); buf=[]; } return flushed; } };
-}
-
-module.exports = { createBatcher };
-```
+[Full problem, code & test cases](exercises/problems/in-memory-batch-buffer-with-flush.md)
 
 [↑ Index](#question-index)
 
@@ -15105,19 +12095,11 @@ module.exports = { createBatcher };
 
 **Check String Rotation Match**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-string-rotation-match.md)
+**English:** Require equal lengths and check if goal occurs as substring inside s+s.
 
-Return true if `s` can become `goal` after cyclic shifts. Implement `rotateString(s, goal)` and export `{ rotateString }`.
+**Hinglish:** Rotation cut-and-join ko doubled string mein substring represent kar sakte hain. Length same required.
 
-**Solution:**
-
-```js
-function rotateString(s, goal) {
-  return s.length === goal.length && (s + s).includes(goal);
-}
-
-module.exports = { rotateString };
-```
+[Full problem, code & test cases](exercises/problems/check-string-rotation-match.md)
 
 [↑ Index](#question-index)
 
@@ -15125,19 +12107,11 @@ module.exports = { rotateString };
 
 **Implement O(1) MinStack Helper**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-o-1-minstack-helper.md)
+**English:** Keep parallel value and running-minimum stacks so min reads last running minimum.
 
-Implement `createMinStack()` and export `{ createMinStack }`.
+**Hinglish:** Push value aur min(previousMin,v) store; pop dono. min current stack ka smallest O(1).
 
-**Solution:**
-
-```js
-function createMinStack() {
-  const st=[], mins=[]; return { push(v){ st.push(v); mins.push(mins.length?Math.min(v, mins[mins.length-1]):v); }, pop(){ mins.pop(); return st.pop(); }, min(){ return mins[mins.length-1]; } };
-}
-
-module.exports = { createMinStack };
-```
+[Full problem, code & test cases](exercises/problems/implement-o-1-minstack-helper.md)
 
 [↑ Index](#question-index)
 
@@ -15145,19 +12119,11 @@ module.exports = { createMinStack };
 
 **Detect Capital Usage Validity**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/detect-capital-usage-validity.md)
+**English:** Validate capitalization as all uppercase, all lowercase, or only first letter uppercase.
 
-Return true if word is all caps, all lowercase, or Titlecase. Implement `detectCapitalUse(w)` and export `{ detectCapitalUse }`.
+**Hinglish:** Word ke teen valid patterns check; mixed uppercase in middle invalid.
 
-**Solution:**
-
-```js
-function detectCapitalUse(w) {
-  return w===w.toUpperCase() || w===w.toLowerCase() || (w[0]===w[0]?.toUpperCase() && w.slice(1)===w.slice(1).toLowerCase());
-}
-
-module.exports = { detectCapitalUse };
-```
+[Full problem, code & test cases](exercises/problems/detect-capital-usage-validity.md)
 
 [↑ Index](#question-index)
 
@@ -15165,19 +12131,11 @@ module.exports = { detectCapitalUse };
 
 **Count Odd Numbers in Interval Range**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-odd-numbers-in-interval-range.md)
+**English:** Count integers in inclusive interval whose remainder parity is odd, via boundary-aware arithmetic.
 
-Count odd integers between inclusive `[low, high]` in O(1). Implement `countOdds(low, high)` and export `{ countOdds }`.
+**Hinglish:** Odd values har second integer par hote hain. Low/high bounds include karke odd count calculate.
 
-**Solution:**
-
-```js
-function countOdds(low, high) {
-  return Math.floor((high + 1) / 2) - Math.floor(low / 2);
-}
-
-module.exports = { countOdds };
-```
+[Full problem, code & test cases](exercises/problems/count-odd-numbers-in-interval-range.md)
 
 [↑ Index](#question-index)
 
@@ -15185,19 +12143,11 @@ module.exports = { countOdds };
 
 **Fixed-Size Circular Ring Buffer**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/fixed-size-circular-ring-buffer.md)
+**English:** Keep items in arrival order, evict oldest when full, and return copied contents.
 
-Implement `createRingBuffer(cap)` and export `{ createRingBuffer }`.
+**Hinglish:** Capacity par shift oldest, new item push. items() snapshot copy deta hai; actual circular indices implementation nahi.
 
-**Solution:**
-
-```js
-function createRingBuffer(cap) {
-  const buf = []; return { write(v){ if(buf.length>=cap) buf.shift(); buf.push(v); }, items: ()=>[...buf] };
-}
-
-module.exports = { createRingBuffer };
-```
+[Full problem, code & test cases](exercises/problems/fixed-size-circular-ring-buffer.md)
 
 [↑ Index](#question-index)
 
@@ -15205,19 +12155,11 @@ module.exports = { createRingBuffer };
 
 **Excel Sheet Column Title to Number**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/excel-sheet-column-title-to-number.md)
+**English:** Interpret uppercase column letters as base-26 digits A=1 through Z=26.
 
-Convert Excel column header (`A`->1, `AB`->28) to integer. Implement `titleToNumber(col)` and export `{ titleToNumber }`.
+**Hinglish:** Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
 
-**Solution:**
-
-```js
-function titleToNumber(col) {
-  let ans=0; for(const c of col) ans = ans*26 + (c.charCodeAt(0)-64); return ans;
-}
-
-module.exports = { titleToNumber };
-```
+[Full problem, code & test cases](exercises/problems/excel-sheet-column-title-to-number.md)
 
 [↑ Index](#question-index)
 
@@ -15225,19 +12167,11 @@ module.exports = { titleToNumber };
 
 **Mini Reactive Observable Stream**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/mini-reactive-observable-stream.md)
+**English:** Construct chainable map/filter wrappers over arrays; subscribe iterates final values.
 
-Implement `fromArray(arr)` and export `{ fromArray }`.
+**Hinglish:** map/filter transformed array se new wrapper return; subscribe final values callback ko deliver. Simplified eager Observable, async stream nahi.
 
-**Solution:**
-
-```js
-function fromArray(arr) {
-  return { map(fn){ return fromArray(arr.map(fn)); }, filter(pred){ return fromArray(arr.filter(pred)); }, subscribe(cb){ arr.forEach(cb); } };
-}
-
-module.exports = { fromArray };
-```
+[Full problem, code & test cases](exercises/problems/mini-reactive-observable-stream.md)
 
 [↑ Index](#question-index)
 
@@ -15245,19 +12179,11 @@ module.exports = { fromArray };
 
 **Hamming Distance Between Two Integers**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/hamming-distance-between-two-integers.md)
+**English:** XOR two bounded integers, then count set bits representing differing positions.
 
-Count differing bit positions between integers `x` and `y`. Implement `hammingDistance(x, y)` and export `{ hammingDistance }`.
+**Hinglish:** Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
 
-**Solution:**
-
-```js
-function hammingDistance(x, y) {
-  let v=x^y, c=0; while(v>0){ c+=v&1; v>>>=1; } return c;
-}
-
-module.exports = { hammingDistance };
-```
+[Full problem, code & test cases](exercises/problems/hamming-distance-between-two-integers.md)
 
 [↑ Index](#question-index)
 
@@ -15265,19 +12191,11 @@ module.exports = { hammingDistance };
 
 **Kebab & Space String to camelCase**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/kebab-space-string-to-camelcase.md)
+**English:** Split or match delimiters and convert following character to uppercase for camel case.
 
-Implement `camelize(str)` and export `{ camelize }`.
+**Hinglish:** Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
 
-**Solution:**
-
-```js
-function camelize(str) {
-  return String(str).trim().replace(/[-_\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : '');
-}
-
-module.exports = { camelize };
-```
+[Full problem, code & test cases](exercises/problems/kebab-space-string-to-camelcase.md)
 
 [↑ Index](#question-index)
 
@@ -15285,19 +12203,11 @@ module.exports = { camelize };
 
 **Sort Array By Even-Odd Parity**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sort-array-by-even-odd-parity.md)
+**English:** Group evens and odds so evens appear first, retaining appropriate group-order contract.
 
-Move all even integers before all odd integers. Implement `sortArrayByParity(nums)` and export `{ sortArrayByParity }`.
+**Hinglish:** Parity check n%2===0. Evens first, odds afterward; sorting by value required nahi.
 
-**Solution:**
-
-```js
-function sortArrayByParity(nums) {
-  return [...nums.filter(x=>x%2===0), ...nums.filter(x=>x%2!==0)];
-}
-
-module.exports = { sortArrayByParity };
-```
+[Full problem, code & test cases](exercises/problems/sort-array-by-even-odd-parity.md)
 
 [↑ Index](#question-index)
 
@@ -15305,19 +12215,11 @@ module.exports = { sortArrayByParity };
 
 **Convert camelCase/Space to kebab-case**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/convert-camelcase-space-to-kebab-case.md)
+**English:** Insert separators at camel transitions and spaces, lowercase, and normalize into kebab case.
 
-Implement `kebabCase(str)` and export `{ kebabCase }`.
+**Hinglish:** Camel boundary aur whitespace ko hyphens mein convert, lower-case se URL-style words.
 
-**Solution:**
-
-```js
-function kebabCase(str) {
-  return String(str).replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_]+/g, '-').toLowerCase();
-}
-
-module.exports = { kebabCase };
-```
+[Full problem, code & test cases](exercises/problems/convert-camelcase-space-to-kebab-case.md)
 
 [↑ Index](#question-index)
 
@@ -15325,19 +12227,11 @@ module.exports = { kebabCase };
 
 **Count Indices Differing From Sorted Order**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-indices-differing-from-sorted-order.md)
+**English:** Sort a copy and count positions whose original values differ from sorted arrangement.
 
-Count positions where `heights[i]` differs from sorted `heights`. Implement `heightChecker(heights)` and export `{ heightChecker }`.
+**Hinglish:** Expected sorted copy; i par original !== sorted toh mismatch count. Source order intact.
 
-**Solution:**
-
-```js
-function heightChecker(heights) {
-  const s=[...heights].sort((a,b)=>a-b); let c=0; for(let i=0;i<heights.length;i++) if(heights[i]!==s[i]) c++; return c;
-}
-
-module.exports = { heightChecker };
-```
+[Full problem, code & test cases](exercises/problems/count-indices-differing-from-sorted-order.md)
 
 [↑ Index](#question-index)
 
@@ -15345,19 +12239,11 @@ module.exports = { heightChecker };
 
 **Maximum Product of Two Elements**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-product-of-two-elements.md)
+**English:** Identify two largest elements and compute product after subtracting one from each under positive-value contract.
 
-Choose `i != j` maximizing `(nums[i]-1) * (nums[j]-1)`. Implement `maxProductTwo(nums)` and export `{ maxProductTwo }`.
+**Hinglish:** Largest two values choose karke (max1-1)*(max2-1) calculate; sorted or scan approach.
 
-**Solution:**
-
-```js
-function maxProductTwo(nums) {
-  let m1=0,m2=0; for(const n of nums){ if(n>m1){m2=m1;m1=n;} else if(n>m2) m2=n; } return (m1-1)*(m2-1);
-}
-
-module.exports = { maxProductTwo };
-```
+[Full problem, code & test cases](exercises/problems/maximum-product-of-two-elements.md)
 
 [↑ Index](#question-index)
 
@@ -15365,19 +12251,11 @@ module.exports = { maxProductTwo };
 
 **Validate 10-Digit Indian Mobile Number**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/validate-10-digit-indian-mobile-number.md)
+**English:** Strip non-digits and accepted prefix, then test ten digits beginning 6–9; format validation only.
 
-Implement `isValidIndianMobile(phone)` and export `{ isValidIndianMobile }`.
+**Hinglish:** Phone text normalize karke 91/0 prefix eligible case remove. Ten-digit pattern check; actual ownership/delivery verification nahi.
 
-**Solution:**
-
-```js
-function isValidIndianMobile(phone) {
-  const digits = String(phone).replace(/[^\d]/g, '').replace(/^91(?=[6-9]\d{9}$)/, '').replace(/^0(?=[6-9]\d{9}$)/, ''); return /^[6-9]\d{9}$/.test(digits);
-}
-
-module.exports = { isValidIndianMobile };
-```
+[Full problem, code & test cases](exercises/problems/validate-10-digit-indian-mobile-number.md)
 
 [↑ Index](#question-index)
 
@@ -15385,19 +12263,11 @@ module.exports = { isValidIndianMobile };
 
 **Find Highest Altitude Prefix Max**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-highest-altitude-prefix-max.md)
+**English:** Accumulate altitude gains from zero and track maximum altitude reached.
 
-Given net altitude gains starting from `0`, return highest reached altitude. Implement `largestAltitude(gain)` and export `{ largestAltitude }`.
+**Hinglish:** Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
 
-**Solution:**
-
-```js
-function largestAltitude(gain) {
-  let cur=0, best=0; for(const g of gain){ cur+=g; best=Math.max(best,cur); } return best;
-}
-
-module.exports = { largestAltitude };
-```
+[Full problem, code & test cases](exercises/problems/find-highest-altitude-prefix-max.md)
 
 [↑ Index](#question-index)
 
@@ -15405,19 +12275,11 @@ module.exports = { largestAltitude };
 
 **Count Non-Overlapping Substrings**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-non-overlapping-substrings.md)
+**English:** Search substring from current cursor; after match advance by substring length to prevent overlap.
 
-Implement `countSubstr(str, sub)` and export `{ countSubstr }`.
+**Hinglish:** indexOf match position; count++ aur cursor match+sub.length. Empty substring explicitly zero.
 
-**Solution:**
-
-```js
-function countSubstr(str, sub) {
-  if (!sub) return 0; let c=0, i=0; while((i=str.indexOf(sub, i))!==-1){ c++; i+=sub.length; } return c;
-}
-
-module.exports = { countSubstr };
-```
+[Full problem, code & test cases](exercises/problems/count-non-overlapping-substrings.md)
 
 [↑ Index](#question-index)
 
@@ -15425,19 +12287,11 @@ module.exports = { countSubstr };
 
 **Sum of All Odd-Length Subarrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-of-all-odd-length-subarrays.md)
+**English:** For index i, (i+1)*(n-i) subarrays contain it; ceil(half) of those have odd length, so multiply by the contribution.
 
-Compute sum of every contiguous subarray with odd length. Implement `sumOddLengthSubarrays(arr)` and export `{ sumOddLengthSubarrays }`.
+**Hinglish:** Har element kitne subarrays mein present hai count=(i+1)*(n-i). Odd length contribution ceil(count/2)*value, sab add karo.
 
-**Solution:**
-
-```js
-function sumOddLengthSubarrays(arr) {
-  const n=arr.length; let ans=0; for(let i=0;i<n;i++) ans += Math.ceil(((i+1)*(n-i))/2) * arr[i]; return ans;
-}
-
-module.exports = { sumOddLengthSubarrays };
-```
+[Full problem, code & test cases](exercises/problems/sum-of-all-odd-length-subarrays.md)
 
 [↑ Index](#question-index)
 
@@ -15445,19 +12299,11 @@ module.exports = { sumOddLengthSubarrays };
 
 **Sum All Numbers Between A and B**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-all-numbers-between-a-and-b.md)
+**English:** Normalize endpoints and use arithmetic-series formula for inclusive integer range.
 
-Implement `sumBetween(a, b)` and export `{ sumBetween }`.
+**Hinglish:** lo=min aur hi=max, count=hi-lo+1. Sum count*(lo+hi)/2 without loop.
 
-**Solution:**
-
-```js
-function sumBetween(a, b) {
-  const lo=Math.min(a,b), hi=Math.max(a,b); return ((hi - lo + 1) * (lo + hi)) / 2;
-}
-
-module.exports = { sumBetween };
-```
+[Full problem, code & test cases](exercises/problems/sum-all-numbers-between-a-and-b.md)
 
 [↑ Index](#question-index)
 
@@ -15465,19 +12311,11 @@ module.exports = { sumBetween };
 
 **Minimum Operations to Make Array Strictly Increasing**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/minimum-operations-to-make-array-strictly-increasing.md)
+**English:** Ensure each next value is at least previous+1; add required increments and track adjusted value.
 
-Return min increments (+1) needed so `nums[i] > nums[i-1]`. Implement `minOperationsInc(nums)` and export `{ minOperationsInc }`.
+**Hinglish:** Strict increasing means current>previous. Nahi toh current ko prev+1 tak badhao, difference operations count.
 
-**Solution:**
-
-```js
-function minOperationsInc(nums) {
-  let ops=0, prev=-Infinity; for(const n of nums){ if(n<=prev){ const nxt=prev+1; ops+=nxt-n; prev=nxt; } else prev=n; } return ops;
-}
-
-module.exports = { minOperationsInc };
-```
+[Full problem, code & test cases](exercises/problems/minimum-operations-to-make-array-strictly-increasing.md)
 
 [↑ Index](#question-index)
 
@@ -15485,19 +12323,11 @@ module.exports = { minOperationsInc };
 
 **Merge Multiple Arrays Sorted Unique**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/merge-multiple-arrays-sorted-unique.md)
+**English:** Combine values across arrays, remove duplicates and numeric-sort ascending.
 
-Implement `mergeUniqueSorted(...arrays)` and export `{ mergeUniqueSorted }`.
+**Hinglish:** Arrays flatten karke Set mein unique values lo aur a-b sort karo. Source arrays unchanged, output sorted hai.
 
-**Solution:**
-
-```js
-function mergeUniqueSorted(...arrays) {
-  return Array.from(new Set(arrays.flat())).sort((a,b)=>a-b);
-}
-
-module.exports = { mergeUniqueSorted };
-```
+[Full problem, code & test cases](exercises/problems/merge-multiple-arrays-sorted-unique.md)
 
 [↑ Index](#question-index)
 
@@ -15505,19 +12335,11 @@ module.exports = { mergeUniqueSorted };
 
 **Maximum Nesting Depth of Parentheses**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-nesting-depth-of-parentheses.md)
+**English:** Increase depth on opening parenthesis, decrease on closing, retain deepest count.
 
-Find max nesting parenthesis depth inside balanced string. Implement `maxDepthParens(s)` and export `{ maxDepthParens }`.
+**Hinglish:** Opening bracket '(' par depth+1, ')' par depth-1. Maximum depth track karo; valid syntax assumption separately defined hai.
 
-**Solution:**
-
-```js
-function maxDepthParens(s) {
-  let d=0, best=0; for(const c of s){ if(c==='('){d++; best=Math.max(best,d);} else if(c===')') d--; } return best;
-}
-
-module.exports = { maxDepthParens };
-```
+[Full problem, code & test cases](exercises/problems/maximum-nesting-depth-of-parentheses.md)
 
 [↑ Index](#question-index)
 
@@ -15525,19 +12347,11 @@ module.exports = { maxDepthParens };
 
 **Resolve Object Values Async**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/resolve-object-values-async.md)
+**English:** Await every property value through parallel entries and rebuild object from resolved pairs.
 
-Implement `resolveObjectPromises(obj)` and export `{ resolveObjectPromises }`.
+**Hinglish:** Object.entries map async [key,await value], Promise.all complete par fromEntries. Key-value association preserved.
 
-**Solution:**
-
-```js
-async function resolveObjectPromises(obj) {
-  return Promise.all(Object.entries(obj).map(async ([k, v]) => [k, await v])).then(Object.fromEntries);
-}
-
-module.exports = { resolveObjectPromises };
-```
+[Full problem, code & test cases](exercises/problems/resolve-object-values-async.md)
 
 [↑ Index](#question-index)
 
@@ -15545,19 +12359,11 @@ module.exports = { resolveObjectPromises };
 
 **Count Items Matching Filter Rule**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-items-matching-filter-rule.md)
+**English:** Resolve the selected field according to the exercise's rule key and count matching values.
 
-Count `[type, color, name]` items matching `ruleKey` (`type`/`color`/`name`) == `ruleValue`. Implement `countMatches(items, key, val)` and export `{ countMatches }`.
+**Hinglish:** Each item ka requested property compare ruleValue se; exactly match par count++. Other properties don't affect.
 
-**Solution:**
-
-```js
-function countMatches(items, key, val) {
-  const idx={type:0,color:1,name:2}[key]; return items.filter(x=>x[idx]===val).length;
-}
-
-module.exports = { countMatches };
-```
+[Full problem, code & test cases](exercises/problems/count-items-matching-filter-rule.md)
 
 [↑ Index](#question-index)
 
@@ -15565,19 +12371,11 @@ module.exports = { countMatches };
 
 **Check If Two String Arrays Equal**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-if-two-string-arrays-equal.md)
+**English:** Join the array segments into strings and compare the concatenated values.
 
-Return true if concatenating `word1` equals concatenating `word2`. Implement `arrayStringsAreEqual(w1, w2)` and export `{ arrayStringsAreEqual }`.
+**Hinglish:** Segment boundaries matter nahi: ['ab','c'] aur ['a','bc'] dono 'abc', equality true.
 
-**Solution:**
-
-```js
-function arrayStringsAreEqual(w1, w2) {
-  return w1.join('') === w2.join('');
-}
-
-module.exports = { arrayStringsAreEqual };
-```
+[Full problem, code & test cases](exercises/problems/check-if-two-string-arrays-equal.md)
 
 [↑ Index](#question-index)
 
@@ -15585,19 +12383,11 @@ module.exports = { arrayStringsAreEqual };
 
 **Replace Target Value Deeply in JSON Tree**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/replace-target-value-deeply-in-json-tree.md)
+**English:** Recursively copy JSON-like arrays/objects and substitute matching leaf values.
 
-Implement `replaceDeep(node, fromVal, toVal)` and export `{ replaceDeep }`.
+**Hinglish:** Target primitive match par replacement, arrays/records recurse. Original tree mutate nahi, unmatched values remain.
 
-**Solution:**
-
-```js
-function replaceDeep(node, fromVal, toVal) {
-  if (node === fromVal) return toVal; if (!node || typeof node !== 'object') return node; if (Array.isArray(node)) return node.map(x => replaceDeep(x, fromVal, toVal)); const out={}; for(const [k,v] of Object.entries(node)) out[k]=replaceDeep(v, fromVal, toVal); return out;
-}
-
-module.exports = { replaceDeep };
-```
+[Full problem, code & test cases](exercises/problems/replace-target-value-deeply-in-json-tree.md)
 
 [↑ Index](#question-index)
 
@@ -15605,19 +12395,11 @@ module.exports = { replaceDeep };
 
 **Truncate Sentence To K Words**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/truncate-sentence-to-k-words.md)
+**English:** Split sentence into words and take first k, joining as one space-separated string.
 
-Keep only the first `k` space-separated words. Implement `truncateSentence(s, k)` and export `{ truncateSentence }`.
+**Hinglish:** Words split, slice(0,k) aur join. Sentence suffix discard; character-length truncation different hai.
 
-**Solution:**
-
-```js
-function truncateSentence(s, k) {
-  return s.split(' ').slice(0, k).join(' ');
-}
-
-module.exports = { truncateSentence };
-```
+[Full problem, code & test cases](exercises/problems/truncate-sentence-to-k-words.md)
 
 [↑ Index](#question-index)
 
@@ -15625,19 +12407,11 @@ module.exports = { truncateSentence };
 
 **Implement Pull-Based Next Stepper**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-pull-based-next-stepper.md)
+**English:** Capture current value and return an iterator-like record per call until exclusive end.
 
-Implement `createStepper(start, end, step = 1)` and export `{ createStepper }`.
+**Hinglish:** Closure cur start se increment step. cur>=end par done true/value null, otherwise current emit. Positive step assumed.
 
-**Solution:**
-
-```js
-function createStepper(start, end, step = 1) {
-  let cur = start; return () => { if (cur >= end) return { done: true, value: null }; const value = cur; cur += step; return { done: false, value }; };
-}
-
-module.exports = { createStepper };
-```
+[Full problem, code & test cases](exercises/problems/implement-pull-based-next-stepper.md)
 
 [↑ Index](#question-index)
 
@@ -15645,19 +12419,11 @@ module.exports = { createStepper };
 
 **Reconstruct Shuffled Indexed Sentence**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reconstruct-shuffled-indexed-sentence.md)
+**English:** Sort tokens by their final single-digit position, strip each trailing digit, then join in sorted order.
 
-Reconstruct words ending with 1-based position index (e.g., `is2 sentence4 This1 a3`). Implement `sortSentence(s)` and export `{ sortSentence }`.
+**Hinglish:** Each word ka last digit index compare karke sort; suffix hatao aur join. Single-digit positions ka contract hai.
 
-**Solution:**
-
-```js
-function sortSentence(s) {
-  return s.split(' ').sort((a,b)=>a.slice(-1)-b.slice(-1)).map(w=>w.slice(0,-1)).join(' ');
-}
-
-module.exports = { sortSentence };
-```
+[Full problem, code & test cases](exercises/problems/reconstruct-shuffled-indexed-sentence.md)
 
 [↑ Index](#question-index)
 
@@ -15665,19 +12431,11 @@ module.exports = { sortSentence };
 
 **List All Leaf Key Paths**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/list-all-leaf-key-paths.md)
+**English:** Walk nested records building dot-separated prefixes; treat arrays and primitive values as terminal leaves.
 
-Implement `listPaths(obj, prefix = '')` and export `{ listPaths }`.
+**Hinglish:** Each property path parent.key bana kar recurse. Leaf ya array reached toh path output, empty record no leaf.
 
-**Solution:**
-
-```js
-function listPaths(obj, prefix = '') {
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return prefix ? [prefix] : []; const out=[]; for(const [k,v] of Object.entries(obj)) out.push(...listPaths(v, prefix ? prefix+'.'+k : k)); return out;
-}
-
-module.exports = { listPaths };
-```
+[Full problem, code & test cases](exercises/problems/list-all-leaf-key-paths.md)
 
 [↑ Index](#question-index)
 
@@ -15685,19 +12443,11 @@ module.exports = { listPaths };
 
 **Replace Digits With Shifted Characters**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/replace-digits-with-shifted-characters.md)
+**English:** Copy even-position letters and replace each following digit with previous letter shifted by that digit.
 
-Replace odd-indexed digit `d` with character shifted `d` ahead of previous letter. Implement `replaceDigits(s)` and export `{ replaceDigits }`.
+**Hinglish:** 'a1' mein a retain, digit 1 ko a+1=b se replace. Character code arithmetic pair-based contract.
 
-**Solution:**
-
-```js
-function replaceDigits(s) {
-  let out=''; for(let i=0;i<s.length;i++) out += i%2 ? String.fromCharCode(s.charCodeAt(i-1)+Number(s[i])) : s[i]; return out;
-}
-
-module.exports = { replaceDigits };
-```
+[Full problem, code & test cases](exercises/problems/replace-digits-with-shifted-characters.md)
 
 [↑ Index](#question-index)
 
@@ -15705,19 +12455,11 @@ module.exports = { replaceDigits };
 
 **Debounce With Manual Flush Method**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/debounce-with-manual-flush-method.md)
+**English:** Save latest arguments with debounce timeout; flush cancels pending timer and invokes immediately.
 
-Implement `flushDebounce(fn, ms)` and export `{ flushDebounce }`.
+**Hinglish:** Calls timer reset aur args save. flush pending ho toh clear timeout, latest fn ek baar immediately run.
 
-**Solution:**
-
-```js
-function flushDebounce(fn, ms) {
-  let t, lastArgs; const d = (...args) => { lastArgs = args; clearTimeout(t); t = setTimeout(() => { t = null; fn(...lastArgs); }, ms); }; d.flush = () => { if (t) { clearTimeout(t); t = null; fn(...lastArgs); } }; return d;
-}
-
-module.exports = { flushDebounce };
-```
+[Full problem, code & test cases](exercises/problems/debounce-with-manual-flush-method.md)
 
 [↑ Index](#question-index)
 
@@ -15725,19 +12467,11 @@ module.exports = { flushDebounce };
 
 **Remove Adjacent Opposite-Case Pairs**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/remove-adjacent-opposite-case-pairs.md)
+**English:** Use a stack to cancel adjacent same-letter pairs with opposite case, then join survivors.
 
-Remove adjacent lowercase/uppercase pairs of same letter until none remain. Implement `makeGood(s)` and export `{ makeGood }`.
+**Hinglish:** Top aur current same lowercase but different original case ho toh pop; cascading pairs bhi remove.
 
-**Solution:**
-
-```js
-function makeGood(s) {
-  const st=[]; for(const c of s){ const top=st[st.length-1]; if(top && top!==c && top.toLowerCase()===c.toLowerCase()) st.pop(); else st.push(c); } return st.join('');
-}
-
-module.exports = { makeGood };
-```
+[Full problem, code & test cases](exercises/problems/remove-adjacent-opposite-case-pairs.md)
 
 [↑ Index](#question-index)
 
@@ -15745,19 +12479,11 @@ module.exports = { makeGood };
 
 **Retry Only When Predicate Allows**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/retry-only-when-predicate-allows.md)
+**English:** Retry only while failure predicate approves and retry budget remains; otherwise throw.
 
-Implement `retryIf(fn, shouldRetry, max)` and export `{ retryIf }`.
+**Hinglish:** Catch mein shouldRetry(error) aur max attempts check. Dono allowed tab retry, nahi toh original error propagate.
 
-**Solution:**
-
-```js
-function retryIf(fn, shouldRetry, max) {
-  return (async()=>{ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=max || !shouldRetry(e)) throw e; } } })();
-}
-
-module.exports = { retryIf };
-```
+[Full problem, code & test cases](exercises/problems/retry-only-when-predicate-allows.md)
 
 [↑ Index](#question-index)
 
@@ -15765,19 +12491,11 @@ module.exports = { retryIf };
 
 **Count Strings Using Allowed Alphabet**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-strings-using-allowed-alphabet.md)
+**English:** Build Set of allowed characters and count words whose every character belongs to it.
 
-Count words whose characters all exist inside `allowed`. Implement `countConsistentStrings(allowed, words)` and export `{ countConsistentStrings }`.
+**Hinglish:** Each word ke har letter allowed Set mein hona chahiye. Ek disallowed letter word reject.
 
-**Solution:**
-
-```js
-function countConsistentStrings(allowed, words) {
-  const set=new Set(allowed); return words.filter(w=>[...w].every(c=>set.has(c))).length;
-}
-
-module.exports = { countConsistentStrings };
-```
+[Full problem, code & test cases](exercises/problems/count-strings-using-allowed-alphabet.md)
 
 [↑ Index](#question-index)
 
@@ -15785,19 +12503,11 @@ module.exports = { countConsistentStrings };
 
 **Throttle Preserving Final Trailing Call**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/throttle-preserving-final-trailing-call.md)
+**English:** Invoke leading call immediately; while throttled retain latest trailing arguments and replay on next slot.
 
-Implement `throttleTrailing(fn, ms)` and export `{ throttleTrailing }`.
+**Hinglish:** Gate busy par latest args overwrite; timer tick queued call run kar sakta hai and gate next interval extend. Idle par release.
 
-**Solution:**
-
-```js
-function throttleTrailing(fn, ms) {
-  let wait=false, queued=null; return function(...args){ if(!wait){ fn.apply(this,args); wait=true; const step=()=>{ if(queued){ const a=queued; queued=null; fn.apply(this,a); setTimeout(step, ms); } else wait=false; }; setTimeout(step, ms); } else queued=args; };
-}
-
-module.exports = { throttleTrailing };
-```
+[Full problem, code & test cases](exercises/problems/throttle-preserving-final-trailing-call.md)
 
 [↑ Index](#question-index)
 
@@ -15805,19 +12515,11 @@ module.exports = { throttleTrailing };
 
 **Find Final Destination City**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-final-destination-city.md)
+**English:** Collect cities with outgoing paths, then find destination that never appears as a source.
 
-Given `[from, to]` path pairs with no loops, return destination city with no outgoing path. Implement `destCity(paths)` and export `{ destCity }`.
+**Hinglish:** All source cities Set banao, destination list mein absent source city terminal destination hai.
 
-**Solution:**
-
-```js
-function destCity(paths) {
-  const from=new Set(paths.map(p=>p[0])); for(const [,to] of paths) if(!from.has(to)) return to; return '';
-}
-
-module.exports = { destCity };
-```
+[Full problem, code & test cases](exercises/problems/find-final-destination-city.md)
 
 [↑ Index](#question-index)
 
@@ -15825,19 +12527,11 @@ module.exports = { destCity };
 
 **Max 'balloon' Instances From Text**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/max-balloon-instances-from-text.md)
+**English:** Count text letters and calculate minimum available quotient for required balloon character counts.
 
-Count max times word `'balloon'` can be formed using letters of `text`. Implement `maxNumberOfBalloons(text)` and export `{ maxNumberOfBalloons }`.
+**Hinglish:** b,a,n single; l,o double required. Frequencies se min(b,a,n,floor(l/2),floor(o/2)) word count.
 
-**Solution:**
-
-```js
-function maxNumberOfBalloons(text) {
-  const c={}; for(const ch of text) c[ch]=(c[ch]||0)+1; return Math.min(c.b||0, c.a||0, Math.floor((c.l||0)/2), Math.floor((c.o||0)/2), c.n||0);
-}
-
-module.exports = { maxNumberOfBalloons };
-```
+[Full problem, code & test cases](exercises/problems/max-balloon-instances-from-text.md)
 
 [↑ Index](#question-index)
 
@@ -15845,19 +12539,11 @@ module.exports = { maxNumberOfBalloons };
 
 **Credit Card Luhn Checksum Validator**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/credit-card-luhn-checksum-validator.md)
+**English:** Apply Luhn alternating doubling from the right, subtract nine from doubled digits over nine, test sum modulo ten.
 
-Validate numeric card string against the Luhn mod-10 checksum algorithm. Implement `isValidLuhn(num)` and export `{ isValidLuhn }`.
+**Hinglish:** Rightmost se alternate digits double, >9 toh -9. Sum divisible by 10 checksum passes, actual card validity/payment nahi.
 
-**Solution:**
-
-```js
-function isValidLuhn(num) {
-  const s=String(num).replace(/\D/g,''); if(s.length<2) return false; let sum=0, dbl=false; for(let i=s.length-1;i>=0;i--){ let d=+s[i]; if(dbl){ d*=2; if(d>9) d-=9; } sum+=d; dbl=!dbl; } return sum%10===0;
-}
-
-module.exports = { isValidLuhn };
-```
+[Full problem, code & test cases](exercises/problems/credit-card-luhn-checksum-validator.md)
 
 [↑ Index](#question-index)
 
@@ -15865,19 +12551,11 @@ module.exports = { isValidLuhn };
 
 **Check Three Points Are Non-Collinear**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-three-points-are-non-collinear.md)
+**English:** Compute cross product of vectors between three points; nonzero implies noncollinearity.
 
-Return true if 3 `(x, y)` points are distinct and not on one straight line. Implement `isBoomerang(p)` and export `{ isBoomerang }`.
+**Hinglish:** Cross product (x2-x1)*(y3-y1)-(y2-y1)*(x3-x1) zero ho toh straight line. Nonzero par three points collinear nahi.
 
-**Solution:**
-
-```js
-function isBoomerang(p) {
-  return (p[1][0]-p[0][0])*(p[2][1]-p[0][1]) !== (p[2][0]-p[0][0])*(p[1][1]-p[0][1]);
-}
-
-module.exports = { isBoomerang };
-```
+[Full problem, code & test cases](exercises/problems/check-three-points-are-non-collinear.md)
 
 [↑ Index](#question-index)
 
@@ -15885,19 +12563,11 @@ module.exports = { isBoomerang };
 
 **Subtract Sum From Product of Digits**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/subtract-sum-from-product-of-digits.md)
+**English:** Extract digits and calculate their product minus sum.
 
-Compute `(product of digits) - (sum of digits)` for integer `n`. Implement `subtractProductAndSum(n)` and export `{ subtractProductAndSum }`.
+**Hinglish:** Number decimal digits loop, product multiply each digit aur sum add. Output product-sum.
 
-**Solution:**
-
-```js
-function subtractProductAndSum(n) {
-  let p=1,s=0; while(n>0){ const d=n%10; p*=d; s+=d; n=Math.floor(n/10); } return p-s;
-}
-
-module.exports = { subtractProductAndSum };
-```
+[Full problem, code & test cases](exercises/problems/subtract-sum-from-product-of-digits.md)
 
 [↑ Index](#question-index)
 
@@ -15905,19 +12575,11 @@ module.exports = { subtractProductAndSum };
 
 **Maximum Distance Between Adjacent 1 Bits**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-distance-between-adjacent-1-bits.md)
+**English:** Inspect positions of set bits and retain largest distance between consecutive ones.
 
-Return longest distance between consecutive 1 bits in binary representation of `n`. Implement `binaryGap(n)` and export `{ binaryGap }`.
+**Hinglish:** Binary representation scan; previous 1 index remember, next 1 par gap calculate. Largest adjacent set-bit distance.
 
-**Solution:**
-
-```js
-function binaryGap(n) {
-  let last=-1, best=0, idx=0; while(n>0){ if(n&1){ if(last!==-1) best=Math.max(best, idx-last); last=idx; } idx++; n>>>=1; } return best;
-}
-
-module.exports = { binaryGap };
-```
+[Full problem, code & test cases](exercises/problems/maximum-distance-between-adjacent-1-bits.md)
 
 [↑ Index](#question-index)
 
@@ -15925,32 +12587,11 @@ module.exports = { binaryGap };
 
 **Parse Single CSV Row Respecting Quotes**
 
-**Level:** Hard · [Task, tests & files](exercises/problems/parse-single-csv-row-respecting-quotes.md)
+**English:** Parse comma-separated fields with a quoted-state flag, treating doubled quotes as escapes.
 
-Split a CSV row by comma while keeping quoted commas intact. Implement `parseCsvLine(line)` and export `{ parseCsvLine }`.
+**Hinglish:** Quoted segment mein comma literal; doubled quote single quote character. Closing quote/invalid syntax verify, trailing empty field retain.
 
-**Solution:**
-
-```js
-function parseCsvLine(line) {
-  const out=[];let cur='',quoted=false,closed=false;
-  for(let i=0;i<line.length;i++){
-    const c=line[i];
-    if(quoted){
-      if(c!=='"')cur+=c;
-      else if(line[i+1]==='"'){cur+='"';i++;}
-      else{quoted=false;closed=true;}
-    } else if(c===','){out.push(cur);cur='';closed=false;}
-    else if(closed)throw new SyntaxError('Unexpected character after closing quote');
-    else if(c==='"'){if(cur)throw new SyntaxError('Unexpected quote');quoted=true;}
-    else cur+=c;
-  }
-  if(quoted)throw new SyntaxError('Unclosed quote');
-  out.push(cur);return out;
-}
-
-module.exports = { parseCsvLine };
-```
+[Full problem, code & test cases](exercises/problems/parse-single-csv-row-respecting-quotes.md)
 
 [↑ Index](#question-index)
 
@@ -15958,19 +12599,11 @@ module.exports = { parseCsvLine };
 
 **Distribute Candies Max Variety**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/distribute-candies-max-variety.md)
+**English:** Maximize distinct candy types subject to half-total share, using Set cardinality.
 
-Alice eats `n/2` candies. Return max distinct candy types she can eat. Implement `distributeCandies(candyType)` and export `{ distributeCandies }`.
+**Hinglish:** Unique candy types count aur maximum n/2 candies allowed; smaller value max variety.
 
-**Solution:**
-
-```js
-function distributeCandies(candyType) {
-  return Math.min(new Set(candyType).size, candyType.length / 2);
-}
-
-module.exports = { distributeCandies };
-```
+[Full problem, code & test cases](exercises/problems/distribute-candies-max-variety.md)
 
 [↑ Index](#question-index)
 
@@ -15978,19 +12611,11 @@ module.exports = { distributeCandies };
 
 **Parse Key-Value Config String**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/parse-key-value-config-string.md)
+**English:** Split text into lines, ignore blank/comments, parse first equals into key and value.
 
-Parse lines like `PORT=3000` ignoring `#` comments and blank lines. Implement `parseEnvText(txt)` and export `{ parseEnvText }`.
+**Hinglish:** Line trim; '#' comment skip. First '=' se key aur remaining value split, whitespace trim. Trusted simple config parser.
 
-**Solution:**
-
-```js
-function parseEnvText(txt) {
-  const out={}; for(const raw of txt.split(/\r?\n/)){ const line=raw.trim(); if(!line||line.startsWith('#')) continue; const idx=line.indexOf('='); if(idx!==-1) out[line.slice(0,idx).trim()]=line.slice(idx+1).trim(); } return out;
-}
-
-module.exports = { parseEnvText };
-```
+[Full problem, code & test cases](exercises/problems/parse-key-value-config-string.md)
 
 [↑ Index](#question-index)
 
@@ -15998,19 +12623,11 @@ module.exports = { parseEnvText };
 
 **Longest Harmonious Subsequence**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/longest-harmonious-subsequence.md)
+**English:** Count frequencies and maximize combined count for value v and v+1 when both exist.
 
-Find longest subsequence where `max - min === 1`. Implement `findLHS(nums)` and export `{ findLHS }`.
+**Hinglish:** Harmonious subsequence max-min exactly 1. Frequency Map mein adjacent values ke counts sum ka maximum.
 
-**Solution:**
-
-```js
-function findLHS(nums) {
-  const m=new Map(); for(const x of nums) m.set(x,(m.get(x)||0)+1); let best=0; for(const [k,v] of m) if(m.has(k+1)) best=Math.max(best, v+m.get(k+1)); return best;
-}
-
-module.exports = { findLHS };
-```
+[Full problem, code & test cases](exercises/problems/longest-harmonious-subsequence.md)
 
 [↑ Index](#question-index)
 
@@ -16018,19 +12635,11 @@ module.exports = { findLHS };
 
 **Validate IPv4 Address Format**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/validate-ipv4-address-format.md)
+**English:** Require four decimal parts, reject leading zeros except zero, and validate 0–255 range.
 
-Verify IPv4 string has 4 decimal octets `0..255` with no leading zeroes. Implement `isValidIPv4(ip)` and export `{ isValidIPv4 }`.
+**Hinglish:** IPv4 dot split exactly 4; digit syntax no extra leading zeros, each <=255. Network ownership validation nahi.
 
-**Solution:**
-
-```js
-function isValidIPv4(ip) {
-  const parts=String(ip).split('.'); if(parts.length!==4) return false; return parts.every(p=>/^(0|[1-9]\d*)$/.test(p)&&Number(p)<=255);
-}
-
-module.exports = { isValidIPv4 };
-```
+[Full problem, code & test cases](exercises/problems/validate-ipv4-address-format.md)
 
 [↑ Index](#question-index)
 
@@ -16038,19 +12647,11 @@ module.exports = { isValidIPv4 };
 
 **Shortest Subarray Matching Array Degree**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/shortest-subarray-matching-array-degree.md)
+**English:** Track first/last positions and occurrence count per value; choose smallest span among max-frequency values.
 
-Find shortest contiguous subarray sharing maximum frequency degree of `nums`. Implement `findShortestSubArray(nums)` and export `{ findShortestSubArray }`.
+**Hinglish:** Degree highest frequency. Same degree wale each value ke first-last span min select, shortest subarray ka length.
 
-**Solution:**
-
-```js
-function findShortestSubArray(nums) {
-  const cnt=new Map(), first=new Map(); let deg=0, best=0; nums.forEach((n,i)=>{ if(!first.has(n)) first.set(n,i); const c=(cnt.get(n)||0)+1; cnt.set(n,c); if(c>deg){deg=c; best=i-first.get(n)+1;} else if(c===deg) best=Math.min(best, i-first.get(n)+1); }); return best;
-}
-
-module.exports = { findShortestSubArray };
-```
+[Full problem, code & test cases](exercises/problems/shortest-subarray-matching-array-degree.md)
 
 [↑ Index](#question-index)
 
@@ -16058,19 +12659,11 @@ module.exports = { findShortestSubArray };
 
 **Validate 3 or 6 Digit Hex Color Code**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/validate-3-or-6-digit-hex-color-code.md)
+**English:** Match leading hash with exactly three or six hexadecimal characters under the specified color format.
 
-Return true if string matches `#fff` or `#7c3aed` case-insensitively. Implement `isHexColor(s)` and export `{ isHexColor }`.
+**Hinglish:** Hash ke baad exactly 3 ya 6 hex digits regex se verify karo. CSS named colors aur alpha variants is contract mein nahi.
 
-**Solution:**
-
-```js
-function isHexColor(s) {
-  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(String(s));
-}
-
-module.exports = { isHexColor };
-```
+[Full problem, code & test cases](exercises/problems/validate-3-or-6-digit-hex-color-code.md)
 
 [↑ Index](#question-index)
 
@@ -16078,19 +12671,11 @@ module.exports = { isHexColor };
 
 **Array Partition Maximizing Pair Minimums**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/array-partition-maximizing-pair-minimums.md)
+**English:** Sort array and sum smaller value of each adjacent pair to maximize total pair minima.
 
-Group `2n` numbers into pairs maximizing sum of pair minimums. Implement `arrayPairSum(nums)` and export `{ arrayPairSum }`.
+**Hinglish:** Ascending sort ke positions 0,2,4,... pair min. Adjacent pairing greedy maximum min sum.
 
-**Solution:**
-
-```js
-function arrayPairSum(nums) {
-  const s=[...nums].sort((a,b)=>a-b); let sum=0; for(let i=0;i<s.length;i+=2) sum+=s[i]; return sum;
-}
-
-module.exports = { arrayPairSum };
-```
+[Full problem, code & test cases](exercises/problems/array-partition-maximizing-pair-minimums.md)
 
 [↑ Index](#question-index)
 
@@ -16098,19 +12683,11 @@ module.exports = { arrayPairSum };
 
 **Compact Count Formatter (1.2K / 3.4M)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/compact-count-formatter-1-2k-3-4m.md)
+**English:** Scale counts at thousand/million thresholds and round to one decimal, otherwise output original number text.
 
-Format count into compact string (`K`, `M`) rounded to 1 decimal. Implement `formatCompact(n)` and export `{ formatCompact }`.
+**Hinglish:** 1000 se upar K aur million se upar M unit choose karo. One decimal tak rounded display hai, exact raw count nahi.
 
-**Solution:**
-
-```js
-function formatCompact(n) {
-  if(n>=1e6) return Number((n/1e6).toFixed(1))+'M'; if(n>=1e3) return Number((n/1e3).toFixed(1))+'K'; return String(n);
-}
-
-module.exports = { formatCompact };
-```
+[Full problem, code & test cases](exercises/problems/compact-count-formatter-1-2k-3-4m.md)
 
 [↑ Index](#question-index)
 
@@ -16118,19 +12695,11 @@ module.exports = { formatCompact };
 
 **Baseball Game Score Stack**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/baseball-game-score-stack.md)
+**English:** Simulate score operations: numeric push, plus last two sum, double last, cancel last; sum stack.
 
-Simulate score ops (`+` sum prev two, `D` double prev, `C` invalidate prev, number add). Implement `calPoints(ops)` and export `{ calPoints }`.
+**Hinglish:** Baseball record history stack use karo. C pop, D top double, '+' last two add, final valid scores sum.
 
-**Solution:**
-
-```js
-function calPoints(ops) {
-  const st=[]; for(const o of ops){ if(o==='+') st.push(st[st.length-1]+st[st.length-2]); else if(o==='D') st.push(st[st.length-1]*2); else if(o==='C') st.pop(); else st.push(Number(o)); } return st.reduce((a,b)=>a+b,0);
-}
-
-module.exports = { calPoints };
-```
+[Full problem, code & test cases](exercises/problems/baseball-game-score-stack.md)
 
 [↑ Index](#question-index)
 
@@ -16138,19 +12707,11 @@ module.exports = { calPoints };
 
 **Crawler Log Folder Depth**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/crawler-log-folder-depth.md)
+**English:** Track folder depth, parent navigation reducing depth but never below root, stay ignored.
 
-Compute minimum steps back to main folder given `../`, `./`, `dir/` ops. Implement `minOperationsFolder(logs)` and export `{ minOperationsFolder }`.
+**Hinglish:** ../ par depth reduce but zero se neeche nahi, ./ same, child par increase. Root tak required operations current depth hai.
 
-**Solution:**
-
-```js
-function minOperationsFolder(logs) {
-  let d=0; for(const l of logs){ if(l==='../') d=Math.max(0,d-1); else if(l!=='./') d++; } return d;
-}
-
-module.exports = { minOperationsFolder };
-```
+[Full problem, code & test cases](exercises/problems/crawler-log-folder-depth.md)
 
 [↑ Index](#question-index)
 
@@ -16158,19 +12719,11 @@ module.exports = { minOperationsFolder };
 
 **Max Score Splitting Binary String**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/max-score-splitting-binary-string.md)
+**English:** For each valid split between characters, maximize left zero count plus right one count.
 
-Split `0`/`1` string into two non-empty halves maximizing zerosLeft + onesRight. Implement `maxScoreSplit(s)` and export `{ maxScoreSplit }`.
+**Hinglish:** Split both nonempty. Left move par zero count add, right se removed one subtract, best score.
 
-**Solution:**
-
-```js
-function maxScoreSplit(s) {
-  let ones=0; for(const c of s) if(c==='1') ones++; let zeros=0, best=0; for(let i=0;i<s.length-1;i++){ if(s[i]==='0') zeros++; else ones--; best=Math.max(best, zeros+ones); } return best;
-}
-
-module.exports = { maxScoreSplit };
-```
+[Full problem, code & test cases](exercises/problems/max-score-splitting-binary-string.md)
 
 [↑ Index](#question-index)
 
@@ -16178,19 +12731,11 @@ module.exports = { maxScoreSplit };
 
 **Min Flips for Alternating Binary String**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/min-flips-for-alternating-binary-string.md)
+**English:** Compare with alternating 0101 and 1010 patterns and take smaller mismatch count.
 
-Find min flips to make `0`/`1` string alternate (`0101...` or `1010...`). Implement `minOperationsAlt(s)` and export `{ minOperationsAlt }`.
+**Hinglish:** Binary string ko 0101 aur 1010 patterns se compare karo. Har mismatch ek flip; dono counts ka minimum answer.
 
-**Solution:**
-
-```js
-function minOperationsAlt(s) {
-  let f0=0; for(let i=0;i<s.length;i++) if(Number(s[i]) !== i%2) f0++; return Math.min(f0, s.length-f0);
-}
-
-module.exports = { minOperationsAlt };
-```
+[Full problem, code & test cases](exercises/problems/min-flips-for-alternating-binary-string.md)
 
 [↑ Index](#question-index)
 
@@ -16198,19 +12743,11 @@ module.exports = { minOperationsAlt };
 
 **Count Vowel Strings in Range**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-vowel-strings-in-range.md)
+**English:** Count selected-range words whose first and last letter both belong to lowercase vowel set.
 
-Count strings in `[left..right]` starting and ending with a vowel. Implement `vowelStrings(words, l, r)` and export `{ vowelStrings }`.
+**Hinglish:** Indices l..r inclusive, w[0] aur last char vowels hon toh count++. Middle letters irrelevant.
 
-**Solution:**
-
-```js
-function vowelStrings(words, l, r) {
-  const v=new Set('aeiou'); let c=0; for(let i=l;i<=r;i++){ const w=words[i]; if(v.has(w[0])&&v.has(w[w.length-1])) c++; } return c;
-}
-
-module.exports = { vowelStrings };
-```
+[Full problem, code & test cases](exercises/problems/count-vowel-strings-in-range.md)
 
 [↑ Index](#question-index)
 
@@ -16218,19 +12755,11 @@ module.exports = { vowelStrings };
 
 **Implement Array-Backed Min Priority Queue**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/implement-array-backed-min-priority-queue.md)
+**English:** Maintain array-backed min heap using bubble-up on push and sift-down on pop.
 
-Support `push(v)` and `pop()` always removing minimum element cleanly. Implement `createMinPQ()` and export `{ createMinPQ }`.
+**Hinglish:** New item end aur parent se swap until heap valid. Pop root minimum, last root par move aur smaller child se sift.
 
-**Solution:**
-
-```js
-function createMinPQ() {
-  const h=[]; return { push(v){ h.push(v); let i=h.length-1; while(i>0){ const p=(i-1)>>1; if(h[p]<=h[i]) break; [h[p],h[i]]=[h[i],h[p]]; i=p; } }, pop(){ if(!h.length) return null; const top=h[0], last=h.pop(); if(h.length){ h[0]=last; let i=0; while(true){ let l=2*i+1,r=2*i+2,s=i; if(l<h.length&&h[l]<h[s])s=l; if(r<h.length&&h[r]<h[s])s=r; if(s===i)break; [h[i],h[s]]=[h[s],h[i]]; i=s; } } return top; }, size:()=>h.length };
-}
-
-module.exports = { createMinPQ };
-```
+[Full problem, code & test cases](exercises/problems/implement-array-backed-min-priority-queue.md)
 
 [↑ Index](#question-index)
 
@@ -16238,19 +12767,11 @@ module.exports = { createMinPQ };
 
 **Sum of Unique Elements**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-of-unique-elements.md)
+**English:** Count frequencies, then sum values occurring exactly once.
 
-Sum integers appearing exactly once in `nums`. Implement `sumOfUnique(nums)` and export `{ sumOfUnique }`.
+**Hinglish:** Frequency Map banao, count===1 wale numbers add; duplicate group total omit.
 
-**Solution:**
-
-```js
-function sumOfUnique(nums) {
-  const m=new Map(); for(const x of nums) m.set(x,(m.get(x)||0)+1); let s=0; for(const [k,v] of m) if(v===1) s+=k; return s;
-}
-
-module.exports = { sumOfUnique };
-```
+[Full problem, code & test cases](exercises/problems/sum-of-unique-elements.md)
 
 [↑ Index](#question-index)
 
@@ -16258,19 +12779,11 @@ module.exports = { sumOfUnique };
 
 **Implement Bounded Call History Ring**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/implement-bounded-call-history-ring.md)
+**English:** Append call records and drop oldest when capacity exceeded; return a copy of recent history.
 
-Keep at most latest `cap` entries via `log(item)` and `recent()`. Implement `createHistory(cap)` and export `{ createHistory }`.
+**Hinglish:** Bounded history array mein log add, length>cap toh shift. recent() copy, older records discarded.
 
-**Solution:**
-
-```js
-function createHistory(cap) {
-  const arr=[]; return { log(x){ arr.push(x); if(arr.length>cap) arr.shift(); }, recent:()=>[...arr] };
-}
-
-module.exports = { createHistory };
-```
+[Full problem, code & test cases](exercises/problems/implement-bounded-call-history-ring.md)
 
 [↑ Index](#question-index)
 
@@ -16278,19 +12791,11 @@ module.exports = { createHistory };
 
 **Element Sum Minus Digit Sum**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/element-sum-minus-digit-sum.md)
+**English:** Sum original array values and total of their decimal digits, then return absolute difference.
 
-Return `|sum(elements) - sum(all digits)|`. Implement `differenceOfSum(nums)` and export `{ differenceOfSum }`.
+**Hinglish:** Element sum alag; each number ke digits add karke digit sum. Dono difference absolute.
 
-**Solution:**
-
-```js
-function differenceOfSum(nums) {
-  let es=0, ds=0; for(let n of nums){ es+=n; while(n>0){ds+=n%10; n=Math.floor(n/10);} } return Math.abs(es-ds);
-}
-
-module.exports = { differenceOfSum };
-```
+[Full problem, code & test cases](exercises/problems/element-sum-minus-digit-sum.md)
 
 [↑ Index](#question-index)
 
@@ -16298,19 +12803,11 @@ module.exports = { differenceOfSum };
 
 **Left and Right Sum Differences**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/left-and-right-sum-differences.md)
+**English:** Maintain prefix total and derive suffix total, storing absolute left/right sum difference per index.
 
-For each index `i`, compute `|leftSum[i] - rightSum[i]|`. Implement `leftRightDifference(nums)` and export `{ leftRightDifference }`.
+**Hinglish:** Total sum available; right=total-left-current. abs(left-right) output aur left update.
 
-**Solution:**
-
-```js
-function leftRightDifference(nums) {
-  const tot=nums.reduce((a,b)=>a+b,0); let l=0; return nums.map(x=>{ const r=tot-l-x; const d=Math.abs(l-r); l+=x; return d; });
-}
-
-module.exports = { leftRightDifference };
-```
+[Full problem, code & test cases](exercises/problems/left-and-right-sum-differences.md)
 
 [↑ Index](#question-index)
 
@@ -16318,19 +12815,11 @@ module.exports = { leftRightDifference };
 
 **Invert Object Mapping Key -> Array of Tags**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/invert-object-mapping-key-array-of-tags.md)
+**English:** For each original key and its tag list, append that key to the tag's output group.
 
-Convert `{ u1: ['js','react'], u2: ['js'] }` into `{ js: ['u1','u2'], react: ['u1'] }`. Implement `invertGroups(obj)` and export `{ invertGroups }`.
+**Hinglish:** Reverse mapping: category->tags list ko tag->categories list mein convert. Shared tag multiple keys collect.
 
-**Solution:**
-
-```js
-function invertGroups(obj) {
-  const out={}; for(const [k,list] of Object.entries(obj)) for(const tag of list) (out[tag]||=[]).push(k); return out;
-}
-
-module.exports = { invertGroups };
-```
+[Full problem, code & test cases](exercises/problems/invert-object-mapping-key-array-of-tags.md)
 
 [↑ Index](#question-index)
 
@@ -16338,19 +12827,11 @@ module.exports = { invertGroups };
 
 **Buy Two Chocolates Leaving Non-Negative Money**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/buy-two-chocolates-leaving-non-negative-money.md)
+**English:** Find two smallest prices; buy if their sum fits money, otherwise retain all money.
 
-If two cheapest chocolates cost `<= money`, return leftover money; else return `money`. Implement `buyChoco(prices, money)` and export `{ buyChoco }`.
+**Hinglish:** Cheapest two chocolates choose, total<=money toh remaining money-total; warna full amount return.
 
-**Solution:**
-
-```js
-function buyChoco(prices, money) {
-  let m1=Infinity, m2=Infinity; for(const p of prices){ if(p<m1){m2=m1;m1=p;} else if(p<m2) m2=p; } return m1+m2<=money ? money-m1-m2 : money;
-}
-
-module.exports = { buyChoco };
-```
+[Full problem, code & test cases](exercises/problems/buy-two-chocolates-leaving-non-negative-money.md)
 
 [↑ Index](#question-index)
 
@@ -16358,19 +12839,11 @@ module.exports = { buyChoco };
 
 **K Weakest Rows in Binary Matrix**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/k-weakest-rows-in-binary-matrix.md)
+**English:** Count soldiers per row and sort row indices by count then original index.
 
-Rank matrix rows by number of 1s ascending, tie-breaking by row index. Implement `kWeakestRows(mat, k)` and export `{ kWeakestRows }`.
+**Hinglish:** Rows ki 1s count, weakness ascending and tie smaller row index. First k indices output.
 
-**Solution:**
-
-```js
-function kWeakestRows(mat, k) {
-  return mat.map((r,i)=>[r.reduce((a,b)=>a+b,0), i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,k).map(x=>x[1]);
-}
-
-module.exports = { kWeakestRows };
-```
+[Full problem, code & test cases](exercises/problems/k-weakest-rows-in-binary-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -16378,19 +12851,11 @@ module.exports = { kWeakestRows };
 
 **Build Numeric Frequency Histogram By Bucket Size**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/build-numeric-frequency-histogram-by-bucket-size.md)
+**English:** Map every value to bucket lower bound floor(value/size)*size and increment count.
 
-Count items grouped into bucket floor intervals (`Math.floor(n/size)*size`). Implement `bucketHistogram(nums, size)` and export `{ bucketHistogram }`.
+**Hinglish:** Bucket boundaries fixed size; negative numbers floor correctly lower range. Every count bucket key mein.
 
-**Solution:**
-
-```js
-function bucketHistogram(nums, size) {
-  const out={}; for(const n of nums){ const b=Math.floor(n/size)*size; out[b]=(out[b]||0)+1; } return out;
-}
-
-module.exports = { bucketHistogram };
-```
+[Full problem, code & test cases](exercises/problems/build-numeric-frequency-histogram-by-bucket-size.md)
 
 [↑ Index](#question-index)
 
@@ -16398,19 +12863,11 @@ module.exports = { bucketHistogram };
 
 **Count Negative Numbers in Sorted Matrix**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-negative-numbers-in-sorted-matrix.md)
+**English:** Scan from upper-right corner of a nonincreasing matrix; a negative cell means all cells below in that column are negative.
 
-Count negative numbers in row/col descending sorted matrix. Implement `countNegatives(grid)` and export `{ countNegatives }`.
+**Hinglish:** Top-right se scan. Negative mila toh neeche remaining rows ka count add aur left move; nonnegative par down move.
 
-**Solution:**
-
-```js
-function countNegatives(grid) {
-  let cnt=0, r=0, c=grid[0].length-1; while(r<grid.length&&c>=0){ if(grid[r][c]<0){ cnt+=grid.length-r; c--; } else r++; } return cnt;
-}
-
-module.exports = { countNegatives };
-```
+[Full problem, code & test cases](exercises/problems/count-negative-numbers-in-sorted-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -16418,19 +12875,11 @@ module.exports = { countNegatives };
 
 **Compute Weighted Average Value**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/compute-weighted-average-value.md)
+**English:** Compute weighted value sum divided by total weight, returning zero for zero total weight and two-decimal rounding.
 
-Compute weighted average `sum(v * w) / sum(w)` rounded to 2 decimals. Implement `weightedAvg(items)` and export `{ weightedAvg }`.
+**Hinglish:** Sum(v*w)/sum(w) se weighted measure calculate karo. Total weight zero ho toh zero; otherwise 2 decimal rounding.
 
-**Solution:**
-
-```js
-function weightedAvg(items) {
-  const tw=items.reduce((s,x)=>s+x.w,0); if(!tw) return 0; const sum=items.reduce((s,x)=>s+x.v*x.w,0); return Number((sum/tw).toFixed(2));
-}
-
-module.exports = { weightedAvg };
-```
+[Full problem, code & test cases](exercises/problems/compute-weighted-average-value.md)
 
 [↑ Index](#question-index)
 
@@ -16438,19 +12887,11 @@ module.exports = { weightedAvg };
 
 **Check Toeplitz Diagonal Matrix**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-toeplitz-diagonal-matrix.md)
+**English:** Compare each nonfirst-row/nonfirst-column element to its upper-left diagonal neighbor.
 
-Return true if every top-left to bottom-right diagonal holds identical values. Implement `isToeplitzMatrix(m)` and export `{ isToeplitzMatrix }`.
+**Hinglish:** Toeplitz mein down-right diagonals same value hote hain. m[r][c] !== m[r-1][c-1] toh false.
 
-**Solution:**
-
-```js
-function isToeplitzMatrix(m) {
-  for(let r=1;r<m.length;r++) for(let c=1;c<m[0].length;c++) if(m[r][c]!==m[r-1][c-1]) return false; return true;
-}
-
-module.exports = { isToeplitzMatrix };
-```
+[Full problem, code & test cases](exercises/problems/check-toeplitz-diagonal-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -16458,19 +12899,11 @@ module.exports = { isToeplitzMatrix };
 
 **Lucky Numbers in Matrix (Min Row, Max Col)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/lucky-numbers-in-matrix-min-row-max-col.md)
+**English:** Calculate each row minimum and each column maximum; return values satisfying both in the defined distinct-value domain.
 
-Return elements minimum in their row and maximum in their column. Implement `luckyNumbers(m)` and export `{ luckyNumbers }`.
+**Hinglish:** Row mins nikalo aur column maxima check. Dono sets common value lucky number (distinct input assumption).
 
-**Solution:**
-
-```js
-function luckyNumbers(m) {
-  const rowMins=m.map(r=>Math.min(...r)); const out=[]; for(let c=0;c<m[0].length;c++){ let colMax=-Infinity; for(let r=0;r<m.length;r++) colMax=Math.max(colMax,m[r][c]); if(rowMins.includes(colMax)) out.push(colMax); } return out;
-}
-
-module.exports = { luckyNumbers };
-```
+[Full problem, code & test cases](exercises/problems/lucky-numbers-in-matrix-min-row-max-col.md)
 
 [↑ Index](#question-index)
 
@@ -16478,19 +12911,11 @@ module.exports = { luckyNumbers };
 
 **Sliding Window Average Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/sliding-window-average-array.md)
+**English:** Maintain rolling sum of last k numbers and report rounded average for each complete window.
 
-Compute averages of each contiguous `k`-length subarray rounded to 2 decimals. Implement `movingAvg(nums, k)` and export `{ movingAvg }`.
+**Hinglish:** Right element add aur index>=k par outgoing subtract; full k window sum/k ko two decimal round.
 
-**Solution:**
-
-```js
-function movingAvg(nums, k) {
-  if(k<=0||k>nums.length) return []; let win=0; const out=[]; for(let i=0;i<nums.length;i++){ win+=nums[i]; if(i>=k) win-=nums[i-k]; if(i>=k-1) out.push(Number((win/k).toFixed(2))); } return out;
-}
-
-module.exports = { movingAvg };
-```
+[Full problem, code & test cases](exercises/problems/sliding-window-average-array.md)
 
 [↑ Index](#question-index)
 
@@ -16498,19 +12923,11 @@ module.exports = { movingAvg };
 
 **Compute Island Perimeter in Grid**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/compute-island-perimeter-in-grid.md)
+**English:** Count four boundary edges per land cell minus shared interior edges.
 
-Compute total perimeter of connected 1 cells in binary matrix. Implement `islandPerimeter(g)` and export `{ islandPerimeter }`.
+**Hinglish:** Har land cell chaar edges deta hai; neighboring land ke shared edges remove karo. Water ya boundary wali sides perimeter mein.
 
-**Solution:**
-
-```js
-function islandPerimeter(g) {
-  let p=0; for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]===1){ p+=4; if(r>0&&g[r-1][c]) p-=2; if(c>0&&g[r][c-1]) p-=2; } return p;
-}
-
-module.exports = { islandPerimeter };
-```
+[Full problem, code & test cases](exercises/problems/compute-island-perimeter-in-grid.md)
 
 [↑ Index](#question-index)
 
@@ -16518,19 +12935,11 @@ module.exports = { islandPerimeter };
 
 **Reshape Matrix Dimensions Safely**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reshape-matrix-dimensions-safely.md)
+**English:** Check total element counts match, then map flattened elements into target row/column dimensions; otherwise return original.
 
-Reshape `m` into `r × c` matrix in row-major order if element count matches, else return original. Implement `matrixReshape(m, r, c)` and export `{ matrixReshape }`.
+**Hinglish:** Old rows*cols equals required dimensions ho toh flatten and chunk; mismatch original matrix return.
 
-**Solution:**
-
-```js
-function matrixReshape(m, r, c) {
-  const flat=m.flat(); if(flat.length!==r*c) return m; const out=[]; for(let i=0;i<flat.length;i+=c) out.push(flat.slice(i,i+c)); return out;
-}
-
-module.exports = { matrixReshape };
-```
+[Full problem, code & test cases](exercises/problems/reshape-matrix-dimensions-safely.md)
 
 [↑ Index](#question-index)
 
@@ -16538,19 +12947,11 @@ module.exports = { matrixReshape };
 
 **Maximum Words Found in Sentences**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-words-found-in-sentences.md)
+**English:** Split each sentence into words and retain maximum count.
 
-Return max number of space-separated words in any single sentence. Implement `mostWordsFound(sentences)` and export `{ mostWordsFound }`.
+**Hinglish:** Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
 
-**Solution:**
-
-```js
-function mostWordsFound(sentences) {
-  return Math.max(0, ...sentences.map(s=>s.trim().split(/\s+/).length));
-}
-
-module.exports = { mostWordsFound };
-```
+[Full problem, code & test cases](exercises/problems/maximum-words-found-in-sentences.md)
 
 [↑ Index](#question-index)
 
@@ -16558,19 +12959,11 @@ module.exports = { mostWordsFound };
 
 **Goal Parser Interpretation**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/goal-parser-interpretation.md)
+**English:** Replace '()' with o and '(al)' with al, leaving G tokens untouched.
 
-Interpret `G`->`G`, `()`->`o`, `(al)`->`al`. Implement `interpretGoal(cmd)` and export `{ interpretGoal }`.
+**Hinglish:** Goal command encoded forms fixed replacements se decode: G same, ()->o, (al)->al.
 
-**Solution:**
-
-```js
-function interpretGoal(cmd) {
-  return cmd.replace(/\(\)/g, 'o').replace(/\(al\)/g, 'al');
-}
-
-module.exports = { interpretGoal };
-```
+[Full problem, code & test cases](exercises/problems/goal-parser-interpretation.md)
 
 [↑ Index](#question-index)
 
@@ -16578,19 +12971,11 @@ module.exports = { interpretGoal };
 
 **Defang IPv4 Address Safely**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/defang-ipv4-address-safely.md)
+**English:** Replace every dot in IPv4 text with bracketed dot.
 
-Replace every `.` in IPv4 string with `[.]`. Implement `defangIPaddr(ip)` and export `{ defangIPaddr }`.
+**Hinglish:** String '.' ko '[.]' replace; ye defanged display hai, address validity validate nahi.
 
-**Solution:**
-
-```js
-function defangIPaddr(ip) {
-  return ip.split('.').join('[.]');
-}
-
-module.exports = { defangIPaddr };
-```
+[Full problem, code & test cases](exercises/problems/defang-ipv4-address-safely.md)
 
 [↑ Index](#question-index)
 
@@ -16598,19 +12983,11 @@ module.exports = { defangIPaddr };
 
 **Check All 'a' Appear Before 'b'**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-all-a-appear-before-b.md)
+**English:** For strings consisting only of a and b, reject any adjacent ba transition.
 
-Return true if every `'a'` comes before every `'b'` in string. Implement `checkABeforeB(s)` and export `{ checkABeforeB }`.
+**Hinglish:** Agar 'ba' substring hai toh b ke baad a aaya, order invalid. Sirf a/b input mein ba absent means all a before b.
 
-**Solution:**
-
-```js
-function checkABeforeB(s) {
-  return !s.includes('ba');
-}
-
-module.exports = { checkABeforeB };
-```
+[Full problem, code & test cases](exercises/problems/check-all-a-appear-before-b.md)
 
 [↑ Index](#question-index)
 
@@ -16618,19 +12995,11 @@ module.exports = { checkABeforeB };
 
 **Count Pairs Whose Sum Less Than Target**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/count-pairs-whose-sum-less-than-target.md)
+**English:** Sort a copy, then use two pointers: when smallest plus largest is below target, all intermediate pairs with smallest also qualify.
 
-Count `i < j` pairs where `nums[i] + nums[j] < target`. Implement `countPairsLess(nums, target)` and export `{ countPairsLess }`.
+**Hinglish:** Sorted endpoints ka sum<target ho toh left ke saath right-left pairs valid, count add aur left++; otherwise right--.
 
-**Solution:**
-
-```js
-function countPairsLess(nums, target) {
-  const s=[...nums].sort((a,b)=>a-b); let l=0,r=s.length-1,c=0; while(l<r){ if(s[l]+s[r]<target){ c+=r-l; l++; } else r--; } return c;
-}
-
-module.exports = { countPairsLess };
-```
+[Full problem, code & test cases](exercises/problems/count-pairs-whose-sum-less-than-target.md)
 
 [↑ Index](#question-index)
 
@@ -16638,19 +13007,11 @@ module.exports = { countPairsLess };
 
 **Merge Strings Alternately**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/merge-strings-alternately.md)
+**English:** Alternate available characters from both strings and append any remaining tail.
 
-Interleave characters from `word1` and `word2`, appending remaining suffix. Implement `mergeAlternately(w1, w2)` and export `{ mergeAlternately }`.
+**Hinglish:** i se first char, second char push; shorter exhausted hone par longer remainder continue.
 
-**Solution:**
-
-```js
-function mergeAlternately(w1, w2) {
-  let out='', n=Math.max(w1.length,w2.length); for(let i=0;i<n;i++){ if(i<w1.length) out+=w1[i]; if(i<w2.length) out+=w2[i]; } return out;
-}
-
-module.exports = { mergeAlternately };
-```
+[Full problem, code & test cases](exercises/problems/merge-strings-alternately.md)
 
 [↑ Index](#question-index)
 
@@ -16658,19 +13019,11 @@ module.exports = { mergeAlternately };
 
 **Reverse Only Vowels of a String**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reverse-only-vowels-of-a-string.md)
+**English:** Swap vowels at left/right positions while skipping consonants and preserving their indices.
 
-Reverse only vowels `a,e,i,o,u` (upper or lower) in string. Implement `reverseVowels(s)` and export `{ reverseVowels }`.
+**Hinglish:** Left/right vowel positions find karo aur swap. Non-vowels skip hote hain, so consonants apni positions par remain.
 
-**Solution:**
-
-```js
-function reverseVowels(s) {
-  const v=new Set('aeiouAEIOU'), a=s.split(''); let l=0,r=a.length-1; while(l<r){ if(!v.has(a[l])) l++; else if(!v.has(a[r])) r--; else { [a[l],a[r]]=[a[r],a[l]]; l++;r--; } } return a.join('');
-}
-
-module.exports = { reverseVowels };
-```
+[Full problem, code & test cases](exercises/problems/reverse-only-vowels-of-a-string.md)
 
 [↑ Index](#question-index)
 
@@ -16678,19 +13031,11 @@ module.exports = { reverseVowels };
 
 **Apply Operations to Array (Merge & Shift Zeroes)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/apply-operations-to-array-merge-shift-zeroes.md)
+**English:** Merge adjacent equal values by doubling the first and zeroing the second, then move nonzeros forward.
 
-Double adjacent equals (`nums[i]*=2, nums[i+1]=0`) then push zeroes right. Implement `applyArrayOps(nums)` and export `{ applyArrayOps }`.
+**Hinglish:** Left-to-right equal neighbors par x*=2 and next=0; phir all zeros end mein compact stable nonzero order.
 
-**Solution:**
-
-```js
-function applyArrayOps(nums) {
-  const a=[...nums]; for(let i=0;i<a.length-1;i++) if(a[i]===a[i+1]&&a[i]!==0){a[i]*=2;a[i+1]=0;} const non=a.filter(Boolean); return [...non, ...new Array(a.length-non.length).fill(0)];
-}
-
-module.exports = { applyArrayOps };
-```
+[Full problem, code & test cases](exercises/problems/apply-operations-to-array-merge-shift-zeroes.md)
 
 [↑ Index](#question-index)
 
@@ -16698,19 +13043,11 @@ module.exports = { applyArrayOps };
 
 **Find First Palindromic String in Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-first-palindromic-string-in-array.md)
+**English:** Scan words in order and return the first that equals its reversed text.
 
-Return the first string inside `words` that reads identically forwards and backwards. Implement `firstPalindrome(words)` and export `{ firstPalindrome }`.
+**Hinglish:** Har word palindrome check; pehla matching return. None ho toh empty string.
 
-**Solution:**
-
-```js
-function firstPalindrome(words) {
-  const isP=w=>{let l=0,r=w.length-1;while(l<r)if(w[l++]!==w[r--])return false;return true;}; return words.find(isP) || '';
-}
-
-module.exports = { firstPalindrome };
-```
+[Full problem, code & test cases](exercises/problems/find-first-palindromic-string-in-array.md)
 
 [↑ Index](#question-index)
 
@@ -16718,19 +13055,11 @@ module.exports = { firstPalindrome };
 
 **Min Difference Between Highest and Lowest of K Scores**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/min-difference-between-highest-and-lowest-of-k-scores.md)
+**English:** Sort scores and minimize s[i+k-1]-s[i] over every k-sized sorted window.
 
-Pick `k` scores minimizing `max - min` difference. Implement `minimumDifferenceK(nums, k)` and export `{ minimumDifferenceK }`.
+**Hinglish:** Sorted array ke k consecutive scores lo aur highest-lowest gap calculate karo. Sab windows mein minimum difference answer.
 
-**Solution:**
-
-```js
-function minimumDifferenceK(nums, k) {
-  const s=[...nums].sort((a,b)=>a-b); let best=Infinity; for(let i=0;i<=s.length-k;i++) best=Math.min(best, s[i+k-1]-s[i]); return best===Infinity?0:best;
-}
-
-module.exports = { minimumDifferenceK };
-```
+[Full problem, code & test cases](exercises/problems/min-difference-between-highest-and-lowest-of-k-scores.md)
 
 [↑ Index](#question-index)
 
@@ -16738,19 +13067,11 @@ module.exports = { minimumDifferenceK };
 
 **Contains Duplicate Within Distance K**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/contains-duplicate-within-distance-k.md)
+**English:** Track previous occurrence indices or maintain recent-window membership, accepting repeats within k positions.
 
-Return true if two equal elements have `|i - j| <= k`. Implement `containsNearbyDuplicate(nums, k)` and export `{ containsNearbyDuplicate }`.
+**Hinglish:** Same value ki last index se current distance <=k toh true; older repeats enough nahi.
 
-**Solution:**
-
-```js
-function containsNearbyDuplicate(nums, k) {
-  const m=new Map(); for(let i=0;i<nums.length;i++){ if(m.has(nums[i])&&i-m.get(nums[i])<=k) return true; m.set(nums[i],i); } return false;
-}
-
-module.exports = { containsNearbyDuplicate };
-```
+[Full problem, code & test cases](exercises/problems/contains-duplicate-within-distance-k.md)
 
 [↑ Index](#question-index)
 
@@ -16758,19 +13079,11 @@ module.exports = { containsNearbyDuplicate };
 
 **Kth Missing Positive Integer**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/kth-missing-positive-integer.md)
+**English:** Binary-search using arr[i]-(i+1) as the number of missing integers before that index; return lower bound plus k.
 
-Find the `k`th missing positive integer not present in sorted array. Implement `findKthPositive(arr, k)` and export `{ findKthPositive }`.
+**Hinglish:** Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
 
-**Solution:**
-
-```js
-function findKthPositive(arr, k) {
-  let l=0,r=arr.length-1; while(l<=r){ const m=(l+r)>>1; if(arr[m]-(m+1)<k) l=m+1; else r=m-1; } return l+k;
-}
-
-module.exports = { findKthPositive };
-```
+[Full problem, code & test cases](exercises/problems/kth-missing-positive-integer.md)
 
 [↑ Index](#question-index)
 
@@ -16778,19 +13091,11 @@ module.exports = { findKthPositive };
 
 **Special Array With X Elements >= X**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/special-array-with-x-elements-x.md)
+**English:** Sort input and test candidate x from one to length against the number of values at least x.
 
-Return `x` if exactly `x` values in `nums` are `>= x`, else `-1`. Implement `specialArray(nums)` and export `{ specialArray }`.
+**Hinglish:** Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
 
-**Solution:**
-
-```js
-function specialArray(nums) {
-  const s=[...nums].sort((a,b)=>a-b), n=s.length; for(let x=1;x<=n;x++){ const idx=s.findIndex(v=>v>=x); if(idx!==-1 && n-idx===x) return x; } return -1;
-}
-
-module.exports = { specialArray };
-```
+[Full problem, code & test cases](exercises/problems/special-array-with-x-elements-x.md)
 
 [↑ Index](#question-index)
 
@@ -16798,19 +13103,11 @@ module.exports = { specialArray };
 
 **Find Distance Value Between Two Arrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-distance-value-between-two-arrays.md)
+**English:** For each value in first array, ensure all second-array distances exceed d, then count successes.
 
-Count elements `x` in `a` where no `y` in `b` satisfies `|x - y| <= d`. Implement `findTheDistanceValue(a, b, d)` and export `{ findTheDistanceValue }`.
+**Hinglish:** Every x in A ke liye abs(x-y)>d for all B. Ek close y milte hi x exclude.
 
-**Solution:**
-
-```js
-function findTheDistanceValue(a, b, d) {
-  return a.filter(x => b.every(y => Math.abs(x - y) > d)).length;
-}
-
-module.exports = { findTheDistanceValue };
-```
+[Full problem, code & test cases](exercises/problems/find-distance-value-between-two-arrays.md)
 
 [↑ Index](#question-index)
 
@@ -16818,19 +13115,11 @@ module.exports = { findTheDistanceValue };
 
 **Min Cost Move Chips Same Position**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/min-cost-move-chips-same-position.md)
+**English:** Count odd/even positions and choose smaller group to move at unit cost.
 
-Moving +/-2 costs 0, +/-1 costs 1. Find minimum cost to stack all chips. Implement `minCostToMoveChips(pos)` and export `{ minCostToMoveChips }`.
+**Hinglish:** Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
 
-**Solution:**
-
-```js
-function minCostToMoveChips(pos) {
-  let odd=0,even=0; for(const p of pos) if(p%2) odd++; else even++; return Math.min(odd,even);
-}
-
-module.exports = { minCostToMoveChips };
-```
+[Full problem, code & test cases](exercises/problems/min-cost-move-chips-same-position.md)
 
 [↑ Index](#question-index)
 
@@ -16838,19 +13127,11 @@ module.exports = { minCostToMoveChips };
 
 **Maximum 69 Number Flip One Digit**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-69-number-flip-one-digit.md)
+**English:** Replace first occurrence of digit 6 with 9 to maximize the resulting number.
 
-Change at most one `6` to `9` to maximize integer. Implement `maximum69Number(n)` and export `{ maximum69Number }`.
+**Hinglish:** Most significant 6 ko 9 karne se largest increase milta hai; none ho toh same number.
 
-**Solution:**
-
-```js
-function maximum69Number(n) {
-  return Number(String(n).replace('6', '9'));
-}
-
-module.exports = { maximum69Number };
-```
+[Full problem, code & test cases](exercises/problems/maximum-69-number-flip-one-digit.md)
 
 [↑ Index](#question-index)
 
@@ -16858,19 +13139,11 @@ module.exports = { maximum69Number };
 
 **Split Balanced L/R Strings**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/split-balanced-l-r-strings.md)
+**English:** Track L/R balance, increment split count whenever it resets to zero.
 
-Maximize balanced substrings containing equal `L` and `R` counts. Implement `balancedStringSplit(s)` and export `{ balancedStringSplit }`.
+**Hinglish:** L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
 
-**Solution:**
-
-```js
-function balancedStringSplit(s) {
-  let bal=0,cnt=0; for(const c of s){ bal += c==='L'?1:-1; if(bal===0) cnt++; } return cnt;
-}
-
-module.exports = { balancedStringSplit };
-```
+[Full problem, code & test cases](exercises/problems/split-balanced-l-r-strings.md)
 
 [↑ Index](#question-index)
 
@@ -16878,19 +13151,11 @@ module.exports = { balancedStringSplit };
 
 **Reconstruct Permutation From I/D Pattern**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/reconstruct-permutation-from-i-d-pattern.md)
+**English:** Consume smallest available value for I and largest for D; append the remaining number.
 
-Given `I` (increase) and `D` (decrease) pattern of length `n`, return valid `0..n` permutation. Implement `diStringMatch(s)` and export `{ diStringMatch }`.
+**Hinglish:** Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
 
-**Solution:**
-
-```js
-function diStringMatch(s) {
-  let l=0, r=s.length, out=[]; for(const c of s) out.push(c==='I'?l++:r--); out.push(l); return out;
-}
-
-module.exports = { diStringMatch };
-```
+[Full problem, code & test cases](exercises/problems/reconstruct-permutation-from-i-d-pattern.md)
 
 [↑ Index](#question-index)
 
@@ -16898,19 +13163,11 @@ module.exports = { diStringMatch };
 
 **Find Subsequence of Length K With Largest Sum**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-subsequence-of-length-k-with-largest-sum.md)
+**English:** Select k largest indexed values, then sort selected indices to restore original subsequence order.
 
-Pick `k` elements preserving original order maximizing total sum. Implement `maxSubsequenceK(nums, k)` and export `{ maxSubsequenceK }`.
+**Hinglish:** Value sort descending se top k choose, indices sort ascending. Subsequence order preserved, sum maximum.
 
-**Solution:**
-
-```js
-function maxSubsequenceK(nums, k) {
-  return nums.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
-}
-
-module.exports = { maxSubsequenceK };
-```
+[Full problem, code & test cases](exercises/problems/find-subsequence-of-length-k-with-largest-sum.md)
 
 [↑ Index](#question-index)
 
@@ -16918,19 +13175,11 @@ module.exports = { maxSubsequenceK };
 
 **Sort Integers by Number of 1 Bits**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sort-integers-by-number-of-1-bits.md)
+**English:** Count each integer's set bits and sort by count, breaking ties numerically.
 
-Sort array ascending by popcount (`1` bits), breaking ties numerically. Implement `sortByBits(arr)` and export `{ sortByBits }`.
+**Hinglish:** Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
 
-**Solution:**
-
-```js
-function sortByBits(arr) {
-  const bits=n=>{let c=0;while(n){c+=n&1;n>>>=1;}return c;}; return [...arr].sort((a,b)=>bits(a)-bits(b)||a-b);
-}
-
-module.exports = { sortByBits };
-```
+[Full problem, code & test cases](exercises/problems/sort-integers-by-number-of-1-bits.md)
 
 [↑ Index](#question-index)
 
@@ -16938,19 +13187,11 @@ module.exports = { sortByBits };
 
 **Relative Sort Array by Reference Order**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/relative-sort-array-by-reference-order.md)
+**English:** Use reference ordering for specified values and numeric ascending order for all remaining values.
 
-Sort `arr1` matching relative order in `arr2`; append remaining elements ascending. Implement `relativeSortArray(a1, a2)` and export `{ relativeSortArray }`.
+**Hinglish:** Second array rank Map; first array values known ranks par sort. Unlisted elements ascending last.
 
-**Solution:**
-
-```js
-function relativeSortArray(a1, a2) {
-  const rank=new Map(a2.map((v,i)=>[v,i])); return [...a1].sort((a,b)=>{ const ra=rank.has(a)?rank.get(a):Infinity, rb=rank.has(b)?rank.get(b):Infinity; return ra!==rb ? ra-rb : a-b; });
-}
-
-module.exports = { relativeSortArray };
-```
+[Full problem, code & test cases](exercises/problems/relative-sort-array-by-reference-order.md)
 
 [↑ Index](#question-index)
 
@@ -16958,19 +13199,11 @@ module.exports = { relativeSortArray };
 
 **Minimum Absolute Difference Pairs**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/minimum-absolute-difference-pairs.md)
+**English:** Sort values, find minimum adjacent gap and return all adjacent pairs attaining it.
 
-Find all sorted pairs `[a, b]` sharing the minimum absolute difference. Implement `minimumAbsDifference(arr)` and export `{ minimumAbsDifference }`.
+**Hinglish:** Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
 
-**Solution:**
-
-```js
-function minimumAbsDifference(arr) {
-  const s=[...arr].sort((a,b)=>a-b); let min=Infinity, out=[]; for(let i=1;i<s.length;i++){ const d=s[i]-s[i-1]; if(d<min){min=d; out=[[s[i-1],s[i]]];} else if(d===min) out.push([s[i-1],s[i]]); } return out;
-}
-
-module.exports = { minimumAbsDifference };
-```
+[Full problem, code & test cases](exercises/problems/minimum-absolute-difference-pairs.md)
 
 [↑ Index](#question-index)
 
@@ -16978,19 +13211,11 @@ module.exports = { minimumAbsDifference };
 
 **Max Product Difference Between Two Pairs**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/max-product-difference-between-two-pairs.md)
+**English:** Sort and compare product of largest pair with product of smallest pair.
 
-Maximize `(a*b) - (c*d)` selecting 4 distinct indices from `nums`. Implement `maxProductDifference(nums)` and export `{ maxProductDifference }`.
+**Hinglish:** Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
 
-**Solution:**
-
-```js
-function maxProductDifference(nums) {
-  const s=[...nums].sort((a,b)=>a-b), n=s.length; return s[n-1]*s[n-2] - s[0]*s[1];
-}
-
-module.exports = { maxProductDifference };
-```
+[Full problem, code & test cases](exercises/problems/max-product-difference-between-two-pairs.md)
 
 [↑ Index](#question-index)
 
@@ -16998,19 +13223,11 @@ module.exports = { maxProductDifference };
 
 **Average Value of Even Numbers Divisible By 3**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/average-value-of-even-numbers-divisible-by-3.md)
+**English:** Filter numbers divisible by both two and three, then compute integer average per contract.
 
-Return `Math.floor` average of numbers divisible by 6 (even and divisible by 3), else 0. Implement `averageEvenDiv3(nums)` and export `{ averageEvenDiv3 }`.
+**Hinglish:** n%6===0 condition. Count aur sum se floor average; no valid element zero.
 
-**Solution:**
-
-```js
-function averageEvenDiv3(nums) {
-  const f=nums.filter(x=>x%6===0); return f.length ? Math.floor(f.reduce((a,b)=>a+b,0)/f.length) : 0;
-}
-
-module.exports = { averageEvenDiv3 };
-```
+[Full problem, code & test cases](exercises/problems/average-value-of-even-numbers-divisible-by-3.md)
 
 [↑ Index](#question-index)
 
@@ -17018,19 +13235,11 @@ module.exports = { averageEvenDiv3 };
 
 **Find Common Characters Across All Words**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-common-characters-across-all-words.md)
+**English:** Build frequency counts for each word and retain minimum frequency of each character across all words.
 
-Return array of characters appearing in every word including duplicates. Implement `commonChars(words)` and export `{ commonChars }`.
+**Hinglish:** Har letter ka min count all words mein common occurrences decide. min times char append.
 
-**Solution:**
-
-```js
-function commonChars(words) {
-  let base=[...words[0]]; for(let i=1;i<words.length;i++){ const pool=[...words[i]], next=[]; for(const ch of base){ const idx=pool.indexOf(ch); if(idx!==-1){next.push(ch); pool.splice(idx,1);} } base=next; } return base;
-}
-
-module.exports = { commonChars };
-```
+[Full problem, code & test cases](exercises/problems/find-common-characters-across-all-words.md)
 
 [↑ Index](#question-index)
 
@@ -17038,19 +13247,11 @@ module.exports = { commonChars };
 
 **Most Common Non-Banned Word**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/most-common-non-banned-word.md)
+**English:** Tokenize and normalize paragraph, exclude banned words and choose most frequent allowed word.
 
-Find most frequent lowercase word in paragraph not present in `banned`. Implement `mostCommonWord(p, banned)` and export `{ mostCommonWord }`.
+**Hinglish:** Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
 
-**Solution:**
-
-```js
-function mostCommonWord(p, banned) {
-  const ban=new Set(banned.map(w=>w.toLowerCase())), m=new Map(); let best='', max=0; for(const w of p.toLowerCase().match(/[a-z]+/g)||[]){ if(!ban.has(w)){ const c=(m.get(w)||0)+1; m.set(w,c); if(c>max){max=c;best=w;} } } return best;
-}
-
-module.exports = { mostCommonWord };
-```
+[Full problem, code & test cases](exercises/problems/most-common-non-banned-word.md)
 
 [↑ Index](#question-index)
 
@@ -17058,19 +13259,11 @@ module.exports = { mostCommonWord };
 
 **Keyboard Row Single-Row Words**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/keyboard-row-single-row-words.md)
+**English:** Check each normalized word against keyboard row membership and include only single-row words.
 
-Return words typeable using letters of only one American keyboard row. Implement `findWordsRow(words)` and export `{ findWordsRow }`.
+**Hinglish:** QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
 
-**Solution:**
-
-```js
-function findWordsRow(words) {
-  const rows=[new Set('qwertyuiop'), new Set('asdfghjkl'), new Set('zxcvbnm')]; return words.filter(w=>{ const ls=[...w.toLowerCase()]; return rows.some(r=>ls.every(c=>r.has(c))); });
-}
-
-module.exports = { findWordsRow };
-```
+[Full problem, code & test cases](exercises/problems/keyboard-row-single-row-words.md)
 
 [↑ Index](#question-index)
 
@@ -17078,19 +13271,11 @@ module.exports = { findWordsRow };
 
 **Reverse Each Word in Sentence Preserving Order**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/reverse-each-word-in-sentence-preserving-order.md)
+**English:** Reverse characters within each word and keep the original word sequence.
 
-Reverse characters inside every individual word keeping word order. Implement `reverseWordsChars(s)` and export `{ reverseWordsChars }`.
+**Hinglish:** Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
 
-**Solution:**
-
-```js
-function reverseWordsChars(s) {
-  return s.split(' ').map(w=>w.split('').reverse().join('')).join(' ');
-}
-
-module.exports = { reverseWordsChars };
-```
+[Full problem, code & test cases](exercises/problems/reverse-each-word-in-sentence-preserving-order.md)
 
 [↑ Index](#question-index)
 
@@ -17098,19 +13283,11 @@ module.exports = { reverseWordsChars };
 
 **Dominant Index (>= Twice Every Other)**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/dominant-index-twice-every-other.md)
+**English:** Identify maximum and check whether it is at least twice every other element; return its index or -1.
 
-Return index of largest integer if it is `>= 2 * every other`, else `-1`. Implement `dominantIndex(nums)` and export `{ dominantIndex }`.
+**Hinglish:** Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
 
-**Solution:**
-
-```js
-function dominantIndex(nums) {
-  let max=-Infinity, idx=-1, sec=-Infinity; nums.forEach((n,i)=>{ if(n>max){sec=max; max=n; idx=i;} else if(n>sec) sec=n; }); return max >= 2 * sec ? idx : -1;
-}
-
-module.exports = { dominantIndex };
-```
+[Full problem, code & test cases](exercises/problems/dominant-index-twice-every-other.md)
 
 [↑ Index](#question-index)
 
@@ -17118,19 +13295,11 @@ module.exports = { dominantIndex };
 
 **Third Distinct Maximum Number**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/third-distinct-maximum-number.md)
+**English:** Deduplicate and sort values descending; return third rank if present, otherwise maximum.
 
-Return 3rd distinct max if present, otherwise return overall max. Implement `thirdMax(nums)` and export `{ thirdMax }`.
+**Hinglish:** Distinct values Set banakar descending sort. 3 unique hon toh index 2, nahi toh index 0.
 
-**Solution:**
-
-```js
-function thirdMax(nums) {
-  const u=[...new Set(nums)].sort((a,b)=>b-a); return u.length>=3 ? u[2] : u[0];
-}
-
-module.exports = { thirdMax };
-```
+[Full problem, code & test cases](exercises/problems/third-distinct-maximum-number.md)
 
 [↑ Index](#question-index)
 
@@ -17138,19 +13307,11 @@ module.exports = { thirdMax };
 
 **Max Consecutive Ones Streak**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/max-consecutive-ones-streak.md)
+**English:** Count current consecutive ones, reset on zero and retain maximum streak.
 
-Return longest contiguous run of `1`s in binary array. Implement `findMaxConsecutiveOnes(nums)` and export `{ findMaxConsecutiveOnes }`.
+**Hinglish:** 1 par running count++, non-one par reset, largest count returned.
 
-**Solution:**
-
-```js
-function findMaxConsecutiveOnes(nums) {
-  let c=0, best=0; for(const n of nums){ c = n===1 ? c+1 : 0; best=Math.max(best,c); } return best;
-}
-
-module.exports = { findMaxConsecutiveOnes };
-```
+[Full problem, code & test cases](exercises/problems/max-consecutive-ones-streak.md)
 
 [↑ Index](#question-index)
 
@@ -17158,19 +13319,11 @@ module.exports = { findMaxConsecutiveOnes };
 
 **Summary Ranges of Sorted Unique Ints**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/summary-ranges-of-sorted-unique-ints.md)
+**English:** Group runs of adjacent integers and express singleton or start-to-end strings.
 
-Format consecutive integer runs as `['a->b', 'c']`. Implement `summaryRanges(nums)` and export `{ summaryRanges }`.
+**Hinglish:** Sorted unique ints mein current previous+1 ho toh range continue. Gap par range format 'a->b' ya single number.
 
-**Solution:**
-
-```js
-function summaryRanges(nums) {
-  const out=[]; for(let i=0;i<nums.length;i++){ const start=nums[i]; while(i+1<nums.length&&nums[i+1]===nums[i]+1) i++; out.push(start===nums[i] ? String(start) : start+'->'+nums[i]); } return out;
-}
-
-module.exports = { summaryRanges };
-```
+[Full problem, code & test cases](exercises/problems/summary-ranges-of-sorted-unique-ints.md)
 
 [↑ Index](#question-index)
 
@@ -17178,19 +13331,11 @@ module.exports = { summaryRanges };
 
 **Binary Search Count Target Occurrences**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/binary-search-count-target-occurrences.md)
+**English:** Perform first and last binary searches for equal target, then calculate last-first+1.
 
-Count total occurrences of `target` in sorted array in O(log n). Implement `countOccurrencesSorted(nums, target)` and export `{ countOccurrencesSorted }`.
+**Hinglish:** First occurrence left search, last right search; both boundaries se count. Absent target zero.
 
-**Solution:**
-
-```js
-function countOccurrencesSorted(nums, target) {
-  const b=f=>{let l=0,r=nums.length-1,ans=-1;while(l<=r){const m=(l+r)>>1;if(nums[m]===target){ans=m;if(f)r=m-1;else l=m+1;}else if(nums[m]<target)l=m+1;else r=m-1;}return ans;}; const first=b(true); return first===-1?0:b(false)-first+1;
-}
-
-module.exports = { countOccurrencesSorted };
-```
+[Full problem, code & test cases](exercises/problems/binary-search-count-target-occurrences.md)
 
 [↑ Index](#question-index)
 
@@ -17198,19 +13343,11 @@ module.exports = { countOccurrencesSorted };
 
 **Integer Break Maximum Product**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/integer-break-maximum-product.md)
+**English:** For n>3 repeatedly extract factor 3 until the remainder is 2, 3 or 4, then multiply; handle small n by n-1.
 
-Split positive integer `n >= 2` into `k >= 2` positive integers maximizing product. Implement `integerBreak(n)` and export `{ integerBreak }`.
+**Hinglish:** Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
 
-**Solution:**
-
-```js
-function integerBreak(n) {
-  if(n<=3) return n-1; let p=1; while(n>4){p*=3; n-=3;} return p*n;
-}
-
-module.exports = { integerBreak };
-```
+[Full problem, code & test cases](exercises/problems/integer-break-maximum-product.md)
 
 [↑ Index](#question-index)
 
@@ -17218,19 +13355,11 @@ module.exports = { integerBreak };
 
 **Check If Two Numbers Have Same Sign**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-if-two-numbers-have-same-sign.md)
+**English:** Use signed 32-bit XOR sign bit under the exercise's integer domain.
 
-Return true if non-zero integers `a` and `b` share the same sign using bitwise XOR. Implement `sameSign(a, b)` and export `{ sameSign }`.
+**Hinglish:** a XOR b nonnegative means sign bits same. Ye 32-bit signed convention hai, arbitrary large Numbers/fraction sign test nahi.
 
-**Solution:**
-
-```js
-function sameSign(a, b) {
-  return (a ^ b) >= 0;
-}
-
-module.exports = { sameSign };
-```
+[Full problem, code & test cases](exercises/problems/check-if-two-numbers-have-same-sign.md)
 
 [↑ Index](#question-index)
 
@@ -17238,19 +13367,11 @@ module.exports = { sameSign };
 
 **Check Strict Mountain Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-strict-mountain-array.md)
+**English:** Require a strictly ascending prefix followed by strictly descending suffix with an interior peak.
 
-Return true if array strictly rises then strictly falls with peak not at ends. Implement `validMountainArray(a)` and export `{ validMountainArray }`.
+**Hinglish:** Pehle increase until peak; peak endpoints valid nahi. Phir strict decrease to end. Plateau fail.
 
-**Solution:**
-
-```js
-function validMountainArray(a) {
-  const n=a.length; if(n<3) return false; let i=0; while(i+1<n&&a[i]<a[i+1]) i++; if(i===0||i===n-1) return false; while(i+1<n&&a[i]>a[i+1]) i++; return i===n-1;
-}
-
-module.exports = { validMountainArray };
-```
+[Full problem, code & test cases](exercises/problems/check-strict-mountain-array.md)
 
 [↑ Index](#question-index)
 
@@ -17258,19 +13379,11 @@ module.exports = { validMountainArray };
 
 **Equal Row and Column Pairs**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/equal-row-and-column-pairs.md)
+**English:** Represent each row and column as an ordered sequence and count equal row-column pairs.
 
-Count `(r, c)` pairs where row `r` equals column `c` identically. Implement `equalPairs(g)` and export `{ equalPairs }`.
+**Hinglish:** Rows sequence keys count karo, har column sequence matching row frequency add. Order equality required.
 
-**Solution:**
-
-```js
-function equalPairs(g) {
-  const n=g.length, rm=new Map(); for(const r of g){ const k=r.join(','); rm.set(k,(rm.get(k)||0)+1); } let ans=0; for(let c=0;c<n;c++){ const col=[]; for(let r=0;r<n;r++) col.push(g[r][c]); ans+=rm.get(col.join(','))||0; } return ans;
-}
-
-module.exports = { equalPairs };
-```
+[Full problem, code & test cases](exercises/problems/equal-row-and-column-pairs.md)
 
 [↑ Index](#question-index)
 
@@ -17278,19 +13391,11 @@ module.exports = { equalPairs };
 
 **Decode XORed Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/decode-xored-array.md)
+**English:** Recover original sequence by XORing previous recovered value with next encoded element.
 
-Given `encoded[i] = arr[i] ^ arr[i+1]` and `first`, reconstruct `arr`. Implement `decodeXor(enc, first)` and export `{ decodeXor }`.
+**Hinglish:** Given first value se next=previous XOR encoded[i] nikaalo. XOR inverse property ke through full original array rebuild.
 
-**Solution:**
-
-```js
-function decodeXor(enc, first) {
-  const res=[first]; for(const x of enc) res.push(res[res.length-1]^x); return res;
-}
-
-module.exports = { decodeXor };
-```
+[Full problem, code & test cases](exercises/problems/decode-xored-array.md)
 
 [↑ Index](#question-index)
 
@@ -17298,19 +13403,11 @@ module.exports = { decodeXor };
 
 **XOR Operation in Arithmetic Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/xor-operation-in-arithmetic-array.md)
+**English:** Apply XOR across n values generated by start+2*i.
 
-Compute XOR of `start + 2*i` for `0 <= i < n`. Implement `xorOperation(n, start)` and export `{ xorOperation }`.
+**Hinglish:** Sequence arithmetic formula se each value, running XOR acc starting zero. n items process.
 
-**Solution:**
-
-```js
-function xorOperation(n, start) {
-  let ans=0; for(let i=0;i<n;i++) ans ^= start + 2*i; return ans;
-}
-
-module.exports = { xorOperation };
-```
+[Full problem, code & test cases](exercises/problems/xor-operation-in-arithmetic-array.md)
 
 [↑ Index](#question-index)
 
@@ -17318,19 +13415,11 @@ module.exports = { xorOperation };
 
 **Number of Arithmetic Triplets**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/number-of-arithmetic-triplets.md)
+**English:** Find distinct increasing sequence values x, x+diff, x+2*diff using membership checks.
 
-Count triplets in strictly increasing array with constant `diff`. Implement `arithmeticTriplets(nums, diff)` and export `{ arithmeticTriplets }`.
+**Hinglish:** Set mein x plus diff aur double diff present ho toh valid arithmetic triplet count.
 
-**Solution:**
-
-```js
-function arithmeticTriplets(nums, diff) {
-  const s=new Set(nums); return nums.filter(x=>s.has(x+diff)&&s.has(x+2*diff)).length;
-}
-
-module.exports = { arithmeticTriplets };
-```
+[Full problem, code & test cases](exercises/problems/number-of-arithmetic-triplets.md)
 
 [↑ Index](#question-index)
 
@@ -17338,19 +13427,11 @@ module.exports = { arithmeticTriplets };
 
 **Numbers Present in At Least Two Arrays**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/numbers-present-in-at-least-two-arrays.md)
+**English:** Deduplicate each input, count array membership per value, and keep numbers present in at least two arrays.
 
-Return distinct values present in at least 2 of the 3 arrays. Implement `twoOutOfThree(a, b, c)` and export `{ twoOutOfThree }`.
+**Hinglish:** Har array ke within duplicates ignore; cross-array membership count>=2 value output.
 
-**Solution:**
-
-```js
-function twoOutOfThree(a, b, c) {
-  const s1=new Set(a),s2=new Set(b),s3=new Set(c), all=new Set([...s1,...s2,...s3]); return [...all].filter(x=>(s1.has(x)+s2.has(x)+s3.has(x))>=2);
-}
-
-module.exports = { twoOutOfThree };
-```
+[Full problem, code & test cases](exercises/problems/numbers-present-in-at-least-two-arrays.md)
 
 [↑ Index](#question-index)
 
@@ -17358,19 +13439,11 @@ module.exports = { twoOutOfThree };
 
 **Check All Characters Have Equal Frequency**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-all-characters-have-equal-frequency.md)
+**English:** Count character occurrences and verify all nonzero frequency values are equal.
 
-Return true if every occurring character appears the exact same number of times. Implement `areOccurrencesEqual(s)` and export `{ areOccurrencesEqual }`.
+**Hinglish:** Map counts values compare against first frequency. Different count ho toh false, otherwise equal-frequency condition.
 
-**Solution:**
-
-```js
-function areOccurrencesEqual(s) {
-  const m=new Map(); for(const c of s) m.set(c,(m.get(c)||0)+1); return new Set(m.values()).size <= 1;
-}
-
-module.exports = { areOccurrencesEqual };
-```
+[Full problem, code & test cases](exercises/problems/check-all-characters-have-equal-frequency.md)
 
 [↑ Index](#question-index)
 
@@ -17378,19 +13451,11 @@ module.exports = { areOccurrencesEqual };
 
 **Find Box With Maximum Count**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-box-with-maximum-count.md)
+**English:** Compute digit sum for each number in inclusive interval, group balls by that sum and track maximum bucket size.
 
-Ball `i` (`low..high`) goes to box `digitSum(i)`. Return max balls in any box. Implement `countBalls(low, high)` and export `{ countBalls }`.
+**Hinglish:** Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
 
-**Solution:**
-
-```js
-function countBalls(low, high) {
-  const m=new Map(); let best=0; for(let i=low;i<=high;i++){ let x=i,s=0; while(x){s+=x%10;x=Math.floor(x/10);} const c=(m.get(s)||0)+1; m.set(s,c); best=Math.max(best,c); } return best;
-}
-
-module.exports = { countBalls };
-```
+[Full problem, code & test cases](exercises/problems/find-box-with-maximum-count.md)
 
 [↑ Index](#question-index)
 
@@ -17398,19 +13463,11 @@ module.exports = { countBalls };
 
 **Find Nearest Valid Point Sharing X or Y**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/find-nearest-valid-point-sharing-x-or-y.md)
+**English:** For each point sharing x or y with target, minimize Manhattan distance, preserving earliest tie index.
 
-Among points sharing `x` or `y`, return index with smallest Manhattan distance, else `-1`. Implement `nearestValidPoint(x, y, pts)` and export `{ nearestValidPoint }`.
+**Hinglish:** Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
 
-**Solution:**
-
-```js
-function nearestValidPoint(x, y, pts) {
-  let best=Infinity, idx=-1; pts.forEach(([px,py],i)=>{ if(px===x||py===y){ const d=Math.abs(px-x)+Math.abs(py-y); if(d<best){best=d;idx=i;} } }); return idx;
-}
-
-module.exports = { nearestValidPoint };
-```
+[Full problem, code & test cases](exercises/problems/find-nearest-valid-point-sharing-x-or-y.md)
 
 [↑ Index](#question-index)
 
@@ -17418,19 +13475,11 @@ module.exports = { nearestValidPoint };
 
 **Sign of the Product of an Array**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sign-of-the-product-of-an-array.md)
+**English:** Track sign through negatives and return zero immediately if any zero occurs.
 
-Return `1`, `-1`, or `0` for product sign without overflowing. Implement `arraySign(nums)` and export `{ arraySign }`.
+**Hinglish:** Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
 
-**Solution:**
-
-```js
-function arraySign(nums) {
-  let s=1; for(const n of nums){ if(n===0) return 0; if(n<0) s=-s; } return s;
-}
-
-module.exports = { arraySign };
-```
+[Full problem, code & test cases](exercises/problems/sign-of-the-product-of-an-array.md)
 
 [↑ Index](#question-index)
 
@@ -17438,19 +13487,11 @@ module.exports = { arraySign };
 
 **Average Salary Excluding Min and Max**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/average-salary-excluding-min-and-max.md)
+**English:** Exclude minimum and maximum salary from sum, then divide by remaining count.
 
-Compute average excluding lowest and highest unique salary values. Implement `averageSalary(sal)` and export `{ averageSalary }`.
+**Hinglish:** Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
 
-**Solution:**
-
-```js
-function averageSalary(sal) {
-  const min=Math.min(...sal), max=Math.max(...sal), sum=sal.reduce((a,b)=>a+b,0); return (sum-min-max)/(sal.length-2);
-}
-
-module.exports = { averageSalary };
-```
+[Full problem, code & test cases](exercises/problems/average-salary-excluding-min-and-max.md)
 
 [↑ Index](#question-index)
 
@@ -17458,19 +13499,11 @@ module.exports = { averageSalary };
 
 **Can Form Arithmetic Progression**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/can-form-arithmetic-progression.md)
+**English:** Sort values and check if all adjacent differences equal the first difference.
 
-Return true if array can be rearranged into constant-difference arithmetic sequence. Implement `canMakeAP(arr)` and export `{ canMakeAP }`.
+**Hinglish:** Ascending sort possible progression order; consecutive gap same ho toh true.
 
-**Solution:**
-
-```js
-function canMakeAP(arr) {
-  const s=[...arr].sort((a,b)=>a-b), d=s[1]-s[0]; for(let i=2;i<s.length;i++) if(s[i]-s[i-1]!==d) return false; return true;
-}
-
-module.exports = { canMakeAP };
-```
+[Full problem, code & test cases](exercises/problems/can-form-arithmetic-progression.md)
 
 [↑ Index](#question-index)
 
@@ -17478,19 +13511,11 @@ module.exports = { canMakeAP };
 
 **Sort Matrix Diagonally**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/sort-matrix-diagonally.md)
+**English:** Collect values by row-minus-column diagonal, sort and write them back in traversal order.
 
-Sort every top-left to bottom-right diagonal ascending. Implement `diagonalSort(mat)` and export `{ diagonalSort }`.
+**Hinglish:** Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
 
-**Solution:**
-
-```js
-function diagonalSort(mat) {
-  const R=mat.length, C=mat[0].length, m=new Map(); for(let r=0;r<R;r++) for(let c=0;c<C;c++){ if(!m.has(r-c)) m.set(r-c,[]); m.get(r-c).push(mat[r][c]); } for(const arr of m.values()) arr.sort((a,b)=>b-a); const out=mat.map(r=>[...r]); for(let r=0;r<R;r++) for(let c=0;c<C;c++) out[r][c]=m.get(r-c).pop(); return out;
-}
-
-module.exports = { diagonalSort };
-```
+[Full problem, code & test cases](exercises/problems/sort-matrix-diagonally.md)
 
 [↑ Index](#question-index)
 
@@ -17498,19 +13523,11 @@ module.exports = { diagonalSort };
 
 **Maximum Ice Cream Bars With Coins**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/maximum-ice-cream-bars-with-coins.md)
+**English:** Sort ice-cream costs ascending and buy greedily until next exceeds remaining coins.
 
-Buy max number of items from `costs` array within `coins` budget. Implement `maxIceCream(costs, coins)` and export `{ maxIceCream }`.
+**Hinglish:** Cheapest first purchase maximum count allow. Coins subtract per item, insufficient par stop.
 
-**Solution:**
-
-```js
-function maxIceCream(costs, coins) {
-  const s=[...costs].sort((a,b)=>a-b); let c=0; for(const p of s){ if(coins<p) break; coins-=p; c++; } return c;
-}
-
-module.exports = { maxIceCream };
-```
+[Full problem, code & test cases](exercises/problems/maximum-ice-cream-bars-with-coins.md)
 
 [↑ Index](#question-index)
 
@@ -17518,19 +13535,11 @@ module.exports = { maxIceCream };
 
 **Reduce Array Size to The Half**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/reduce-array-size-to-the-half.md)
+**English:** Count frequencies, choose values by descending frequency until at least half of array positions removed.
 
-Pick minimum distinct numbers whose removal leaves `<= n/2` elements. Implement `minSetSize(arr)` and export `{ minSetSize }`.
+**Hinglish:** Highest frequencies ke numbers pehle remove karo, taaki fewer distinct values se half array remove ho. Cumulative removed threshold track.
 
-**Solution:**
-
-```js
-function minSetSize(arr) {
-  const m=new Map(); for(const x of arr) m.set(x,(m.get(x)||0)+1); const freqs=[...m.values()].sort((a,b)=>b-a); let removed=0, cnt=0; for(const f of freqs){ removed+=f; cnt++; if(removed>=arr.length/2) return cnt; } return cnt;
-}
-
-module.exports = { minSetSize };
-```
+[Full problem, code & test cases](exercises/problems/reduce-array-size-to-the-half.md)
 
 [↑ Index](#question-index)
 
@@ -17538,19 +13547,11 @@ module.exports = { minSetSize };
 
 **Partition String Into Disjoint Label Chunks**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/partition-string-into-disjoint-label-chunks.md)
+**English:** Record final occurrence of every character; expand current partition boundary to cover them all.
 
-Partition string into max chunks so each letter appears in at most one chunk. Implement `partitionLabels(s)` and export `{ partitionLabels }`.
+**Hinglish:** Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
 
-**Solution:**
-
-```js
-function partitionLabels(s) {
-  const last={}; for(let i=0;i<s.length;i++) last[s[i]]=i; const out=[]; let start=0, end=0; for(let i=0;i<s.length;i++){ end=Math.max(end, last[s[i]]); if(i===end){ out.push(end-start+1); start=i+1; } } return out;
-}
-
-module.exports = { partitionLabels };
-```
+[Full problem, code & test cases](exercises/problems/partition-string-into-disjoint-label-chunks.md)
 
 [↑ Index](#question-index)
 
@@ -17558,19 +13559,11 @@ module.exports = { partitionLabels };
 
 **Boats to Save People (Weight Limit)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/boats-to-save-people-weight-limit.md)
+**English:** Sort weights; pair lightest with heaviest if they fit, otherwise seat heaviest alone.
 
-Each boat carries max 2 people up to `limit`. Return minimum boats needed. Implement `numRescueBoats(people, limit)` and export `{ numRescueBoats }`.
+**Hinglish:** Heaviest boat required; lightest allowed ho toh pair and consume both. Every iteration one boat count.
 
-**Solution:**
-
-```js
-function numRescueBoats(people, limit) {
-  const s=[...people].sort((a,b)=>a-b); let l=0,r=s.length-1, boats=0; while(l<=r){ if(s[l]+s[r]<=limit) l++; r--; boats++; } return boats;
-}
-
-module.exports = { numRescueBoats };
-```
+[Full problem, code & test cases](exercises/problems/boats-to-save-people-weight-limit.md)
 
 [↑ Index](#question-index)
 
@@ -17578,19 +13571,11 @@ module.exports = { numRescueBoats };
 
 **Remove K Digits to Minimize Number**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/remove-k-digits-to-minimize-number.md)
+**English:** Maintain increasing digit stack, removing larger previous digits while deletion budget remains; trim leading zeros.
 
-Remove `k` digits from numeric string leaving smallest possible non-negative number string. Implement `removeKdigits(num, k)` and export `{ removeKdigits }`.
+**Hinglish:** Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
 
-**Solution:**
-
-```js
-function removeKdigits(num, k) {
-  const st=[]; for(const d of num){ while(k>0&&st.length&&st[st.length-1]>d){st.pop();k--;} st.push(d); } while(k-->0) st.pop(); return st.join('').replace(/^0+/, '') || '0';
-}
-
-module.exports = { removeKdigits };
-```
+[Full problem, code & test cases](exercises/problems/remove-k-digits-to-minimize-number.md)
 
 [↑ Index](#question-index)
 
@@ -17598,19 +13583,11 @@ module.exports = { removeKdigits };
 
 **Score of Balanced Parentheses**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/score-of-balanced-parentheses.md)
+**English:** Evaluate matched parenthesis score where empty pair scores one and nesting doubles inner score.
 
-`()`=1, `AB`=A+B, `(A)`=2*A. Compute total score. Implement `scoreOfParentheses(s)` and export `{ scoreOfParentheses }`.
+**Hinglish:** () ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
 
-**Solution:**
-
-```js
-function scoreOfParentheses(s) {
-  const st=[0]; for(const c of s){ if(c==='(') st.push(0); else { const v=st.pop(); st[st.length-1]+=Math.max(2*v, 1); } } return st[0];
-}
-
-module.exports = { scoreOfParentheses };
-```
+[Full problem, code & test cases](exercises/problems/score-of-balanced-parentheses.md)
 
 [↑ Index](#question-index)
 
@@ -17618,19 +13595,11 @@ module.exports = { scoreOfParentheses };
 
 **Minimum Additions to Make Parentheses Valid**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/minimum-additions-to-make-parentheses-valid.md)
+**English:** Track unmatched open parentheses and extra closing ones; their sum gives required insertions.
 
-Count minimum `(` or `)` insertions required to balance parentheses string. Implement `minAddToMakeValid(s)` and export `{ minAddToMakeValid }`.
+**Hinglish:** ')' ke liye open available ho toh decrement, otherwise missing open count. End unmatched opens + missing opens.
 
-**Solution:**
-
-```js
-function minAddToMakeValid(s) {
-  let open=0, add=0; for(const c of s){ if(c==='(') open++; else if(open>0) open--; else add++; } return open+add;
-}
-
-module.exports = { minAddToMakeValid };
-```
+[Full problem, code & test cases](exercises/problems/minimum-additions-to-make-parentheses-valid.md)
 
 [↑ Index](#question-index)
 
@@ -17638,19 +13607,11 @@ module.exports = { minAddToMakeValid };
 
 **Check String Valid By Inserting 'abc'**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/check-string-valid-by-inserting-abc.md)
+**English:** Push characters and remove suffix abc whenever formed; accept empty residual stack.
 
-Return true if string can be formed by repeatedly inserting `'abc'`. Implement `isValidAbc(s)` and export `{ isValidAbc }`.
+**Hinglish:** Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
 
-**Solution:**
-
-```js
-function isValidAbc(s) {
-  const st=[]; for(const c of s){ st.push(c); if(st.length>=3&&st.slice(-3).join('')==='abc'){st.pop();st.pop();st.pop();} } return st.length===0;
-}
-
-module.exports = { isValidAbc };
-```
+[Full problem, code & test cases](exercises/problems/check-string-valid-by-inserting-abc.md)
 
 [↑ Index](#question-index)
 
@@ -17658,19 +13619,11 @@ module.exports = { isValidAbc };
 
 **String to Integer (myAtoi)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/string-to-integer-myatoi.md)
+**English:** Trim whitespace, read optional sign and contiguous digits, then clamp result to signed 32-bit bounds.
 
-Parse leading whitespace, optional sign, digits, and clamp to 32-bit signed range. Implement `myAtoi(s)` and export `{ myAtoi }`.
+**Hinglish:** Atoi mein leading spaces skip, optional sign read, digits non-digit tak parse karo. Signed 32-bit bounds ke outside clamp.
 
-**Solution:**
-
-```js
-function myAtoi(s) {
-  const m = /^\s*([+-]?\d+)/.exec(s); if(!m) return 0; const n = Number(m[1]); return Math.max(-2147483648, Math.min(2147483647, n));
-}
-
-module.exports = { myAtoi };
-```
+[Full problem, code & test cases](exercises/problems/string-to-integer-myatoi.md)
 
 [↑ Index](#question-index)
 
@@ -17678,19 +13631,11 @@ module.exports = { myAtoi };
 
 **Multiply Two Non-Negative Numeric Strings**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/multiply-two-non-negative-numeric-strings.md)
+**English:** Multiply individual digit pairs into positional result array and propagate carries, removing leading zeros.
 
-Multiply two arbitrary-length decimal digit strings accurately. Implement `multiplyStrings(a, b)` and export `{ multiplyStrings }`.
+**Hinglish:** Long multiplication har digit pair contribution positions i+j ke aas-paas add. Carry normalize aur zero formatting.
 
-**Solution:**
-
-```js
-function multiplyStrings(a, b) {
-  if(a==='0'||b==='0') return '0'; const res=new Array(a.length+b.length).fill(0); for(let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--){ const p=(+a[i])*(+b[j])+res[i+j+1]; res[i+j+1]=p%10; res[i+j]+=Math.floor(p/10); } while(res[0]===0) res.shift(); return res.join('');
-}
-
-module.exports = { multiplyStrings };
-```
+[Full problem, code & test cases](exercises/problems/multiply-two-non-negative-numeric-strings.md)
 
 [↑ Index](#question-index)
 
@@ -17698,19 +13643,11 @@ module.exports = { multiplyStrings };
 
 **Largest Perimeter Triangle**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/largest-perimeter-triangle.md)
+**English:** Sort side lengths descending and find first triple satisfying triangle inequality; return its perimeter.
 
-Return largest valid triangle perimeter from 3 side lengths, or 0. Implement `largestPerimeter(nums)` and export `{ largestPerimeter }`.
+**Hinglish:** Largest sides se try karo; smaller two sum > largest ho toh valid triangle. First valid descending triple ka sum maximum perimeter.
 
-**Solution:**
-
-```js
-function largestPerimeter(nums) {
-  const s=[...nums].sort((a,b)=>b-a); for(let i=0;i<s.length-2;i++) if(s[i]<s[i+1]+s[i+2]) return s[i]+s[i+1]+s[i+2]; return 0;
-}
-
-module.exports = { largestPerimeter };
-```
+[Full problem, code & test cases](exercises/problems/largest-perimeter-triangle.md)
 
 [↑ Index](#question-index)
 
@@ -17718,19 +13655,11 @@ module.exports = { largestPerimeter };
 
 **K-Diff Unique Pairs in Array**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/k-diff-unique-pairs-in-array.md)
+**English:** Use frequency or membership counts to count unique pairs with absolute difference k; handle k=0 duplicates separately.
 
-Count unique `(a, b)` value pairs with `|a - b| === k` (`k >= 0`). Implement `findPairs(nums, k)` and export `{ findPairs }`.
+**Hinglish:** k>0 par x+k exists toh unique pair, k=0 par frequency>=2. Negative k invalid under contract.
 
-**Solution:**
-
-```js
-function findPairs(nums, k) {
-  if(k<0) return 0; const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); let cnt=0; for(const [n,v] of m){ if(k===0){ if(v>1) cnt++; } else if(m.has(n+k)) cnt++; } return cnt;
-}
-
-module.exports = { findPairs };
-```
+[Full problem, code & test cases](exercises/problems/k-diff-unique-pairs-in-array.md)
 
 [↑ Index](#question-index)
 
@@ -17738,19 +13667,11 @@ module.exports = { findPairs };
 
 **Subarray Sums Divisible by K**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/subarray-sums-divisible-by-k.md)
+**English:** Maintain normalized prefix remainders; equal remainders indicate subarray sum divisible by k.
 
-Count contiguous subarrays whose sum is divisible by `k`. Implement `subarraysDivByK(nums, k)` and export `{ subarraysDivByK }`.
+**Hinglish:** Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
 
-**Solution:**
-
-```js
-function subarraysDivByK(nums, k) {
-  const remCnt=new Array(k).fill(0); remCnt[0]=1; let sum=0, ans=0; for(const n of nums){ sum+=n; const r=((sum%k)+k)%k; ans+=remCnt[r]; remCnt[r]++; } return ans;
-}
-
-module.exports = { subarraysDivByK };
-```
+[Full problem, code & test cases](exercises/problems/subarray-sums-divisible-by-k.md)
 
 [↑ Index](#question-index)
 
@@ -17758,19 +13679,11 @@ module.exports = { subarraysDivByK };
 
 **Max Length Equal 0s and 1s Subarray**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/max-length-equal-0s-and-1s-subarray.md)
+**English:** Treat zero as minus one and one as plus one; equal prefix sums imply balanced subarray, track earliest index.
 
-Find maximum length of contiguous subarray with equal number of 0 and 1. Implement `findMaxLengthBinary(nums)` and export `{ findMaxLengthBinary }`.
+**Hinglish:** Zeros/ones count balance prefix; same balance repeat toh interval equal counts. First occurrence se longest gap.
 
-**Solution:**
-
-```js
-function findMaxLengthBinary(nums) {
-  const first=new Map([[0,-1]]); let bal=0, best=0; nums.forEach((n,i)=>{ bal+=n===1?1:-1; if(first.has(bal)) best=Math.max(best, i-first.get(bal)); else first.set(bal,i); }); return best;
-}
-
-module.exports = { findMaxLengthBinary };
-```
+[Full problem, code & test cases](exercises/problems/max-length-equal-0s-and-1s-subarray.md)
 
 [↑ Index](#question-index)
 
@@ -17778,19 +13691,11 @@ module.exports = { findMaxLengthBinary };
 
 **Find All Anagram Start Indices in String**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-all-anagram-start-indices-in-string.md)
+**English:** Maintain a fixed-length character frequency window matching the pattern counts; return matching starts.
 
-Return start indices of all anagrams of `p` inside `s`. Implement `findAnagrams(s, p)` and export `{ findAnagrams }`.
+**Hinglish:** Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
 
-**Solution:**
-
-```js
-function findAnagrams(s, p) {
-  if(s.length<p.length) return []; const need=new Array(26).fill(0), cur=new Array(26).fill(0); for(const c of p) need[c.charCodeAt(0)-97]++; const key=need.join(','), res=[]; for(let i=0;i<s.length;i++){ cur[s.charCodeAt(i)-97]++; if(i>=p.length) cur[s.charCodeAt(i-p.length)-97]--; if(i>=p.length-1&&cur.join(',')===key) res.push(i-p.length+1); } return res;
-}
-
-module.exports = { findAnagrams };
-```
+[Full problem, code & test cases](exercises/problems/find-all-anagram-start-indices-in-string.md)
 
 [↑ Index](#question-index)
 
@@ -17798,19 +13703,11 @@ module.exports = { findAnagrams };
 
 **Permutation in String (Sliding Window)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/permutation-in-string-sliding-window.md)
+**English:** Slide pattern-length window over text and check whether any window's character counts match target.
 
-Return true if `s2` contains any permutation of `s1`. Implement `checkInclusion(s1, s2)` and export `{ checkInclusion }`.
+**Hinglish:** Permutation contiguous substring ke letter counts same hote hain. Fixed-size window match milte hi true.
 
-**Solution:**
-
-```js
-function checkInclusion(s1, s2) {
-  if(s2.length<s1.length) return false; const need=new Array(26).fill(0), cur=new Array(26).fill(0); for(const c of s1) need[c.charCodeAt(0)-97]++; const t=need.join(','); for(let i=0;i<s2.length;i++){ cur[s2.charCodeAt(i)-97]++; if(i>=s1.length) cur[s2.charCodeAt(i-s1.length)-97]--; if(i>=s1.length-1&&cur.join(',')===t) return true; } return false;
-}
-
-module.exports = { checkInclusion };
-```
+[Full problem, code & test cases](exercises/problems/permutation-in-string-sliding-window.md)
 
 [↑ Index](#question-index)
 
@@ -17818,19 +13715,11 @@ module.exports = { checkInclusion };
 
 **Check Straight Line Through Coordinates**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/check-straight-line-through-coordinates.md)
+**English:** Compare cross products relative to first segment for all remaining points, avoiding division by slope.
 
-Check if all `(x, y)` coordinates lie on the same straight line. Implement `checkStraightLine(c)` and export `{ checkStraightLine }`.
+**Hinglish:** Vertical line bhi handle: dx*dy2===dy*dx2. Koi point relation mismatch toh not straight.
 
-**Solution:**
-
-```js
-function checkStraightLine(c) {
-  const [x0,y0]=c[0], [x1,y1]=c[1]; for(let i=2;i<c.length;i++) if((y1-y0)*(c[i][0]-x0)!==(c[i][1]-y0)*(x1-x0)) return false; return true;
-}
-
-module.exports = { checkStraightLine };
-```
+[Full problem, code & test cases](exercises/problems/check-straight-line-through-coordinates.md)
 
 [↑ Index](#question-index)
 
@@ -17838,39 +13727,23 @@ module.exports = { checkStraightLine };
 
 **Longest Mountain Subarray Length**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-mountain-subarray-length.md)
+**English:** Find strictly rising then strictly falling contiguous segments and retain longest mountain with both sides.
 
-Return length of longest contiguous subarray that strictly increases then strictly decreases (length >= 3). Implement `longestMountain(a)` and export `{ longestMountain }`.
+**Hinglish:** Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
 
-**Solution:**
-
-```js
-function longestMountain(a) {
-  let best=0, i=1; while(i<a.length-1){ if(a[i]>a[i-1]&&a[i]>a[i+1]){ let l=i-1,r=i+1; while(l>0&&a[l]>a[l-1])l--; while(r<a.length-1&&a[r]>a[r+1])r++; best=Math.max(best,r-l+1); i=r+1; } else i++; } return best;
-}
-
-module.exports = { longestMountain };
-```
+[Full problem, code & test cases](exercises/problems/longest-mountain-subarray-length.md)
 
 [↑ Index](#question-index)
 
 ### C459
 
-**Maximum Nesting Number Grid Row Max**
+**Delete Row Maxima and Sum Round Maximums**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/maximum-nesting-number-grid-row-max.md)
+**English:** Sort each row and sum the maximum across rows at every corresponding removal round.
 
-Repeatedly delete largest element from each row and add maximum deleted per round. Implement `deleteGreatestValue(grid)` and export `{ deleteGreatestValue }`.
+**Hinglish:** Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
 
-**Solution:**
-
-```js
-function deleteGreatestValue(grid) {
-  const rows=grid.map(r=>[...r].sort((a,b)=>a-b)); let ans=0; for(let c=0;c<rows[0].length;c++) ans+=Math.max(...rows.map(r=>r[c])); return ans;
-}
-
-module.exports = { deleteGreatestValue };
-```
+[Full problem, code & test cases](exercises/problems/maximum-nesting-number-grid-row-max.md)
 
 [↑ Index](#question-index)
 
@@ -17878,19 +13751,11 @@ module.exports = { deleteGreatestValue };
 
 **Triangle Minimum Path Sum**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/triangle-minimum-path-sum.md)
+**English:** Run DP from bottom row upward, adding each cell to smaller of its two child path totals.
 
-Find minimum top-to-bottom path sum on triangular array where step moves to `i` or `i+1`. Implement `minimumTotalTriangle(tri)` and export `{ minimumTotalTriangle }`.
+**Hinglish:** Triangle bottom row base lo, upper parent value + min(child1,child2) se update karo. Top cell lowest path sum hai.
 
-**Solution:**
-
-```js
-function minimumTotalTriangle(tri) {
-  const dp=[...tri[tri.length-1]]; for(let r=tri.length-2;r>=0;r--) for(let c=0;c<=r;c++) dp[c]=tri[r][c]+Math.min(dp[c], dp[c+1]); return dp[0];
-}
-
-module.exports = { minimumTotalTriangle };
-```
+[Full problem, code & test cases](exercises/problems/triangle-minimum-path-sum.md)
 
 [↑ Index](#question-index)
 
@@ -17898,19 +13763,11 @@ module.exports = { minimumTotalTriangle };
 
 **Unique Paths II With Obstacles**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/unique-paths-ii-with-obstacles.md)
+**English:** Compute grid path counts from top/left, resetting blocked cells to zero.
 
-Count paths from `(0,0)` to bottom-right avoiding `1` obstacle cells. Implement `uniquePathsWithObstacles(g)` and export `{ uniquePathsWithObstacles }`.
+**Hinglish:** Blocked grid cell par dp zero karo. Free cell ke liye above+left counts add, last cell total paths.
 
-**Solution:**
-
-```js
-function uniquePathsWithObstacles(g) {
-  if(g[0][0]===1) return 0; const cols=g[0].length, dp=new Array(cols).fill(0); dp[0]=1; for(const row of g) for(let c=0;c<cols;c++){ if(row[c]===1) dp[c]=0; else if(c>0) dp[c]+=dp[c-1]; } return dp[cols-1];
-}
-
-module.exports = { uniquePathsWithObstacles };
-```
+[Full problem, code & test cases](exercises/problems/unique-paths-ii-with-obstacles.md)
 
 [↑ Index](#question-index)
 
@@ -17918,19 +13775,11 @@ module.exports = { uniquePathsWithObstacles };
 
 **Find Nth Ugly Number (Factors 2, 3, 5)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/find-nth-ugly-number-factors-2-3-5.md)
+**English:** Generate ugly numbers in increasing order using pointers for previously generated values times 2, 3 and 5.
 
-Compute the `n`th ugly number (`1, 2, 3, 4, 5, 6, 8, ...`). Implement `nthUglyNumber(n)` and export `{ nthUglyNumber }`.
+**Hinglish:** Next min(2*a,3*b,5*c) generate karo; equal minimum dene wale pointers advance to avoid duplicates. nth sequence value answer.
 
-**Solution:**
-
-```js
-function nthUglyNumber(n) {
-  const u=new Array(n); u[0]=1; let i2=0,i3=0,i5=0; for(let i=1;i<n;i++){ const nxt=Math.min(u[i2]*2, u[i3]*3, u[i5]*5); u[i]=nxt; if(nxt===u[i2]*2)i2++; if(nxt===u[i3]*3)i3++; if(nxt===u[i5]*5)i5++; } return u[n-1];
-}
-
-module.exports = { nthUglyNumber };
-```
+[Full problem, code & test cases](exercises/problems/find-nth-ugly-number-factors-2-3-5.md)
 
 [↑ Index](#question-index)
 
@@ -17938,19 +13787,11 @@ module.exports = { nthUglyNumber };
 
 **Maximal Square of 1s Area in Binary Matrix**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/maximal-square-of-1s-area-in-binary-matrix.md)
+**English:** DP tracks largest square ending at each 1 cell using minimum of top, left and diagonal plus one.
 
-Find area of largest square containing only `1`s in 2D binary matrix. Implement `maximalSquare(m)` and export `{ maximalSquare }`.
+**Hinglish:** 1 cell par min(upper,left,diagonal)+1 side length, zero resets. Max side squared area.
 
-**Solution:**
-
-```js
-function maximalSquare(m) {
-  const R=m.length,C=m[0].length; let dp=new Array(C+1).fill(0), best=0; for(let r=1;r<=R;r++){ const ndp=new Array(C+1).fill(0); for(let c=1;c<=C;c++) if(m[r-1][c-1]==='1'){ ndp[c]=1+Math.min(dp[c], ndp[c-1], dp[c-1]); best=Math.max(best, ndp[c]); } dp=ndp; } return best*best;
-}
-
-module.exports = { maximalSquare };
-```
+[Full problem, code & test cases](exercises/problems/maximal-square-of-1s-area-in-binary-matrix.md)
 
 [↑ Index](#question-index)
 
@@ -17958,19 +13799,11 @@ module.exports = { maximalSquare };
 
 **Longest Palindromic Subsequence Length**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/longest-palindromic-subsequence-length.md)
+**English:** Use interval DP: matching endpoints extend inside palindrome, otherwise drop one endpoint optimally.
 
-Return length of longest subsequence of `s` that is a palindrome. Implement `longestPalindromeSubseq(s)` and export `{ longestPalindromeSubseq }`.
+**Hinglish:** s[l]===s[r] then 2+inner LPS; mismatch max LPS(l+1,r),LPS(l,r-1). Longest subsequence contiguous nahi.
 
-**Solution:**
-
-```js
-function longestPalindromeSubseq(s) {
-  const n=s.length; let dp=new Array(n).fill(0); for(let i=n-1;i>=0;i--){ const ndp=new Array(n).fill(0); ndp[i]=1; for(let j=i+1;j<n;j++) ndp[j]=s[i]===s[j]?2+dp[j-1]:Math.max(dp[j],ndp[j-1]); dp=ndp; } return dp[n-1];
-}
-
-module.exports = { longestPalindromeSubseq };
-```
+[Full problem, code & test cases](exercises/problems/longest-palindromic-subsequence-length.md)
 
 [↑ Index](#question-index)
 
@@ -17978,19 +13811,11 @@ module.exports = { longestPalindromeSubseq };
 
 **Letter Combinations of a Phone Number**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/letter-combinations-of-a-phone-number.md)
+**English:** Backtrack by choosing each keypad letter for each digit, collecting completed combinations.
 
-Return all letter combinations represented by keypad digits `2..9`. Implement `letterCombinations(digits)` and export `{ letterCombinations }`.
+**Hinglish:** Digit->letters mapping. Har position available char choose, next recurse; all digits processed par string save.
 
-**Solution:**
-
-```js
-function letterCombinations(digits) {
-  if(!digits) return []; const map={2:'abc',3:'def',4:'ghi',5:'jkl',6:'mno',7:'pqrs',8:'tuv',9:'wxyz'}; let out=['']; for(const d of digits){ const next=[]; for(const p of out) for(const c of map[d]) next.push(p+c); out=next; } return out;
-}
-
-module.exports = { letterCombinations };
-```
+[Full problem, code & test cases](exercises/problems/letter-combinations-of-a-phone-number.md)
 
 [↑ Index](#question-index)
 
@@ -17998,19 +13823,11 @@ module.exports = { letterCombinations };
 
 **Coin Change II (Number of Combinations)**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/coin-change-ii-number-of-combinations.md)
+**English:** Initialize one way for amount zero, loop coins outside amounts to count combinations without ordering duplicates.
 
-Count number of combinations making up `amount` using infinite coins. Implement `coinWays(amount, coins)` and export `{ coinWays }`.
+**Hinglish:** dp[0]=1. Har coin outer loop mein process karo aur amount ascending update. Combination counting mein order duplicates avoid hote hain.
 
-**Solution:**
-
-```js
-function coinWays(amount, coins) {
-  const dp=new Array(amount+1).fill(0); dp[0]=1; for(const c of coins) for(let a=c;a<=amount;a++) dp[a]+=dp[a-c]; return dp[amount];
-}
-
-module.exports = { coinWays };
-```
+[Full problem, code & test cases](exercises/problems/coin-change-ii-number-of-combinations.md)
 
 [↑ Index](#question-index)
 
@@ -18018,19 +13835,11 @@ module.exports = { coinWays };
 
 **Count Connected Components in Undirected Graph**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/count-connected-components-in-undirected-graph.md)
+**English:** Build graph adjacency and traverse from each unvisited vertex to count connected components.
 
-Given `n` vertices and undirected edges, return connected components count. Implement `countComponents(n, edges)` and export `{ countComponents }`.
+**Hinglish:** Undirected edges dono sides; unvisited vertex par DFS/BFS and count++. Isolated nodes bhi component.
 
-**Solution:**
-
-```js
-function countComponents(n, edges) {
-  const p=Array.from({length:n},(_,i)=>i); const find=x=>p[x]===x?x:(p[x]=find(p[x])); let comp=n; for(const [u,v] of edges){ const pu=find(u),pv=find(v); if(pu!==pv){p[pu]=pv;comp--;} } return comp;
-}
-
-module.exports = { countComponents };
-```
+[Full problem, code & test cases](exercises/problems/count-connected-components-in-undirected-graph.md)
 
 [↑ Index](#question-index)
 
@@ -18038,19 +13847,11 @@ module.exports = { countComponents };
 
 **Check If Undirected Graph Is Bipartite**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/check-if-undirected-graph-is-bipartite.md)
+**English:** Two-color each connected component; reject an edge joining vertices assigned identical colors.
 
-Return true if adjacency list graph nodes can be 2-colored cleanly. Implement `isBipartite(adj)` and export `{ isBipartite }`.
+**Hinglish:** Graph ko 0/1 colors alternately assign karo. Already colored neighbor same color ho toh odd-cycle conflict, bipartite nahi.
 
-**Solution:**
-
-```js
-function isBipartite(adj) {
-  const n=adj.length, col=new Array(n).fill(0); for(let i=0;i<n;i++)if(col[i]===0){ col[i]=1; const q=[i]; while(q.length){ const u=q.shift(); for(const v of adj[u]){ if(col[v]===col[u])return false; if(col[v]===0){col[v]=-col[u];q.push(v);} } } } return true;
-}
-
-module.exports = { isBipartite };
-```
+[Full problem, code & test cases](exercises/problems/check-if-undirected-graph-is-bipartite.md)
 
 [↑ Index](#question-index)
 
@@ -18058,19 +13859,11 @@ module.exports = { isBipartite };
 
 **Sum All Node Values in Binary Tree**
 
-**Level:** Easy · [Task, tests & files](exercises/problems/sum-all-node-values-in-binary-tree.md)
+**English:** Recursively add current node value and both child subtree sums.
 
-Compute sum of every node `.val` inside binary tree. Implement `sumTreeVals(root)` and export `{ sumTreeVals }`.
+**Hinglish:** Null node contributes 0; root val + left sum + right sum se total tree values.
 
-**Solution:**
-
-```js
-function sumTreeVals(root) {
-  if(!root)return 0; return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
-}
-
-module.exports = { sumTreeVals };
-```
+[Full problem, code & test cases](exercises/problems/sum-all-node-values-in-binary-tree.md)
 
 [↑ Index](#question-index)
 
@@ -18078,19 +13871,11 @@ module.exports = { sumTreeVals };
 
 **Binary Tree Right Side View**
 
-**Level:** Medium · [Task, tests & files](exercises/problems/binary-tree-right-side-view.md)
+**English:** Traverse tree level by level and record the final node value of each breadth-first layer.
 
-Return values visible from the right side top-to-bottom. Implement `rightSideView(root)` and export `{ rightSideView }`.
+**Hinglish:** BFS mein har level ka size pehle save karo; us level ke last visited node ki value right-side view mein add.
 
-**Solution:**
-
-```js
-function rightSideView(root) {
-  if(!root)return []; const q=[root],out=[]; while(q.length){ const sz=q.length; for(let i=0;i<sz;i++){ const n=q.shift(); if(i===sz-1)out.push(n.val); if(n.left)q.push(n.left); if(n.right)q.push(n.right); } } return out;
-}
-
-module.exports = { rightSideView };
-```
+[Full problem, code & test cases](exercises/problems/binary-tree-right-side-view.md)
 
 [↑ Index](#question-index)
 

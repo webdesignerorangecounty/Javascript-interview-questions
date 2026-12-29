@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs search-in-rotated-sorted-array starter` from the repository root.
 4. Review the [sample solution](../solution/search-in-rotated-sorted-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use modified binary search: one half remains sorted, so decide whether target lies in that half.
+
+**Hinglish:** Rotated array mein at least ek half sorted hai; target range check se wrong half discard, result index ya -1.
+
+## Full sample solution
+
+```js
+function searchRotated(nums, target) {
+  let l=0,r=nums.length-1; while(l<=r){ const m=(l+r)>>1; if(nums[m]===target) return m; if(nums[l]<=nums[m]){ if(target>=nums[l]&&target<nums[m]) r=m-1; else l=m+1; } else { if(target>nums[m]&&target<=nums[r]) l=m+1; else r=m-1; } } return -1;
+}
+
+module.exports = { searchRotated };
+```
+
 ## Fixture contract
 
 - **Standard example case**

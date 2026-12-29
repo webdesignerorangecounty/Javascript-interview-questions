@@ -26,6 +26,22 @@ false
 3. Run `node scripts/check.mjs can-attend-all-meetings starter` from the repository root.
 4. Review the [sample solution](../solution/can-attend-all-meetings.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort meetings by start and check each adjacent pair for overlapping end/start times.
+
+**Hinglish:** Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
+
+## Full sample solution
+
+```js
+function canAttendMeetings(intervals) {
+  const s=[...intervals].sort((a,b)=>a[0]-b[0]); for(let i=1;i<s.length;i++) if(s[i][0]<s[i-1][1]) return false; return true;
+}
+
+module.exports = { canAttendMeetings };
+```
+
 ## Fixture contract
 
 - **Standard example case**

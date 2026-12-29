@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-string-valid-by-inserting-abc starter` from the repository root.
 4. Review the [sample solution](../solution/check-string-valid-by-inserting-abc.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Push characters and remove suffix abc whenever formed; accept empty residual stack.
+
+**Hinglish:** Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
+
+## Full sample solution
+
+```js
+function isValidAbc(s) {
+  const st=[]; for(const c of s){ st.push(c); if(st.length>=3&&st.slice(-3).join('')==='abc'){st.pop();st.pop();st.pop();} } return st.length===0;
+}
+
+module.exports = { isValidAbc };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs fast-integer-power-x-n starter` from the repository root.
 4. Review the [sample solution](../solution/fast-integer-power-x-n.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Exponentiation by squaring halves exponent and multiplies selected powers; invert for negative exponent.
+
+**Hinglish:** Power binary decomposition se repeatedly square base; odd exponent par product multiply. Negative power reciprocal.
+
+## Full sample solution
+
+```js
+function fastPow(x, n) {
+  if (n===0) return 1; if (n<0) return 1/fastPow(x, -n); let res=1, base=x; while(n>0){ if(n%2===1) res*=base; base*=base; n=Math.floor(n/2); } return res;
+}
+
+module.exports = { fastPow };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

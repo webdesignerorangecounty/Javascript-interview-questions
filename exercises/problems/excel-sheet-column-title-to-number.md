@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs excel-sheet-column-title-to-number starter` from the repository root.
 4. Review the [sample solution](../solution/excel-sheet-column-title-to-number.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Interpret uppercase column letters as base-26 digits A=1 through Z=26.
+
+**Hinglish:** Accumulator acc*26 + letterValue; 'AA'=1*26+1=27. Excel labels zero-free digits use karte hain.
+
+## Full sample solution
+
+```js
+function titleToNumber(col) {
+  let ans=0; for(const c of col) ans = ans*26 + (c.charCodeAt(0)-64); return ans;
+}
+
+module.exports = { titleToNumber };
+```
+
 ## Fixture contract
 
 - **Standard example case**

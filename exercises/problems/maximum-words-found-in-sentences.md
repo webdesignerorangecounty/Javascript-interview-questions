@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-words-found-in-sentences starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-words-found-in-sentences.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split each sentence into words and retain maximum count.
+
+**Hinglish:** Har sentence ka word count calculate, largest compare. Input whitespace contract matter karta hai.
+
+## Full sample solution
+
+```js
+function mostWordsFound(sentences) {
+  return Math.max(0, ...sentences.map(s=>s.trim().split(/\s+/).length));
+}
+
+module.exports = { mostWordsFound };
+```
+
 ## Fixture contract
 
 - **Standard example case**

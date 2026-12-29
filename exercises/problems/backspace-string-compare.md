@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs backspace-string-compare starter` from the repository root.
 4. Review the [sample solution](../solution/backspace-string-compare.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Process each string using a stack where backspace removes previous surviving character, then compare results.
+
+**Hinglish:** '#' aate hi stack pop; normal char push. End strings compare toh same edited text check.
+
+## Full sample solution
+
+```js
+function backspaceCompare(s, t) {
+  const build=x=>{const st=[];for(const c of x) if(c==='#') st.pop(); else st.push(c); return st.join('');}; return build(s)===build(t);
+}
+
+module.exports = { backspaceCompare };
+```
+
 ## Fixture contract
 
 - **Standard example case**

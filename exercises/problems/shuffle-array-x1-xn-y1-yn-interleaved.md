@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs shuffle-array-x1-xn-y1-yn-interleaved starter` from the repository root.
 4. Review the [sample solution](../solution/shuffle-array-x1-xn-y1-yn-interleaved.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Interleave corresponding elements of first and second halves.
+
+**Hinglish:** i from 0..n-1, x_i aur nums[i+n] push. x1..xn,y1..yn se alternating pairs.
+
+## Full sample solution
+
+```js
+function shufflePairs(nums, n) {
+  const out=[]; for(let i=0;i<n;i++) out.push(nums[i], nums[i+n]); return out;
+}
+
+module.exports = { shufflePairs };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs peak-index-in-a-mountain-array starter` from the repository root.
 4. Review the [sample solution](../solution/peak-index-in-a-mountain-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Binary-search the rising and falling sides to locate mountain peak.
+
+**Hinglish:** Mid value next se smaller toh uphill -> right. Else downhill -> left incl mid. Meet at maximum.
+
+## Full sample solution
+
+```js
+function peakIndexInMountain(arr) {
+  let l=0,r=arr.length-1; while(l<r){ const m=(l+r)>>1; if(arr[m]<arr[m+1]) l=m+1; else r=m; } return l;
+}
+
+module.exports = { peakIndexInMountain };
+```
+
 ## Fixture contract
 
 - **Standard example case**

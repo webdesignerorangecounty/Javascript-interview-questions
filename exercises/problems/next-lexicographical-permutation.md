@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs next-lexicographical-permutation starter` from the repository root.
 4. Review the [sample solution](../solution/next-lexicographical-permutation.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Find rightmost increasing pivot, swap with next larger suffix element, then reverse suffix.
+
+**Hinglish:** Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
+
+## Full sample solution
+
+```js
+function nextPermutation(nums) {
+  let i=nums.length-2; while(i>=0&&nums[i]>=nums[i+1]) i--; if(i>=0){ let j=nums.length-1; while(nums[j]<=nums[i]) j--; [nums[i],nums[j]]=[nums[j],nums[i]]; } let l=i+1, r=nums.length-1; while(l<r){ [nums[l],nums[r]]=[nums[r],nums[l]]; l++; r--; } return nums;
+}
+
+module.exports = { nextPermutation };
+```
+
 ## Fixture contract
 
 - **Standard example case**

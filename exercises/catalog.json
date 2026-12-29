@@ -11729,13 +11729,13 @@
   },
   {
     "slug": "async-retry-with-delay-backoff",
-    "title": "Async Retry With Delay Backoff",
+    "title": "Async Retry With Fixed Delay",
     "difficulty": "Medium",
     "tags": [
       "Promises",
       "Timers"
     ],
-    "prompt": "Implement `retryDelay(fn, retries, delayMs)` and export `{ retryDelay }`.",
+    "prompt": "Retry an asynchronous operation up to the requested retry count, waiting the fixed delay between failures. Implement retryDelay(fn, retries, delayMs).",
     "examples": [
       {
         "input": "let a=0; return await retryDelay(async()=>{a++; if(a<2) throw 'x'; return 'done';}, 2, 10);",
@@ -12257,13 +12257,13 @@
   },
   {
     "slug": "find-kth-largest-distinct-string-integer",
-    "title": "Find Kth Largest Distinct String Integer",
+    "title": "Maximum Difference Between Observed Frequencies",
     "difficulty": "Easy",
     "tags": [
       "Arrays",
       "Sorting"
     ],
-    "prompt": "Return element with maximum frequency difference (max freq - min freq) in array. Implement `maxMinFreqDiff(nums)` and export `{ maxMinFreqDiff }`.",
+    "prompt": "Return the maximum observed frequency minus the minimum observed frequency (zero for an empty array). Implement maxMinFreqDiff(nums).",
     "examples": [
       {
         "input": "maxMinFreqDiff([1,1,1,2,2,3]);",
@@ -20426,13 +20426,13 @@
   },
   {
     "slug": "maximum-nesting-number-grid-row-max",
-    "title": "Maximum Nesting Number Grid Row Max",
+    "title": "Delete Row Maxima and Sum Round Maximums",
     "difficulty": "Easy",
     "tags": [
       "Matrix",
       "Sorting"
     ],
-    "prompt": "Repeatedly delete largest element from each row and add maximum deleted per round. Implement `deleteGreatestValue(grid)` and export `{ deleteGreatestValue }`.",
+    "prompt": "Repeatedly delete each row’s greatest remaining value, and add the maximum of those deleted values per round. Implement deleteGreatestValue(grid).",
     "examples": [
       {
         "input": "deleteGreatestValue([[1,2,4],[3,3,1]]);",

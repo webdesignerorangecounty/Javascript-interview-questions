@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs simplify-unix-file-path starter` from the repository root.
 4. Review the [sample solution](../solution/simplify-unix-file-path.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use a stack of path components, ignoring dot/empty and popping for dot-dot.
+
+**Hinglish:** Unix path split '/'; '.' ignore, '..' previous directory pop, others push. Root slash se rebuild normalized path.
+
+## Full sample solution
+
+```js
+function simplifyPath(path) {
+  const st=[]; for(const p of path.split('/')){ if(p==='..') st.pop(); else if(p&&p!=='.') st.push(p); } return '/' + st.join('/');
+}
+
+module.exports = { simplifyPath };
+```
+
 ## Fixture contract
 
 - **Standard example case**

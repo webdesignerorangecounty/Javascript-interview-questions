@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs defang-ipv4-address-safely starter` from the repository root.
 4. Review the [sample solution](../solution/defang-ipv4-address-safely.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Replace every dot in IPv4 text with bracketed dot.
+
+**Hinglish:** String '.' ko '[.]' replace; ye defanged display hai, address validity validate nahi.
+
+## Full sample solution
+
+```js
+function defangIPaddr(ip) {
+  return ip.split('.').join('[.]');
+}
+
+module.exports = { defangIPaddr };
+```
+
 ## Fixture contract
 
 - **Standard example case**

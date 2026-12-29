@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sliding-window-maximum starter` from the repository root.
 4. Review the [sample solution](../solution/sliding-window-maximum.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain a deque of indices with decreasing values; expire old indices and report front maximum.
+
+**Hinglish:** Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
+
+## Full sample solution
+
+```js
+function maxSlidingWindow(nums, k) {
+  const dq=[], res=[]; for(let i=0;i<nums.length;i++){ while(dq.length&&dq[0]<=i-k) dq.shift(); while(dq.length&&nums[dq[dq.length-1]]<=nums[i]) dq.pop(); dq.push(i); if(i>=k-1) res.push(nums[dq[0]]); } return res;
+}
+
+module.exports = { maxSlidingWindow };
+```
+
 ## Fixture contract
 
 - **Standard example case**

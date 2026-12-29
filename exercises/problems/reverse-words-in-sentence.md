@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs reverse-words-in-sentence starter` from the repository root.
 4. Review the [sample solution](../solution/reverse-words-in-sentence.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Trim, split on whitespace, reverse word order, and join with a single space.
+
+**Hinglish:** Words mein split aur array reverse; letters ka order same, extra spaces normalize hote hain.
+
+## Full sample solution
+
+```js
+function reverseWords(str) {
+  return String(str).trim().split(/\s+/).filter(Boolean).reverse().join(' ');
+}
+
+module.exports = { reverseWords };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

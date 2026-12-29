@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs max-product-difference-between-two-pairs starter` from the repository root.
 4. Review the [sample solution](../solution/max-product-difference-between-two-pairs.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sort and compare product of largest pair with product of smallest pair.
+
+**Hinglish:** Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
+
+## Full sample solution
+
+```js
+function maxProductDifference(nums) {
+  const s=[...nums].sort((a,b)=>a-b), n=s.length; return s[n-1]*s[n-2] - s[0]*s[1];
+}
+
+module.exports = { maxProductDifference };
+```
+
 ## Fixture contract
 
 - **Standard example case**

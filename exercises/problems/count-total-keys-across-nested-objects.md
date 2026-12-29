@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs count-total-keys-across-nested-objects starter` from the repository root.
 4. Review the [sample solution](../solution/count-total-keys-across-nested-objects.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count keys of plain records recursively; return zero for arrays and primitive values under this contract.
+
+**Hinglish:** Object keys count mein 1 add per entry aur record-valued child recurse. Arrays aur primitives ko skip karta hai.
+
+## Full sample solution
+
+```js
+function countAllKeys(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 0; let c = 0; for (const [k, v] of Object.entries(obj)) c += 1 + countAllKeys(v); return c;
+}
+
+module.exports = { countAllKeys };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

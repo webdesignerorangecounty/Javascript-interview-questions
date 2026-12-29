@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs reverse-array-in-place-without-reverse starter` from the repository root.
 4. Review the [sample solution](../solution/reverse-array-in-place-without-reverse.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Swap symmetric array positions with two pointers until they meet.
+
+**Hinglish:** Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
+
+## Full sample solution
+
+```js
+function reverseInPlace(arr) {
+  let l=0, r=arr.length-1; while(l<r){ [arr[l],arr[r]]=[arr[r],arr[l]]; l++; r--; } return arr;
+}
+
+module.exports = { reverseInPlace };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

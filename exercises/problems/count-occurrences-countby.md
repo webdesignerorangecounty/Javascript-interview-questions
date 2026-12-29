@@ -32,6 +32,27 @@ Expected output:
 3. Run `node scripts/check.mjs count-occurrences-countby starter` from the repository root.
 4. Review the [sample solution](../solution/count-occurrences-countby.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Derive the group key per item and increment its frequency in a prototype-less record.
+
+**Hinglish:** Property/callback se key nikaal kar count +1. Null prototype constructor jaise names ko normal keys rakhta hai.
+
+## Full sample solution
+
+```js
+function countBy(arr, by) {
+  const counts = Object.create(null);
+  for (const x of arr) {
+    const k = typeof by === 'function' ? by(x) : x[by];
+    counts[k] = (counts[k] ?? 0) + 1;
+  }
+  return counts;
+}
+
+module.exports = { countBy };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

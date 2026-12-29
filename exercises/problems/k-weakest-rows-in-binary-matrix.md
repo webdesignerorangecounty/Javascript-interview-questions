@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs k-weakest-rows-in-binary-matrix starter` from the repository root.
 4. Review the [sample solution](../solution/k-weakest-rows-in-binary-matrix.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Count soldiers per row and sort row indices by count then original index.
+
+**Hinglish:** Rows ki 1s count, weakness ascending and tie smaller row index. First k indices output.
+
+## Full sample solution
+
+```js
+function kWeakestRows(mat, k) {
+  return mat.map((r,i)=>[r.reduce((a,b)=>a+b,0), i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,k).map(x=>x[1]);
+}
+
+module.exports = { kWeakestRows };
+```
+
 ## Fixture contract
 
 - **Standard example case**

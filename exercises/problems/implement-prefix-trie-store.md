@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-prefix-trie-store starter` from the repository root.
 4. Review the [sample solution](../solution/implement-prefix-trie-store.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Insert characters along nested trie nodes and mark word ends; prefix queries stop after traversed prefix.
+
+**Hinglish:** Har char child node, complete word terminal marker. Prefix exists means traversal success, exact word ke liye marker.
+
+## Full sample solution
+
+```js
+function createTrie() {
+  const root = {}; return { insert(w){ let n=root; for(const c of w){ n[c]||={}; n=n[c]; } n.$=true; }, startsWith(p){ let n=root; for(const c of p){ if(!n[c]) return false; n=n[c]; } return true; }, has(w){ let n=root; for(const c of w){ if(!n[c]) return false; n=n[c]; } return !!n.$; } };
+}
+
+module.exports = { createTrie };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

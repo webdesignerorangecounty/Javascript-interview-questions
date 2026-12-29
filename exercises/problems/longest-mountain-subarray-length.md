@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs longest-mountain-subarray-length starter` from the repository root.
 4. Review the [sample solution](../solution/longest-mountain-subarray-length.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Find strictly rising then strictly falling contiguous segments and retain longest mountain with both sides.
+
+**Hinglish:** Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
+
+## Full sample solution
+
+```js
+function longestMountain(a) {
+  let best=0, i=1; while(i<a.length-1){ if(a[i]>a[i-1]&&a[i]>a[i+1]){ let l=i-1,r=i+1; while(l>0&&a[l]>a[l-1])l--; while(r<a.length-1&&a[r]>a[r+1])r++; best=Math.max(best,r-l+1); i=r+1; } else i++; } return best;
+}
+
+module.exports = { longestMountain };
+```
+
 ## Fixture contract
 
 - **Standard example case**

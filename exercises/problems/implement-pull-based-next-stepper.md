@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-pull-based-next-stepper starter` from the repository root.
 4. Review the [sample solution](../solution/implement-pull-based-next-stepper.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Capture current value and return an iterator-like record per call until exclusive end.
+
+**Hinglish:** Closure cur start se increment step. cur>=end par done true/value null, otherwise current emit. Positive step assumed.
+
+## Full sample solution
+
+```js
+function createStepper(start, end, step = 1) {
+  let cur = start; return () => { if (cur >= end) return { done: true, value: null }; const value = cur; cur += step; return { done: false, value }; };
+}
+
+module.exports = { createStepper };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs rotate-square-matrix-90-clockwise starter` from the repository root.
 4. Review the [sample solution](../solution/rotate-square-matrix-90-clockwise.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Transpose square matrix across diagonal, then reverse each row for clockwise rotation.
+
+**Hinglish:** m[i][j] aur m[j][i] swap transpose; har row reverse se 90-degree clockwise rotation in-place.
+
+## Full sample solution
+
+```js
+function rotateMatrix(m) {
+  const n=m.length; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) [m[i][j],m[j][i]]=[m[j][i],m[i][j]]; for(let i=0;i<n;i++) m[i].reverse(); return m;
+}
+
+module.exports = { rotateMatrix };
+```
+
 ## Fixture contract
 
 - **Standard example case**

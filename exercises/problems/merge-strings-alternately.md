@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs merge-strings-alternately starter` from the repository root.
 4. Review the [sample solution](../solution/merge-strings-alternately.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Alternate available characters from both strings and append any remaining tail.
+
+**Hinglish:** i se first char, second char push; shorter exhausted hone par longer remainder continue.
+
+## Full sample solution
+
+```js
+function mergeAlternately(w1, w2) {
+  let out='', n=Math.max(w1.length,w2.length); for(let i=0;i<n;i++){ if(i<w1.length) out+=w1[i]; if(i<w2.length) out+=w2[i]; } return out;
+}
+
+module.exports = { mergeAlternately };
+```
+
 ## Fixture contract
 
 - **Standard example case**

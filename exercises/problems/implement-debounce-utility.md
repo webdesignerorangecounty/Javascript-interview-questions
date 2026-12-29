@@ -31,6 +31,29 @@ fn called once with ('b') after 100ms
 3. Run `node scripts/check.mjs implement-debounce-utility starter` from the repository root.
 4. Review the [sample solution](../solution/implement-debounce-utility.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Reset the timer on every call; capture the last receiver and arguments and invoke after inactivity.
+
+**Hinglish:** Har call purana timer cancel karti hai. Latest args aur this save karke delay ke baad fn call karo, jaise search typing rukne par.
+
+## Full sample solution
+
+```js
+function debounce(fn, delay = 100) {
+  let timerId = null;
+  return function (...args) {
+    const context = this;
+    if (timerId) clearTimeout(timerId);
+    timerId = setTimeout(() => {
+      fn.apply(context, args);
+    }, delay);
+  };
+}
+
+module.exports = { debounce };
+```
+
 ## Fixture contract
 
 - **Collapses rapid calls and keeps latest args**

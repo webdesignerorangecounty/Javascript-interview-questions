@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs implement-o-1-minstack-helper starter` from the repository root.
 4. Review the [sample solution](../solution/implement-o-1-minstack-helper.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Keep parallel value and running-minimum stacks so min reads last running minimum.
+
+**Hinglish:** Push value aur min(previousMin,v) store; pop dono. min current stack ka smallest O(1).
+
+## Full sample solution
+
+```js
+function createMinStack() {
+  const st=[], mins=[]; return { push(v){ st.push(v); mins.push(mins.length?Math.min(v, mins[mins.length-1]):v); }, pop(){ mins.pop(); return st.pop(); }, min(){ return mins[mins.length-1]; } };
+}
+
+module.exports = { createMinStack };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

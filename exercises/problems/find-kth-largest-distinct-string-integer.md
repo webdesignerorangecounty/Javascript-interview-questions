@@ -1,10 +1,10 @@
-# Find Kth Largest Distinct String Integer
+# Maximum Difference Between Observed Frequencies
 
 **Level:** Beginner · **Topics:** Arrays, Sorting
 
 ## Task
 
-Return element with maximum frequency difference (max freq - min freq) in array. Implement `maxMinFreqDiff(nums)` and export `{ maxMinFreqDiff }`.
+Return the maximum observed frequency minus the minimum observed frequency (zero for an empty array). Implement maxMinFreqDiff(nums).
 
 Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
 
@@ -25,6 +25,22 @@ Expected output:
 2. Implement the exported function.
 3. Run `node scripts/check.mjs find-kth-largest-distinct-string-integer starter` from the repository root.
 4. Review the [sample solution](../solution/find-kth-largest-distinct-string-integer.cjs) and compare approaches.
+
+## Solution explained
+
+**English:** Count number frequencies and subtract the minimum observed frequency from the maximum.
+
+**Hinglish:** Map mein frequencies count karo, highest count minus lowest observed count return. Empty array par zero.
+
+## Full sample solution
+
+```js
+function maxMinFreqDiff(nums) {
+  if(!nums.length) return 0; const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); const vals=[...m.values()]; return Math.max(...vals)-Math.min(...vals);
+}
+
+module.exports = { maxMinFreqDiff };
+```
 
 ## Fixture contract
 

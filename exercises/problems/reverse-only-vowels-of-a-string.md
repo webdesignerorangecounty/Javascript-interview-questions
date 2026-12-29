@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs reverse-only-vowels-of-a-string starter` from the repository root.
 4. Review the [sample solution](../solution/reverse-only-vowels-of-a-string.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Swap vowels at left/right positions while skipping consonants and preserving their indices.
+
+**Hinglish:** Left/right vowel positions find karo aur swap. Non-vowels skip hote hain, so consonants apni positions par remain.
+
+## Full sample solution
+
+```js
+function reverseVowels(s) {
+  const v=new Set('aeiouAEIOU'), a=s.split(''); let l=0,r=a.length-1; while(l<r){ if(!v.has(a[l])) l++; else if(!v.has(a[r])) r--; else { [a[l],a[r]]=[a[r],a[l]]; l++;r--; } } return a.join('');
+}
+
+module.exports = { reverseVowels };
+```
+
 ## Fixture contract
 
 - **Standard example case**

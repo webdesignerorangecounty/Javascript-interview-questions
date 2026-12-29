@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs sum-of-left-leaves-in-binary-tree starter` from the repository root.
 4. Review the [sample solution](../solution/sum-of-left-leaves-in-binary-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Walk the binary tree, adding a leaf value only when it is reached as a left child.
+
+**Hinglish:** Left child leaf check (no child). Root/rightness ke leaves add nahi, remaining subtrees traverse.
+
+## Full sample solution
+
+```js
+function sumOfLeftLeaves(root) {
+  if(!root) return 0; let s=0; if(root.left&&!root.left.left&&!root.left.right) s+=root.left.val; return s+sumOfLeftLeaves(root.left)+sumOfLeftLeaves(root.right);
+}
+
+module.exports = { sumOfLeftLeaves };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -146,7 +146,9 @@ const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 [7,null,0]
 ```
 
-The default is applied only to undefined, not all falsy or null values.
+**English:** The default is applied only to undefined, not all falsy or null values.
+
+**Hinglish:** choose() ko undefined milne par default 7 use hota hai; null aur 0 explicitly pass hue hain, isliye waise hi remain hote hain.
 
 </details>
 
@@ -170,7 +172,9 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 [false,false,true,-1]
 ```
 
-A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
+**English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
+
+**Hinglish:** Index 0 absent hai, isliye hasOwn aur in false. includes hole ko undefined samajhta hai, indexOf hole skip karke -1 deta hai.
 
 </details>
 
@@ -194,7 +198,9 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 [8,1,2]
 ```
 
-Spread copies the containing array, not nested objects.
+**English:** Spread copies the containing array, not nested objects.
+
+**Hinglish:** Spread array container ka copy banata hai but nested object share hai; b[0].n change se a mein 8, push sirf b ki length badhata hai.
 
 </details>
 
@@ -218,7 +224,9 @@ return [22,3,12,1].sort();
 [1,12,22,3]
 ```
 
-Default sort compares the string representations lexicographically.
+**English:** Default sort compares the string representations lexicographically.
+
+**Hinglish:** Default sort numbers ko text jaise order karta hai; '1', '12', '22', '3' ka lexical order numeric ascending nahi.
 
 </details>
 
@@ -242,7 +250,9 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 ["b","a","c"]
 ```
 
-Modern stable sort preserves relative order for equal comparator keys.
+**English:** Modern stable sort preserves relative order for equal comparator keys.
+
+**Hinglish:** Key 1 wala b pehle aata hai, key 2 wale a aur c pehle se relative order mein rehte hain: stable sort ka result b,a,c.
 
 </details>
 
@@ -266,7 +276,9 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 [[4,1,3],[1,3,4]]
 ```
 
-ToSorted sorts a copy; the receiver remains unchanged.
+**English:** ToSorted sorts a copy; the receiver remains unchanged.
+
+**Hinglish:** toSorted new sorted copy [1,3,4] banata hai; a apni original order [4,1,3] retain karta hai.
 
 </details>
 
@@ -290,7 +302,9 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 [["a","b","c"],["a","x","y","c"]]
 ```
 
-ToSpliced returns the updated array instead of mutating the input.
+**English:** ToSpliced returns the updated array instead of mutating the input.
+
+**Hinglish:** toSpliced b se index 1 ka element hata ke x,y insert karta hai; a unchanged rehta hai. Result copied array mein a,x,y,c.
 
 </details>
 
@@ -314,7 +328,9 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 [[7,5,9],[7,8,9]]
 ```
 
-A negative index counts from the end; with returns a fresh copy.
+**English:** A negative index counts from the end; with returns a fresh copy.
+
+**Hinglish:** Index -2 yani second-last element 8 ki jagah 5. with fresh array return karta hai; original [7,8,9] same.
 
 </details>
 
@@ -338,7 +354,9 @@ return [1,[2,[3,[4]]]].flat(2);
 [1,2,3,[4]]
 ```
 
-Depth 2 removes at most two layers of nested arrays.
+**English:** Depth 2 removes at most two layers of nested arrays.
+
+**Hinglish:** flat(2) sirf do nesting levels remove karta hai; sabse andar [4] abhi array rehta hai.
 
 </details>
 
@@ -362,7 +380,9 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 [3,30]
 ```
 
-Returning an empty array removes an item; one-element or multi-element arrays emit results.
+**English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
+
+**Hinglish:** 2 aur 4 even hain toh empty arrays emit aur flatten ho jaati hain. Odd 3 se [3,30] output milta hai.
 
 </details>
 
@@ -386,7 +406,9 @@ return [2,3,5].reduce((acc,n)=>acc+n,10);
 20
 ```
 
-The initial accumulator participates before the first element.
+**English:** The initial accumulator participates before the first element.
+
+**Hinglish:** Accumulator shuruaat mein 10 hai, phir 2+3+5 add hoke 20. Initial value sum ka part hai.
 
 </details>
 
@@ -410,7 +432,9 @@ return [,5,,2].reduce((a,b)=>a-b);
 3
 ```
 
-Reduce chooses the first present element as its accumulator, then skips holes.
+**English:** Reduce chooses the first present element as its accumulator, then skips holes.
+
+**Hinglish:** Pehla present value 5 accumulator hai, holes skip ho jaate hain, last 2 subtract karke 3.
 
 </details>
 
@@ -434,7 +458,9 @@ return Array.from({length:4},(_,i)=>2*i+1);
 [1,3,5,7]
 ```
 
-Array.from reads the array-like length and invokes the mapper for successive indices.
+**English:** Array.from reads the array-like length and invokes the mapper for successive indices.
+
+**Hinglish:** Array.from length 4 se indices 0,1,2,3 banata hai; 2*i+1 se odd sequence 1,3,5,7.
 
 </details>
 
@@ -458,7 +484,9 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 [4,1,false]
 ```
 
-A single numeric Array constructor argument establishes length, not an element.
+**English:** A single numeric Array constructor argument establishes length, not an element.
+
+**Hinglish:** new Array(4) chaar holes banata hai, Array.of(4) actual single element. Pehle array ka index 0 own property nahi.
 
 </details>
 
@@ -482,7 +510,9 @@ const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m
 [1,"updated"]
 ```
 
-Map matches both NaN values using SameValueZero.
+**English:** Map matches both NaN values using SameValueZero.
+
+**Hinglish:** Number('x') NaN hai; Map SameValueZero se existing NaN key update karta hai. Ek hi entry updated value rakhti hai.
 
 </details>
 
@@ -506,7 +536,9 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 [2,2]
 ```
 
-Object keys use identity, while signed zeros and NaN follow SameValueZero.
+**English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
+
+**Hinglish:** a aur b alag objects hain, a repeat ignore; signed zeros ek value aur NaN ek value, dono sets size 2.
 
 </details>
 
@@ -530,7 +562,9 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 [["q",2],["p",4]]
 ```
 
-Replacement preserves position, while deletion followed by insertion appends a key.
+**English:** Replacement preserves position, while deletion followed by insertion appends a key.
+
+**Hinglish:** Existing p update se order same, delete/reinsert par p last mein aata hai. Ab q=2 then p=4.
 
 </details>
 
@@ -554,7 +588,9 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 [true,[2],[1,3]]
 ```
 
-Object.groupBy stores coerced keys in a null-prototype object.
+**English:** Object.groupBy stores coerced keys in a null-prototype object.
+
+**Hinglish:** Object.groupBy parity keys 0,1 property strings bante hain, result null-prototype; even [2], odd [1,3].
 
 </details>
 
@@ -578,7 +614,9 @@ const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m
 [2,[1,3],[2]]
 ```
 
-Map.groupBy uses original key identities, not string coercion.
+**English:** Map.groupBy uses original key identities, not string coercion.
+
+**Hinglish:** Map.groupBy keyA aur keyB actual object identities use karta hai. Odd [1,3] keyA par, even [2] keyB par.
 
 </details>
 
@@ -602,7 +640,9 @@ const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.
 [[2],[1,3],[1,2,3]]
 ```
 
-These operations create new sets and do not mutate the input.
+**English:** These operations create new sets and do not mutate the input.
+
+**Hinglish:** Intersection common 2, difference 1,3; dono methods new sets dete hain so a unchanged [1,2,3].
 
 </details>
 
@@ -626,7 +666,9 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 ["2","10","z","a"]
 ```
 
-Index-like property names precede other string keys and are numerically ordered.
+**English:** Index-like property names precede other string keys and are numerically ordered.
+
+**Hinglish:** Integer-like keys numeric order 2,10 pehle, phir z,a insertion order mein.
 
 </details>
 
@@ -650,7 +692,9 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 [["y"],true,false]
 ```
 
-Object.keys enumerates own enumerable keys; in traverses prototypes.
+**English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
+
+**Hinglish:** y own enumerable key hai, x prototype se inherited hai; in true aur hasOwn false.
 
 </details>
 
@@ -674,7 +718,9 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 [[],false]
 ```
 
-New descriptor flags omitted in defineProperty default to false.
+**English:** New descriptor flags omitted in defineProperty default to false.
+
+**Hinglish:** defineProperty omitted flags false karta hai, n non-enumerable aur non-writable; keys empty.
 
 </details>
 
@@ -698,7 +744,9 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 [["a"],2,1]
 ```
 
-Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
+**English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
+
+**Hinglish:** Object.keys symbol ignore karke sirf a deta hai; Reflect.ownKeys dono aur getOwnPropertySymbols ek symbol.
 
 </details>
 
@@ -722,7 +770,9 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 [6]
 ```
 
-Assignment semantics can invoke the target's setter.
+**English:** Assignment semantics can invoke the target's setter.
+
+**Hinglish:** Object.assign target ke n setter se assignment karta hai; setter seen mein 6 push karta hai.
 
 </details>
 
@@ -746,7 +796,9 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 [1,1,1]
 ```
 
-Spread reads the getter once, then creates an ordinary data property.
+**English:** Spread reads the getter once, then creates an ordinary data property.
+
+**Hinglish:** Spread getter ek baar read karke plain data property banata hai. Dono reads 1 aur count bhi 1.
 
 </details>
 
@@ -770,7 +822,9 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 [true,9]
 ```
 
-Freeze prevents changing outer own properties, not referenced objects.
+**English:** Freeze prevents changing outer own properties, not referenced objects.
+
+**Hinglish:** Outer object frozen hai, nested x object frozen nahi; 9 update ho jata hai.
 
 </details>
 
@@ -794,7 +848,9 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 [true,true,1]
 ```
 
-Structured clone preserves graph cycles in the copied result.
+**English:** Structured clone preserves graph cycles in the copied result.
+
+**Hinglish:** Clone naya object hai, but self cycle naye clone ko point karti hai; x ka 1 preserve hai.
 
 </details>
 
@@ -818,7 +874,9 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 7
 ```
 
-The derived instance includes private elements initialized by the base constructor.
+**English:** The derived instance includes private elements initialized by the base constructor.
+
+**Hinglish:** B construction A ka private slot initialize karta hai; inherited get correctly this.#x se 7 deta hai.
 
 </details>
 
@@ -842,7 +900,9 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 [1,2,3]
 ```
 
-Static field evaluation runs once, instance field evaluation runs per construction.
+**English:** Static field evaluation runs once, instance field evaluation runs per construction.
+
+**Hinglish:** Static total class create par 1; first instance value 2 aur second value 3. Counter har instance initialization par increment.
 
 </details>
 
@@ -866,7 +926,9 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 "B!"
 ```
 
-Super chooses the base method but uses the derived receiver.
+**English:** Super chooses the base method but uses the derived receiver.
+
+**Hinglish:** super.show parent method select karta hai but this B instance hai. label B aur suffix !, result B!.
 
 </details>
 
@@ -890,7 +952,9 @@ function A(){this.n=1;return {n:2}} return new A().n;
 2
 ```
 
-Ordinary constructor explicit object returns can replace the constructed instance.
+**English:** Ordinary constructor explicit object returns can replace the constructed instance.
+
+**Hinglish:** Constructor this.n=1 assign karta hai, but explicit returned object {n:2} actual result replace karta hai.
 
 </details>
 
@@ -914,7 +978,9 @@ function User(name){this.name=name} const other={}; const Bound=User.bind(other,
 ["Asha",true,true]
 ```
 
-Construction uses a newly created receiver; bound leading arguments still apply.
+**English:** Construction uses a newly created receiver; bound leading arguments still apply.
+
+**Hinglish:** new Bound bound receiver other ko ignore karta hai; name Asha bound argument se milta hai, new instance User ka hai.
 
 </details>
 
@@ -938,7 +1004,9 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 [1,2,1,3]
 ```
 
-Each factory invocation establishes a separate captured environment.
+**English:** Each factory invocation establishes a separate captured environment.
+
+**Hinglish:** a aur b separate closure counters hain: a 1,2; b first 1; a again 3.
 
 </details>
 
@@ -962,7 +1030,9 @@ let score=1; const get=()=>score; score=9; return get();
 9
 ```
 
-Closures read the binding's current value, not its original snapshot.
+**English:** Closures read the binding's current value, not its original snapshot.
+
+**Hinglish:** Closure score binding ko live read karta hai, initial snapshot 1 nahi; assignment ke baad 9 return.
 
 </details>
 
@@ -986,7 +1056,9 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 [[3,3,3],[0,1,2]]
 ```
 
-Var shares a function binding while let provides per-iteration bindings.
+**English:** Var shares a function binding while let provides per-iteration bindings.
+
+**Hinglish:** var callbacks ek i binding share karte hain jo loop end par 3. let callbacks har j binding se 0,1,2.
 
 </details>
 
@@ -1010,7 +1082,9 @@ const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),t
 [8,"undefined"]
 ```
 
-The inner function name is available recursively but not as an outer binding.
+**English:** The inner function name is available recursively but not as an outer binding.
+
+**Hinglish:** Inner recur name recursion mein visible hai; fib(6)=8. Outer scope mein recur undeclared hai, typeof undefined.
 
 </details>
 
@@ -1034,7 +1108,9 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 [16,15]
 ```
 
-Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
+**English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
+
+**Hinglish:** f initial base 10 aur a=2 retain karta hai; f(4)=16. g additional b=3 bind karta hai, new receiver ignored; 15.
 
 </details>
 
@@ -1058,7 +1134,9 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 4
 ```
 
-The arrow captures the surrounding method call receiver.
+**English:** The arrow captures the surrounding method call receiver.
+
+**Hinglish:** Arrow this original obj.make call se capture karta hai. fn.call({n:9}) receiver change nahi karta, output 4.
 
 </details>
 
@@ -1082,7 +1160,9 @@ function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 [1,1,2,[3,4]]
 ```
 
-Function.length stops before the first default parameter and excludes rest parameters.
+**English:** Function.length stops before the first default parameter and excludes rest parameters.
+
+**Hinglish:** Function.length first default se pehle sirf a count karta hai. b default 2, rest [3,4].
 
 </details>
 
@@ -1106,7 +1186,9 @@ const x=4; function f(a=x){let x=8;return a} return f();
 4
 ```
 
-Default evaluation sees its surrounding lexical environment, not later body bindings.
+**English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
+
+**Hinglish:** Default a=x evaluate hone par body ka let x=8 visible nahi; outer x=4 use hota hai.
 
 </details>
 
@@ -1130,7 +1212,9 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 [null,1,1]
 ```
 
-Null is retained; only the missing y triggers the default expression.
+**English:** Null is retained; only the missing y triggers the default expression.
+
+**Hinglish:** x null explicitly available hai, default skip. y absent hai toh hits ek baar increment, y=1.
 
 </details>
 
@@ -1154,7 +1238,9 @@ const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
 [1,{"b":2,"c":3}]
 ```
 
-Object rest collects remaining own enumerable properties.
+**English:** Object rest collects remaining own enumerable properties.
+
+**Hinglish:** Destructuring a separate 1 leta hai aur rest remaining enumerable {b:2,c:3} collect karta hai.
 
 </details>
 
@@ -1178,7 +1264,9 @@ function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4
 11
 ```
 
-Set removes the duplicate and spread passes the iterable values as arguments.
+**English:** Set removes the duplicate and spread passes the iterable values as arguments.
+
+**Hinglish:** Set duplicate 2 remove karta hai. Spread 2,4,5 arguments banata hai aur reduce total 11.
 
 </details>
 
@@ -1202,7 +1290,9 @@ let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
 [0,1,1]
 ```
 
-Only b is nullish, so the right operand is evaluated once.
+**English:** Only b is nullish, so the right operand is evaluated once.
+
+**Hinglish:** a=0 nullish nahi, increment skip. b=null ke liye ++n evaluate hokar b=1, n=1.
 
 </details>
 
@@ -1226,7 +1316,9 @@ return [0||8,0??8,'ok'&&6,false&&6];
 [8,0,6,false]
 ```
 
-Logical operators can return their operands instead of a boolean.
+**English:** Logical operators can return their operands instead of a boolean.
+
+**Hinglish:** OR 0 ko falsy maan kar 8; ?? 0 preserve. 'ok' truthy toh AND 6, false par false hi.
 
 </details>
 
@@ -1250,7 +1342,9 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 [true,0]
 ```
 
-The optional access short-circuits without evaluating its computed key.
+**English:** The optional access short-circuits without evaluating its computed key.
+
+**Hinglish:** o null hone se computed key ++n evaluate nahi hota. v undefined aur n=0.
 
 </details>
 
@@ -1274,7 +1368,9 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 [5,"3",["default","string"]]
 ```
 
-Addition requests default primitive conversion; String requests the string hint.
+**English:** Addition requests default primitive conversion; String requests the string hint.
+
+**Hinglish:** Addition default hint se primitive 3 lekar 5, String string hint se '3'. seen dono hints capture karta hai.
 
 </details>
 
@@ -1298,7 +1394,9 @@ return [''==0,''===0,null==undefined,null==0];
 [true,false,true,false]
 ```
 
-Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
+**English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
+
+**Hinglish:** Loose equality empty string ko 0 bana deti hai; strict coercion nahi. null==undefined special true, null==0 false.
 
 </details>
 
@@ -1322,7 +1420,9 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 [true,false,true,false]
 ```
 
-Object.is differs from strict equality for NaN and signed zero.
+**English:** Object.is differs from strict equality for NaN and signed zero.
+
+**Hinglish:** Strict equality signed zeros same aur NaN unequal; Object.is exact opposite in dono corner cases.
 
 </details>
 
@@ -1346,7 +1446,9 @@ const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 [true,false,false]
 ```
 
-The wrapper object is truthy even when its held primitive is false.
+**English:** The wrapper object is truthy even when its held primitive is false.
+
+**Hinglish:** new Boolean(false) object truthy hai. valueOf false primitive deta hai, object itself false primitive ke strict equal nahi.
 
 </details>
 
@@ -1370,7 +1472,9 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 [true,true,false]
 ```
 
-Beyond the safe boundary, distinct integer intentions can round to the same Number.
+**English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
+
+**Hinglish:** Safe limit ke baad n+1 aur n+2 same representable Number ho sakte hain; n safe, n+1 unsafe.
 
 </details>
 
@@ -1394,7 +1498,9 @@ return [String(-11n/4n),String(-11n%4n)];
 ["-2","-3"]
 ```
 
-BigInt division truncates toward zero; its remainder retains the dividend's sign.
+**English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
+
+**Hinglish:** -11n/4n truncate toward zero se -2n, remainder -3n. String conversion n suffix hata kar text output deta hai.
 
 </details>
 
@@ -1418,7 +1524,9 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 [0,16,true,5]
 ```
 
-Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
+**English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
+
+**Hinglish:** Number spaces ko 0; parseInt 16px prefix 16; Number invalid whole syntax NaN; binary 101 =5.
 
 </details>
 
@@ -1442,7 +1550,9 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 [-3,2]
 ```
 
-Remainder may be negative; the second expression normalizes it for positive m.
+**English:** Remainder may be negative; the second expression normalizes it for positive m.
+
+**Hinglish:** -13 remainder 5 se -3. Positive modulo correction ((-3+5)%5) se 2.
 
 </details>
 
@@ -1466,7 +1576,9 @@ return [-2>>1,-2>>>1];
 [-1,2147483647]
 ```
 
-Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
+**English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
+
+**Hinglish:** Signed right shift negative sign extend karta hai -1; unsigned zero-fill se 2147483647 ka positive 32-bit result.
 
 </details>
 
@@ -1490,7 +1602,9 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 [false,"0.30"]
 ```
 
-Formatting displays rounded text but doesn't change equality of underlying numeric results.
+**English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
+
+**Hinglish:** 0.1+0.2 binary rounded Number 0.3 ke strictly equal nahi. toFixed(2) sirf text '0.30' format karta hai.
 
 </details>
 
@@ -1514,7 +1628,9 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 [3,2,128512]
 ```
 
-The emoji spans two UTF-16 code units but one Unicode code point.
+**English:** The emoji spans two UTF-16 code units but one Unicode code point.
+
+**Hinglish:** 'A' ek UTF-16 unit aur emoji do units; length 3, spread do code points, emoji 128512.
 
 </details>
 
@@ -1538,7 +1654,9 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 [false,true]
 ```
 
-Visually equivalent strings may have different encodings; NFC normalization aligns this example.
+**English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
+
+**Hinglish:** Combining e+accent aur precomposed é binary strings different. NFC normalization equivalent canonical form banati hai.
 
 </details>
 
@@ -1562,7 +1680,9 @@ const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 [false,"�x"]
 ```
 
-A lone surrogate is ill-formed and replaced by U+FFFD.
+**English:** A lone surrogate is ill-formed and replaced by U+FFFD.
+
+**Hinglish:** Lone high surrogate valid pair mein nahi, isWellFormed false. toWellFormed replacement character plus x deta hai.
 
 </details>
 
@@ -1586,7 +1706,9 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 [true,1,false,0]
 ```
 
-The next search begins at lastIndex; a failed global match resets it.
+**English:** The next search begins at lastIndex; a failed global match resets it.
+
+**Hinglish:** Global regex pehla a match karke lastIndex=1, next search fail aur reset 0.
 
 </details>
 
@@ -1610,7 +1732,9 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 [false,true]
 ```
 
-Sticky matching cannot scan ahead of lastIndex.
+**English:** Sticky matching cannot scan ahead of lastIndex.
+
+**Hinglish:** Sticky match exactly index 1 par b ko x se match nahi kar sakta; index 2 par x match true.
 
 </details>
 
@@ -1634,7 +1758,9 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 [5,8]
 ```
 
-The d flag exposes start and exclusive end offsets for captures.
+**English:** The d flag exposes start and exclusive end offsets for captures.
+
+**Hinglish:** 'iced tea' mein tea index 5 se shuru, exclusive end 8. d flag named group offset directly deta hai.
 
 </details>
 
@@ -1658,7 +1784,9 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 "x3 y10"
 ```
 
-Each matched digit is converted and independently replaced by the callback.
+**English:** Each matched digit is converted and independently replaced by the callback.
+
+**Hinglish:** Digit 2 ko callback 3 aur 9 ko 10 banata hai; replacements independently, resulting x3 y10.
 
 </details>
 
@@ -1682,7 +1810,9 @@ return 'a:b:c:d'.split(':',2);
 ["a","b"]
 ```
 
-Limit caps the returned substrings; it does not retain the unprocessed remainder.
+**English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
+
+**Hinglish:** split limit 2 sirf first do pieces a,b deta hai; c:d remainder retained nahi.
 
 </details>
 
@@ -1706,7 +1836,9 @@ const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment
 ["é","🙂"]
 ```
 
-Grapheme segmentation retains the combining mark with its base letter.
+**English:** Grapheme segmentation retains the combining mark with its base letter.
+
+**Hinglish:** Segmenter e aur combining accent ko ek grapheme, smile emoji ko doosra grapheme rakhta hai.
 
 </details>
 
@@ -1730,7 +1862,9 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 ["{\"b\":null,\"c\":5}","[null,null,5]"]
 ```
 
-Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
+**English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
+
+**Hinglish:** Object undefined key a omit, NaN b null. Array mein undefined position null aur NaN bhi null.
 
 </details>
 
@@ -1754,7 +1888,9 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 "{\"id\":7,\"active\":true}"
 ```
 
-The replacer returns undefined to omit an object property.
+**English:** The replacer returns undefined to omit an object property.
+
+**Hinglish:** Replacer token key par undefined return karta hai, property omit; id aur active preserved.
 
 </details>
 
@@ -1778,7 +1914,9 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 {"y":4}
 ```
 
-An undefined reviver return removes that property from the reconstructed object.
+**English:** An undefined reviver return removes that property from the reconstructed object.
+
+**Hinglish:** Reviver x par undefined return karne se x delete hota hai; y=4 remain.
 
 </details>
 
@@ -1802,7 +1940,9 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 ["\"2027-01-01T00:00:00.000Z\"","string"]
 ```
 
-Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
+**English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
+
+**Hinglish:** Date.toJSON ISO UTC string deta hai. JSON.parse usko plain string banata hai, automatically Date constructor nahi.
 
 </details>
 
@@ -1826,7 +1966,9 @@ const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getU
 [2027,0,1]
 ```
 
-The explicit offset shifts the instant into January in UTC; months are zero-based.
+**English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
+
+**Hinglish:** -02:00 offset wala 23:30 UTC mein next day 01:30 hai, so year 2027, month zero-based 0, day 1.
 
 </details>
 
@@ -1850,7 +1992,9 @@ return Number.isNaN(new Date('not-a-date').getTime());
 true
 ```
 
-An invalid date has a NaN time value.
+**English:** An invalid date has a NaN time value.
+
+**Hinglish:** Invalid date ka getTime NaN hota hai, Number.isNaN true.
 
 </details>
 
@@ -1874,7 +2018,9 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 [[4,255,2],[255,0,3]]
 ```
 
-Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
+**English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
+
+**Hinglish:** Uint8 260 ko modulo 256 se 4, -1 ko 255, 2.9 truncate 2. Clamped array boundaries 255,0 aur round 3.
 
 </details>
 
@@ -1898,7 +2044,9 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 [4660,13330]
 ```
 
-Little-endian reading reverses the byte significance for this two-byte value.
+**English:** Little-endian reading reverses the byte significance for this two-byte value.
+
+**Hinglish:** Bytes 0x12,0x34 hain. Big endian mein 0x1234=4660; little endian reverse byte significance se 0x3412=13330.
 
 </details>
 
@@ -1922,7 +2070,9 @@ const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
 [4,9,6]
 ```
 
-Subarray creates another view over the same backing buffer.
+**English:** Subarray creates another view over the same backing buffer.
+
+**Hinglish:** subarray same buffer share karta hai; b[0] original a[1] ko 9 banata hai.
 
 </details>
 
@@ -1946,7 +2096,9 @@ const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
 [4,5,6]
 ```
 
-Slice allocates new storage instead of preserving sharing.
+**English:** Slice allocates new storage instead of preserving sharing.
+
+**Hinglish:** slice new copied buffer deta hai, b[0] update a ke [4,5,6] ko affect nahi.
 
 </details>
 
@@ -1970,7 +2122,9 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 [0,4]
 ```
 
-Transfer moves the buffer's backing memory and detaches the original.
+**English:** Transfer moves the buffer's backing memory and detaches the original.
+
+**Hinglish:** Transfer source buffer detach karta hai, byteLength 0; destination bytes length 4.
 
 </details>
 
@@ -1994,7 +2148,9 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 [{"value":2,"done":false},{"value":15,"done":true}]
 ```
 
-First next starts evaluation; the second supplies the suspended yield's result.
+**English:** First next starts evaluation; the second supplies the suspended yield's result.
+
+**Hinglish:** First next(100) generator start karke yield 2; 100 ignored. Next(5) suspended yield ko 5 deta hai, return 15 done true.
 
 </details>
 
@@ -2018,7 +2174,9 @@ let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(cons
 true
 ```
 
-For-of early exit closes a generator, allowing its finally cleanup.
+**English:** For-of early exit closes a generator, allowing its finally cleanup.
+
+**Hinglish:** for-of break generator close invoke karta hai, finally closed=true run kar deta hai.
 
 </details>
 
@@ -2042,7 +2200,9 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 [1,9]
 ```
 
-Yield* yields delegate values and evaluates to its completion value.
+**English:** Yield* yields delegate values and evaluates to its completion value.
+
+**Hinglish:** yield* a se 1 outer yield hota hai; inner return 9 expression result n ban kar outer generator 9 bhi yield karta hai.
 
 </details>
 
@@ -2066,7 +2226,9 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 [0,2,1]
 ```
 
-Iterator helpers apply mapping on demand as next advances the pipeline.
+**English:** Iterator helpers apply mapping on demand as next advances the pipeline.
+
+**Hinglish:** Map helper lazy hai; next se pehle visits=0. Pehla next 1*2=2 aur visits=1.
 
 </details>
 
@@ -2090,7 +2252,9 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 [2,3]
 ```
 
-Async iteration awaits the produced values in sequence.
+**English:** Async iteration awaits the produced values in sequence.
+
+**Hinglish:** Async generator 2 aur resolved 3 yield karta hai, for-await dono awaited values sequence mein collect karta hai.
 
 </details>
 
@@ -2114,7 +2278,9 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 ["executor","sync",7]
 ```
 
-The executor runs synchronously and then handlers are jobs queued after the current body.
+**English:** The executor runs synchronously and then handlers are jobs queued after the current body.
+
+**Hinglish:** Executor sync push hota hai, phir sync; then reaction stack ke baad 7 push karti hai.
 
 </details>
 
@@ -2138,7 +2304,9 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 14
 ```
 
-A callback return determines the next promise's fulfillment value.
+**English:** A callback return determines the next promise's fulfillment value.
+
+**Hinglish:** Resolved 3 pehla then 7 produce, next double 14. Return value downstream promise fulfillment banta hai.
 
 </details>
 
@@ -2162,7 +2330,9 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 8
 ```
 
-The catch returns a fulfillment value, so the following then runs.
+**English:** The catch returns a fulfillment value, so the following then runs.
+
+**Hinglish:** Reject 'missing' catch mein string length 7 ban jata hai, subsequent then +1 se 8.
 
 </details>
 
@@ -2186,7 +2356,9 @@ return await Promise.resolve(4).finally(()=>99);
 4
 ```
 
-Normal finally completion preserves the original fulfillment value.
+**English:** Normal finally completion preserves the original fulfillment value.
+
+**Hinglish:** Finally callback 99 return karta hai but normal cleanup original fulfillment 4 preserve karta hai.
 
 </details>
 
@@ -2210,7 +2382,9 @@ return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e
 "cleanup"
 ```
 
-A thrown cleanup error rejects the downstream promise.
+**English:** A thrown cleanup error rejects the downstream promise.
+
+**Hinglish:** Finally throw cleanup downstream rejection bana deta hai; catch message 'cleanup' return karta hai.
 
 </details>
 
@@ -2234,7 +2408,9 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 ["slow","fast",7]
 ```
 
-All preserves input order even when one promise finishes later.
+**English:** All preserves input order even when one promise finishes later.
+
+**Hinglish:** Slow promise baad mein complete ho, result input positions mein slow,fast,7 hi aate hain.
 
 </details>
 
@@ -2258,7 +2434,9 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 [{"status":"fulfilled","value":2},{"status":"rejected","reason":"bad"}]
 ```
 
-Each settled result describes its individual outcome.
+**English:** Each settled result describes its individual outcome.
+
+**Hinglish:** allSettled failure ko reject nahi karta; fulfilled value 2 aur rejected reason bad records deta hai.
 
 </details>
 
@@ -2282,7 +2460,9 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 "yes"
 ```
 
-Rejection does not decide Promise.any if another input fulfills.
+**English:** Rejection does not decide Promise.any if another input fulfills.
+
+**Hinglish:** Any pehli rejection no ignore karta hai, kyunki yes fulfill hota hai. Result yes.
 
 </details>
 
@@ -2306,7 +2486,9 @@ return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.leng
 [true,0]
 ```
 
-An empty collection has no fulfillment and rejects with an empty AggregateError.
+**English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
+
+**Hinglish:** Empty any mein koi fulfill nahi kar sakta; AggregateError reject hota hai jiske errors empty.
 
 </details>
 
@@ -2330,7 +2512,9 @@ const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>set
 false
 ```
 
-Without inputs, no settlement can win.
+**English:** Without inputs, no settlement can win.
+
+**Hinglish:** Empty race mein settle karne wala input nahi, microtask checkpoint ke baad settled flag false.
 
 </details>
 
@@ -2354,7 +2538,9 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 4
 ```
 
-Only the first settlement attempt fixes the outcome.
+**English:** Only the first settlement attempt fixes the outcome.
+
+**Hinglish:** Resolver pehli resolve(4) se fixed; later reject aur resolve attempts ignored, output 4.
 
 </details>
 
@@ -2378,7 +2564,9 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 [false,3]
 ```
 
-Async functions return their own promise adopting the result.
+**English:** Async functions return their own promise adopting the result.
+
+**Hinglish:** Async function apna promise q create karti hai, p ki settlement adopt karti hai, q===p false while await=3.
 
 </details>
 
@@ -2402,7 +2590,9 @@ async function f(){try{return await Promise.reject('fail')}catch(e){return 'caug
 "caught fail"
 ```
 
-Await converts rejection into a throw inside the surrounding try block.
+**English:** Await converts rejection into a throw inside the surrounding try block.
+
+**Hinglish:** return await rejection ko local try ke andar throw jaisa karta hai; catch 'caught fail' return.
 
 </details>
 
@@ -2426,7 +2616,9 @@ async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}r
 "fail"
 ```
 
-Returning the rejected promise adopts its eventual state after the local try body has returned.
+**English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
+
+**Hinglish:** Direct return rejected promise local try se exit ke baad adoption karta hai; local catch nahi, outer catch 'fail'.
 
 </details>
 
@@ -2450,7 +2642,9 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 ["first","second","nested"]
 ```
 
-A new microtask joins the tail after already queued jobs.
+**English:** A new microtask joins the tail after already queued jobs.
+
+**Hinglish:** First reaction pehle nested microtask queue karti hai, lekin second already queued hai; order first,second,nested.
 
 </details>
 
@@ -2474,7 +2668,9 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 ["sync","micro","timer"]
 ```
 
-Current synchronous work finishes, then pending microtasks run before later timers.
+**English:** Current synchronous work finishes, then pending microtasks run before later timers.
+
+**Hinglish:** Synchronous push pehle, microtask checkpoint next aur timer task last: sync,micro,timer.
 
 </details>
 
@@ -2498,7 +2694,9 @@ const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>h
 [true,"done",1]
 ```
 
-Aborting fixes the signal's reason and dispatches the abort event once.
+**English:** Aborting fixes the signal's reason and dispatches the abort event once.
+
+**Hinglish:** abort first reason done set karke event ek baar fire; subsequent abort('again') ignored.
 
 </details>
 
@@ -2522,7 +2720,9 @@ return new URL('../x','https://example.com/a/b/').href;
 "https://example.com/a/x"
 ```
 
-The relative reference resolves against the base URL's path.
+**English:** The relative reference resolves against the base URL's path.
+
+**Hinglish:** Base /a/b/ se ../ parent /a/ tak, x append; resulting absolute https://example.com/a/x.
 
 </details>
 
@@ -2546,7 +2746,9 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 ["js",["js","web","api"]]
 ```
 
-Get selects the first value; getAll returns every occurrence.
+**English:** Get selects the first value; getAll returns every occurrence.
+
+**Hinglish:** URLSearchParams get pehla js deta hai; append api ke baad getAll original js,web aur api return karta hai.
 
 </details>
 
@@ -2570,7 +2772,9 @@ const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
 "q=a+b%2Bc"
 ```
 
-Form-style serialization writes spaces as plus and encodes literal plus signs.
+**English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
+
+**Hinglish:** Form encoding space ko + aur literal plus ko %2B banata hai; q=a+b%2Bc.
 
 </details>
 
@@ -2594,7 +2798,9 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 [false,404,"missing"]
 ```
 
-Response status is independent of successfully reading its body.
+**English:** Response status is independent of successfully reading its body.
+
+**Hinglish:** 404 status se ok false, but Response body read valid hai. Text missing milta hai.
 
 </details>
 
@@ -2618,7 +2824,9 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 ["ok",true,true]
 ```
 
-The stream is consumed after the first read; a second direct read fails.
+**English:** The stream is consumed after the first read; a second direct read fails.
+
+**Hinglish:** First text body consume karti hai, bodyUsed true. Second text read rejects, catch second=true.
 
 </details>
 
@@ -2642,7 +2850,9 @@ const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.d
 ["","é"]
 ```
 
-Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
+**English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
+
+**Hinglish:** Pehla byte incomplete UTF-8 sequence hai, streaming decode empty string deta hai; next byte complete é banata hai.
 
 </details>
 
@@ -2666,7 +2876,9 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 ["save failed","disk"]
 ```
 
-Cause retains the original error while the outer error adds context.
+**English:** Cause retains the original error while the outer error adds context.
+
+**Hinglish:** Outer error message save failed aur cause inner disk error retain karta hai. Context aur source failure dono available.
 
 </details>
 
@@ -2690,7 +2902,9 @@ let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
 true
 ```
 
-A catch binding isn't required when the error value is not used; finally still runs.
+**English:** A catch binding isn't required when the error value is not used; finally still runs.
+
+**Hinglish:** catch error binding optional hai; thrown 7 discard, done true; finally true maintain karta hai.
 
 </details>
 
@@ -2714,7 +2928,9 @@ function f(){try{return 1}finally{return 2}}return f();
 2
 ```
 
-An abrupt completion of finally overrides the earlier return, often an unintended bug.
+**English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
+
+**Hinglish:** Finally ka explicit return 2 earlier try return 1 override karta hai, result 2.
 
 </details>
 
@@ -2738,7 +2954,9 @@ const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect
 [false,1]
 ```
 
-Reflect.set reports inability to write without strict-assignment syntax throwing here.
+**English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
+
+**Hinglish:** Readonly x assign Reflect.set false return karta hai; value 1 unchanged without assignment syntax throw.
 
 </details>
 
@@ -2762,7 +2980,9 @@ const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,
 [15,6]
 ```
 
-Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
+**English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
+
+**Hinglish:** Reflect.get getter ka receiver proxy rakhta hai, this.x trap 5 deta hai; proxy total 15, target 6.
 
 </details>
 
@@ -2786,7 +3006,9 @@ const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;tr
 [1,true]
 ```
 
-After revocation, the proxy no longer delegates operations and access throws.
+**English:** After revocation, the proxy no longer delegates operations and access throws.
+
+**Hinglish:** Revocation se pehle proxy.x 1; revoke ke baad lookup TypeError, caught flag true.
 
 </details>
 
@@ -2810,7 +3032,9 @@ return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFo
 [false,true,"x"]
 ```
 
-Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
+**English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
+
+**Hinglish:** Symbol('x') calls different identities; Symbol.for registry same symbol; keyFor se x.
 
 </details>
 
@@ -2834,7 +3058,9 @@ const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
 [4,9]
 ```
 
-Spread invokes the iterable's iterator protocol.
+**English:** Spread invokes the iterable's iterator protocol.
+
+**Hinglish:** Spread custom Symbol.iterator generator se 4,9 consume karta hai, ordinary object properties iterate nahi.
 
 </details>
 
@@ -2858,7 +3084,9 @@ class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}r
 [true,false]
 ```
 
-A custom hasInstance method controls the instanceof result.
+**English:** A custom hasInstance method controls the instanceof result.
+
+**Hinglish:** Custom hasInstance even numbers accept karta hai. 4 true aur 3 false, actual constructed instance hona required nahi.
 
 </details>
 
@@ -2882,7 +3110,9 @@ const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)]
 [true,false,6]
 ```
 
-Different empty objects are different WeakMap keys.
+**English:** Different empty objects are different WeakMap keys.
+
+**Hinglish:** WeakMap key a identity se found, structurally equal-looking b different object; get(a)=6.
 
 </details>
 
@@ -2906,7 +3136,9 @@ let a=2,b=5;[a,b]=[b,a];return [a,b];
 [5,2]
 ```
 
-The right-side array is evaluated before destructuring assignments.
+**English:** The right-side array is evaluated before destructuring assignments.
+
+**Hinglish:** Right array [5,2] pehle evaluate hota hai, then assignments simultaneous-style swap karte hain.
 
 </details>
 
@@ -2930,7 +3162,9 @@ const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,
 [1,8]
 ```
 
-Computed keys use evaluated values; missing binding gets a default.
+**English:** Computed keys use evaluated values; missing binding gets a default.
+
+**Hinglish:** Computed key score value 8 store karta hai. Missing default 1; rest mein score 8 retained.
 
 </details>
 
@@ -2954,7 +3188,9 @@ const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
 [false,true,false]
 ```
 
-One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
+**English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
+
+**Hinglish:** 'x' Number conversion NaN hai; sort comparator se pehle detect karo. NaN flags false,true,false.
 
 </details>
 
@@ -2978,7 +3214,9 @@ const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
 [4,false]
 ```
 
-Deleting the own property reveals the inherited value.
+**English:** Deleting the own property reveals the inherited value.
+
+**Hinglish:** Own x=7 delete karne par prototype x=4 visible ho jata hai; own property false.
 
 </details>
 
@@ -3002,7 +3240,9 @@ const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2}
 [1,true]
 ```
 
-Strict code throws on writing the nonwritable frozen property.
+**English:** Strict code throws on writing the nonwritable frozen property.
+
+**Hinglish:** Frozen x strict assignment throw karta hai; x=1 intact aur threw=true.
 
 </details>
 
@@ -3026,7 +3266,9 @@ return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)
 [10,"NaN",2]
 ```
 
-A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
+**English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
+
+**Hinglish:** map index as radix 0,1,2 pass hota hai; '10' decimal 10, invalid base 1 NaN, binary 2.
 
 </details>
 
@@ -3050,7 +3292,9 @@ function scope(){function f(){return 1} function f(){return 2}return f()}return 
 2
 ```
 
-Same-scope function declarations at function-body level can resolve to the later declaration.
+**English:** Same-scope function declarations at function-body level can resolve to the later declaration.
+
+**Hinglish:** Same function body mein second declaration f return 2 effective binding hai, scope()=2.
 
 </details>
 
@@ -3074,7 +3318,9 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 "ReferenceError"
 ```
 
-Typeof does not bypass a lexical binding's uninitialized state.
+**English:** Typeof does not bypass a lexical binding's uninitialized state.
+
+**Hinglish:** n lexical binding TDZ mein hai, typeof bhi ReferenceError, caught error name wahi.
 
 </details>
 
@@ -3098,7 +3344,9 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 "TypeError"
 ```
 
-Ordinary JSON serialization cannot represent a cycle and throws.
+**English:** Ordinary JSON serialization cannot represent a cycle and throws.
+
+**Hinglish:** obj.self cycle JSON tree mein represent nahi ho sakti; stringify TypeError throw.
 
 </details>
 
@@ -3122,7 +3370,9 @@ return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(90071992547409
 [true,false]
 ```
 
-The first literal rounds to the representable integer 5; the second exceeds the safe range.
+**English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
+
+**Hinglish:** 5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.
 
 </details>
 

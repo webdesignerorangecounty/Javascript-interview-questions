@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs trapping-rain-water starter` from the repository root.
 4. Review the [sample solution](../solution/trapping-rain-water.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Advance the smaller boundary while tracking maximum walls on either side and accumulating trapped depth.
+
+**Hinglish:** Left/right boundary max track karo; chhoti side par max-height difference water hai, pointer aage badhao.
+
+## Full sample solution
+
+```js
+function trap(height) {
+  let l=0, r=height.length-1, lMax=0, rMax=0, water=0; while(l<r){ if(height[l]<height[r]){ lMax=Math.max(lMax,height[l]); water+=lMax-height[l++]; } else { rMax=Math.max(rMax,height[r]); water+=rMax-height[r--]; } } return water;
+}
+
+module.exports = { trap };
+```
+
 ## Fixture contract
 
 - **Standard example case**

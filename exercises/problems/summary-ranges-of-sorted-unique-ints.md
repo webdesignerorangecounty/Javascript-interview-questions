@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs summary-ranges-of-sorted-unique-ints starter` from the repository root.
 4. Review the [sample solution](../solution/summary-ranges-of-sorted-unique-ints.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Group runs of adjacent integers and express singleton or start-to-end strings.
+
+**Hinglish:** Sorted unique ints mein current previous+1 ho toh range continue. Gap par range format 'a->b' ya single number.
+
+## Full sample solution
+
+```js
+function summaryRanges(nums) {
+  const out=[]; for(let i=0;i<nums.length;i++){ const start=nums[i]; while(i+1<nums.length&&nums[i+1]===nums[i]+1) i++; out.push(start===nums[i] ? String(start) : start+'->'+nums[i]); } return out;
+}
+
+module.exports = { summaryRanges };
+```
+
 ## Fixture contract
 
 - **Standard example case**

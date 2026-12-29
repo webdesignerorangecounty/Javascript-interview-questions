@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs longest-substring-without-repeating-characters starter` from the repository root.
 4. Review the [sample solution](../solution/longest-substring-without-repeating-characters.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use a sliding window and last-seen indices to move its start past repeated characters.
+
+**Hinglish:** Duplicate character mile toh left pointer last occurrence ke aage. Har valid window ki length ka maximum track karo.
+
+## Full sample solution
+
+```js
+function lengthOfLongestSubstring(s) {
+  const seen=new Map(); let l=0, best=0; for(let r=0;r<s.length;r++){ if(seen.has(s[r])&&seen.get(s[r])>=l) l=seen.get(s[r])+1; seen.set(s[r], r); best=Math.max(best, r-l+1); } return best;
+}
+
+module.exports = { lengthOfLongestSubstring };
+```
+
 ## Fixture contract
 
 - **Standard example case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs partition-array-by-predicate starter` from the repository root.
 4. Review the [sample solution](../solution/partition-array-by-predicate.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Evaluate each element once and append to pass or fail array in order.
+
+**Hinglish:** Har element ka predicate check karo; true ho toh first bucket mein, false toh second. Dono mein original relative order same rahega.
+
+## Full sample solution
+
+```js
+function partition(arr, pred) {
+  const pass = [], fail = []; for (const x of arr) (pred(x) ? pass : fail).push(x); return [pass, fail];
+}
+
+module.exports = { partition };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

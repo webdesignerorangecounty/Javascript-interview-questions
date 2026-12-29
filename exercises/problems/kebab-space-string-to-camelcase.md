@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs kebab-space-string-to-camelcase starter` from the repository root.
 4. Review the [sample solution](../solution/kebab-space-string-to-camelcase.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Split or match delimiters and convert following character to uppercase for camel case.
+
+**Hinglish:** Kebab/space separators hata ke next letter capital karo. First segment ka normalized form retain.
+
+## Full sample solution
+
+```js
+function camelize(str) {
+  return String(str).trim().replace(/[-_\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : '');
+}
+
+module.exports = { camelize };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

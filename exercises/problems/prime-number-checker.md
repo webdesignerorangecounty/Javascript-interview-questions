@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs prime-number-checker starter` from the repository root.
 4. Review the [sample solution](../solution/prime-number-checker.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Check candidate divisibility only up to its square root after rejecting numbers below two.
+
+**Hinglish:** n<2 prime nahi; sqrt(n) tak divisor mil gaya toh composite, otherwise prime.
+
+## Full sample solution
+
+```js
+function isPrime(n) {
+  if (n < 2) return false; for (let i=2; i*i<=n; i++) if (n%i===0) return false; return true;
+}
+
+module.exports = { isPrime };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

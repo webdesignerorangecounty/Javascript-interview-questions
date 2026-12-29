@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs maximum-depth-of-binary-tree starter` from the repository root.
 4. Review the [sample solution](../solution/maximum-depth-of-binary-tree.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Recursively return one plus larger depth of left/right subtree, null depth zero.
+
+**Hinglish:** Leaf node ki depth 1 aur null ki 0 hai. Har parent par deeper child ki depth+1 se root ka maximum depth milta hai.
+
+## Full sample solution
+
+```js
+function maxDepth(root) {
+  if(!root) return 0; return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+}
+
+module.exports = { maxDepth };
+```
+
 ## Fixture contract
 
 - **Standard example case**

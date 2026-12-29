@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs parse-hex-color-to-rgb starter` from the repository root.
 4. Review the [sample solution](../solution/parse-hex-color-to-rgb.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Expand 3-digit shorthand, parse hex, and extract red, green, blue bytes with shifts/masks.
+
+**Hinglish:** #abc ko aabbcc bana kar integer parse; right shift aur 255 mask se teen channel values.
+
+## Full sample solution
+
+```js
+function hexToRgb(hex) {
+  let c = String(hex).replace(/^#/, ''); if (c.length === 3) c = c.split('').map(x=>x+x).join(''); const num = parseInt(c, 16); return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+
+module.exports = { hexToRgb };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

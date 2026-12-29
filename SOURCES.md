@@ -7,4 +7,4 @@
 - Output cases express independent runnable scenarios; they are counted separately from theory and implementation challenges. No claim that every concept occurs only once across exercise formats.
 - Tests cover published fixtures only. Implementations may deliberately simplify library behaviors; do not call them standards-conforming polyfills or production-ready libraries. Browser, accessibility, security and performance discussion answers are conceptual and not browser integration test results.
 
-Verified reference edition: December 29, 2026. Runtime support evolves independently of standards.
+Verified reference edition: December 29, 2026. Runtime support evolves independently of standards. [Second-pass coverage, compatibility and regressions](AUDIT.md). Original bilingual explanations are maintained in the source content files.

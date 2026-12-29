@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs sliding-window-average-array starter` from the repository root.
 4. Review the [sample solution](../solution/sliding-window-average-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain rolling sum of last k numbers and report rounded average for each complete window.
+
+**Hinglish:** Right element add aur index>=k par outgoing subtract; full k window sum/k ko two decimal round.
+
+## Full sample solution
+
+```js
+function movingAvg(nums, k) {
+  if(k<=0||k>nums.length) return []; let win=0; const out=[]; for(let i=0;i<nums.length;i++){ win+=nums[i]; if(i>=k) win-=nums[i-k]; if(i>=k-1) out.push(Number((win/k).toFixed(2))); } return out;
+}
+
+module.exports = { movingAvg };
+```
+
 ## Fixture contract
 
 - **Handles standard input**

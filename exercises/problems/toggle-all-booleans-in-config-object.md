@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs toggle-all-booleans-in-config-object starter` from the repository root.
 4. Review the [sample solution](../solution/toggle-all-booleans-in-config-object.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Map each own top-level boolean property to its negation; copy other values unchanged.
+
+**Hinglish:** Config entries iterate; typeof boolean ho toh !v. Baaki values same, deep traversal is implementation mein nahi.
+
+## Full sample solution
+
+```js
+function invertFlags(obj) {
+  const out={}; for(const [k,v] of Object.entries(obj)) out[k] = typeof v==='boolean' ? !v : v; return out;
+}
+
+module.exports = { invertFlags };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs throttle-preserving-final-trailing-call starter` from the repository root.
 4. Review the [sample solution](../solution/throttle-preserving-final-trailing-call.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Invoke leading call immediately; while throttled retain latest trailing arguments and replay on next slot.
+
+**Hinglish:** Gate busy par latest args overwrite; timer tick queued call run kar sakta hai and gate next interval extend. Idle par release.
+
+## Full sample solution
+
+```js
+function throttleTrailing(fn, ms) {
+  let wait=false, queued=null; return function(...args){ if(!wait){ fn.apply(this,args); wait=true; const step=()=>{ if(queued){ const a=queued; queued=null; fn.apply(this,a); setTimeout(step, ms); } else wait=false; }; setTimeout(step, ms); } else queued=args; };
+}
+
+module.exports = { throttleTrailing };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

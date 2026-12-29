@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs buy-two-chocolates-leaving-non-negative-money starter` from the repository root.
 4. Review the [sample solution](../solution/buy-two-chocolates-leaving-non-negative-money.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Find two smallest prices; buy if their sum fits money, otherwise retain all money.
+
+**Hinglish:** Cheapest two chocolates choose, total<=money toh remaining money-total; warna full amount return.
+
+## Full sample solution
+
+```js
+function buyChoco(prices, money) {
+  let m1=Infinity, m2=Infinity; for(const p of prices){ if(p<m1){m2=m1;m1=p;} else if(p<m2) m2=p; } return m1+m2<=money ? money-m1-m2 : money;
+}
+
+module.exports = { buyChoco };
+```
+
 ## Fixture contract
 
 - **Standard example case**

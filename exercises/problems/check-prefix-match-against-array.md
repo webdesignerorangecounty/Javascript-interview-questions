@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-prefix-match-against-array starter` from the repository root.
 4. Review the [sample solution](../solution/check-prefix-match-against-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use some over prefixes with startsWith, testing whether any candidate matches the beginning.
+
+**Hinglish:** Prefixes list mein at least ek str.startsWith(prefix) true ho toh success; empty list false.
+
+## Full sample solution
+
+```js
+function startsWithAny(str, prefixes) {
+  return prefixes.some(p => str.startsWith(p));
+}
+
+module.exports = { startsWithAny };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

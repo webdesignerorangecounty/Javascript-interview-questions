@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs split-string-into-equal-chunks starter` from the repository root.
 4. Review the [sample solution](../solution/split-string-into-equal-chunks.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Slice the string into consecutive size-length pieces, including a shorter final piece.
+
+**Hinglish:** Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
+
+## Full sample solution
+
+```js
+function chunkString(str, size) {
+  const out = []; for (let i=0;i<str.length;i+=size) out.push(str.slice(i,i+size)); return out;
+}
+
+module.exports = { chunkString };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs subarray-sums-divisible-by-k starter` from the repository root.
 4. Review the [sample solution](../solution/subarray-sums-divisible-by-k.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Maintain normalized prefix remainders; equal remainders indicate subarray sum divisible by k.
+
+**Hinglish:** Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
+
+## Full sample solution
+
+```js
+function subarraysDivByK(nums, k) {
+  const remCnt=new Array(k).fill(0); remCnt[0]=1; let sum=0, ans=0; for(const n of nums){ sum+=n; const r=((sum%k)+k)%k; ans+=remCnt[r]; remCnt[r]++; } return ans;
+}
+
+module.exports = { subarraysDivByK };
+```
+
 ## Fixture contract
 
 - **Standard example case**

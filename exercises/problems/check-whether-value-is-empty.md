@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-whether-value-is-empty starter` from the repository root.
 4. Review the [sample solution](../solution/check-whether-value-is-empty.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use the contract-specific length/size/key count for containers and nullish values as empty.
+
+**Hinglish:** Nullish true; array/string length, Map/Set size aur object keys count zero check karo. Numbers/boolean empty nahi.
+
+## Full sample solution
+
+```js
+function isEmpty(val) {
+  if (val == null) return true; if (Array.isArray(val) || typeof val === 'string') return val.length === 0; if (val instanceof Map || val instanceof Set) return val.size === 0; if (typeof val === 'object') return Object.keys(val).length === 0; return false;
+}
+
+module.exports = { isEmpty };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs practice-implementation-of-promise-allsettled starter` from the repository root.
 4. Review the [sample solution](../solution/practice-implementation-of-promise-allsettled.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Convert each result into a fulfilled/rejected record, then aggregate the records in order.
+
+**Hinglish:** Har input ke success/error ko status object bana ke Promise.all combine karta hai, individual rejection outer failure nahi.
+
+## Full sample solution
+
+```js
+async function myAllSettled(promises) {
+  return Promise.all(Array.from(promises).map((p) => Promise.resolve(p).then((value) => ({ status: 'fulfilled', value }), (reason) => ({ status: 'rejected', reason }))));
+}
+
+module.exports = { myAllSettled };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

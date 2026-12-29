@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs minimum-path-sum-in-grid starter` from the repository root.
 4. Review the [sample solution](../solution/minimum-path-sum-in-grid.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Accumulate the smallest path total from top or left in a one-dimensional rolling row.
+
+**Hinglish:** First row aur column ka cumulative sum banao. Har next cell mein weight+min(up,left) store karo; aakhri dp lowest path cost hai.
+
+## Full sample solution
+
+```js
+function minPathSum(grid) {
+  const r=grid.length, c=grid[0].length, dp=[...grid[0]]; for(let j=1;j<c;j++) dp[j]+=dp[j-1]; for(let i=1;i<r;i++){ dp[0]+=grid[i][0]; for(let j=1;j<c;j++) dp[j]=grid[i][j]+Math.min(dp[j], dp[j-1]); } return dp[c-1];
+}
+
+module.exports = { minPathSum };
+```
+
 ## Fixture contract
 
 - **Standard example case**

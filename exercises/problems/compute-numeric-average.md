@@ -31,6 +31,22 @@ Expected output:
 3. Run `node scripts/check.mjs compute-numeric-average starter` from the repository root.
 4. Review the [sample solution](../solution/compute-numeric-average.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Sum values and divide by length; empty input follows zero contract.
+
+**Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
+
+## Full sample solution
+
+```js
+function average(arr) {
+  if (!arr.length) return 0; return arr.reduce((a,b)=>a+b, 0) / arr.length;
+}
+
+module.exports = { average };
+```
+
 ## Fixture contract
 
 - **Handles standard input case**

@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs check-if-two-numbers-have-same-sign starter` from the repository root.
 4. Review the [sample solution](../solution/check-if-two-numbers-have-same-sign.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Use signed 32-bit XOR sign bit under the exercise's integer domain.
+
+**Hinglish:** a XOR b nonnegative means sign bits same. Ye 32-bit signed convention hai, arbitrary large Numbers/fraction sign test nahi.
+
+## Full sample solution
+
+```js
+function sameSign(a, b) {
+  return (a ^ b) >= 0;
+}
+
+module.exports = { sameSign };
+```
+
 ## Fixture contract
 
 - **Standard example case**

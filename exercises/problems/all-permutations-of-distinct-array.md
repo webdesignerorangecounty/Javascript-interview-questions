@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs all-permutations-of-distinct-array starter` from the repository root.
 4. Review the [sample solution](../solution/all-permutations-of-distinct-array.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Backtrack over unused indices, snapshotting complete arrangements and undoing choices.
+
+**Hinglish:** Har recursion level unused index choose, push, recurse, pop, mark unused. Full length par permutation copy.
+
+## Full sample solution
+
+```js
+function permute(nums) {
+  const out=[]; function dfs(cur, used){ if(cur.length===nums.length) return out.push([...cur]); for(let i=0;i<nums.length;i++){ if(used[i]) continue; used[i]=true; cur.push(nums[i]); dfs(cur,used); cur.pop(); used[i]=false; } } dfs([],[]); return out;
+}
+
+module.exports = { permute };
+```
+
 ## Fixture contract
 
 - **Standard example case**

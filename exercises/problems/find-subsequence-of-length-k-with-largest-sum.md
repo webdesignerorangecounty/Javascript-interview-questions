@@ -26,6 +26,22 @@ Expected output:
 3. Run `node scripts/check.mjs find-subsequence-of-length-k-with-largest-sum starter` from the repository root.
 4. Review the [sample solution](../solution/find-subsequence-of-length-k-with-largest-sum.cjs) and compare approaches.
 
+## Solution explained
+
+**English:** Select k largest indexed values, then sort selected indices to restore original subsequence order.
+
+**Hinglish:** Value sort descending se top k choose, indices sort ascending. Subsequence order preserved, sum maximum.
+
+## Full sample solution
+
+```js
+function maxSubsequenceK(nums, k) {
+  return nums.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+}
+
+module.exports = { maxSubsequenceK };
+```
+
 ## Fixture contract
 
 - **Standard example case**
