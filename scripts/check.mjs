@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { blocks, verify } from './same-page.mjs';
-import { readmeGroups } from './readme-groups.mjs';
+import { readmeGroups, theoryChapter, codingChapterPath, codingId, codingExample, theoryExample, inlineCodingSet } from './readme-groups.mjs';
 import { sampleIds } from './sample-ids.mjs';
 import { attachBilingual, englishAnswer, hinglishAnswer } from './bilingual.mjs';
 import assert from 'node:assert/strict';
@@ -54,9 +54,53 @@ for(const r of exercises){
  const doc=read('exercises/problems/'+r.slug+'.md');
  ordered(doc,[englishAnswer(r.explanation),r.solutionCode,'## Fixture contract',hinglishAnswer(r.hinglish)],r.slug);
 }
+// Each rendered chapter has complete English and Hinglish answers plus full code
+// where the source supplies a runnable illustration or sample implementation.
+function expandedBody(doc,id){
+ const mark='### '+id+'\n';
+ const start=doc.indexOf(mark);
+ assert.ok(start>=0,'Expanded chapter anchor absent '+id);
+ const end=doc.indexOf('\n### ',start+mark.length);
+ return doc.slice(start,end<0?undefined:end);
+}
+let chapterTheoryCodeCount=0,chapterDiagramCount=0,chapterCodingCount=0;
+const checkedChapterFiles=new Set();
+for(const r of theoryReadme){
+ const file=theoryChapter(r.topic), doc=read(file), body=expandedBody(doc,r.id);
+ checkedChapterFiles.add(file);
+ const example=theoryExample(r,outputReadme);
+ const parts=[englishAnswer(r.answer)];
+ if(example)parts.push(example);
+ parts.push(hinglishAnswer(r.hinglish));
+ ordered(body,parts,r.id+' expanded');
+ if(sampleIds[r.id])chapterTheoryCodeCount++;
+ if(example.includes('**Concept diagram**'))chapterDiagramCount++;
+}
+for(const [i,t] of exercises.entries()){
+ const file=codingChapterPath(i), doc=read(file), body=expandedBody(doc,codingId(i));
+ checkedChapterFiles.add(file);
+ ordered(body,[englishAnswer(t.explanation),codingExample(t),hinglishAnswer(t.hinglish)],codingId(i)+' expanded');
+ assert.ok(body.includes('../../../exercises/problems/'+t.slug+'.md'));
+ chapterCodingCount++;
+}
+for(const file of checkedChapterFiles) assert.ok(Buffer.byteLength(read(file),'utf8')<500*1024,file+' exceeds GitHub display cap');
+assert.equal(chapterTheoryCodeCount,Object.keys(sampleIds).length);
+assert.equal(chapterCodingCount,exercises.length);
+assert.equal(chapterDiagramCount,5);
 const groups=readmeGroups(theoryReadme,outputReadme,exercises,label), same=blocks(groups), readme=read('README.md');
 assert.ok(readme.includes(same.index)&&readme.includes(same.answers),'README navigation drift: run npm run build');
 verify(readme,groups);
+const rootCode=inlineCodingSet(exercises);
+for(const [i,t] of exercises.entries()){
+ const body=expandedBody(readme,codingId(i));
+ assert.ok(body.includes(codingChapterPath(i)+'#'+codingId(i).toLowerCase()));
+ assert.equal(body.includes(codingExample(t)),rootCode.has(i),codingId(i)+' root complete inline code');
+}
+for(const r of theoryReadme){
+ const body=expandedBody(readme,r.id), example=theoryExample(r,outputReadme);
+ if(example)assert.ok(body.includes(example),r.id+' root inline example or diagram');
+}
+
 const wanted=process.argv[2];const mode=process.argv[3]||'solution';
 const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 assert.equal(new Set(concepts.map(x=>normalize(x.q))).size,concepts.length);
@@ -90,5 +134,5 @@ for(const x of selected){
   ePass++;
  }catch(err){fails.push(x.title+': '+err.message)}
 }
-console.log(JSON.stringify({runtime:process.version,concepts:concepts.length,outputCases:outputs.length,codingExercises:exercises.length,total:allConcepts,outputPassed:oPass,exercisePassed:ePass,fixtureAssertions:asserts,bilingualCoverage:languageCoverage,readmeBytes:Buffer.byteLength(readme,'utf8'),failures:fails},null,2));
+console.log(JSON.stringify({runtime:process.version,concepts:concepts.length,outputCases:outputs.length,codingExercises:exercises.length,total:allConcepts,outputPassed:oPass,exercisePassed:ePass,fixtureAssertions:asserts,bilingualCoverage:languageCoverage,readmeBytes:Buffer.byteLength(readme,'utf8'),rootInlineCoding:rootCode.size,expandedChapterFiles:checkedChapterFiles.size,chapterTheoryCodeCount,chapterDiagramCount,chapterCodingCount,failures:fails},null,2));
 if(fails.length)process.exitCode=1;

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { blocks, verify } from './same-page.mjs';
-import { readmeGroups } from './readme-groups.mjs';
+import { readmeGroups, theoryChapter, codingChapterPath, codingChapter, codingId, codingExample, theoryExample, inlineCodingSet } from './readme-groups.mjs';
 import { sampleIds } from './sample-ids.mjs';
 import { attachBilingual, bilingual, englishAnswer, hinglishAnswer } from './bilingual.mjs';
 import {fileURLToPath} from 'node:url';
@@ -50,6 +50,21 @@ for(const t of tasks){
 }
 const topicRows=topics.map(t=>'| ['+label(t)+'](questions/'+t+'.md) | '+concepts.filter(r=>r.topic===t).length+' |').join('\n');
 const total=concepts.length+outputs.length+tasks.length;
+// Render manageable, expanded chapter READMEs; direct anchor links remain stable.
+for(const topic of topics){
+ const rows=concepts.filter(r=>r.topic===topic);
+ const title=label(topic);
+ const doc=['# '+title,'[All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/'+topic+'.md)','## Questions',...rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')'),'## Answers',...rows.flatMap(r=>['### '+r.id,'**'+r.q+'**','Level: '+r.level,bilingual(r.answer,r.hinglish,theoryExample(r,outputs))])].join('\n\n');
+ write(theoryChapter(topic),doc);
+}
+for(let start=0;start<tasks.length;start+=100){
+ const list=tasks.slice(start,start+100).map((t,j)=>({t,id:codingId(start+j)}));
+ const doc=['# Coding solutions · '+list[0].id+'–'+list.at(-1).id,'[All questions](../../../README.md#question-index) · [Exercise index](../../../exercises/README.md)','## Questions',...list.map(({t,id})=>'- ['+id+' · '+t.title+'](#'+id.toLowerCase()+')'),'## Answers',...list.flatMap(({t,id})=>['### '+id,'**'+t.title+'**',t.prompt,'Level: '+(difficulty[t.difficulty]||t.difficulty),bilingual(t.explanation,t.hinglish,codingExample(t)+'\n\n[Problem, starter and full fixture contract](../../../exercises/problems/'+t.slug+'.md)')])].join('\n\n');
+ write(codingChapterPath(start),doc);
+}
+const chapterIndex=['# Expanded code and diagram library','Every theory question and every coding solution has a rendered chapter entry. All 125 output questions also contain full snippets in the root.','[Main repository index](../README.md#question-index)','## Theory',...topics.map(t=>'- ['+label(t)+'](theory/'+t+'/README.md)'),'## Coding solutions',...Array.from({length:Math.ceil(tasks.length/100)},(_,i)=>'- ['+codingId(i*100)+'–'+codingId(Math.min(tasks.length-1,i*100+99))+'](coding/'+codingChapter(i*100)+'/README.md)')].join('\n\n');
+write('readmes/README.md',chapterIndex);
+
 const groups=readmeGroups(concepts,outputs,tasks,label);
 const same=blocks(groups);
 const readme=`# JavaScript Interview Questions & Coding Practice — 2027 Edition
@@ -67,6 +82,7 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 
 - [**Complete question and coding index — all ${total.toLocaleString('en-US')} items**](#question-index)
 - [Theory chapters — ${concepts.length} questions](#interview-theory)
+- [Expanded code & diagram library (all chapter READMEs)](readmes/README.md)
 - [Output prediction — ${outputs.length} exercises](output-prediction/README.md)
 - [Coding — ${tasks.length} challenges](exercises/README.md)
 - [30-day interview plan](STUDY-PLAN.md)
@@ -79,7 +95,7 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 
 ## Interview theory
 
-Detailed chapter answers are expandable. This README contains both explanations for every item and runnable snippets for output prediction. Coding items link directly to complete bilingual walkthroughs, source code, examples, starter files and test cases. This keeps navigation and GitHub rendering compact without losing the implementation. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
+Detailed chapter answers are expandable. All bilingual answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and ${inlineCodingSet(tasks).size} complete coding solutions are inline here. Every coding item links to a rendered chapter with its full code, then to the detailed exercise for fixtures and starter files. The expanded library avoids the GitHub README size limit without dropping any answer or solution. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
 
 | Chapter | Questions |
 |---|---:|
@@ -153,4 +169,4 @@ write('STUDY-PLAN.md',`# 30-day JavaScript interview sprint
 
 Keep a list of assumptions and unknowns, not only scores. Revisit incorrect answers without memorizing the output.
 `);
-console.log(JSON.stringify({concepts:concepts.length,outputs:outputs.length,coding:tasks.length,total,fixtureCount,languageCoverage}));
+console.log(JSON.stringify({rootInlineCoding:inlineCodingSet(tasks).size,concepts:concepts.length,outputs:outputs.length,coding:tasks.length,total,fixtureCount,languageCoverage}));
