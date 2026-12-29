@@ -1,5 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { blocks, verify } from './same-page.mjs';
+import { readmeGroups } from './readme-groups.mjs';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
@@ -37,7 +39,9 @@ for(const t of tasks){
 }
 const topicRows=topics.map(t=>'| ['+label(t)+'](questions/'+t+'.md) | '+concepts.filter(r=>r.topic===t).length+' |').join('\n');
 const total=concepts.length+outputs.length+tasks.length;
-write('README.md',`# JavaScript Interview Questions & Coding Practice — 2027 Edition
+const groups=readmeGroups(concepts,outputs,tasks,label);
+const same=blocks(groups);
+const readme=`# JavaScript Interview Questions & Coding Practice — 2027 Edition
 
 <p align="center">
   <strong>Mohit Decodes · Free Coding for All</strong><br>
@@ -50,20 +54,27 @@ Use this repository as a searchable reference and a practical study companion. T
 
 ## Learning resources
 
-- [Theory — ${concepts.length} questions](#interview-theory)
+- [**Complete question and coding index — all ${total.toLocaleString('en-US')} items**](#question-index)
+- [Theory chapters — ${concepts.length} questions](#interview-theory)
 - [Output prediction — ${outputs.length} exercises](output-prediction/README.md)
 - [Coding — ${tasks.length} challenges](exercises/README.md)
 - [30-day interview plan](STUDY-PLAN.md)
 - [Coverage, provenance and limitations](SOURCES.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 
+## More Mohit Decodes interview guides
+
+[React](https://github.com/mohitdjcet/reactjs-Interview-questions) · [Node.js](https://github.com/mohitdjcet/nodejs-Interview-questions) · [Java](https://github.com/mohitdjcet/java-interview-question) · [Python](https://github.com/mohitdjcet/python-interview-question) · [Angular](https://github.com/mohitdjcet/angular-interview-questions)
+
 ## Interview theory
 
-All answers are hidden in expandable sections; try answering first. Use GitHub's file search or Ctrl/Cmd+F on a chapter. Level is a study suggestion, not a formal assessment.
+Detailed chapter answers are expandable. On this README page, answers and original sample solution code are visible for direct navigation. Coding tasks link to their complete contracts and files; sample solutions are bounded educational implementations. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
 
 | Chapter | Questions |
 |---|---:|
 ${topicRows}
+
+${same.index}
 
 Theory + output difficulty: ${counts.Beginner} beginner, ${counts.Intermediate} intermediate, ${counts.Advanced} advanced. Coding tasks have their own source difficulty labels and executable fixtures.
 
@@ -98,7 +109,11 @@ npm test
 See [LICENSE.md](LICENSE.md) and [SOURCES.md](SOURCES.md). Original educational explanations are offered under CC BY 4.0 and original authored example/tooling code under MIT. Adapted Practice Lab items are separately marked. No text, code or media from the benchmark README is reproduced.
 
 Made for learners preparing for real development interviews. If you find a factual error, open a reproducible issue with an official reference and runtime version.
-`);
+
+${same.answers}
+`;
+verify(readme,groups);
+write('README.md',readme);
 write('SOURCES.md',`# Sources, provenance and scope
 
 - Original theory and independently authored output cases are newly organized for Mohit Decodes, using common language concepts. Technical reference sources: [ECMA-262 2026](https://tc39.es/ecma262/2026/), [TC39 draft and proposals](https://tc39.es/), [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), [MDN Web APIs](https://developer.mozilla.org/en-US/docs/Web/API), [WHATWG DOM](https://dom.spec.whatwg.org/), [WHATWG Fetch](https://fetch.spec.whatwg.org/), [Node documentation](https://nodejs.org/docs/latest/api/), [OWASP cheat sheets](https://cheatsheetseries.owasp.org/).
