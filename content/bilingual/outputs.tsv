@@ -123,3 +123,4 @@
 123|n lexical binding TDZ mein hai, typeof bhi ReferenceError, caught error name wahi.
 124|obj.self cycle JSON tree mein represent nahi ho sakti; stringify TypeError throw.
 125|5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.
+126|Normal obj.name access mein getter ka this obj hota hai, isliye Ali milta hai. Reflect.get mein receiver alag pass karne se this receiver ban jata hai, isliye Sara milta hai.
