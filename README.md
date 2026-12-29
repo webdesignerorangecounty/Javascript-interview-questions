@@ -5,6 +5,8 @@
   Beginner to Advanced · JavaScript · Browser APIs · Async · DSA
 </p>
 
+[![Mohit Decodes YouTube channel](assets/mohit-decodes-youtube-banner.jpg)](https://www.youtube.com/@MohitDecodes)
+
 **1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
 Every item includes independent **English + Roman-script Hinglish** explanations, with English first, relevant code/examples next, and Hinglish last. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.

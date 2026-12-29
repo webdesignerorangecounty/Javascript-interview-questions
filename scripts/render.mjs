@@ -74,6 +74,8 @@ const readme=`# JavaScript Interview Questions & Coding Practice — 2027 Editio
   Beginner to Advanced · JavaScript · Browser APIs · Async · DSA
 </p>
 
+[![Mohit Decodes YouTube channel](assets/mohit-decodes-youtube-banner.jpg)](https://www.youtube.com/@MohitDecodes)
+
 **${total.toLocaleString('en-US')} interview preparation items**: ${concepts.length} original theory answers + ${outputs.length} executable output-prediction questions + ${tasks.length} selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
 Every item includes independent **English + Roman-script Hinglish** explanations, with English first, relevant code/examples next, and Hinglish last. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
