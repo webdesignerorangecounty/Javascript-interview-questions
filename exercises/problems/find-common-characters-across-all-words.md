@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-commonChars(['bella','label','roller']);
+commonChars(['bella', 'label', 'roller']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,20 @@ Expected output:
 
 ```js
 function commonChars(words) {
-  let base=[...words[0]]; for(let i=1;i<words.length;i++){ const pool=[...words[i]], next=[]; for(const ch of base){ const idx=pool.indexOf(ch); if(idx!==-1){next.push(ch); pool.splice(idx,1);} } base=next; } return base;
+  let base = [...words[0]];
+  for (let i = 1; i < words.length; i++) {
+    const pool = [...words[i]],
+      next = [];
+    for (const ch of base) {
+      const idx = pool.indexOf(ch);
+      if (idx !== -1) {
+        next.push(ch);
+        pool.splice(idx, 1);
+      }
+    }
+    base = next;
+  }
+  return base;
 }
 
 module.exports = { commonChars };
@@ -45,7 +59,7 @@ module.exports = { commonChars };
 - **Standard example case**
 
   ```js
-  return commonChars(['bella','label','roller']);
+  return commonChars(['bella', 'label', 'roller']);
   ```
 
   Expected: `["e","l","l"]`
@@ -53,7 +67,7 @@ module.exports = { commonChars };
 - **Alternate test case**
 
   ```js
-  return commonChars(['cool','lock','cook']);
+  return commonChars(['cool', 'lock', 'cook']);
   ```
 
   Expected: `["c","o"]`

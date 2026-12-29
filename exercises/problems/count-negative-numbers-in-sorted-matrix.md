@@ -22,8 +22,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countNegatives([[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]);
+countNegatives([
+  [4, 3, 2, -1],
+  [3, 2, 1, -1],
+  [1, 1, -1, -2],
+  [-1, -1, -2, -3],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +40,16 @@ Expected output:
 
 ```js
 function countNegatives(grid) {
-  let cnt=0, r=0, c=grid[0].length-1; while(r<grid.length&&c>=0){ if(grid[r][c]<0){ cnt+=grid.length-r; c--; } else r++; } return cnt;
+  let cnt = 0,
+    r = 0,
+    c = grid[0].length - 1;
+  while (r < grid.length && c >= 0) {
+    if (grid[r][c] < 0) {
+      cnt += grid.length - r;
+      c--;
+    } else r++;
+  }
+  return cnt;
 }
 
 module.exports = { countNegatives };
@@ -45,7 +60,12 @@ module.exports = { countNegatives };
 - **Standard example case**
 
   ```js
-  return countNegatives([[4,3,2,-1],[3,2,1,-1],[1,1,-1,-2],[-1,-1,-2,-3]]);
+  return countNegatives([
+    [4, 3, 2, -1],
+    [3, 2, 1, -1],
+    [1, 1, -1, -2],
+    [-1, -1, -2, -3],
+  ]);
   ```
 
   Expected: `8`
@@ -53,7 +73,10 @@ module.exports = { countNegatives };
 - **Alternate test case**
 
   ```js
-  return countNegatives([[3,2],[1,0]]);
+  return countNegatives([
+    [3, 2],
+    [1, 0],
+  ]);
   ```
 
   Expected: `0`

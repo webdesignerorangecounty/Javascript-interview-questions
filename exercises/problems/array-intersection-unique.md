@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-intersection([1,2,2,3], [2,3,4]);
+intersection([1, 2, 2, 3], [2, 3, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,15 @@ Expected output:
 
 ```js
 function intersection(a, b) {
-  const setB = new Set(b); const out = []; const seen = new Set(); for (const x of a) if (setB.has(x) && !seen.has(x)) { seen.add(x); out.push(x); } return out;
+  const setB = new Set(b);
+  const out = [];
+  const seen = new Set();
+  for (const x of a)
+    if (setB.has(x) && !seen.has(x)) {
+      seen.add(x);
+      out.push(x);
+    }
+  return out;
 }
 
 module.exports = { intersection };
@@ -50,7 +59,7 @@ module.exports = { intersection };
 - **Handles standard input case**
 
   ```js
-  return intersection([1,2,2,3], [2,3,4]);
+  return intersection([1, 2, 2, 3], [2, 3, 4]);
   ```
 
   Expected: `[2,3]`

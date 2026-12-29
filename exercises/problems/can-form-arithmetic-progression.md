@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[canMakeAP([3,5,1]), canMakeAP([1,2,4])];
+[canMakeAP([3, 5, 1]), canMakeAP([1, 2, 4])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function canMakeAP(arr) {
-  const s=[...arr].sort((a,b)=>a-b), d=s[1]-s[0]; for(let i=2;i<s.length;i++) if(s[i]-s[i-1]!==d) return false; return true;
+  const s = [...arr].sort((a, b) => a - b),
+    d = s[1] - s[0];
+  for (let i = 2; i < s.length; i++) if (s[i] - s[i - 1] !== d) return false;
+  return true;
 }
 
 module.exports = { canMakeAP };
@@ -45,7 +49,7 @@ module.exports = { canMakeAP };
 - **Standard example case**
 
   ```js
-  return [canMakeAP([3,5,1]), canMakeAP([1,2,4])];
+  return [canMakeAP([3, 5, 1]), canMakeAP([1, 2, 4])];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +57,7 @@ module.exports = { canMakeAP };
 - **Alternate test case**
 
   ```js
-  return canMakeAP([1,1,1]);
+  return canMakeAP([1, 1, 1]);
   ```
 
   Expected: `true`
@@ -61,7 +65,7 @@ module.exports = { canMakeAP };
 - **Edge/boundary case**
 
   ```js
-  return canMakeAP([5,10]);
+  return canMakeAP([5, 10]);
   ```
 
   Expected: `true`

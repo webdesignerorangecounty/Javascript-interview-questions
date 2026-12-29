@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[validMountainArray([0,3,2,1]), validMountainArray([3,5,5]), validMountainArray([2,1])];
+[
+  validMountainArray([0, 3, 2, 1]),
+  validMountainArray([3, 5, 5]),
+  validMountainArray([2, 1]),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,13 @@ Expected output:
 
 ```js
 function validMountainArray(a) {
-  const n=a.length; if(n<3) return false; let i=0; while(i+1<n&&a[i]<a[i+1]) i++; if(i===0||i===n-1) return false; while(i+1<n&&a[i]>a[i+1]) i++; return i===n-1;
+  const n = a.length;
+  if (n < 3) return false;
+  let i = 0;
+  while (i + 1 < n && a[i] < a[i + 1]) i++;
+  if (i === 0 || i === n - 1) return false;
+  while (i + 1 < n && a[i] > a[i + 1]) i++;
+  return i === n - 1;
 }
 
 module.exports = { validMountainArray };
@@ -45,7 +56,11 @@ module.exports = { validMountainArray };
 - **Standard example case**
 
   ```js
-  return [validMountainArray([0,3,2,1]), validMountainArray([3,5,5]), validMountainArray([2,1])];
+  return [
+    validMountainArray([0, 3, 2, 1]),
+    validMountainArray([3, 5, 5]),
+    validMountainArray([2, 1]),
+  ];
   ```
 
   Expected: `[true,false,false]`
@@ -53,7 +68,7 @@ module.exports = { validMountainArray };
 - **Alternate test case**
 
   ```js
-  return validMountainArray([0,2,3,4,5,2,1,0]);
+  return validMountainArray([0, 2, 3, 4, 5, 2, 1, 0]);
   ```
 
   Expected: `true`
@@ -61,7 +76,7 @@ module.exports = { validMountainArray };
 - **Edge/boundary case**
 
   ```js
-  return validMountainArray([1,2,3]);
+  return validMountainArray([1, 2, 3]);
   ```
 
   Expected: `false`

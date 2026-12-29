@@ -26,8 +26,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-rightSideView({val:1,left:{val:2,right:{val:5}},right:{val:3,right:{val:4}}});
+rightSideView({
+  val: 1,
+  left: { val: 2, right: { val: 5 } },
+  right: { val: 3, right: { val: 4 } },
+});
 ```
+
 Expected output:
 
 ```text
@@ -38,7 +43,19 @@ Expected output:
 
 ```js
 function rightSideView(root) {
-  if(!root)return []; const q=[root],out=[]; while(q.length){ const sz=q.length; for(let i=0;i<sz;i++){ const n=q.shift(); if(i===sz-1)out.push(n.val); if(n.left)q.push(n.left); if(n.right)q.push(n.right); } } return out;
+  if (!root) return [];
+  const q = [root],
+    out = [];
+  while (q.length) {
+    const sz = q.length;
+    for (let i = 0; i < sz; i++) {
+      const n = q.shift();
+      if (i === sz - 1) out.push(n.val);
+      if (n.left) q.push(n.left);
+      if (n.right) q.push(n.right);
+    }
+  }
+  return out;
 }
 
 module.exports = { rightSideView };
@@ -49,7 +66,11 @@ module.exports = { rightSideView };
 - **Standard example case**
 
   ```js
-  return rightSideView({val:1,left:{val:2,right:{val:5}},right:{val:3,right:{val:4}}});
+  return rightSideView({
+    val: 1,
+    left: { val: 2, right: { val: 5 } },
+    right: { val: 3, right: { val: 4 } },
+  });
   ```
 
   Expected: `[1,3,4]`
@@ -65,7 +86,7 @@ module.exports = { rightSideView };
 - **Edge/boundary case**
 
   ```js
-  return rightSideView({val:1,left:{val:2}});
+  return rightSideView({ val: 1, left: { val: 2 } });
   ```
 
   Expected: `[1,2]`

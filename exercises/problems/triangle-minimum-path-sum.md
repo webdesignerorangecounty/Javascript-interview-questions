@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minimumTotalTriangle([[2],[3,4],[6,5,7],[4,1,8,3]]);
+minimumTotalTriangle([[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function minimumTotalTriangle(tri) {
-  const dp=[...tri[tri.length-1]]; for(let r=tri.length-2;r>=0;r--) for(let c=0;c<=r;c++) dp[c]=tri[r][c]+Math.min(dp[c], dp[c+1]); return dp[0];
+  const dp = [...tri[tri.length - 1]];
+  for (let r = tri.length - 2; r >= 0; r--)
+    for (let c = 0; c <= r; c++) dp[c] = tri[r][c] + Math.min(dp[c], dp[c + 1]);
+  return dp[0];
 }
 
 module.exports = { minimumTotalTriangle };
@@ -45,7 +49,7 @@ module.exports = { minimumTotalTriangle };
 - **Standard example case**
 
   ```js
-  return minimumTotalTriangle([[2],[3,4],[6,5,7],[4,1,8,3]]);
+  return minimumTotalTriangle([[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]);
   ```
 
   Expected: `11`
@@ -61,7 +65,7 @@ module.exports = { minimumTotalTriangle };
 - **Edge/boundary case**
 
   ```js
-  return minimumTotalTriangle([[1],[2,3]]);
+  return minimumTotalTriangle([[1], [2, 3]]);
   ```
 
   Expected: `3`

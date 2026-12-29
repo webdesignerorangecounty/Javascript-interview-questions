@@ -27,8 +27,15 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let c=0; const m = memoizeAsync(async x => { c++; return x*2; }); const res = await Promise.all([m(5), m(5)]); return [...res, c];
+let c = 0;
+const m = memoizeAsync(async (x) => {
+  c++;
+  return x * 2;
+});
+const res = await Promise.all([m(5), m(5)]);
+return [...res, c];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +46,20 @@ Expected output:
 
 ```js
 function memoizeAsync(fn) {
-  const cache = new Map(); return (...args) => { const k = JSON.stringify(args); if (!cache.has(k)) { const p = Promise.resolve().then(() => fn(...args)).catch((e) => { cache.delete(k); throw e; }); cache.set(k, p); } return cache.get(k); };
+  const cache = new Map();
+  return (...args) => {
+    const k = JSON.stringify(args);
+    if (!cache.has(k)) {
+      const p = Promise.resolve()
+        .then(() => fn(...args))
+        .catch((e) => {
+          cache.delete(k);
+          throw e;
+        });
+      cache.set(k, p);
+    }
+    return cache.get(k);
+  };
 }
 
 module.exports = { memoizeAsync };
@@ -50,7 +70,13 @@ module.exports = { memoizeAsync };
 - **Handles standard input case**
 
   ```js
-  let c=0; const m = memoizeAsync(async x => { c++; return x*2; }); const res = await Promise.all([m(5), m(5)]); return [...res, c];
+  let c = 0;
+  const m = memoizeAsync(async (x) => {
+    c++;
+    return x * 2;
+  });
+  const res = await Promise.all([m(5), m(5)]);
+  return [...res, c];
   ```
 
   Expected: `[10,10,1]`
@@ -58,7 +84,16 @@ module.exports = { memoizeAsync };
 - **Handles alternate/edge case**
 
   ```js
-  let c=0; const m = memoizeAsync(async () => { c++; if(c===1) throw 'err'; return 'ok'; }); try{await m();}catch{}; return await m();
+  let c = 0;
+  const m = memoizeAsync(async () => {
+    c++;
+    if (c === 1) throw 'err';
+    return 'ok';
+  });
+  try {
+    await m();
+  } catch {}
+  return await m();
   ```
 
   Expected: `"ok"`
@@ -66,7 +101,8 @@ module.exports = { memoizeAsync };
 - **Handles minimal/empty case**
 
   ```js
-  const m = memoizeAsync(async x => x); return await m('hi');
+  const m = memoizeAsync(async (x) => x);
+  return await m('hi');
   ```
 
   Expected: `"hi"`

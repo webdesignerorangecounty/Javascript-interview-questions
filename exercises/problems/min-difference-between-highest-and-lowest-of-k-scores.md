@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[minimumDifferenceK([90],1), minimumDifferenceK([9,4,1,7],2)];
+[minimumDifferenceK([90], 1), minimumDifferenceK([9, 4, 1, 7], 2)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function minimumDifferenceK(nums, k) {
-  const s=[...nums].sort((a,b)=>a-b); let best=Infinity; for(let i=0;i<=s.length-k;i++) best=Math.min(best, s[i+k-1]-s[i]); return best===Infinity?0:best;
+  const s = [...nums].sort((a, b) => a - b);
+  let best = Infinity;
+  for (let i = 0; i <= s.length - k; i++)
+    best = Math.min(best, s[i + k - 1] - s[i]);
+  return best === Infinity ? 0 : best;
 }
 
 module.exports = { minimumDifferenceK };
@@ -45,7 +50,7 @@ module.exports = { minimumDifferenceK };
 - **Standard example case**
 
   ```js
-  return [minimumDifferenceK([90],1), minimumDifferenceK([9,4,1,7],2)];
+  return [minimumDifferenceK([90], 1), minimumDifferenceK([9, 4, 1, 7], 2)];
   ```
 
   Expected: `[0,2]`
@@ -53,7 +58,7 @@ module.exports = { minimumDifferenceK };
 - **Alternate test case**
 
   ```js
-  return minimumDifferenceK([1,2,5,6], 2);
+  return minimumDifferenceK([1, 2, 5, 6], 2);
   ```
 
   Expected: `1`
@@ -61,7 +66,7 @@ module.exports = { minimumDifferenceK };
 - **Edge/boundary case**
 
   ```js
-  return minimumDifferenceK([1,10], 2);
+  return minimumDifferenceK([1, 10], 2);
   ```
 
   Expected: `9`

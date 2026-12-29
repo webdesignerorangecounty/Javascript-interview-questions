@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 myPromiseAny([Promise.reject('a'), Promise.resolve('win')]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,20 @@ Expected output:
 
 ```js
 async function myPromiseAny(promises) {
-  return new Promise((resolve, reject) => { const list = Array.from(promises); if (!list.length) return reject(new AggregateError([], 'All rejected')); const errs = []; let failed = 0; list.forEach((p, i) => Promise.resolve(p).then(resolve, (e) => { errs[i] = e; failed++; if (failed === list.length) reject(new AggregateError(errs, 'All rejected')); })); });
+  return new Promise((resolve, reject) => {
+    const list = Array.from(promises);
+    if (!list.length) return reject(new AggregateError([], 'All rejected'));
+    const errs = [];
+    let failed = 0;
+    list.forEach((p, i) =>
+      Promise.resolve(p).then(resolve, (e) => {
+        errs[i] = e;
+        failed++;
+        if (failed === list.length)
+          reject(new AggregateError(errs, 'All rejected'));
+      })
+    );
+  });
 }
 
 module.exports = { myPromiseAny };
@@ -66,7 +80,12 @@ module.exports = { myPromiseAny };
 - **Handles minimal/empty case**
 
   ```js
-  try{ await myPromiseAny([Promise.reject(1)]); return 'ok'; }catch(e){ return e instanceof AggregateError; }
+  try {
+    await myPromiseAny([Promise.reject(1)]);
+    return 'ok';
+  } catch (e) {
+    return e instanceof AggregateError;
+  }
   ```
 
   Expected: `true`

@@ -30,6 +30,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 parseCookies('theme=dark; token=abc%3D1');
 ```
+
 Expected output:
 
 ```text
@@ -40,13 +41,19 @@ Expected output:
 
 ```js
 function parseCookies(header) {
-  const out=Object.create(null);
+  const out = Object.create(null);
   if (!header) return out;
-  for(const p of header.split(';')){
-    const idx=p.indexOf('=');if(idx===-1)continue;
-    const key=p.slice(0,idx).trim(), raw=p.slice(idx+1).trim();
-    if(!key)continue;
-    try{out[key]=decodeURIComponent(raw);}catch{out[key]=raw;}
+  for (const p of header.split(';')) {
+    const idx = p.indexOf('=');
+    if (idx === -1) continue;
+    const key = p.slice(0, idx).trim(),
+      raw = p.slice(idx + 1).trim();
+    if (!key) continue;
+    try {
+      out[key] = decodeURIComponent(raw);
+    } catch {
+      out[key] = raw;
+    }
   }
   return out;
 }
@@ -83,7 +90,8 @@ module.exports = { parseCookies };
 - **Additional boundary regression**
 
   ```js
-  const c=parseCookies('a=%GG; __proto__=safe; empty=');return [c.a,c.__proto__,c.empty,Object.getPrototypeOf(c)===null];
+  const c = parseCookies('a=%GG; __proto__=safe; empty=');
+  return [c.a, c.__proto__, c.empty, Object.getPrototypeOf(c) === null];
   ```
 
   Expected: `["%GG","safe","",true]`

@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-groupConsecutive([1,1,2,2,2,1]);
+groupConsecutive([1, 1, 2, 2, 2, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,13 @@ Expected output:
 
 ```js
 function groupConsecutive(arr) {
-  if (!arr.length) return []; const out=[[arr[0]]]; for(let i=1;i<arr.length;i++){ if(arr[i]===arr[i-1]) out[out.length-1].push(arr[i]); else out.push([arr[i]]); } return out;
+  if (!arr.length) return [];
+  const out = [[arr[0]]];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] === arr[i - 1]) out[out.length - 1].push(arr[i]);
+    else out.push([arr[i]]);
+  }
+  return out;
 }
 
 module.exports = { groupConsecutive };
@@ -50,7 +57,7 @@ module.exports = { groupConsecutive };
 - **Handles standard input case**
 
   ```js
-  return groupConsecutive([1,1,2,2,2,1]);
+  return groupConsecutive([1, 1, 2, 2, 2, 1]);
   ```
 
   Expected: `[[1,1],[2,2,2],[1]]`

@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[arraySign([-1,-2,-3,-4,3,2,1]), arraySign([1,5,0,2,-3]), arraySign([-1,1,-1,1,-1])];
+[
+  arraySign([-1, -2, -3, -4, 3, 2, 1]),
+  arraySign([1, 5, 0, 2, -3]),
+  arraySign([-1, 1, -1, 1, -1]),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,12 @@ Expected output:
 
 ```js
 function arraySign(nums) {
-  let s=1; for(const n of nums){ if(n===0) return 0; if(n<0) s=-s; } return s;
+  let s = 1;
+  for (const n of nums) {
+    if (n === 0) return 0;
+    if (n < 0) s = -s;
+  }
+  return s;
 }
 
 module.exports = { arraySign };
@@ -45,7 +55,11 @@ module.exports = { arraySign };
 - **Standard example case**
 
   ```js
-  return [arraySign([-1,-2,-3,-4,3,2,1]), arraySign([1,5,0,2,-3]), arraySign([-1,1,-1,1,-1])];
+  return [
+    arraySign([-1, -2, -3, -4, 3, 2, 1]),
+    arraySign([1, 5, 0, 2, -3]),
+    arraySign([-1, 1, -1, 1, -1]),
+  ];
   ```
 
   Expected: `[1,0,-1]`

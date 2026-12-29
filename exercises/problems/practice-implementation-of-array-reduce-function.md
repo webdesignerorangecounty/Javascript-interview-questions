@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myReduce([1,2,3,4], (a,b)=>a+b, 0);
+myReduce([1, 2, 3, 4], (a, b) => a + b, 0);
 ```
+
 Expected output:
 
 ```text
@@ -41,14 +42,15 @@ Expected output:
 ```js
 function myReduce(arr, cb, init) {
   const length = arr.length;
-  if (typeof cb!=='function') throw new TypeError('Callback required');
-  let i=0, acc=init;
-  if (arguments.length<3) {
-    while(i<length && !(i in arr)) i++;
-    if(i===length) throw new TypeError('No initial or present element');
-    acc=arr[i++];
+  if (typeof cb !== 'function') throw new TypeError('Callback required');
+  let i = 0,
+    acc = init;
+  if (arguments.length < 3) {
+    while (i < length && !(i in arr)) i++;
+    if (i === length) throw new TypeError('No initial or present element');
+    acc = arr[i++];
   }
-  for(;i<length;i++) if(i in arr) acc=cb(acc,arr[i],i,arr);
+  for (; i < length; i++) if (i in arr) acc = cb(acc, arr[i], i, arr);
   return acc;
 }
 
@@ -60,7 +62,7 @@ module.exports = { myReduce };
 - **Handles standard input case**
 
   ```js
-  return myReduce([1,2,3,4], (a,b)=>a+b, 0);
+  return myReduce([1, 2, 3, 4], (a, b) => a + b, 0);
   ```
 
   Expected: `10`
@@ -68,7 +70,7 @@ module.exports = { myReduce };
 - **Handles alternate/edge case**
 
   ```js
-  return myReduce([2,3,4], (a,b)=>a*b);
+  return myReduce([2, 3, 4], (a, b) => a * b);
   ```
 
   Expected: `24`
@@ -76,7 +78,7 @@ module.exports = { myReduce };
 - **Handles minimal/empty case**
 
   ```js
-  return myReduce([], (a,b)=>a+b, 5);
+  return myReduce([], (a, b) => a + b, 5);
   ```
 
   Expected: `5`
@@ -84,7 +86,13 @@ module.exports = { myReduce };
 - **Additional boundary regression**
 
   ```js
-  let throws=false;try{myReduce(new Array(3),(a,b)=>a+b)}catch(e){throws=e instanceof TypeError} return [myReduce([,2,,4],(a,b)=>a+b),throws];
+  let throws = false;
+  try {
+    myReduce(new Array(3), (a, b) => a + b);
+  } catch (e) {
+    throws = e instanceof TypeError;
+  }
+  return [myReduce([, 2, , 4], (a, b) => a + b), throws];
   ```
 
   Expected: `[6,true]`

@@ -27,8 +27,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const gen = idMaker('item'); return [gen(), gen(), gen()];
+const gen = idMaker('item');
+return [gen(), gen(), gen()];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +41,8 @@ Expected output:
 
 ```js
 function idMaker(prefix = 'id') {
-  let n=0; return () => prefix + '_' + (++n);
+  let n = 0;
+  return () => prefix + '_' + ++n;
 }
 
 module.exports = { idMaker };
@@ -50,7 +53,8 @@ module.exports = { idMaker };
 - **Handles standard input case**
 
   ```js
-  const gen = idMaker('item'); return [gen(), gen(), gen()];
+  const gen = idMaker('item');
+  return [gen(), gen(), gen()];
   ```
 
   Expected: `["item_1","item_2","item_3"]`
@@ -58,7 +62,8 @@ module.exports = { idMaker };
 - **Handles alternate/edge case**
 
   ```js
-  const g2 = idMaker(); return g2();
+  const g2 = idMaker();
+  return g2();
   ```
 
   Expected: `"id_1"`
@@ -66,7 +71,9 @@ module.exports = { idMaker };
 - **Handles minimal/empty case**
 
   ```js
-  const a=idMaker('a'), b=idMaker('a'); return [a(), b()];
+  const a = idMaker('a'),
+    b = idMaker('a');
+  return [a(), b()];
   ```
 
   Expected: `["a_1","a_1"]`

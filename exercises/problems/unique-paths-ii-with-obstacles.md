@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-uniquePathsWithObstacles([[0,0,0],[0,1,0],[0,0,0]]);
+uniquePathsWithObstacles([
+  [0, 0, 0],
+  [0, 1, 0],
+  [0, 0, 0],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,16 @@ Expected output:
 
 ```js
 function uniquePathsWithObstacles(g) {
-  if(g[0][0]===1) return 0; const cols=g[0].length, dp=new Array(cols).fill(0); dp[0]=1; for(const row of g) for(let c=0;c<cols;c++){ if(row[c]===1) dp[c]=0; else if(c>0) dp[c]+=dp[c-1]; } return dp[cols-1];
+  if (g[0][0] === 1) return 0;
+  const cols = g[0].length,
+    dp = new Array(cols).fill(0);
+  dp[0] = 1;
+  for (const row of g)
+    for (let c = 0; c < cols; c++) {
+      if (row[c] === 1) dp[c] = 0;
+      else if (c > 0) dp[c] += dp[c - 1];
+    }
+  return dp[cols - 1];
 }
 
 module.exports = { uniquePathsWithObstacles };
@@ -45,7 +59,11 @@ module.exports = { uniquePathsWithObstacles };
 - **Standard example case**
 
   ```js
-  return uniquePathsWithObstacles([[0,0,0],[0,1,0],[0,0,0]]);
+  return uniquePathsWithObstacles([
+    [0, 0, 0],
+    [0, 1, 0],
+    [0, 0, 0],
+  ]);
   ```
 
   Expected: `2`
@@ -53,7 +71,10 @@ module.exports = { uniquePathsWithObstacles };
 - **Alternate test case**
 
   ```js
-  return uniquePathsWithObstacles([[0,1],[0,0]]);
+  return uniquePathsWithObstacles([
+    [0, 1],
+    [0, 0],
+  ]);
   ```
 
   Expected: `1`

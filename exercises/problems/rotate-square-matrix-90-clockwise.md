@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-rotateMatrix([[1,2,3],[4,5,6],[7,8,9]]);
+rotateMatrix([
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,11 @@ Expected output:
 
 ```js
 function rotateMatrix(m) {
-  const n=m.length; for(let i=0;i<n;i++) for(let j=i+1;j<n;j++) [m[i][j],m[j][i]]=[m[j][i],m[i][j]]; for(let i=0;i<n;i++) m[i].reverse(); return m;
+  const n = m.length;
+  for (let i = 0; i < n; i++)
+    for (let j = i + 1; j < n; j++) [m[i][j], m[j][i]] = [m[j][i], m[i][j]];
+  for (let i = 0; i < n; i++) m[i].reverse();
+  return m;
 }
 
 module.exports = { rotateMatrix };
@@ -45,7 +54,11 @@ module.exports = { rotateMatrix };
 - **Standard example case**
 
   ```js
-  return rotateMatrix([[1,2,3],[4,5,6],[7,8,9]]);
+  return rotateMatrix([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ]);
   ```
 
   Expected: `[[7,4,1],[8,5,2],[9,6,3]]`
@@ -53,7 +66,10 @@ module.exports = { rotateMatrix };
 - **Alternate test case**
 
   ```js
-  return rotateMatrix([[1,2],[3,4]]);
+  return rotateMatrix([
+    [1, 2],
+    [3, 4],
+  ]);
   ```
 
   Expected: `[[3,1],[4,2]]`

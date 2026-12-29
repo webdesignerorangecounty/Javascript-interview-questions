@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-peakIndexInMountain([0,2,1,0]);
+peakIndexInMountain([0, 2, 1, 0]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function peakIndexInMountain(arr) {
-  let l=0,r=arr.length-1; while(l<r){ const m=(l+r)>>1; if(arr[m]<arr[m+1]) l=m+1; else r=m; } return l;
+  let l = 0,
+    r = arr.length - 1;
+  while (l < r) {
+    const m = (l + r) >> 1;
+    if (arr[m] < arr[m + 1]) l = m + 1;
+    else r = m;
+  }
+  return l;
 }
 
 module.exports = { peakIndexInMountain };
@@ -45,7 +53,7 @@ module.exports = { peakIndexInMountain };
 - **Standard example case**
 
   ```js
-  return peakIndexInMountain([0,2,1,0]);
+  return peakIndexInMountain([0, 2, 1, 0]);
   ```
 
   Expected: `1`
@@ -53,7 +61,7 @@ module.exports = { peakIndexInMountain };
 - **Alternate test case**
 
   ```js
-  return peakIndexInMountain([0,10,5,2]);
+  return peakIndexInMountain([0, 10, 5, 2]);
   ```
 
   Expected: `1`
@@ -61,7 +69,7 @@ module.exports = { peakIndexInMountain };
 - **Edge/boundary case**
 
   ```js
-  return peakIndexInMountain([0,1,2,0]);
+  return peakIndexInMountain([0, 1, 2, 0]);
   ```
 
   Expected: `2`

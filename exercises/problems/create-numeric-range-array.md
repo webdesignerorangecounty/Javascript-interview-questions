@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 range(0, 5);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,11 @@ Expected output:
 
 ```js
 function range(start, end, step = 1) {
-  const out = []; if (step === 0) return out; if (step > 0) for (let i=start;i<end;i+=step) out.push(i); else for (let i=start;i>end;i+=step) out.push(i); return out;
+  const out = [];
+  if (step === 0) return out;
+  if (step > 0) for (let i = start; i < end; i += step) out.push(i);
+  else for (let i = start; i > end; i += step) out.push(i);
+  return out;
 }
 
 module.exports = { range };

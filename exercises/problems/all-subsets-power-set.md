@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-subsets([1,2]);
+subsets([1, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function subsets(nums) {
-  const out=[[]]; for(const n of nums){ const len=out.length; for(let i=0;i<len;i++) out.push([...out[i], n]); } return out;
+  const out = [[]];
+  for (const n of nums) {
+    const len = out.length;
+    for (let i = 0; i < len; i++) out.push([...out[i], n]);
+  }
+  return out;
 }
 
 module.exports = { subsets };
@@ -45,7 +51,7 @@ module.exports = { subsets };
 - **Standard example case**
 
   ```js
-  return subsets([1,2]);
+  return subsets([1, 2]);
   ```
 
   Expected: `[[],[1],[2],[1,2]]`
@@ -61,7 +67,7 @@ module.exports = { subsets };
 - **Edge/boundary case**
 
   ```js
-  return subsets([1,2,3]).length;
+  return subsets([1, 2, 3]).length;
   ```
 
   Expected: `8`

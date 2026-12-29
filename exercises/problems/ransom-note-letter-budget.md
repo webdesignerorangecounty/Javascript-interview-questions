@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[canConstruct('aa','aab'), canConstruct('aa','ab')];
+[canConstruct('aa', 'aab'), canConstruct('aa', 'ab')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function canConstruct(note, mag) {
-  const cnt={}; for(const c of mag) cnt[c]=(cnt[c]||0)+1; for(const c of note){ if(!cnt[c]) return false; cnt[c]--; } return true;
+  const cnt = {};
+  for (const c of mag) cnt[c] = (cnt[c] || 0) + 1;
+  for (const c of note) {
+    if (!cnt[c]) return false;
+    cnt[c]--;
+  }
+  return true;
 }
 
 module.exports = { canConstruct };
@@ -45,7 +52,7 @@ module.exports = { canConstruct };
 - **Standard example case**
 
   ```js
-  return [canConstruct('aa','aab'), canConstruct('aa','ab')];
+  return [canConstruct('aa', 'aab'), canConstruct('aa', 'ab')];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +60,7 @@ module.exports = { canConstruct };
 - **Alternate test case**
 
   ```js
-  return canConstruct('','abc');
+  return canConstruct('', 'abc');
   ```
 
   Expected: `true`
@@ -61,7 +68,7 @@ module.exports = { canConstruct };
 - **Edge/boundary case**
 
   ```js
-  return canConstruct('a','');
+  return canConstruct('a', '');
   ```
 
   Expected: `false`

@@ -1,5 +1,11 @@
 function integerBreak(n) {
-  if(n<=3) return n-1; let p=1; while(n>4){p*=3; n-=3;} return p*n;
+  if (n <= 3) return n - 1;
+  let p = 1;
+  while (n > 4) {
+    p *= 3;
+    n -= 3;
+  }
+  return p * n;
 }
 
 module.exports = { integerBreak };

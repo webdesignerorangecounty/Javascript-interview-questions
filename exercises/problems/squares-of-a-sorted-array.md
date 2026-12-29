@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sortedSquares([-4,-1,0,3,10]);
+sortedSquares([-4, -1, 0, 3, 10]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function sortedSquares(nums) {
-  const res=new Array(nums.length); let l=0,r=nums.length-1,p=r; while(l<=r){ if(Math.abs(nums[l])>Math.abs(nums[r])) res[p--]=nums[l]*nums[l++]; else res[p--]=nums[r]*nums[r--]; } return res;
+  const res = new Array(nums.length);
+  let l = 0,
+    r = nums.length - 1,
+    p = r;
+  while (l <= r) {
+    if (Math.abs(nums[l]) > Math.abs(nums[r])) res[p--] = nums[l] * nums[l++];
+    else res[p--] = nums[r] * nums[r--];
+  }
+  return res;
 }
 
 module.exports = { sortedSquares };
@@ -45,7 +54,7 @@ module.exports = { sortedSquares };
 - **Standard example case**
 
   ```js
-  return sortedSquares([-4,-1,0,3,10]);
+  return sortedSquares([-4, -1, 0, 3, 10]);
   ```
 
   Expected: `[0,1,9,16,100]`
@@ -53,7 +62,7 @@ module.exports = { sortedSquares };
 - **Alternate test case**
 
   ```js
-  return sortedSquares([-7,-3,2,3,11]);
+  return sortedSquares([-7, -3, 2, 3, 11]);
   ```
 
   Expected: `[4,9,9,49,121]`

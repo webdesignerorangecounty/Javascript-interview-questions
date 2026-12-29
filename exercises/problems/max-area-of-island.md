@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxAreaOfIsland([[0,0,1,0,0],[0,1,1,1,0],[0,0,1,0,0]]);
+maxAreaOfIsland([
+  [0, 0, 1, 0, 0],
+  [0, 1, 1, 1, 0],
+  [0, 0, 1, 0, 0],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,18 @@ Expected output:
 
 ```js
 function maxAreaOfIsland(grid) {
-  const g=grid.map(r=>[...r]); let best=0; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!==1) return 0; g[r][c]=0; return 1+dfs(r+1,c)+dfs(r-1,c)+dfs(r,c+1)+dfs(r,c-1); } for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]===1) best=Math.max(best,dfs(r,c)); return best;
+  const g = grid.map((r) => [...r]);
+  let best = 0;
+  function dfs(r, c) {
+    if (r < 0 || c < 0 || r >= g.length || c >= g[0].length || g[r][c] !== 1)
+      return 0;
+    g[r][c] = 0;
+    return 1 + dfs(r + 1, c) + dfs(r - 1, c) + dfs(r, c + 1) + dfs(r, c - 1);
+  }
+  for (let r = 0; r < g.length; r++)
+    for (let c = 0; c < g[0].length; c++)
+      if (g[r][c] === 1) best = Math.max(best, dfs(r, c));
+  return best;
 }
 
 module.exports = { maxAreaOfIsland };
@@ -45,7 +61,11 @@ module.exports = { maxAreaOfIsland };
 - **Standard example case**
 
   ```js
-  return maxAreaOfIsland([[0,0,1,0,0],[0,1,1,1,0],[0,0,1,0,0]]);
+  return maxAreaOfIsland([
+    [0, 0, 1, 0, 0],
+    [0, 1, 1, 1, 0],
+    [0, 0, 1, 0, 0],
+  ]);
   ```
 
   Expected: `5`
@@ -53,7 +73,7 @@ module.exports = { maxAreaOfIsland };
 - **Alternate test case**
 
   ```js
-  return maxAreaOfIsland([[0,0]]);
+  return maxAreaOfIsland([[0, 0]]);
   ```
 
   Expected: `0`

@@ -26,8 +26,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-await myPromiseAll([Promise.resolve(1), 2, Promise.resolve(3)])
+await myPromiseAll([Promise.resolve(1), 2, Promise.resolve(3)]);
 ```
+
 Expected output:
 
 ```text
@@ -44,11 +45,13 @@ function myPromiseAll(promises) {
     const results = new Array(items.length);
     let completed = 0;
     items.forEach((p, index) => {
-      Promise.resolve(p).then((val) => {
-        results[index] = val;
-        completed += 1;
-        if (completed === items.length) resolve(results);
-      }).catch(reject);
+      Promise.resolve(p)
+        .then((val) => {
+          results[index] = val;
+          completed += 1;
+          if (completed === items.length) resolve(results);
+        })
+        .catch(reject);
     });
   });
 }
@@ -61,7 +64,9 @@ module.exports = { myPromiseAll };
 - **Resolves in input order even when delayed**
 
   ```js
-  const p1 = new Promise(r => setTimeout(() => r('slow'), 25)); const p2 = Promise.resolve('fast'); return await myPromiseAll([p1, 42, p2]);
+  const p1 = new Promise((r) => setTimeout(() => r('slow'), 25));
+  const p2 = Promise.resolve('fast');
+  return await myPromiseAll([p1, 42, p2]);
   ```
 
   Expected: `["slow",42,"fast"]`
@@ -77,7 +82,12 @@ module.exports = { myPromiseAll };
 - **Rejects immediately on first failure**
 
   ```js
-  try { await myPromiseAll([Promise.resolve(1), Promise.reject('boom')]); return 'ok'; } catch (e) { return e; }
+  try {
+    await myPromiseAll([Promise.resolve(1), Promise.reject('boom')]);
+    return 'ok';
+  } catch (e) {
+    return e;
+  }
   ```
 
   Expected: `"boom"`

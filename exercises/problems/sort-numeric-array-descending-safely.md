@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 sortDesc([10, 2, 100, 35]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,7 @@ Expected output:
 
 ```js
 function sortDesc(arr) {
-  return [...arr].sort((a,b) => b - a);
+  return [...arr].sort((a, b) => b - a);
 }
 
 module.exports = { sortDesc };

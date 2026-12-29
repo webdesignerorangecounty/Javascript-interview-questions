@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-binarySearch([1,3,5,7,9], 7);
+binarySearch([1, 3, 5, 7, 9], 7);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,15 @@ Expected output:
 
 ```js
 function binarySearch(arr, target) {
-  let l=0, r=arr.length-1; while(l<=r){ const m=(l+r)>>1; if(arr[m]===target) return m; if(arr[m]<target) l=m+1; else r=m-1; } return -1;
+  let l = 0,
+    r = arr.length - 1;
+  while (l <= r) {
+    const m = (l + r) >> 1;
+    if (arr[m] === target) return m;
+    if (arr[m] < target) l = m + 1;
+    else r = m - 1;
+  }
+  return -1;
 }
 
 module.exports = { binarySearch };
@@ -50,7 +59,7 @@ module.exports = { binarySearch };
 - **Handles standard input case**
 
   ```js
-  return binarySearch([1,3,5,7,9], 7);
+  return binarySearch([1, 3, 5, 7, 9], 7);
   ```
 
   Expected: `3`
@@ -58,7 +67,7 @@ module.exports = { binarySearch };
 - **Handles alternate/edge case**
 
   ```js
-  return binarySearch([1,3,5], 4);
+  return binarySearch([1, 3, 5], 4);
   ```
 
   Expected: `-1`

@@ -27,8 +27,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const out=[]; fromArray([1,2,3,4]).filter(x=>x%2===0).map(x=>x*10).subscribe(v=>out.push(v)); return out;
+const out = [];
+fromArray([1, 2, 3, 4])
+  .filter((x) => x % 2 === 0)
+  .map((x) => x * 10)
+  .subscribe((v) => out.push(v));
+return out;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +45,17 @@ Expected output:
 
 ```js
 function fromArray(arr) {
-  return { map(fn){ return fromArray(arr.map(fn)); }, filter(pred){ return fromArray(arr.filter(pred)); }, subscribe(cb){ arr.forEach(cb); } };
+  return {
+    map(fn) {
+      return fromArray(arr.map(fn));
+    },
+    filter(pred) {
+      return fromArray(arr.filter(pred));
+    },
+    subscribe(cb) {
+      arr.forEach(cb);
+    },
+  };
 }
 
 module.exports = { fromArray };
@@ -50,7 +66,12 @@ module.exports = { fromArray };
 - **Handles standard input case**
 
   ```js
-  const out=[]; fromArray([1,2,3,4]).filter(x=>x%2===0).map(x=>x*10).subscribe(v=>out.push(v)); return out;
+  const out = [];
+  fromArray([1, 2, 3, 4])
+    .filter((x) => x % 2 === 0)
+    .map((x) => x * 10)
+    .subscribe((v) => out.push(v));
+  return out;
   ```
 
   Expected: `[20,40]`
@@ -58,7 +79,9 @@ module.exports = { fromArray };
 - **Handles alternate/edge case**
 
   ```js
-  const out=[]; fromArray([]).subscribe(v=>out.push(v)); return out;
+  const out = [];
+  fromArray([]).subscribe((v) => out.push(v));
+  return out;
   ```
 
   Expected: `[]`
@@ -66,7 +89,9 @@ module.exports = { fromArray };
 - **Handles minimal/empty case**
 
   ```js
-  let s=0; fromArray([5,5]).subscribe(x=>s+=x); return s;
+  let s = 0;
+  fromArray([5, 5]).subscribe((x) => (s += x));
+  return s;
   ```
 
   Expected: `10`

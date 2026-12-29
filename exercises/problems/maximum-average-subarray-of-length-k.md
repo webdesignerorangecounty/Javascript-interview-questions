@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findMaxAverage([1,12,-5,-6,50,3], 4);
+findMaxAverage([1, 12, -5, -6, 50, 3], 4);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function findMaxAverage(nums, k) {
-  let sum=0; for(let i=0;i<k;i++) sum+=nums[i]; let best=sum; for(let i=k;i<nums.length;i++){ sum+=nums[i]-nums[i-k]; best=Math.max(best, sum); } return best/k;
+  let sum = 0;
+  for (let i = 0; i < k; i++) sum += nums[i];
+  let best = sum;
+  for (let i = k; i < nums.length; i++) {
+    sum += nums[i] - nums[i - k];
+    best = Math.max(best, sum);
+  }
+  return best / k;
 }
 
 module.exports = { findMaxAverage };
@@ -45,7 +53,7 @@ module.exports = { findMaxAverage };
 - **Standard example case**
 
   ```js
-  return findMaxAverage([1,12,-5,-6,50,3], 4);
+  return findMaxAverage([1, 12, -5, -6, 50, 3], 4);
   ```
 
   Expected: `12.75`
@@ -61,7 +69,7 @@ module.exports = { findMaxAverage };
 - **Edge/boundary case**
 
   ```js
-  return findMaxAverage([0,4,0,3,2], 1);
+  return findMaxAverage([0, 4, 0, 3, 2], 1);
   ```
 
   Expected: `4`

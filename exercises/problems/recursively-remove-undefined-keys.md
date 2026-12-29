@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-stripUndefinedDeep({a:1, b:undefined, c:{d:undefined, e:2}});
+stripUndefinedDeep({ a: 1, b: undefined, c: { d: undefined, e: 2 } });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function stripUndefinedDeep(obj) {
-  if (Array.isArray(obj)) return obj.map(stripUndefinedDeep); if (!obj || typeof obj !== 'object') return obj; const out = {}; for (const [k, v] of Object.entries(obj)) if (v !== undefined) out[k] = stripUndefinedDeep(v); return out;
+  if (Array.isArray(obj)) return obj.map(stripUndefinedDeep);
+  if (!obj || typeof obj !== 'object') return obj;
+  const out = {};
+  for (const [k, v] of Object.entries(obj))
+    if (v !== undefined) out[k] = stripUndefinedDeep(v);
+  return out;
 }
 
 module.exports = { stripUndefinedDeep };
@@ -50,7 +56,7 @@ module.exports = { stripUndefinedDeep };
 - **Handles standard input case**
 
   ```js
-  return stripUndefinedDeep({a:1, b:undefined, c:{d:undefined, e:2}});
+  return stripUndefinedDeep({ a: 1, b: undefined, c: { d: undefined, e: 2 } });
   ```
 
   Expected: `{"a":1,"c":{"e":2}}`
@@ -58,7 +64,7 @@ module.exports = { stripUndefinedDeep };
 - **Handles alternate/edge case**
 
   ```js
-  return stripUndefinedDeep({x:undefined});
+  return stripUndefinedDeep({ x: undefined });
   ```
 
   Expected: `{}`

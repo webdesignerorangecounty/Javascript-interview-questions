@@ -27,8 +27,11 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const pq=createMinPQ(); [5,1,3,2].forEach(x=>pq.push(x)); return [pq.pop(), pq.pop(), pq.size()];
+const pq = createMinPQ();
+[5, 1, 3, 2].forEach((x) => pq.push(x));
+return [pq.pop(), pq.pop(), pq.size()];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +42,40 @@ Expected output:
 
 ```js
 function createMinPQ() {
-  const h=[]; return { push(v){ h.push(v); let i=h.length-1; while(i>0){ const p=(i-1)>>1; if(h[p]<=h[i]) break; [h[p],h[i]]=[h[i],h[p]]; i=p; } }, pop(){ if(!h.length) return null; const top=h[0], last=h.pop(); if(h.length){ h[0]=last; let i=0; while(true){ let l=2*i+1,r=2*i+2,s=i; if(l<h.length&&h[l]<h[s])s=l; if(r<h.length&&h[r]<h[s])s=r; if(s===i)break; [h[i],h[s]]=[h[s],h[i]]; i=s; } } return top; }, size:()=>h.length };
+  const h = [];
+  return {
+    push(v) {
+      h.push(v);
+      let i = h.length - 1;
+      while (i > 0) {
+        const p = (i - 1) >> 1;
+        if (h[p] <= h[i]) break;
+        [h[p], h[i]] = [h[i], h[p]];
+        i = p;
+      }
+    },
+    pop() {
+      if (!h.length) return null;
+      const top = h[0],
+        last = h.pop();
+      if (h.length) {
+        h[0] = last;
+        let i = 0;
+        while (true) {
+          let l = 2 * i + 1,
+            r = 2 * i + 2,
+            s = i;
+          if (l < h.length && h[l] < h[s]) s = l;
+          if (r < h.length && h[r] < h[s]) s = r;
+          if (s === i) break;
+          [h[i], h[s]] = [h[s], h[i]];
+          i = s;
+        }
+      }
+      return top;
+    },
+    size: () => h.length,
+  };
 }
 
 module.exports = { createMinPQ };
@@ -50,7 +86,9 @@ module.exports = { createMinPQ };
 - **Handles standard input**
 
   ```js
-  const pq=createMinPQ(); [5,1,3,2].forEach(x=>pq.push(x)); return [pq.pop(), pq.pop(), pq.size()];
+  const pq = createMinPQ();
+  [5, 1, 3, 2].forEach((x) => pq.push(x));
+  return [pq.pop(), pq.pop(), pq.size()];
   ```
 
   Expected: `[1,2,2]`
@@ -66,7 +104,9 @@ module.exports = { createMinPQ };
 - **Handles boundary case**
 
   ```js
-  const pq=createMinPQ(); pq.push(9); return pq.pop();
+  const pq = createMinPQ();
+  pq.push(9);
+  return pq.pop();
   ```
 
   Expected: `9`

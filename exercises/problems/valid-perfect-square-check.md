@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isPerfectSquare(16), isPerfectSquare(14)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function isPerfectSquare(n) {
-  let l=1,r=n; while(l<=r){ const m=Math.floor((l+r)/2), sq=m*m; if(sq===n) return true; if(sq<n) l=m+1; else r=m-1; } return false;
+  let l = 1,
+    r = n;
+  while (l <= r) {
+    const m = Math.floor((l + r) / 2),
+      sq = m * m;
+    if (sq === n) return true;
+    if (sq < n) l = m + 1;
+    else r = m - 1;
+  }
+  return false;
 }
 
 module.exports = { isPerfectSquare };

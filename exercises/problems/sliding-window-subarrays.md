@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-windows([1,2,3,4], 2);
+windows([1, 2, 3, 4], 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function windows(arr, k) {
-  if (k <= 0 || k > arr.length) return []; const out = []; for (let i=0;i<=arr.length-k;i++) out.push(arr.slice(i, i+k)); return out;
+  if (k <= 0 || k > arr.length) return [];
+  const out = [];
+  for (let i = 0; i <= arr.length - k; i++) out.push(arr.slice(i, i + k));
+  return out;
 }
 
 module.exports = { windows };
@@ -50,7 +54,7 @@ module.exports = { windows };
 - **Handles standard input case**
 
   ```js
-  return windows([1,2,3,4], 2);
+  return windows([1, 2, 3, 4], 2);
   ```
 
   Expected: `[[1,2],[2,3],[3,4]]`
@@ -66,7 +70,7 @@ module.exports = { windows };
 - **Handles minimal/empty case**
 
   ```js
-  return windows([1,2], 2);
+  return windows([1, 2], 2);
   ```
 
   Expected: `[[1,2]]`

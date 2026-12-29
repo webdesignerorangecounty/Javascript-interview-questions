@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-kthSmallestBST({val:3,left:{val:1,right:{val:2}},right:{val:4}}, 1);
+kthSmallestBST(
+  { val: 3, left: { val: 1, right: { val: 2 } }, right: { val: 4 } },
+  1
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +38,18 @@ Expected output:
 
 ```js
 function kthSmallestBST(root, k) {
-  const st=[]; let cur=root; while(cur||st.length){ while(cur){st.push(cur); cur=cur.left;} cur=st.pop(); if(--k===0) return cur.val; cur=cur.right; } return null;
+  const st = [];
+  let cur = root;
+  while (cur || st.length) {
+    while (cur) {
+      st.push(cur);
+      cur = cur.left;
+    }
+    cur = st.pop();
+    if (--k === 0) return cur.val;
+    cur = cur.right;
+  }
+  return null;
 }
 
 module.exports = { kthSmallestBST };
@@ -45,7 +60,10 @@ module.exports = { kthSmallestBST };
 - **Standard example case**
 
   ```js
-  return kthSmallestBST({val:3,left:{val:1,right:{val:2}},right:{val:4}}, 1);
+  return kthSmallestBST(
+    { val: 3, left: { val: 1, right: { val: 2 } }, right: { val: 4 } },
+    1
+  );
   ```
 
   Expected: `1`
@@ -53,7 +71,14 @@ module.exports = { kthSmallestBST };
 - **Alternate test case**
 
   ```js
-  return kthSmallestBST({val:5,left:{val:3,left:{val:2},right:{val:4}},right:{val:6}}, 3);
+  return kthSmallestBST(
+    {
+      val: 5,
+      left: { val: 3, left: { val: 2 }, right: { val: 4 } },
+      right: { val: 6 },
+    },
+    3
+  );
   ```
 
   Expected: `4`
@@ -61,7 +86,7 @@ module.exports = { kthSmallestBST };
 - **Edge/boundary case**
 
   ```js
-  return kthSmallestBST({val:1}, 1);
+  return kthSmallestBST({ val: 1 }, 1);
   ```
 
   Expected: `1`

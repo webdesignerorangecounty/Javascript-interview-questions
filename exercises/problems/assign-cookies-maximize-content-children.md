@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findContentChildren([1,2,3], [1,1]);
+findContentChildren([1, 2, 3], [1, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function findContentChildren(g, s) {
-  const sg=[...g].sort((a,b)=>a-b), ss=[...s].sort((a,b)=>a-b); let i=0,j=0; while(i<sg.length&&j<ss.length){ if(ss[j]>=sg[i]) i++; j++; } return i;
+  const sg = [...g].sort((a, b) => a - b),
+    ss = [...s].sort((a, b) => a - b);
+  let i = 0,
+    j = 0;
+  while (i < sg.length && j < ss.length) {
+    if (ss[j] >= sg[i]) i++;
+    j++;
+  }
+  return i;
 }
 
 module.exports = { findContentChildren };
@@ -45,7 +54,7 @@ module.exports = { findContentChildren };
 - **Standard example case**
 
   ```js
-  return findContentChildren([1,2,3], [1,1]);
+  return findContentChildren([1, 2, 3], [1, 1]);
   ```
 
   Expected: `1`
@@ -53,7 +62,7 @@ module.exports = { findContentChildren };
 - **Alternate test case**
 
   ```js
-  return findContentChildren([1,2], [1,2,3]);
+  return findContentChildren([1, 2], [1, 2, 3]);
   ```
 
   Expected: `2`

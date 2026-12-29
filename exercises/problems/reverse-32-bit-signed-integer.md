@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [reverseInt(123), reverseInt(-120)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function reverseInt(x) {
-  const sign=x<0?-1:1; const r=Number(String(Math.abs(x)).split('').reverse().join(''))*sign; return (r < -2147483648 || r > 2147483647) ? 0 : r;
+  const sign = x < 0 ? -1 : 1;
+  const r = Number(String(Math.abs(x)).split('').reverse().join('')) * sign;
+  return r < -2147483648 || r > 2147483647 ? 0 : r;
 }
 
 module.exports = { reverseInt };

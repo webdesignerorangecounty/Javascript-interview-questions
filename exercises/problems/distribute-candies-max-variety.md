@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[distributeCandies([1,1,2,2,3,3]), distributeCandies([6,6,6,6])];
+[distributeCandies([1, 1, 2, 2, 3, 3]), distributeCandies([6, 6, 6, 6])];
 ```
+
 Expected output:
 
 ```text
@@ -45,7 +46,7 @@ module.exports = { distributeCandies };
 - **Standard example case**
 
   ```js
-  return [distributeCandies([1,1,2,2,3,3]), distributeCandies([6,6,6,6])];
+  return [distributeCandies([1, 1, 2, 2, 3, 3]), distributeCandies([6, 6, 6, 6])];
   ```
 
   Expected: `[3,1]`
@@ -53,7 +54,7 @@ module.exports = { distributeCandies };
 - **Alternate test case**
 
   ```js
-  return distributeCandies([1,1,2,3]);
+  return distributeCandies([1, 1, 2, 3]);
   ```
 
   Expected: `2`
@@ -61,7 +62,7 @@ module.exports = { distributeCandies };
 - **Edge/boundary case**
 
   ```js
-  return distributeCandies([1,2]);
+  return distributeCandies([1, 2]);
   ```
 
   Expected: `1`

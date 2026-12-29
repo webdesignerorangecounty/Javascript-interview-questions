@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[minCostToMoveChips([1,2,3]), minCostToMoveChips([2,2,2,3,3])];
+[minCostToMoveChips([1, 2, 3]), minCostToMoveChips([2, 2, 2, 3, 3])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function minCostToMoveChips(pos) {
-  let odd=0,even=0; for(const p of pos) if(p%2) odd++; else even++; return Math.min(odd,even);
+  let odd = 0,
+    even = 0;
+  for (const p of pos)
+    if (p % 2) odd++;
+    else even++;
+  return Math.min(odd, even);
 }
 
 module.exports = { minCostToMoveChips };
@@ -45,7 +51,7 @@ module.exports = { minCostToMoveChips };
 - **Standard example case**
 
   ```js
-  return [minCostToMoveChips([1,2,3]), minCostToMoveChips([2,2,2,3,3])];
+  return [minCostToMoveChips([1, 2, 3]), minCostToMoveChips([2, 2, 2, 3, 3])];
   ```
 
   Expected: `[1,2]`
@@ -53,7 +59,7 @@ module.exports = { minCostToMoveChips };
 - **Alternate test case**
 
   ```js
-  return minCostToMoveChips([1,1000000000]);
+  return minCostToMoveChips([1, 1000000000]);
   ```
 
   Expected: `1`

@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [simplifyPath('/home//foo/'), simplifyPath('/a/./b/../../c/')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function simplifyPath(path) {
-  const st=[]; for(const p of path.split('/')){ if(p==='..') st.pop(); else if(p&&p!=='.') st.push(p); } return '/' + st.join('/');
+  const st = [];
+  for (const p of path.split('/')) {
+    if (p === '..') st.pop();
+    else if (p && p !== '.') st.push(p);
+  }
+  return '/' + st.join('/');
 }
 
 module.exports = { simplifyPath };

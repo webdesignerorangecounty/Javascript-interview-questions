@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-isSameTree({val:1,left:{val:2}}, {val:1,left:{val:2}});
+isSameTree({ val: 1, left: { val: 2 } }, { val: 1, left: { val: 2 } });
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ true
 
 ```js
 function isSameTree(a, b) {
-  if(!a&&!b) return true; if(!a||!b||a.val!==b.val) return false; return isSameTree(a.left,b.left) && isSameTree(a.right,b.right);
+  if (!a && !b) return true;
+  if (!a || !b || a.val !== b.val) return false;
+  return isSameTree(a.left, b.left) && isSameTree(a.right, b.right);
 }
 
 module.exports = { isSameTree };
@@ -45,7 +48,7 @@ module.exports = { isSameTree };
 - **Standard example case**
 
   ```js
-  return isSameTree({val:1,left:{val:2}}, {val:1,left:{val:2}});
+  return isSameTree({ val: 1, left: { val: 2 } }, { val: 1, left: { val: 2 } });
   ```
 
   Expected: `true`
@@ -53,7 +56,7 @@ module.exports = { isSameTree };
 - **Alternate test case**
 
   ```js
-  return isSameTree({val:1,left:{val:2}}, {val:1,right:{val:2}});
+  return isSameTree({ val: 1, left: { val: 2 } }, { val: 1, right: { val: 2 } });
   ```
 
   Expected: `false`

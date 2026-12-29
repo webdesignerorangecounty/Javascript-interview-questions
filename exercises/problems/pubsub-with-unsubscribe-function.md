@@ -27,8 +27,15 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const ps = createPubSub(); const out=[]; const unsub = ps.sub('a', x=>out.push(x)); ps.pub('a', 1); unsub(); ps.pub('a', 2); return out;
+const ps = createPubSub();
+const out = [];
+const unsub = ps.sub('a', (x) => out.push(x));
+ps.pub('a', 1);
+unsub();
+ps.pub('a', 2);
+return out;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +46,16 @@ Expected output:
 
 ```js
 function createPubSub() {
-  const map = {}; return { sub(ev, fn){ (map[ev] ||= new Set()).add(fn); return ()=>map[ev].delete(fn); }, pub(ev, v){ (map[ev] || []).forEach(fn=>fn(v)); } };
+  const map = {};
+  return {
+    sub(ev, fn) {
+      (map[ev] ||= new Set()).add(fn);
+      return () => map[ev].delete(fn);
+    },
+    pub(ev, v) {
+      (map[ev] || []).forEach((fn) => fn(v));
+    },
+  };
 }
 
 module.exports = { createPubSub };
@@ -50,7 +66,13 @@ module.exports = { createPubSub };
 - **Handles standard input case**
 
   ```js
-  const ps = createPubSub(); const out=[]; const unsub = ps.sub('a', x=>out.push(x)); ps.pub('a', 1); unsub(); ps.pub('a', 2); return out;
+  const ps = createPubSub();
+  const out = [];
+  const unsub = ps.sub('a', (x) => out.push(x));
+  ps.pub('a', 1);
+  unsub();
+  ps.pub('a', 2);
+  return out;
   ```
 
   Expected: `[1]`
@@ -58,7 +80,9 @@ module.exports = { createPubSub };
 - **Handles alternate/edge case**
 
   ```js
-  const ps = createPubSub(); ps.pub('missing', 1); return true;
+  const ps = createPubSub();
+  ps.pub('missing', 1);
+  return true;
   ```
 
   Expected: `true`
@@ -66,7 +90,12 @@ module.exports = { createPubSub };
 - **Handles minimal/empty case**
 
   ```js
-  const ps = createPubSub(); let sum=0; ps.sub('n', x=>sum+=x); ps.sub('n', x=>sum+=x*2); ps.pub('n', 3); return sum;
+  const ps = createPubSub();
+  let sum = 0;
+  ps.sub('n', (x) => (sum += x));
+  ps.sub('n', (x) => (sum += x * 2));
+  ps.pub('n', 3);
+  return sum;
   ```
 
   Expected: `9`

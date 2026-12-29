@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sortByBits([0,1,2,3,4,5,6,7,8]);
+sortByBits([0, 1, 2, 3, 4, 5, 6, 7, 8]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function sortByBits(arr) {
-  const bits=n=>{let c=0;while(n){c+=n&1;n>>>=1;}return c;}; return [...arr].sort((a,b)=>bits(a)-bits(b)||a-b);
+  const bits = (n) => {
+    let c = 0;
+    while (n) {
+      c += n & 1;
+      n >>>= 1;
+    }
+    return c;
+  };
+  return [...arr].sort((a, b) => bits(a) - bits(b) || a - b);
 }
 
 module.exports = { sortByBits };
@@ -45,7 +54,7 @@ module.exports = { sortByBits };
 - **Standard example case**
 
   ```js
-  return sortByBits([0,1,2,3,4,5,6,7,8]);
+  return sortByBits([0, 1, 2, 3, 4, 5, 6, 7, 8]);
   ```
 
   Expected: `[0,1,2,4,8,3,5,6,7]`
@@ -53,7 +62,7 @@ module.exports = { sortByBits };
 - **Alternate test case**
 
   ```js
-  return sortByBits([1024,512,256,128]);
+  return sortByBits([1024, 512, 256, 128]);
   ```
 
   Expected: `[128,256,512,1024]`

@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[numRescueBoats([1,2],3), numRescueBoats([3,2,2,1],3), numRescueBoats([3,5,3,4],5)];
+[
+  numRescueBoats([1, 2], 3),
+  numRescueBoats([3, 2, 2, 1], 3),
+  numRescueBoats([3, 5, 3, 4], 5),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,16 @@ Expected output:
 
 ```js
 function numRescueBoats(people, limit) {
-  const s=[...people].sort((a,b)=>a-b); let l=0,r=s.length-1, boats=0; while(l<=r){ if(s[l]+s[r]<=limit) l++; r--; boats++; } return boats;
+  const s = [...people].sort((a, b) => a - b);
+  let l = 0,
+    r = s.length - 1,
+    boats = 0;
+  while (l <= r) {
+    if (s[l] + s[r] <= limit) l++;
+    r--;
+    boats++;
+  }
+  return boats;
 }
 
 module.exports = { numRescueBoats };
@@ -45,7 +59,11 @@ module.exports = { numRescueBoats };
 - **Standard example case**
 
   ```js
-  return [numRescueBoats([1,2],3), numRescueBoats([3,2,2,1],3), numRescueBoats([3,5,3,4],5)];
+  return [
+    numRescueBoats([1, 2], 3),
+    numRescueBoats([3, 2, 2, 1], 3),
+    numRescueBoats([3, 5, 3, 4], 5),
+  ];
   ```
 
   Expected: `[1,3,4]`
@@ -61,7 +79,7 @@ module.exports = { numRescueBoats };
 - **Edge/boundary case**
 
   ```js
-  return numRescueBoats([2,2,2], 4);
+  return numRescueBoats([2, 2, 2], 4);
   ```
 
   Expected: `2`

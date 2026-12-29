@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sumOddLengthSubarrays([1,4,2,5,3]);
+sumOddLengthSubarrays([1, 4, 2, 5, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function sumOddLengthSubarrays(arr) {
-  const n=arr.length; let ans=0; for(let i=0;i<n;i++) ans += Math.ceil(((i+1)*(n-i))/2) * arr[i]; return ans;
+  const n = arr.length;
+  let ans = 0;
+  for (let i = 0; i < n; i++) ans += Math.ceil(((i + 1) * (n - i)) / 2) * arr[i];
+  return ans;
 }
 
 module.exports = { sumOddLengthSubarrays };
@@ -45,7 +49,7 @@ module.exports = { sumOddLengthSubarrays };
 - **Standard example case**
 
   ```js
-  return sumOddLengthSubarrays([1,4,2,5,3]);
+  return sumOddLengthSubarrays([1, 4, 2, 5, 3]);
   ```
 
   Expected: `58`
@@ -53,7 +57,7 @@ module.exports = { sumOddLengthSubarrays };
 - **Alternate test case**
 
   ```js
-  return sumOddLengthSubarrays([1,2]);
+  return sumOddLengthSubarrays([1, 2]);
   ```
 
   Expected: `3`
@@ -61,7 +65,7 @@ module.exports = { sumOddLengthSubarrays };
 - **Edge/boundary case**
 
   ```js
-  return sumOddLengthSubarrays([10,11,12]);
+  return sumOddLengthSubarrays([10, 11, 12]);
   ```
 
   Expected: `66`

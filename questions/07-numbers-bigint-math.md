@@ -32,7 +32,7 @@ Level: Beginner
 **Runnable illustration — Floating rounding formatting**
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:**
@@ -82,7 +82,8 @@ Level: Beginner
 **Runnable illustration — Safe integer boundary**
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:**
@@ -114,7 +115,8 @@ Level: Intermediate
 **Runnable illustration — Safe integer boundary**
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:**
@@ -146,7 +148,7 @@ Level: Intermediate
 **Runnable illustration — Object.is signed zero**
 
 ```js
-return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+return [0 === -0, Object.is(0, -0), Object.is(NaN, NaN), NaN === NaN];
 ```
 
 **Expected JSON:**
@@ -196,7 +198,7 @@ Level: Intermediate
 **Runnable illustration — BigInt quotient and remainder**
 
 ```js
-return [String(-11n/4n),String(-11n%4n)];
+return [String(-11n / 4n), String(-11n % 4n)];
 ```
 
 **Expected JSON:**
@@ -264,7 +266,9 @@ Level: Intermediate
 **Runnable illustration — Signed modulo correction**
 
 ```js
-const n=-13,m=5; return [n%m,((n%m)+m)%m];
+const n = -13,
+  m = 5;
+return [n % m, ((n % m) + m) % m];
 ```
 
 **Expected JSON:**
@@ -332,7 +336,7 @@ Level: Intermediate
 **Runnable illustration — Unsigned shift**
 
 ```js
-return [-2>>1,-2>>>1];
+return [-2 >> 1, -2 >>> 1];
 ```
 
 **Expected JSON:**
@@ -400,7 +404,7 @@ Level: Advanced
 **Runnable illustration — Floating rounding formatting**
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:**

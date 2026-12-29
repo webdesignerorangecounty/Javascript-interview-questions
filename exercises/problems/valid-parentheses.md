@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 isValidBrackets('()[]{}');
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ true
 
 ```js
 function isValidBrackets(s) {
-  const st=[], m={')':'(',']':'[','}':'{'}; for(const c of s){ if(c==='('||c==='['||c==='{') st.push(c); else if(st.pop()!==m[c]) return false; } return st.length===0;
+  const st = [],
+    m = { ')': '(', ']': '[', '}': '{' };
+  for (const c of s) {
+    if (c === '(' || c === '[' || c === '{') st.push(c);
+    else if (st.pop() !== m[c]) return false;
+  }
+  return st.length === 0;
 }
 
 module.exports = { isValidBrackets };

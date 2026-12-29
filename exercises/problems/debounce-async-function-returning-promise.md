@@ -27,8 +27,11 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const d = debouncePromise(async x => x * 2, 20); const res = await Promise.all([d(2), d(5)]); return res;
+const d = debouncePromise(async (x) => x * 2, 20);
+const res = await Promise.all([d(2), d(5)]);
+return res;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +42,23 @@ Expected output:
 
 ```js
 function debouncePromise(fn, ms) {
-  let timer, waiters = []; return (...args) => new Promise((resolve, reject) => { clearTimeout(timer); waiters.push({resolve, reject}); timer = setTimeout(async () => { const cur = waiters; waiters = []; try { const v = await fn(...args); cur.forEach(w => w.resolve(v)); } catch (e) { cur.forEach(w => w.reject(e)); } }, ms); });
+  let timer,
+    waiters = [];
+  return (...args) =>
+    new Promise((resolve, reject) => {
+      clearTimeout(timer);
+      waiters.push({ resolve, reject });
+      timer = setTimeout(async () => {
+        const cur = waiters;
+        waiters = [];
+        try {
+          const v = await fn(...args);
+          cur.forEach((w) => w.resolve(v));
+        } catch (e) {
+          cur.forEach((w) => w.reject(e));
+        }
+      }, ms);
+    });
 }
 
 module.exports = { debouncePromise };
@@ -50,7 +69,9 @@ module.exports = { debouncePromise };
 - **Handles standard input case**
 
   ```js
-  const d = debouncePromise(async x => x * 2, 20); const res = await Promise.all([d(2), d(5)]); return res;
+  const d = debouncePromise(async (x) => x * 2, 20);
+  const res = await Promise.all([d(2), d(5)]);
+  return res;
   ```
 
   Expected: `[10,10]`
@@ -58,7 +79,8 @@ module.exports = { debouncePromise };
 - **Handles alternate/edge case**
 
   ```js
-  const d = debouncePromise(async x => x + 1, 10); return await d(4);
+  const d = debouncePromise(async (x) => x + 1, 10);
+  return await d(4);
   ```
 
   Expected: `5`
@@ -66,7 +88,15 @@ module.exports = { debouncePromise };
 - **Handles minimal/empty case**
 
   ```js
-  const d = debouncePromise(async () => { throw 'err'; }, 10); try{ await d(); return 'ok'; }catch(e){ return e; }
+  const d = debouncePromise(async () => {
+    throw 'err';
+  }, 10);
+  try {
+    await d();
+    return 'ok';
+  } catch (e) {
+    return e;
+  }
   ```
 
   Expected: `"err"`

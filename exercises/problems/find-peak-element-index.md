@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[findPeakElement([1,2,3,1]), findPeakElement([5])];
+[findPeakElement([1, 2, 3, 1]), findPeakElement([5])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function findPeakElement(nums) {
-  let l=0,r=nums.length-1; while(l<r){ const m=(l+r)>>1; if(nums[m]<nums[m+1]) l=m+1; else r=m; } return l;
+  let l = 0,
+    r = nums.length - 1;
+  while (l < r) {
+    const m = (l + r) >> 1;
+    if (nums[m] < nums[m + 1]) l = m + 1;
+    else r = m;
+  }
+  return l;
 }
 
 module.exports = { findPeakElement };
@@ -45,7 +53,7 @@ module.exports = { findPeakElement };
 - **Standard example case**
 
   ```js
-  return [findPeakElement([1,2,3,1]), findPeakElement([5])];
+  return [findPeakElement([1, 2, 3, 1]), findPeakElement([5])];
   ```
 
   Expected: `[2,0]`
@@ -53,7 +61,7 @@ module.exports = { findPeakElement };
 - **Alternate test case**
 
   ```js
-  return findPeakElement([1,2,3,4]);
+  return findPeakElement([1, 2, 3, 4]);
   ```
 
   Expected: `3`
@@ -61,7 +69,7 @@ module.exports = { findPeakElement };
 - **Edge/boundary case**
 
   ```js
-  return findPeakElement([9,5,1]);
+  return findPeakElement([9, 5, 1]);
   ```
 
   Expected: `0`

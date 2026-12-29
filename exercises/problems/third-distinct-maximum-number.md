@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[thirdMax([3,2,1]), thirdMax([1,2]), thirdMax([2,2,3,1])];
+[thirdMax([3, 2, 1]), thirdMax([1, 2]), thirdMax([2, 2, 3, 1])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,8 @@ Expected output:
 
 ```js
 function thirdMax(nums) {
-  const u=[...new Set(nums)].sort((a,b)=>b-a); return u.length>=3 ? u[2] : u[0];
+  const u = [...new Set(nums)].sort((a, b) => b - a);
+  return u.length >= 3 ? u[2] : u[0];
 }
 
 module.exports = { thirdMax };
@@ -45,7 +47,7 @@ module.exports = { thirdMax };
 - **Standard example case**
 
   ```js
-  return [thirdMax([3,2,1]), thirdMax([1,2]), thirdMax([2,2,3,1])];
+  return [thirdMax([3, 2, 1]), thirdMax([1, 2]), thirdMax([2, 2, 3, 1])];
   ```
 
   Expected: `[1,2,1]`
@@ -61,7 +63,7 @@ module.exports = { thirdMax };
 - **Edge/boundary case**
 
   ```js
-  return thirdMax([1,1,2]);
+  return thirdMax([1, 1, 2]);
   ```
 
   Expected: `2`

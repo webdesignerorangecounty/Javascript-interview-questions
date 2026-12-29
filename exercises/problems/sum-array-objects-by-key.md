@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sumBy([{p:10},{p:25}], 'p');
+sumBy([{ p: 10 }, { p: 25 }], 'p');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function sumBy(arr, key) {
-  return arr.reduce((s, item) => s + (typeof key === 'function' ? key(item) : item[key] || 0), 0);
+  return arr.reduce(
+    (s, item) => s + (typeof key === 'function' ? key(item) : item[key] || 0),
+    0
+  );
 }
 
 module.exports = { sumBy };
@@ -50,7 +54,7 @@ module.exports = { sumBy };
 - **Handles standard input case**
 
   ```js
-  return sumBy([{p:10},{p:25}], 'p');
+  return sumBy([{ p: 10 }, { p: 25 }], 'p');
   ```
 
   Expected: `35`
@@ -58,7 +62,7 @@ module.exports = { sumBy };
 - **Handles alternate/edge case**
 
   ```js
-  return sumBy([{v:2},{v:3}], (x)=>x.v*2);
+  return sumBy([{ v: 2 }, { v: 3 }], (x) => x.v * 2);
   ```
 
   Expected: `10`

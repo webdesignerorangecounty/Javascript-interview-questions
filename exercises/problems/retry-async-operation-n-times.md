@@ -27,8 +27,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let n = 0; return await retryAsync(async()=>{ n++; if(n<3) throw 'no'; return 'yes'; }, 3);
+let n = 0;
+return await retryAsync(async () => {
+  n++;
+  if (n < 3) throw 'no';
+  return 'yes';
+}, 3);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +45,15 @@ Expected output:
 
 ```js
 async function retryAsync(fn, retries = 3) {
-  let lastErr; for (let i = 0; i <= retries; i++) { try { return await fn(); } catch (e) { lastErr = e; } } throw lastErr;
+  let lastErr;
+  for (let i = 0; i <= retries; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr;
 }
 
 module.exports = { retryAsync };
@@ -50,7 +64,12 @@ module.exports = { retryAsync };
 - **Handles standard input case**
 
   ```js
-  let n = 0; return await retryAsync(async()=>{ n++; if(n<3) throw 'no'; return 'yes'; }, 3);
+  let n = 0;
+  return await retryAsync(async () => {
+    n++;
+    if (n < 3) throw 'no';
+    return 'yes';
+  }, 3);
   ```
 
   Expected: `"yes"`
@@ -58,7 +77,14 @@ module.exports = { retryAsync };
 - **Handles alternate/edge case**
 
   ```js
-  try{ await retryAsync(async()=>{ throw 'fail'; }, 1); return 'ok'; }catch(e){ return e; }
+  try {
+    await retryAsync(async () => {
+      throw 'fail';
+    }, 1);
+    return 'ok';
+  } catch (e) {
+    return e;
+  }
   ```
 
   Expected: `"fail"`
@@ -66,7 +92,7 @@ module.exports = { retryAsync };
 - **Handles minimal/empty case**
 
   ```js
-  return await retryAsync(async()=>42, 0);
+  return await retryAsync(async () => 42, 0);
   ```
 
   Expected: `42`

@@ -26,8 +26,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const em = createEmitter(); const out = []; const fn = (v) => out.push(v); em.on('msg', fn); em.emit('msg', 1); em.off('msg', fn); em.emit('msg', 2); return out;
+const em = createEmitter();
+const out = [];
+const fn = (v) => out.push(v);
+em.on('msg', fn);
+em.emit('msg', 1);
+em.off('msg', fn);
+em.emit('msg', 2);
+return out;
 ```
+
 Expected output:
 
 ```text
@@ -68,7 +76,14 @@ module.exports = { createEmitter };
 - **Triggers subscribers and supports `off`**
 
   ```js
-  const em = createEmitter(); const out = []; const fn = (v) => out.push(v); em.on('msg', fn); em.emit('msg', 1); em.off('msg', fn); em.emit('msg', 2); return out;
+  const em = createEmitter();
+  const out = [];
+  const fn = (v) => out.push(v);
+  em.on('msg', fn);
+  em.emit('msg', 1);
+  em.off('msg', fn);
+  em.emit('msg', 2);
+  return out;
   ```
 
   Expected: `[1]`
@@ -76,7 +91,14 @@ module.exports = { createEmitter };
 - **Runs `once` listener only once**
 
   ```js
-  const em = createEmitter(); let c = 0; em.once('ping', (x) => { c += x; }); em.emit('ping', 5); em.emit('ping', 10); return c;
+  const em = createEmitter();
+  let c = 0;
+  em.once('ping', (x) => {
+    c += x;
+  });
+  em.emit('ping', 5);
+  em.emit('ping', 10);
+  return c;
   ```
 
   Expected: `5`
@@ -84,7 +106,9 @@ module.exports = { createEmitter };
 - **Handles unknown events without crashing**
 
   ```js
-  const em = createEmitter(); em.emit('none', 1); return true;
+  const em = createEmitter();
+  em.emit('none', 1);
+  return true;
   ```
 
   Expected: `true`

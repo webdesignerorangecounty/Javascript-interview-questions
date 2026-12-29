@@ -48,7 +48,12 @@ Level: Intermediate
 **Runnable illustration — Generator receive value**
 
 ```js
-function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
+function* g() {
+  const n = yield 2;
+  return n * 3;
+}
+const it = g();
+return [it.next(100), it.next(5)];
 ```
 
 **Expected JSON:**
@@ -98,7 +103,12 @@ Level: Intermediate
 **Runnable illustration — Generator receive value**
 
 ```js
-function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
+function* g() {
+  const n = yield 2;
+  return n * 3;
+}
+const it = g();
+return [it.next(100), it.next(5)];
 ```
 
 **Expected JSON:**
@@ -130,7 +140,15 @@ Level: Advanced
 **Runnable illustration — Generator delegation result**
 
 ```js
-function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [...b()];
+function* a() {
+  yield 1;
+  return 9;
+}
+function* b() {
+  const n = yield* a();
+  yield n;
+}
+return [...b()];
 ```
 
 **Expected JSON:**
@@ -180,7 +198,19 @@ Level: Advanced
 **Runnable illustration — Iterator close via break**
 
 ```js
-let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(const n of g()){break}return closed;
+let closed = false;
+function* g() {
+  try {
+    yield 1;
+    yield 2;
+  } finally {
+    closed = true;
+  }
+}
+for (const n of g()) {
+  break;
+}
+return closed;
 ```
 
 **Expected JSON:**
@@ -230,7 +260,14 @@ Level: Advanced
 **Runnable illustration — Iterator laziness**
 
 ```js
-let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const before=visits,v=it.next().value;return [before,v,visits];
+let visits = 0;
+const it = Iterator.from([1, 2, 3]).map((x) => {
+  visits++;
+  return x * 2;
+});
+const before = visits,
+  v = it.next().value;
+return [before, v, visits];
 ```
 
 **Expected JSON:**
@@ -316,7 +353,13 @@ Level: Intermediate
 **Runnable illustration — Async iterator sequence**
 
 ```js
-async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(const n of g())out.push(n);return out;
+async function* g() {
+  yield 2;
+  yield Promise.resolve(3);
+}
+const out = [];
+for await (const n of g()) out.push(n);
+return out;
 ```
 
 **Expected JSON:**

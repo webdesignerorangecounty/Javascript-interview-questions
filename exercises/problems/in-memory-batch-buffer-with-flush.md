@@ -27,8 +27,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const b = createBatcher(2); b.push(1); b.push(2); b.push(3); return b.flush();
+const b = createBatcher(2);
+b.push(1);
+b.push(2);
+b.push(3);
+return b.flush();
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +44,24 @@ Expected output:
 
 ```js
 function createBatcher(size) {
-  let buf=[], flushed=[]; return { push(x){ buf.push(x); if(buf.length>=size){ flushed.push(buf); buf=[]; } }, flush(){ if(buf.length){ flushed.push(buf); buf=[]; } return flushed; } };
+  let buf = [],
+    flushed = [];
+  return {
+    push(x) {
+      buf.push(x);
+      if (buf.length >= size) {
+        flushed.push(buf);
+        buf = [];
+      }
+    },
+    flush() {
+      if (buf.length) {
+        flushed.push(buf);
+        buf = [];
+      }
+      return flushed;
+    },
+  };
 }
 
 module.exports = { createBatcher };
@@ -50,7 +72,11 @@ module.exports = { createBatcher };
 - **Handles standard input case**
 
   ```js
-  const b = createBatcher(2); b.push(1); b.push(2); b.push(3); return b.flush();
+  const b = createBatcher(2);
+  b.push(1);
+  b.push(2);
+  b.push(3);
+  return b.flush();
   ```
 
   Expected: `[[1,2],[3]]`
@@ -58,7 +84,8 @@ module.exports = { createBatcher };
 - **Handles alternate/edge case**
 
   ```js
-  const b = createBatcher(3); return b.flush();
+  const b = createBatcher(3);
+  return b.flush();
   ```
 
   Expected: `[]`
@@ -66,7 +93,10 @@ module.exports = { createBatcher };
 - **Handles minimal/empty case**
 
   ```js
-  const b = createBatcher(2); b.push(9); b.push(8); return b.flush();
+  const b = createBatcher(2);
+  b.push(9);
+  b.push(8);
+  return b.flush();
   ```
 
   Expected: `[[9,8]]`

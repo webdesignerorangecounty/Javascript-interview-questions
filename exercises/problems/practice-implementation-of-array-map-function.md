@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myMap([1,2,3], (x, i) => x * 2 + i);
+myMap([1, 2, 3], (x, i) => x * 2 + i);
 ```
+
 Expected output:
 
 ```text
@@ -43,7 +44,7 @@ function myMap(arr, cb) {
   const length = arr.length;
   const out = new Array(length);
   if (typeof cb !== 'function') throw new TypeError('Callback required');
-  for (let i=0;i<length;i++) if (i in arr) out[i]=cb(arr[i],i,arr);
+  for (let i = 0; i < length; i++) if (i in arr) out[i] = cb(arr[i], i, arr);
   return out;
 }
 
@@ -55,7 +56,7 @@ module.exports = { myMap };
 - **Handles standard input case**
 
   ```js
-  return myMap([1,2,3], (x, i) => x * 2 + i);
+  return myMap([1, 2, 3], (x, i) => x * 2 + i);
   ```
 
   Expected: `[2,5,8]`
@@ -63,7 +64,7 @@ module.exports = { myMap };
 - **Handles alternate/edge case**
 
   ```js
-  return myMap([], (x)=>x);
+  return myMap([], (x) => x);
   ```
 
   Expected: `[]`
@@ -71,7 +72,7 @@ module.exports = { myMap };
 - **Handles minimal/empty case**
 
   ```js
-  return myMap(['a','b'], (s)=>s.toUpperCase());
+  return myMap(['a', 'b'], (s) => s.toUpperCase());
   ```
 
   Expected: `["A","B"]`
@@ -79,7 +80,12 @@ module.exports = { myMap };
 - **Additional boundary regression**
 
   ```js
-  const a=[1,,3]; const r=myMap(a,(v,i)=>{if(i===0)a.push(4);return v*2});return [r.length,1 in r,r[2]];
+  const a = [1, , 3];
+  const r = myMap(a, (v, i) => {
+    if (i === 0) a.push(4);
+    return v * 2;
+  });
+  return [r.length, 1 in r, r[2]];
   ```
 
   Expected: `[3,false,6]`

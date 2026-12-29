@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[searchInsert([1,3,5,6], 5), searchInsert([1,3,5,6], 2)];
+[searchInsert([1, 3, 5, 6], 5), searchInsert([1, 3, 5, 6], 2)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function searchInsert(nums, target) {
-  let l=0,r=nums.length; while(l<r){ const m=(l+r)>>1; if(nums[m]<target) l=m+1; else r=m; } return l;
+  let l = 0,
+    r = nums.length;
+  while (l < r) {
+    const m = (l + r) >> 1;
+    if (nums[m] < target) l = m + 1;
+    else r = m;
+  }
+  return l;
 }
 
 module.exports = { searchInsert };
@@ -45,7 +53,7 @@ module.exports = { searchInsert };
 - **Standard example case**
 
   ```js
-  return [searchInsert([1,3,5,6], 5), searchInsert([1,3,5,6], 2)];
+  return [searchInsert([1, 3, 5, 6], 5), searchInsert([1, 3, 5, 6], 2)];
   ```
 
   Expected: `[2,1]`
@@ -53,7 +61,7 @@ module.exports = { searchInsert };
 - **Alternate test case**
 
   ```js
-  return searchInsert([1,3,5,6], 7);
+  return searchInsert([1, 3, 5, 6], 7);
   ```
 
   Expected: `4`

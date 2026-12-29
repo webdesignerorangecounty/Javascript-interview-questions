@@ -70,7 +70,14 @@ Level: Intermediate
 **Runnable illustration — Microtask queued during reaction**
 
 ```js
-const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push('nested'))});queueMicrotask(()=>a.push('second'));await new Promise(r=>setTimeout(r,0));return a;
+const a = [];
+Promise.resolve().then(() => {
+  a.push('first');
+  queueMicrotask(() => a.push('nested'));
+});
+queueMicrotask(() => a.push('second'));
+await new Promise((r) => setTimeout(r, 0));
+return a;
 ```
 
 **Expected JSON:**
@@ -138,7 +145,12 @@ Level: Intermediate
 **Runnable illustration — Timer versus microtask**
 
 ```js
-const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'));a.push('sync');await new Promise(r=>setTimeout(r,10));return a;
+const a = [];
+setTimeout(() => a.push('timer'), 0);
+queueMicrotask(() => a.push('micro'));
+a.push('sync');
+await new Promise((r) => setTimeout(r, 10));
+return a;
 ```
 
 **Expected JSON:**

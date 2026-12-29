@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[startsWithAny('/api/users', ['/api','/auth']), startsWithAny('/home', ['/api'])];
+[
+  startsWithAny('/api/users', ['/api', '/auth']),
+  startsWithAny('/home', ['/api']),
+];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +43,7 @@ Expected output:
 
 ```js
 function startsWithAny(str, prefixes) {
-  return prefixes.some(p => str.startsWith(p));
+  return prefixes.some((p) => str.startsWith(p));
 }
 
 module.exports = { startsWithAny };
@@ -50,7 +54,10 @@ module.exports = { startsWithAny };
 - **Handles standard input case**
 
   ```js
-  return [startsWithAny('/api/users', ['/api','/auth']), startsWithAny('/home', ['/api'])];
+  return [
+    startsWithAny('/api/users', ['/api', '/auth']),
+    startsWithAny('/home', ['/api']),
+  ];
   ```
 
   Expected: `[true,false]`

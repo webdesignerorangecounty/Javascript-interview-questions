@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 myAllSettled([Promise.resolve(1), Promise.reject('err')]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,14 @@ Expected output:
 
 ```js
 async function myAllSettled(promises) {
-  return Promise.all(Array.from(promises).map((p) => Promise.resolve(p).then((value) => ({ status: 'fulfilled', value }), (reason) => ({ status: 'rejected', reason }))));
+  return Promise.all(
+    Array.from(promises).map((p) =>
+      Promise.resolve(p).then(
+        (value) => ({ status: 'fulfilled', value }),
+        (reason) => ({ status: 'rejected', reason })
+      )
+    )
+  );
 }
 
 module.exports = { myAllSettled };

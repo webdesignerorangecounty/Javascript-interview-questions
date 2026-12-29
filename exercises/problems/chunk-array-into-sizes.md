@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-chunk([1,2,3,4,5], 2);
+chunk([1, 2, 3, 4, 5], 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function chunk(arr, size = 1) {
-  if (size <= 0) return []; const res = []; for (let i = 0; i < arr.length; i += size) res.push(arr.slice(i, i + size)); return res;
+  if (size <= 0) return [];
+  const res = [];
+  for (let i = 0; i < arr.length; i += size) res.push(arr.slice(i, i + size));
+  return res;
 }
 
 module.exports = { chunk };
@@ -50,7 +54,7 @@ module.exports = { chunk };
 - **Handles standard input case**
 
   ```js
-  return chunk([1,2,3,4,5], 2);
+  return chunk([1, 2, 3, 4, 5], 2);
   ```
 
   Expected: `[[1,2],[3,4],[5]]`
@@ -58,7 +62,7 @@ module.exports = { chunk };
 - **Handles alternate/edge case**
 
   ```js
-  return chunk([1,2,3], 3);
+  return chunk([1, 2, 3], 3);
   ```
 
   Expected: `[[1,2,3]]`

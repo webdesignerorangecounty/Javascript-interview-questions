@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myPromiseRace([new Promise(r=>setTimeout(()=>r('slow'),30)), Promise.resolve('fast')]);
+myPromiseRace([
+  new Promise((r) => setTimeout(() => r('slow'), 30)),
+  Promise.resolve('fast'),
+]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +43,9 @@ Expected output:
 
 ```js
 async function myPromiseRace(promises) {
-  return new Promise((resolve, reject) => { for (const p of promises) Promise.resolve(p).then(resolve, reject); });
+  return new Promise((resolve, reject) => {
+    for (const p of promises) Promise.resolve(p).then(resolve, reject);
+  });
 }
 
 module.exports = { myPromiseRace };
@@ -50,7 +56,10 @@ module.exports = { myPromiseRace };
 - **Handles standard input case**
 
   ```js
-  return await myPromiseRace([new Promise(r=>setTimeout(()=>r('slow'),30)), Promise.resolve('fast')]);
+  return await myPromiseRace([
+    new Promise((r) => setTimeout(() => r('slow'), 30)),
+    Promise.resolve('fast'),
+  ]);
   ```
 
   Expected: `"fast"`
@@ -66,7 +75,12 @@ module.exports = { myPromiseRace };
 - **Handles minimal/empty case**
 
   ```js
-  try{ await myPromiseRace([Promise.reject('err')]); return 'ok'; }catch(e){ return e; }
+  try {
+    await myPromiseRace([Promise.reject('err')]);
+    return 'ok';
+  } catch (e) {
+    return e;
+  }
   ```
 
   Expected: `"err"`

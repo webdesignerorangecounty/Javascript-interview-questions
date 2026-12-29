@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 countBits(5);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function countBits(n) {
-  const dp=new Array(n+1).fill(0); for(let i=1;i<=n;i++) dp[i]=dp[i>>1]+(i&1); return dp;
+  const dp = new Array(n + 1).fill(0);
+  for (let i = 1; i <= n; i++) dp[i] = dp[i >> 1] + (i & 1);
+  return dp;
 }
 
 module.exports = { countBits };

@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [factorial(0), factorial(5)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function factorial(n) {
-  let res = 1; for (let i=2; i<=n; i++) res *= i; return res;
+  let res = 1;
+  for (let i = 2; i <= n; i++) res *= i;
+  return res;
 }
 
 module.exports = { factorial };

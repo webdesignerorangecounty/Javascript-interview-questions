@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-nthLargest([3,2,3,1,5], 2);
+nthLargest([3, 2, 3, 1, 5], 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function nthLargest(arr, n) {
-  const u = Array.from(new Set(arr)).sort((a,b)=>b-a); return u[n-1] ?? null;
+  const u = Array.from(new Set(arr)).sort((a, b) => b - a);
+  return u[n - 1] ?? null;
 }
 
 module.exports = { nthLargest };
@@ -50,7 +52,7 @@ module.exports = { nthLargest };
 - **Handles standard input case**
 
   ```js
-  return nthLargest([3,2,3,1,5], 2);
+  return nthLargest([3, 2, 3, 1, 5], 2);
   ```
 
   Expected: `3`
@@ -58,7 +60,7 @@ module.exports = { nthLargest };
 - **Handles alternate/edge case**
 
   ```js
-  return nthLargest([1,1], 2);
+  return nthLargest([1, 1], 2);
   ```
 
   Expected: `null`
@@ -66,7 +68,7 @@ module.exports = { nthLargest };
 - **Handles minimal/empty case**
 
   ```js
-  return nthLargest([9,4,7], 1);
+  return nthLargest([9, 4, 7], 1);
   ```
 
   Expected: `9`

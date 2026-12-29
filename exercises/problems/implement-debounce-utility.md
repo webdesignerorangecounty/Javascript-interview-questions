@@ -27,8 +27,11 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const d = debounce(fn, 100); d('a'); d('b');
+const d = debounce(fn, 100);
+d('a');
+d('b');
 ```
+
 Expected output:
 
 ```text
@@ -57,7 +60,13 @@ module.exports = { debounce };
 - **Collapses rapid calls and keeps latest args**
 
   ```js
-  let calls = []; const d = debounce((x) => calls.push(x), 30); d(1); d(2); d(3); await new Promise(r => setTimeout(r, 70)); return calls;
+  let calls = [];
+  const d = debounce((x) => calls.push(x), 30);
+  d(1);
+  d(2);
+  d(3);
+  await new Promise((r) => setTimeout(r, 70));
+  return calls;
   ```
 
   Expected: `[3]`
@@ -65,7 +74,16 @@ module.exports = { debounce };
 - **Preserves `this` context when called as a method**
 
   ```js
-  const obj = { val: 42, hit: 0, run: debounce(function(n){ this.hit = this.val + n; }, 20) }; obj.run(8); await new Promise(r => setTimeout(r, 60)); return obj.hit;
+  const obj = {
+    val: 42,
+    hit: 0,
+    run: debounce(function (n) {
+      this.hit = this.val + n;
+    }, 20),
+  };
+  obj.run(8);
+  await new Promise((r) => setTimeout(r, 60));
+  return obj.hit;
   ```
 
   Expected: `50`
@@ -73,7 +91,15 @@ module.exports = { debounce };
 - **Allows a second invocation after delay completes**
 
   ```js
-  let count = 0; const d = debounce(() => { count++; }, 20); d(); await new Promise(r => setTimeout(r, 45)); d(); await new Promise(r => setTimeout(r, 45)); return count;
+  let count = 0;
+  const d = debounce(() => {
+    count++;
+  }, 20);
+  d();
+  await new Promise((r) => setTimeout(r, 45));
+  d();
+  await new Promise((r) => setTimeout(r, 45));
+  return count;
   ```
 
   Expected: `2`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-majorityElement([3,2,3]);
+majorityElement([3, 2, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function majorityElement(nums) {
-  let cand=null, cnt=0; for(const n of nums){ if(cnt===0) cand=n; cnt += (n===cand ? 1 : -1); } return cand;
+  let cand = null,
+    cnt = 0;
+  for (const n of nums) {
+    if (cnt === 0) cand = n;
+    cnt += n === cand ? 1 : -1;
+  }
+  return cand;
 }
 
 module.exports = { majorityElement };
@@ -45,7 +52,7 @@ module.exports = { majorityElement };
 - **Standard example case**
 
   ```js
-  return majorityElement([3,2,3]);
+  return majorityElement([3, 2, 3]);
   ```
 
   Expected: `3`
@@ -53,7 +60,7 @@ module.exports = { majorityElement };
 - **Alternate test case**
 
   ```js
-  return majorityElement([2,2,1,1,1,2,2]);
+  return majorityElement([2, 2, 1, 1, 1, 2, 2]);
   ```
 
   Expected: `2`

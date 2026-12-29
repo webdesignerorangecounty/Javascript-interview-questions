@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [checkABeforeB('aaabbb'), checkABeforeB('abab')];
 ```
+
 Expected output:
 
 ```text

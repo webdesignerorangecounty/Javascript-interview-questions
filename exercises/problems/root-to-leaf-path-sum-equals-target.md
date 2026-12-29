@@ -22,8 +22,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-hasPathSum({val:5,left:{val:4,left:{val:11,left:{val:7},right:{val:2}}},right:{val:8}}, 22);
+hasPathSum(
+  {
+    val: 5,
+    left: { val: 4, left: { val: 11, left: { val: 7 }, right: { val: 2 } } },
+    right: { val: 8 },
+  },
+  22
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +42,12 @@ true
 
 ```js
 function hasPathSum(root, target) {
-  if(!root) return false; if(!root.left&&!root.right) return root.val===target; return hasPathSum(root.left, target-root.val) || hasPathSum(root.right, target-root.val);
+  if (!root) return false;
+  if (!root.left && !root.right) return root.val === target;
+  return (
+    hasPathSum(root.left, target - root.val) ||
+    hasPathSum(root.right, target - root.val)
+  );
 }
 
 module.exports = { hasPathSum };
@@ -45,7 +58,14 @@ module.exports = { hasPathSum };
 - **Standard example case**
 
   ```js
-  return hasPathSum({val:5,left:{val:4,left:{val:11,left:{val:7},right:{val:2}}},right:{val:8}}, 22);
+  return hasPathSum(
+    {
+      val: 5,
+      left: { val: 4, left: { val: 11, left: { val: 7 }, right: { val: 2 } } },
+      right: { val: 8 },
+    },
+    22
+  );
   ```
 
   Expected: `true`
@@ -53,7 +73,7 @@ module.exports = { hasPathSum };
 - **Alternate test case**
 
   ```js
-  return hasPathSum({val:1,left:{val:2},right:{val:3}}, 5);
+  return hasPathSum({ val: 1, left: { val: 2 }, right: { val: 3 } }, 5);
   ```
 
   Expected: `false`

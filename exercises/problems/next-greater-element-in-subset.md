@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-nextGreaterElement([4,1,2], [1,3,4,2]);
+nextGreaterElement([4, 1, 2], [1, 3, 4, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function nextGreaterElement(sub, nums) {
-  const map=new Map(), st=[]; for(const n of nums){ while(st.length&&st[st.length-1]<n) map.set(st.pop(), n); st.push(n); } return sub.map(x=>map.get(x)??-1);
+  const map = new Map(),
+    st = [];
+  for (const n of nums) {
+    while (st.length && st[st.length - 1] < n) map.set(st.pop(), n);
+    st.push(n);
+  }
+  return sub.map((x) => map.get(x) ?? -1);
 }
 
 module.exports = { nextGreaterElement };
@@ -45,7 +52,7 @@ module.exports = { nextGreaterElement };
 - **Standard example case**
 
   ```js
-  return nextGreaterElement([4,1,2], [1,3,4,2]);
+  return nextGreaterElement([4, 1, 2], [1, 3, 4, 2]);
   ```
 
   Expected: `[-1,3,-1]`
@@ -53,7 +60,7 @@ module.exports = { nextGreaterElement };
 - **Alternate test case**
 
   ```js
-  return nextGreaterElement([2,4], [1,2,3,4]);
+  return nextGreaterElement([2, 4], [1, 2, 3, 4]);
   ```
 
   Expected: `[3,-1]`

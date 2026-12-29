@@ -34,7 +34,7 @@ export function codingExample(t){
 // short complete solutions to maximize runnable examples in the size-limited root.
 export function inlineCodingSet(tasks){
  const chosen=new Set();
- let budget=25900;
+ let budget=22400;
  const ranked=tasks.map((t,i)=>({i,cost:Buffer.byteLength(codingExample(t)+'\n\n')}));
  const candidates=[...ranked.slice(0,25),...ranked.slice(25).sort((a,b)=>a.cost-b.cost||a.i-b.i)];
  for(const r of candidates)if(r.cost<=budget){chosen.add(r.i);budget-=r.cost;}

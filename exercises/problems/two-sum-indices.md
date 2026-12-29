@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-twoSum([2,7,11,15], 9);
+twoSum([2, 7, 11, 15], 9);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function twoSum(nums, target) {
-  const seen=new Map(); for(let i=0;i<nums.length;i++){ const need=target-nums[i]; if(seen.has(need)) return [seen.get(need), i]; seen.set(nums[i], i); } return [];
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+  return [];
 }
 
 module.exports = { twoSum };
@@ -45,7 +52,7 @@ module.exports = { twoSum };
 - **Standard example case**
 
   ```js
-  return twoSum([2,7,11,15], 9);
+  return twoSum([2, 7, 11, 15], 9);
   ```
 
   Expected: `[0,1]`
@@ -53,7 +60,7 @@ module.exports = { twoSum };
 - **Alternate test case**
 
   ```js
-  return twoSum([3,2,4], 6);
+  return twoSum([3, 2, 4], 6);
   ```
 
   Expected: `[1,2]`
@@ -61,7 +68,7 @@ module.exports = { twoSum };
 - **Edge/boundary case**
 
   ```js
-  return twoSum([3,3], 6);
+  return twoSum([3, 3], 6);
   ```
 
   Expected: `[0,1]`

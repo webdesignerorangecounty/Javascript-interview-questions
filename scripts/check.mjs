@@ -11,11 +11,11 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const lines=f=>read(f).trim().split(/\r?\n/).filter(l=>l && !l.startsWith('#'));
 const concepts=lines('content/core.tsv').map((line,i)=>{ const a=line.split('|');assert.equal(a.length,4,'concept row '+(i+1));const [topic,level,q,answer]=a;assert.ok(q.length>12 && answer.length>35);return {topic,level,q,answer};});
-const outputs=lines('content/outputs.txt').map((line,i)=>{const a=line.split('~!~');assert.equal(a.length,5,'output row '+(i+1));const [title,level,body,expected,explanation]=a;return {title,level,body,expected:JSON.parse(expected),explanation};});
+const outputs=lines('content/outputs.txt').map((line,i)=>{const a=line.split('~!~');assert.equal(a.length,5,'output row '+(i+1));const [title,level,body,expected,explanation]=a;return {title,level,body:JSON.parse(body),expected:JSON.parse(expected),explanation};});
 const exercises=JSON.parse(read('exercises/catalog.json'));
 const label=s=>s.replace(/^\d+-/,'').split('-').map(w=>w==='dom'?'DOM':w==='intl'?'Intl':w==='regexp'?'RegExp':w[0].toUpperCase()+w.slice(1)).join(' ');
 const theoryReadme=concepts.map((r,i)=>({...r,id:'Q'+String(i+1).padStart(3,'0')}));
-const outputReadme=lines('content/outputs.txt').map((x,i)=>{const [title,level,body,expected,explanation]=x.split('~!~');return {id:'O'+String(i+1).padStart(3,'0'),title,level,body,expected,explanation}});
+const outputReadme=lines('content/outputs.txt').map((x,i)=>{const [title,level,body,expected,explanation]=x.split('~!~');return {id:'O'+String(i+1).padStart(3,'0'),title,level,body:JSON.parse(body),expected,explanation}});
 const languageCoverage=attachBilingual(theoryReadme,outputReadme,exercises);
 // Validate each canonical question independently, not by searching for a shared label.
 function ordered(body,parts,id){

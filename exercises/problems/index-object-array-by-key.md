@@ -28,8 +28,15 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-keyBy([{id:'u1',n:'A'},{id:'u2',n:'B'}], 'id').u2;
+keyBy(
+  [
+    { id: 'u1', n: 'A' },
+    { id: 'u2', n: 'B' },
+  ],
+  'id'
+).u2;
 ```
+
 Expected output:
 
 ```text
@@ -41,7 +48,8 @@ Expected output:
 ```js
 function keyBy(arr, key) {
   const out = Object.create(null);
-  for (const item of arr) out[typeof key === 'function' ? key(item) : item[key]] = item;
+  for (const item of arr)
+    out[typeof key === 'function' ? key(item) : item[key]] = item;
   return out;
 }
 
@@ -53,7 +61,13 @@ module.exports = { keyBy };
 - **Handles standard input case**
 
   ```js
-  return keyBy([{id:'u1',n:'A'},{id:'u2',n:'B'}], 'id').u2;
+  return keyBy(
+    [
+      { id: 'u1', n: 'A' },
+      { id: 'u2', n: 'B' },
+    ],
+    'id'
+  ).u2;
   ```
 
   Expected: `{"id":"u2","n":"B"}`
@@ -69,7 +83,7 @@ module.exports = { keyBy };
 - **Handles minimal/empty case**
 
   ```js
-  return keyBy([{x:9}], (o)=>o.x)['9'];
+  return keyBy([{ x: 9 }], (o) => o.x)['9'];
   ```
 
   Expected: `{"x":9}`
@@ -77,7 +91,8 @@ module.exports = { keyBy };
 - **Additional boundary regression**
 
   ```js
-  const result=keyBy([{id:'__proto__',v:7}],'id'); return [result.__proto__.v,Object.hasOwn(result,'__proto__')];
+  const result = keyBy([{ id: '__proto__', v: 7 }], 'id');
+  return [result.__proto__.v, Object.hasOwn(result, '__proto__')];
   ```
 
   Expected: `[7,true]`

@@ -110,7 +110,13 @@ factory() executes
 **Illustration:** Closure per factory
 
 ```js
-function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),b(),a()];
+function make() {
+  let n = 0;
+  return () => ++n;
+}
+const a = make(),
+  b = make();
+return [a(), a(), b(), a()];
 ```
 
 **Expected JSON:** [1,2,1,3]
@@ -158,7 +164,14 @@ Level: Intermediate
 **Illustration:** Arrow call receiver ignored
 
 ```js
-const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({n:9});
+const obj = {
+  n: 4,
+  make() {
+    return () => this.n;
+  },
+};
+const fn = obj.make();
+return fn.call({ n: 9 });
 ```
 
 **Expected JSON:** 4
@@ -206,7 +219,12 @@ Level: Intermediate
 **Illustration:** Bound arguments precedence
 
 ```js
-function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f.bind({base:99},3); return [f(4),g()];
+function add(a, b) {
+  return this.base + a + b;
+}
+const f = add.bind({ base: 10 }, 2);
+const g = f.bind({ base: 99 }, 3);
+return [f(4), g()];
 ```
 
 **Expected JSON:** [16,15]
@@ -234,7 +252,9 @@ Level: Intermediate
 **Illustration:** Destructuring lazy default
 
 ```js
-let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
+let hits = 0;
+const { x = ++hits, y = ++hits } = { x: null };
+return [x, y, hits];
 ```
 
 **Expected JSON:** [null,1,1]
@@ -252,7 +272,12 @@ Level: Advanced
 **Illustration:** Default parameter environment
 
 ```js
-const x=4; function f(a=x){let x=8;return a} return f();
+const x = 4;
+function f(a = x) {
+  let x = 8;
+  return a;
+}
+return f();
 ```
 
 **Expected JSON:** 4
@@ -350,7 +375,10 @@ Level: Intermediate
 **Illustration:** Rest parameter length
 
 ```js
-function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
+function f(a, b = 2, ...xs) {
+  return [f.length, a, b, xs];
+}
+return f(1, undefined, 3, 4);
 ```
 
 **Expected JSON:** [1,1,2,[3,4]]

@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 padLeft('5', 3, '0');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function padLeft(s, targetLen, fill = ' ') {
-  let str = String(s); if (str.length >= targetLen) return str; const padLen = targetLen - str.length; let prefix = ''; while (prefix.length < padLen) prefix += fill; return prefix.slice(0, padLen) + str;
+  let str = String(s);
+  if (str.length >= targetLen) return str;
+  const padLen = targetLen - str.length;
+  let prefix = '';
+  while (prefix.length < padLen) prefix += fill;
+  return prefix.slice(0, padLen) + str;
 }
 
 module.exports = { padLeft };

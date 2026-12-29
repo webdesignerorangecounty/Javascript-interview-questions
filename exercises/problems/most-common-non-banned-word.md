@@ -22,8 +22,11 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mostCommonWord('Bob hit a ball, the hit BALL flew far after it was hit.', ['hit']);
+mostCommonWord('Bob hit a ball, the hit BALL flew far after it was hit.', [
+  'hit',
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +37,21 @@ Expected output:
 
 ```js
 function mostCommonWord(p, banned) {
-  const ban=new Set(banned.map(w=>w.toLowerCase())), m=new Map(); let best='', max=0; for(const w of p.toLowerCase().match(/[a-z]+/g)||[]){ if(!ban.has(w)){ const c=(m.get(w)||0)+1; m.set(w,c); if(c>max){max=c;best=w;} } } return best;
+  const ban = new Set(banned.map((w) => w.toLowerCase())),
+    m = new Map();
+  let best = '',
+    max = 0;
+  for (const w of p.toLowerCase().match(/[a-z]+/g) || []) {
+    if (!ban.has(w)) {
+      const c = (m.get(w) || 0) + 1;
+      m.set(w, c);
+      if (c > max) {
+        max = c;
+        best = w;
+      }
+    }
+  }
+  return best;
 }
 
 module.exports = { mostCommonWord };
@@ -45,7 +62,9 @@ module.exports = { mostCommonWord };
 - **Standard example case**
 
   ```js
-  return mostCommonWord('Bob hit a ball, the hit BALL flew far after it was hit.', ['hit']);
+  return mostCommonWord('Bob hit a ball, the hit BALL flew far after it was hit.', [
+    'hit',
+  ]);
   ```
 
   Expected: `"ball"`

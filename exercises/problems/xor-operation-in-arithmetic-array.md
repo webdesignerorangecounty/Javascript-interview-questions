@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[xorOperation(5,0), xorOperation(4,3)];
+[xorOperation(5, 0), xorOperation(4, 3)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function xorOperation(n, start) {
-  let ans=0; for(let i=0;i<n;i++) ans ^= start + 2*i; return ans;
+  let ans = 0;
+  for (let i = 0; i < n; i++) ans ^= start + 2 * i;
+  return ans;
 }
 
 module.exports = { xorOperation };
@@ -45,7 +48,7 @@ module.exports = { xorOperation };
 - **Standard example case**
 
   ```js
-  return [xorOperation(5,0), xorOperation(4,3)];
+  return [xorOperation(5, 0), xorOperation(4, 3)];
   ```
 
   Expected: `[8,8]`

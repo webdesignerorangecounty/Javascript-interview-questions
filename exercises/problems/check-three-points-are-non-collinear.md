@@ -22,8 +22,20 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[isBoomerang([[1,1],[2,3],[3,2]]), isBoomerang([[1,1],[2,2],[3,3]])];
+[
+  isBoomerang([
+    [1, 1],
+    [2, 3],
+    [3, 2],
+  ]),
+  isBoomerang([
+    [1, 1],
+    [2, 2],
+    [3, 3],
+  ]),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +46,10 @@ Expected output:
 
 ```js
 function isBoomerang(p) {
-  return (p[1][0]-p[0][0])*(p[2][1]-p[0][1]) !== (p[2][0]-p[0][0])*(p[1][1]-p[0][1]);
+  return (
+    (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) !==
+    (p[2][0] - p[0][0]) * (p[1][1] - p[0][1])
+  );
 }
 
 module.exports = { isBoomerang };
@@ -45,7 +60,18 @@ module.exports = { isBoomerang };
 - **Standard example case**
 
   ```js
-  return [isBoomerang([[1,1],[2,3],[3,2]]), isBoomerang([[1,1],[2,2],[3,3]])];
+  return [
+    isBoomerang([
+      [1, 1],
+      [2, 3],
+      [3, 2],
+    ]),
+    isBoomerang([
+      [1, 1],
+      [2, 2],
+      [3, 3],
+    ]),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +79,11 @@ module.exports = { isBoomerang };
 - **Alternate test case**
 
   ```js
-  return isBoomerang([[0,0],[1,0],[0,1]]);
+  return isBoomerang([
+    [0, 0],
+    [1, 0],
+    [0, 1],
+  ]);
   ```
 
   Expected: `true`
@@ -61,7 +91,11 @@ module.exports = { isBoomerang };
 - **Edge/boundary case**
 
   ```js
-  return isBoomerang([[1,1],[1,1],[2,3]]);
+  return isBoomerang([
+    [1, 1],
+    [1, 1],
+    [2, 3],
+  ]);
   ```
 
   Expected: `false`

@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 reverseWordsChars("Let's take MohitDecodes");
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function reverseWordsChars(s) {
-  return s.split(' ').map(w=>w.split('').reverse().join('')).join(' ');
+  return s
+    .split(' ')
+    .map((w) => w.split('').reverse().join(''))
+    .join(' ');
 }
 
 module.exports = { reverseWordsChars };

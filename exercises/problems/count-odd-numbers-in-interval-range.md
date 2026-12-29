@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [countOdds(3, 7), countOdds(8, 10)];
 ```
+
 Expected output:
 
 ```text

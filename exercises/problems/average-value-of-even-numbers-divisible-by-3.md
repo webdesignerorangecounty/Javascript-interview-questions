@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[averageEvenDiv3([1,3,6,10,12,15]), averageEvenDiv3([1,2,4,7,10])];
+[averageEvenDiv3([1, 3, 6, 10, 12, 15]), averageEvenDiv3([1, 2, 4, 7, 10])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,8 @@ Expected output:
 
 ```js
 function averageEvenDiv3(nums) {
-  const f=nums.filter(x=>x%6===0); return f.length ? Math.floor(f.reduce((a,b)=>a+b,0)/f.length) : 0;
+  const f = nums.filter((x) => x % 6 === 0);
+  return f.length ? Math.floor(f.reduce((a, b) => a + b, 0) / f.length) : 0;
 }
 
 module.exports = { averageEvenDiv3 };
@@ -45,7 +47,10 @@ module.exports = { averageEvenDiv3 };
 - **Standard example case**
 
   ```js
-  return [averageEvenDiv3([1,3,6,10,12,15]), averageEvenDiv3([1,2,4,7,10])];
+  return [
+    averageEvenDiv3([1, 3, 6, 10, 12, 15]),
+    averageEvenDiv3([1, 2, 4, 7, 10]),
+  ];
   ```
 
   Expected: `[9,0]`
@@ -53,7 +58,7 @@ module.exports = { averageEvenDiv3 };
 - **Alternate test case**
 
   ```js
-  return averageEvenDiv3([6,12,18]);
+  return averageEvenDiv3([6, 12, 18]);
   ```
 
   Expected: `12`

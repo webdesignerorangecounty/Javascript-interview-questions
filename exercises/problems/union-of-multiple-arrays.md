@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-union([1,2], [2,3], [3,4]);
+union([1, 2], [2, 3], [3, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +51,7 @@ module.exports = { union };
 - **Handles standard input case**
 
   ```js
-  return union([1,2], [2,3], [3,4]);
+  return union([1, 2], [2, 3], [3, 4]);
   ```
 
   Expected: `[1,2,3,4]`

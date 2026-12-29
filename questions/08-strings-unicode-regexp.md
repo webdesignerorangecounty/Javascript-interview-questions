@@ -56,7 +56,8 @@ Level: Intermediate
 **Runnable illustration — UTF-16 versus code points**
 
 ```js
-const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+const s = 'A😀';
+return [s.length, [...s].length, s.codePointAt(1)];
 ```
 
 **Expected JSON:**
@@ -88,7 +89,8 @@ Level: Intermediate
 **Runnable illustration — UTF-16 versus code points**
 
 ```js
-const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+const s = 'A😀';
+return [s.length, [...s].length, s.codePointAt(1)];
 ```
 
 **Expected JSON:**
@@ -138,7 +140,9 @@ Level: Advanced
 **Runnable illustration — Canonical Unicode forms**
 
 ```js
-const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
+const a = 'e\u0301',
+  b = '\u00e9';
+return [a === b, a.normalize() === b.normalize()];
 ```
 
 **Expected JSON:**
@@ -242,7 +246,7 @@ Level: Intermediate
 **Runnable illustration — String replacement callback**
 
 ```js
-return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
+return 'x2 y9'.replace(/\d/g, (d) => String(Number(d) + 1));
 ```
 
 **Expected JSON:**
@@ -274,7 +278,7 @@ Level: Intermediate
 **Runnable illustration — String split limit**
 
 ```js
-return 'a:b:c:d'.split(':',2);
+return 'a:b:c:d'.split(':', 2);
 ```
 
 **Expected JSON:**
@@ -324,7 +328,8 @@ Level: Intermediate
 **Runnable illustration — Global regex state**
 
 ```js
-const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
+const r = /a/g;
+return [r.test('a'), r.lastIndex, r.test('a'), r.lastIndex];
 ```
 
 **Expected JSON:**
@@ -356,7 +361,11 @@ Level: Intermediate
 **Runnable illustration — Sticky regex position**
 
 ```js
-const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
+const r = /x/y;
+r.lastIndex = 1;
+const a = r.test('abx');
+r.lastIndex = 2;
+return [a, r.test('abx')];
 ```
 
 **Expected JSON:**
@@ -478,7 +487,8 @@ Level: Advanced
 **Runnable illustration — Regex match indices**
 
 ```js
-const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
+const m = /(?<item>tea)/d.exec('iced tea');
+return m.indices.groups.item;
 ```
 
 **Expected JSON:**
@@ -510,7 +520,8 @@ Level: Intermediate
 **Runnable illustration — Well-formed string repair**
 
 ```js
-const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
+const s = '\ud800x';
+return [s.isWellFormed(), s.toWellFormed()];
 ```
 
 **Expected JSON:**

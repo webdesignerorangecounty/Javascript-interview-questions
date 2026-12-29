@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-shortestPathBinaryMatrix([[0,1],[1,0]]);
+shortestPathBinaryMatrix([
+  [0, 1],
+  [1, 0],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +38,25 @@ Expected output:
 
 ```js
 function shortestPathBinaryMatrix(grid) {
-  const n=grid.length; if(grid[0][0]||grid[n-1][n-1]) return -1; const g=grid.map(r=>[...r]), q=[[0,0,1]]; g[0][0]=1; while(q.length){ const [r,c,d]=q.shift(); if(r===n-1&&c===n-1) return d; for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){ const nr=r+dr,nc=c+dc; if(nr>=0&&nc>=0&&nr<n&&nc<n&&g[nr][nc]===0){g[nr][nc]=1;q.push([nr,nc,d+1]);} } } return -1;
+  const n = grid.length;
+  if (grid[0][0] || grid[n - 1][n - 1]) return -1;
+  const g = grid.map((r) => [...r]),
+    q = [[0, 0, 1]];
+  g[0][0] = 1;
+  while (q.length) {
+    const [r, c, d] = q.shift();
+    if (r === n - 1 && c === n - 1) return d;
+    for (let dr = -1; dr <= 1; dr++)
+      for (let dc = -1; dc <= 1; dc++) {
+        const nr = r + dr,
+          nc = c + dc;
+        if (nr >= 0 && nc >= 0 && nr < n && nc < n && g[nr][nc] === 0) {
+          g[nr][nc] = 1;
+          q.push([nr, nc, d + 1]);
+        }
+      }
+  }
+  return -1;
 }
 
 module.exports = { shortestPathBinaryMatrix };
@@ -45,7 +67,10 @@ module.exports = { shortestPathBinaryMatrix };
 - **Standard example case**
 
   ```js
-  return shortestPathBinaryMatrix([[0,1],[1,0]]);
+  return shortestPathBinaryMatrix([
+    [0, 1],
+    [1, 0],
+  ]);
   ```
 
   Expected: `2`
@@ -53,7 +78,11 @@ module.exports = { shortestPathBinaryMatrix };
 - **Alternate test case**
 
   ```js
-  return shortestPathBinaryMatrix([[0,0,0],[1,1,0],[1,1,0]]);
+  return shortestPathBinaryMatrix([
+    [0, 0, 0],
+    [1, 1, 0],
+    [1, 1, 0],
+  ]);
   ```
 
   Expected: `4`
@@ -61,7 +90,10 @@ module.exports = { shortestPathBinaryMatrix };
 - **Edge/boundary case**
 
   ```js
-  return shortestPathBinaryMatrix([[1,0],[0,0]]);
+  return shortestPathBinaryMatrix([
+    [1, 0],
+    [0, 0],
+  ]);
   ```
 
   Expected: `-1`

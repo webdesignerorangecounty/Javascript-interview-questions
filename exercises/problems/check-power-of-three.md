@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isPowerOfThree(27), isPowerOfThree(0), isPowerOfThree(9)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function isPowerOfThree(n) {
-  if(n<1) return false; while(n%3===0) n/=3; return n===1;
+  if (n < 1) return false;
+  while (n % 3 === 0) n /= 3;
+  return n === 1;
 }
 
 module.exports = { isPowerOfThree };

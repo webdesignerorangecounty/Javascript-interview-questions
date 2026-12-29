@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[mySome([1,3,4], x=>x%2===0), mySome([1,3], x=>x%2===0)];
+[mySome([1, 3, 4], (x) => x % 2 === 0), mySome([1, 3], (x) => x % 2 === 0)];
 ```
+
 Expected output:
 
 ```text
@@ -40,9 +41,10 @@ Expected output:
 
 ```js
 function mySome(arr, pred) {
-  const length=arr.length;
-  if(typeof pred!=='function') throw new TypeError('Callback required');
-  for(let i=0;i<length;i++) if(i in arr && pred(arr[i],i,arr)) return true;
+  const length = arr.length;
+  if (typeof pred !== 'function') throw new TypeError('Callback required');
+  for (let i = 0; i < length; i++)
+    if (i in arr && pred(arr[i], i, arr)) return true;
   return false;
 }
 
@@ -54,7 +56,10 @@ module.exports = { mySome };
 - **Handles standard input case**
 
   ```js
-  return [mySome([1,3,4], x=>x%2===0), mySome([1,3], x=>x%2===0)];
+  return [
+    mySome([1, 3, 4], (x) => x % 2 === 0),
+    mySome([1, 3], (x) => x % 2 === 0),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -62,7 +67,7 @@ module.exports = { mySome };
 - **Handles alternate/edge case**
 
   ```js
-  return mySome([], ()=>true);
+  return mySome([], () => true);
   ```
 
   Expected: `false`
@@ -70,7 +75,7 @@ module.exports = { mySome };
 - **Handles minimal/empty case**
 
   ```js
-  return mySome([5], x=>x===5);
+  return mySome([5], (x) => x === 5);
   ```
 
   Expected: `true`
@@ -78,7 +83,12 @@ module.exports = { mySome };
 - **Additional boundary regression**
 
   ```js
-  let calls=0; const result=mySome(new Array(3),()=>{calls++;return true});return [result,calls];
+  let calls = 0;
+  const result = mySome(new Array(3), () => {
+    calls++;
+    return true;
+  });
+  return [result, calls];
   ```
 
   Expected: `[false,0]`

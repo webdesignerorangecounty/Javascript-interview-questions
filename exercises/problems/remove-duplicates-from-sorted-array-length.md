@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-removeDuplicates([1,1,2]);
+removeDuplicates([1, 1, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function removeDuplicates(nums) {
-  if(!nums.length) return 0; let w=1; for(let i=1;i<nums.length;i++) if(nums[i]!==nums[i-1]) nums[w++]=nums[i]; return w;
+  if (!nums.length) return 0;
+  let w = 1;
+  for (let i = 1; i < nums.length; i++)
+    if (nums[i] !== nums[i - 1]) nums[w++] = nums[i];
+  return w;
 }
 
 module.exports = { removeDuplicates };
@@ -45,7 +50,7 @@ module.exports = { removeDuplicates };
 - **Standard example case**
 
   ```js
-  return removeDuplicates([1,1,2]);
+  return removeDuplicates([1, 1, 2]);
   ```
 
   Expected: `2`
@@ -53,7 +58,7 @@ module.exports = { removeDuplicates };
 - **Alternate test case**
 
   ```js
-  return removeDuplicates([0,0,1,1,1,2,2,3,3,4]);
+  return removeDuplicates([0, 0, 1, 1, 1, 2, 2, 3, 3, 4]);
   ```
 
   Expected: `5`

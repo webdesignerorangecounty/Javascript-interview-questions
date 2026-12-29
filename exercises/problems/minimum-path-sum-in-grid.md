@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minPathSum([[1,3,1],[1,5,1],[4,2,1]]);
+minPathSum([
+  [1, 3, 1],
+  [1, 5, 1],
+  [4, 2, 1],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,15 @@ Expected output:
 
 ```js
 function minPathSum(grid) {
-  const r=grid.length, c=grid[0].length, dp=[...grid[0]]; for(let j=1;j<c;j++) dp[j]+=dp[j-1]; for(let i=1;i<r;i++){ dp[0]+=grid[i][0]; for(let j=1;j<c;j++) dp[j]=grid[i][j]+Math.min(dp[j], dp[j-1]); } return dp[c-1];
+  const r = grid.length,
+    c = grid[0].length,
+    dp = [...grid[0]];
+  for (let j = 1; j < c; j++) dp[j] += dp[j - 1];
+  for (let i = 1; i < r; i++) {
+    dp[0] += grid[i][0];
+    for (let j = 1; j < c; j++) dp[j] = grid[i][j] + Math.min(dp[j], dp[j - 1]);
+  }
+  return dp[c - 1];
 }
 
 module.exports = { minPathSum };
@@ -45,7 +58,11 @@ module.exports = { minPathSum };
 - **Standard example case**
 
   ```js
-  return minPathSum([[1,3,1],[1,5,1],[4,2,1]]);
+  return minPathSum([
+    [1, 3, 1],
+    [1, 5, 1],
+    [4, 2, 1],
+  ]);
   ```
 
   Expected: `7`
@@ -53,7 +70,10 @@ module.exports = { minPathSum };
 - **Alternate test case**
 
   ```js
-  return minPathSum([[1,2,3],[4,5,6]]);
+  return minPathSum([
+    [1, 2, 3],
+    [4, 5, 6],
+  ]);
   ```
 
   Expected: `12`

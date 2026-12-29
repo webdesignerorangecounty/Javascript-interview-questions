@@ -87,7 +87,9 @@ Level: Beginner
 **Illustration:** Remove versus copied splice
 
 ```js
-const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+const a = ['a', 'b', 'c'];
+const b = a.toSpliced(1, 1, 'x', 'y');
+return [a, b];
 ```
 
 **Expected JSON:** [["a","b","c"],["a","x","y","c"]]
@@ -125,7 +127,7 @@ Level: Intermediate
 **Illustration:** Reduce sparse array without initial
 
 ```js
-return [,5,,2].reduce((a,b)=>a-b);
+return [, 5, , 2].reduce((a, b) => a - b);
 ```
 
 **Expected JSON:** 3
@@ -163,7 +165,7 @@ Level: Intermediate
 **Illustration:** Numeric string sorting
 
 ```js
-return [22,3,12,1].sort();
+return [22, 3, 12, 1].sort();
 ```
 
 **Expected JSON:** [1,12,22,3]
@@ -191,7 +193,12 @@ Level: Intermediate
 **Illustration:** Stable order under equal comparison
 
 ```js
-const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
+const rows = [
+  { k: 2, id: 'a' },
+  { k: 1, id: 'b' },
+  { k: 2, id: 'c' },
+];
+return rows.sort((a, b) => a.k - b.k).map((r) => r.id);
 ```
 
 **Expected JSON:** ["b","a","c"]
@@ -209,7 +216,9 @@ Level: Intermediate
 **Illustration:** Sort copy mutation check
 
 ```js
-const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
+const a = [4, 1, 3];
+const b = a.toSorted((x, y) => x - y);
+return [a, b];
 ```
 
 **Expected JSON:** [[4,1,3],[1,3,4]]
@@ -237,7 +246,9 @@ Level: Intermediate
 **Illustration:** Remove versus copied splice
 
 ```js
-const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+const a = ['a', 'b', 'c'];
+const b = a.toSpliced(1, 1, 'x', 'y');
+return [a, b];
 ```
 
 **Expected JSON:** [["a","b","c"],["a","x","y","c"]]
@@ -255,7 +266,8 @@ Level: Intermediate
 **Illustration:** Negative with index
 
 ```js
-const a=[7,8,9]; return [a.with(-2,5),a];
+const a = [7, 8, 9];
+return [a.with(-2, 5), a];
 ```
 
 **Expected JSON:** [[7,5,9],[7,8,9]]
@@ -283,7 +295,13 @@ Level: Intermediate
 **Illustration:** Sparse array membership
 
 ```js
-const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+const arr = [, 9];
+return [
+  Object.hasOwn(arr, 0),
+  0 in arr,
+  arr.includes(undefined),
+  arr.indexOf(undefined),
+];
 ```
 
 **Expected JSON:** [false,false,true,-1]
@@ -301,7 +319,13 @@ Level: Intermediate
 **Illustration:** Sparse array membership
 
 ```js
-const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+const arr = [, 9];
+return [
+  Object.hasOwn(arr, 0),
+  0 in arr,
+  arr.includes(undefined),
+  arr.indexOf(undefined),
+];
 ```
 
 **Expected JSON:** [false,false,true,-1]
@@ -329,7 +353,7 @@ Level: Intermediate
 **Illustration:** Array.from map callback
 
 ```js
-return Array.from({length:4},(_,i)=>2*i+1);
+return Array.from({ length: 4 }, (_, i) => 2 * i + 1);
 ```
 
 **Expected JSON:** [1,3,5,7]
@@ -347,7 +371,7 @@ Level: Intermediate
 **Illustration:** Array constructor versus of
 
 ```js
-return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
+return [new Array(4).length, Array.of(4).length, Object.hasOwn(new Array(4), 0)];
 ```
 
 **Expected JSON:** [4,1,false]
@@ -365,7 +389,7 @@ Level: Intermediate
 **Illustration:** FlatMap with missing items
 
 ```js
-return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
+return [2, 3, 4].flatMap((n) => (n % 2 ? [n, n * 10] : []));
 ```
 
 **Expected JSON:** [3,30]
@@ -393,7 +417,9 @@ Level: Intermediate
 **Illustration:** Set objects and primitive identities
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:** [2,2]
@@ -421,7 +447,14 @@ Level: Intermediate
 **Illustration:** Map reinsertion order
 
 ```js
-const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
+const m = new Map([
+  ['p', 1],
+  ['q', 2],
+]);
+m.set('p', 3);
+m.delete('p');
+m.set('p', 4);
+return [...m];
 ```
 
 **Expected JSON:** [["q",2],["p",4]]
@@ -489,7 +522,8 @@ Level: Intermediate
 **Illustration:** GroupBy key coercion
 
 ```js
-const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
+const a = Object.groupBy([1, 2, 3], (n) => n % 2);
+return [Object.getPrototypeOf(a) === null, a['0'], a['1']];
 ```
 
 **Expected JSON:** [true,[2],[1,3]]
@@ -527,7 +561,9 @@ Level: Intermediate
 **Illustration:** DataView endian reading
 
 ```js
-const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
+const v = new DataView(new ArrayBuffer(2));
+v.setUint16(0, 0x1234, false);
+return [v.getUint16(0, false), v.getUint16(0, true)];
 ```
 
 **Expected JSON:** [4660,13330]
@@ -545,7 +581,10 @@ Level: Advanced
 **Illustration:** Typed array wrap and clamp
 
 ```js
-return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
+return [
+  [...new Uint8Array([260, -1, 2.9])],
+  [...new Uint8ClampedArray([260, -1, 2.9])],
+];
 ```
 
 **Expected JSON:** [[4,255,2],[255,0,3]]

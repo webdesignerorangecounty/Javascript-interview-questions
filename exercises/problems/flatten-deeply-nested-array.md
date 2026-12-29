@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-flattenArray([1, [2, [3, 4]], 5])
+flattenArray([1, [2, [3, 4]], 5]);
 ```
+
 Expected output:
 
 ```text
@@ -36,8 +37,9 @@ Expected output:
 ```
 
 ```js
-flattenArray([1, [2, [3]]], 1)
+flattenArray([1, [2, [3]]], 1);
 ```
+
 Expected output:
 
 ```text
@@ -48,7 +50,8 @@ Expected output:
 
 ```js
 function flattenArray(arr, depth = Infinity) {
-  if (!Array.isArray(arr) || depth <= 0) return Array.isArray(arr) ? arr.slice() : [arr];
+  if (!Array.isArray(arr) || depth <= 0)
+    return Array.isArray(arr) ? arr.slice() : [arr];
   const result = [];
   for (const item of arr) {
     if (Array.isArray(item)) {

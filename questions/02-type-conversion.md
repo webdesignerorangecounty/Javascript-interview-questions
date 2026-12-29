@@ -52,7 +52,7 @@ Level: Intermediate
 **Runnable illustration — Object.is signed zero**
 
 ```js
-return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+return [0 === -0, Object.is(0, -0), Object.is(NaN, NaN), NaN === NaN];
 ```
 
 **Expected JSON:**
@@ -84,7 +84,9 @@ Level: Intermediate
 **Runnable illustration — Set objects and primitive identities**
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:**
@@ -152,7 +154,12 @@ Level: Intermediate
 **Runnable illustration — Number conversion selection**
 
 ```js
-return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
+return [
+  Number('  '),
+  parseInt('16px', 10),
+  Number.isNaN(Number('16px')),
+  parseInt('101', 2),
+];
 ```
 
 **Expected JSON:**
@@ -184,7 +191,12 @@ Level: Beginner
 **Runnable illustration — Number conversion selection**
 
 ```js
-return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
+return [
+  Number('  '),
+  parseInt('16px', 10),
+  Number.isNaN(Number('16px')),
+  parseInt('101', 2),
+];
 ```
 
 **Expected JSON:**
@@ -252,7 +264,14 @@ Level: Advanced
 **Runnable illustration — Object string coercion hint**
 
 ```js
-const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}}; return [obj+2,String(obj),seen];
+const seen = [];
+const obj = {
+  [Symbol.toPrimitive](hint) {
+    seen.push(hint);
+    return 3;
+  },
+};
+return [obj + 2, String(obj), seen];
 ```
 
 **Expected JSON:**
@@ -302,7 +321,9 @@ Level: Intermediate
 **Runnable illustration — Set objects and primitive identities**
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:**
@@ -334,7 +355,7 @@ Level: Intermediate
 **Runnable illustration — Loose equality empty string**
 
 ```js
-return [''==0,''===0,null==undefined,null==0];
+return ['' == 0, '' === 0, null == undefined, null == 0];
 ```
 
 **Expected JSON:**
@@ -420,7 +441,8 @@ Level: Intermediate
 **Runnable illustration — Boolean object truthiness**
 
 ```js
-const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
+const x = new Boolean(false);
+return [Boolean(x), x.valueOf(), x === false];
 ```
 
 **Expected JSON:**

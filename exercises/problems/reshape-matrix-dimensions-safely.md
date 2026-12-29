@@ -22,8 +22,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-matrixReshape([[1,2],[3,4]], 1, 4);
+matrixReshape(
+  [
+    [1, 2],
+    [3, 4],
+  ],
+  1,
+  4
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +42,11 @@ Expected output:
 
 ```js
 function matrixReshape(m, r, c) {
-  const flat=m.flat(); if(flat.length!==r*c) return m; const out=[]; for(let i=0;i<flat.length;i+=c) out.push(flat.slice(i,i+c)); return out;
+  const flat = m.flat();
+  if (flat.length !== r * c) return m;
+  const out = [];
+  for (let i = 0; i < flat.length; i += c) out.push(flat.slice(i, i + c));
+  return out;
 }
 
 module.exports = { matrixReshape };
@@ -45,7 +57,14 @@ module.exports = { matrixReshape };
 - **Standard example case**
 
   ```js
-  return matrixReshape([[1,2],[3,4]], 1, 4);
+  return matrixReshape(
+    [
+      [1, 2],
+      [3, 4],
+    ],
+    1,
+    4
+  );
   ```
 
   Expected: `[[1,2,3,4]]`
@@ -53,7 +72,14 @@ module.exports = { matrixReshape };
 - **Alternate test case**
 
   ```js
-  return matrixReshape([[1,2],[3,4]], 2, 4);
+  return matrixReshape(
+    [
+      [1, 2],
+      [3, 4],
+    ],
+    2,
+    4
+  );
   ```
 
   Expected: `[[1,2],[3,4]]`
@@ -61,7 +87,7 @@ module.exports = { matrixReshape };
 - **Edge/boundary case**
 
   ```js
-  return matrixReshape([[1,2,3,4]], 2, 2);
+  return matrixReshape([[1, 2, 3, 4]], 2, 2);
   ```
 
   Expected: `[[1,2],[3,4]]`

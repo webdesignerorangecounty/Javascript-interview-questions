@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-deleteAndEarn([3,4,2]);
+deleteAndEarn([3, 4, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function deleteAndEarn(nums) {
-  if(!nums.length) return 0; const max=Math.max(...nums), sum=new Array(max+1).fill(0); for(const n of nums) sum[n]+=n; let p2=0,p1=0; for(const v of sum){ const c=Math.max(p1,p2+v); p2=p1; p1=c; } return p1;
+  if (!nums.length) return 0;
+  const max = Math.max(...nums),
+    sum = new Array(max + 1).fill(0);
+  for (const n of nums) sum[n] += n;
+  let p2 = 0,
+    p1 = 0;
+  for (const v of sum) {
+    const c = Math.max(p1, p2 + v);
+    p2 = p1;
+    p1 = c;
+  }
+  return p1;
 }
 
 module.exports = { deleteAndEarn };
@@ -45,7 +57,7 @@ module.exports = { deleteAndEarn };
 - **Standard example case**
 
   ```js
-  return deleteAndEarn([3,4,2]);
+  return deleteAndEarn([3, 4, 2]);
   ```
 
   Expected: `6`
@@ -53,7 +65,7 @@ module.exports = { deleteAndEarn };
 - **Alternate test case**
 
   ```js
-  return deleteAndEarn([2,2,3,3,3,4]);
+  return deleteAndEarn([2, 2, 3, 3, 3, 4]);
   ```
 
   Expected: `9`

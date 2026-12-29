@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-pipeAsync(async x=>x+2, x=>x*4)(3);
+pipeAsync(
+  async (x) => x + 2,
+  (x) => x * 4
+)(3);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +43,11 @@ Expected output:
 
 ```js
 function pipeAsync(...fns) {
-  return async (init) => { let acc = init; for (const fn of fns) acc = await fn(acc); return acc; };
+  return async (init) => {
+    let acc = init;
+    for (const fn of fns) acc = await fn(acc);
+    return acc;
+  };
 }
 
 module.exports = { pipeAsync };
@@ -50,7 +58,10 @@ module.exports = { pipeAsync };
 - **Handles standard input case**
 
   ```js
-  return await pipeAsync(async x=>x+2, x=>x*4)(3);
+  return await pipeAsync(
+    async (x) => x + 2,
+    (x) => x * 4
+  )(3);
   ```
 
   Expected: `20`
@@ -66,7 +77,7 @@ module.exports = { pipeAsync };
 - **Handles minimal/empty case**
 
   ```js
-  return await pipeAsync(async s=>s+'!')('yo');
+  return await pipeAsync(async (s) => s + '!')('yo');
   ```
 
   Expected: `"yo!"`

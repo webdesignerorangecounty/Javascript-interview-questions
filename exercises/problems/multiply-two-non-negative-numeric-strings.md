@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[multiplyStrings('2','3'), multiplyStrings('123','456')];
+[multiplyStrings('2', '3'), multiplyStrings('123', '456')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function multiplyStrings(a, b) {
-  if(a==='0'||b==='0') return '0'; const res=new Array(a.length+b.length).fill(0); for(let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--){ const p=(+a[i])*(+b[j])+res[i+j+1]; res[i+j+1]=p%10; res[i+j]+=Math.floor(p/10); } while(res[0]===0) res.shift(); return res.join('');
+  if (a === '0' || b === '0') return '0';
+  const res = new Array(a.length + b.length).fill(0);
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) {
+      const p = +a[i] * +b[j] + res[i + j + 1];
+      res[i + j + 1] = p % 10;
+      res[i + j] += Math.floor(p / 10);
+    }
+  while (res[0] === 0) res.shift();
+  return res.join('');
 }
 
 module.exports = { multiplyStrings };
@@ -45,7 +55,7 @@ module.exports = { multiplyStrings };
 - **Standard example case**
 
   ```js
-  return [multiplyStrings('2','3'), multiplyStrings('123','456')];
+  return [multiplyStrings('2', '3'), multiplyStrings('123', '456')];
   ```
 
   Expected: `["6","56088"]`
@@ -53,7 +63,7 @@ module.exports = { multiplyStrings };
 - **Alternate test case**
 
   ```js
-  return multiplyStrings('0','999');
+  return multiplyStrings('0', '999');
   ```
 
   Expected: `"0"`
@@ -61,7 +71,7 @@ module.exports = { multiplyStrings };
 - **Edge/boundary case**
 
   ```js
-  return multiplyStrings('99','99');
+  return multiplyStrings('99', '99');
   ```
 
   Expected: `"9801"`

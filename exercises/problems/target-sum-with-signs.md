@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findTargetSumWays([1,1,1,1,1], 3);
+findTargetSumWays([1, 1, 1, 1, 1], 3);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function findTargetSumWays(nums, target) {
-  let dp=new Map([[0,1]]); for(const n of nums){ const next=new Map(); for(const [s,cnt] of dp){ next.set(s+n,(next.get(s+n)||0)+cnt); next.set(s-n,(next.get(s-n)||0)+cnt); } dp=next; } return dp.get(target)||0;
+  let dp = new Map([[0, 1]]);
+  for (const n of nums) {
+    const next = new Map();
+    for (const [s, cnt] of dp) {
+      next.set(s + n, (next.get(s + n) || 0) + cnt);
+      next.set(s - n, (next.get(s - n) || 0) + cnt);
+    }
+    dp = next;
+  }
+  return dp.get(target) || 0;
 }
 
 module.exports = { findTargetSumWays };
@@ -45,7 +55,7 @@ module.exports = { findTargetSumWays };
 - **Standard example case**
 
   ```js
-  return findTargetSumWays([1,1,1,1,1], 3);
+  return findTargetSumWays([1, 1, 1, 1, 1], 3);
   ```
 
   Expected: `5`

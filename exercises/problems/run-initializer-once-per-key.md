@@ -27,8 +27,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let c=0; const f = onceByKey((k)=>{c++; return k.toUpperCase();}); return [f('a'), f('a'), f('b'), c];
+let c = 0;
+const f = onceByKey((k) => {
+  c++;
+  return k.toUpperCase();
+});
+return [f('a'), f('a'), f('b'), c];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +45,11 @@ Expected output:
 
 ```js
 function onceByKey(fn) {
-  const seen = new Map(); return (k, ...rest) => { if (!seen.has(k)) seen.set(k, fn(k, ...rest)); return seen.get(k); };
+  const seen = new Map();
+  return (k, ...rest) => {
+    if (!seen.has(k)) seen.set(k, fn(k, ...rest));
+    return seen.get(k);
+  };
 }
 
 module.exports = { onceByKey };
@@ -50,7 +60,12 @@ module.exports = { onceByKey };
 - **Handles standard input case**
 
   ```js
-  let c=0; const f = onceByKey((k)=>{c++; return k.toUpperCase();}); return [f('a'), f('a'), f('b'), c];
+  let c = 0;
+  const f = onceByKey((k) => {
+    c++;
+    return k.toUpperCase();
+  });
+  return [f('a'), f('a'), f('b'), c];
   ```
 
   Expected: `["A","A","B",2]`
@@ -58,7 +73,8 @@ module.exports = { onceByKey };
 - **Handles alternate/edge case**
 
   ```js
-  const f = onceByKey(()=>null); return [f('x'), f('x')];
+  const f = onceByKey(() => null);
+  return [f('x'), f('x')];
   ```
 
   Expected: `[null,null]`
@@ -66,7 +82,7 @@ module.exports = { onceByKey };
 - **Handles minimal/empty case**
 
   ```js
-  return onceByKey(k=>k)('ok');
+  return onceByKey((k) => k)('ok');
   ```
 
   Expected: `"ok"`

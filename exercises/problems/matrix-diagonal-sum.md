@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-diagonalSum([[1,2,3],[4,5,6],[7,8,9]]);
+diagonalSum([
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,13 @@ Expected output:
 
 ```js
 function diagonalSum(m) {
-  let s=0, n=m.length; for(let i=0;i<n;i++){ s+=m[i][i]; if(i!==n-1-i) s+=m[i][n-1-i]; } return s;
+  let s = 0,
+    n = m.length;
+  for (let i = 0; i < n; i++) {
+    s += m[i][i];
+    if (i !== n - 1 - i) s += m[i][n - 1 - i];
+  }
+  return s;
 }
 
 module.exports = { diagonalSum };
@@ -45,7 +56,11 @@ module.exports = { diagonalSum };
 - **Standard example case**
 
   ```js
-  return diagonalSum([[1,2,3],[4,5,6],[7,8,9]]);
+  return diagonalSum([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9],
+  ]);
   ```
 
   Expected: `25`
@@ -53,7 +68,12 @@ module.exports = { diagonalSum };
 - **Alternate test case**
 
   ```js
-  return diagonalSum([[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]]);
+  return diagonalSum([
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+    [1, 1, 1, 1],
+  ]);
   ```
 
   Expected: `8`

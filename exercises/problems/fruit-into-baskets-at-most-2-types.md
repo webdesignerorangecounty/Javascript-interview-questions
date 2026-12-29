@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-totalFruit([1,2,3,2,2]);
+totalFruit([1, 2, 3, 2, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,19 @@ Expected output:
 
 ```js
 function totalFruit(fruits) {
-  const map=new Map(); let l=0,best=0; for(let r=0;r<fruits.length;r++){ map.set(fruits[r],(map.get(fruits[r])||0)+1); while(map.size>2){ const v=fruits[l++]; map.set(v,map.get(v)-1); if(!map.get(v)) map.delete(v); } best=Math.max(best,r-l+1); } return best;
+  const map = new Map();
+  let l = 0,
+    best = 0;
+  for (let r = 0; r < fruits.length; r++) {
+    map.set(fruits[r], (map.get(fruits[r]) || 0) + 1);
+    while (map.size > 2) {
+      const v = fruits[l++];
+      map.set(v, map.get(v) - 1);
+      if (!map.get(v)) map.delete(v);
+    }
+    best = Math.max(best, r - l + 1);
+  }
+  return best;
 }
 
 module.exports = { totalFruit };
@@ -45,7 +58,7 @@ module.exports = { totalFruit };
 - **Standard example case**
 
   ```js
-  return totalFruit([1,2,3,2,2]);
+  return totalFruit([1, 2, 3, 2, 2]);
   ```
 
   Expected: `4`
@@ -53,7 +66,7 @@ module.exports = { totalFruit };
 - **Alternate test case**
 
   ```js
-  return totalFruit([0,1,2,2]);
+  return totalFruit([0, 1, 2, 2]);
   ```
 
   Expected: `3`

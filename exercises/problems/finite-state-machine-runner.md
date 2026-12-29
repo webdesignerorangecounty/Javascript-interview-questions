@@ -27,8 +27,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const m = createMachine({initial:'idle', states:{idle:{on:{FETCH:'loading'}}, loading:{on:{OK:'done'}}}}); return [m.get(), m.send('FETCH'), m.send('NOOP'), m.send('OK')];
+const m = createMachine({
+  initial: 'idle',
+  states: { idle: { on: { FETCH: 'loading' } }, loading: { on: { OK: 'done' } } },
+});
+return [m.get(), m.send('FETCH'), m.send('NOOP'), m.send('OK')];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +44,15 @@ Expected output:
 
 ```js
 function createMachine(config) {
-  let state = config.initial; return { get: ()=>state, send: (ev)=>{ const next = config.states[state]?.on?.[ev]; if (next) state = next; return state; } };
+  let state = config.initial;
+  return {
+    get: () => state,
+    send: (ev) => {
+      const next = config.states[state]?.on?.[ev];
+      if (next) state = next;
+      return state;
+    },
+  };
 }
 
 module.exports = { createMachine };
@@ -50,7 +63,11 @@ module.exports = { createMachine };
 - **Handles standard input case**
 
   ```js
-  const m = createMachine({initial:'idle', states:{idle:{on:{FETCH:'loading'}}, loading:{on:{OK:'done'}}}}); return [m.get(), m.send('FETCH'), m.send('NOOP'), m.send('OK')];
+  const m = createMachine({
+    initial: 'idle',
+    states: { idle: { on: { FETCH: 'loading' } }, loading: { on: { OK: 'done' } } },
+  });
+  return [m.get(), m.send('FETCH'), m.send('NOOP'), m.send('OK')];
   ```
 
   Expected: `["idle","loading","loading","done"]`
@@ -58,7 +75,11 @@ module.exports = { createMachine };
 - **Handles alternate/edge case**
 
   ```js
-  const m = createMachine({initial:'off', states:{off:{on:{TOGGLE:'on'}}, on:{on:{TOGGLE:'off'}}}}); return [m.send('TOGGLE'), m.send('TOGGLE')];
+  const m = createMachine({
+    initial: 'off',
+    states: { off: { on: { TOGGLE: 'on' } }, on: { on: { TOGGLE: 'off' } } },
+  });
+  return [m.send('TOGGLE'), m.send('TOGGLE')];
   ```
 
   Expected: `["on","off"]`
@@ -66,7 +87,8 @@ module.exports = { createMachine };
 - **Handles minimal/empty case**
 
   ```js
-  const m = createMachine({initial:'a', states:{a:{}}}); return m.send('X');
+  const m = createMachine({ initial: 'a', states: { a: {} } });
+  return m.send('X');
   ```
 
   Expected: `"a"`

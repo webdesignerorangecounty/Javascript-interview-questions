@@ -5,11 +5,13 @@ function myPromiseAll(promises) {
     const results = new Array(items.length);
     let completed = 0;
     items.forEach((p, index) => {
-      Promise.resolve(p).then((val) => {
-        results[index] = val;
-        completed += 1;
-        if (completed === items.length) resolve(results);
-      }).catch(reject);
+      Promise.resolve(p)
+        .then((val) => {
+          results[index] = val;
+          completed += 1;
+          if (completed === items.length) resolve(results);
+        })
+        .catch(reject);
     });
   });
 }

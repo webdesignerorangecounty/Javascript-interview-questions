@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-cleanObject({a:1, b:null, c:undefined, d:0, e:''});
+cleanObject({ a: 1, b: null, c: undefined, d: 0, e: '' });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function cleanObject(obj) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) if (v !== null && v !== undefined) out[k] = v; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj))
+    if (v !== null && v !== undefined) out[k] = v;
+  return out;
 }
 
 module.exports = { cleanObject };
@@ -50,7 +54,7 @@ module.exports = { cleanObject };
 - **Handles standard input case**
 
   ```js
-  return cleanObject({a:1, b:null, c:undefined, d:0, e:''});
+  return cleanObject({ a: 1, b: null, c: undefined, d: 0, e: '' });
   ```
 
   Expected: `{"a":1,"d":0,"e":""}`
@@ -58,7 +62,7 @@ module.exports = { cleanObject };
 - **Handles alternate/edge case**
 
   ```js
-  return cleanObject({x:null});
+  return cleanObject({ x: null });
   ```
 
   Expected: `{}`

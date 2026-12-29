@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-destCity([['London','New York'],['New York','Lima'],['Lima','Sao Paulo']]);
+destCity([
+  ['London', 'New York'],
+  ['New York', 'Lima'],
+  ['Lima', 'Sao Paulo'],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,9 @@ Expected output:
 
 ```js
 function destCity(paths) {
-  const from=new Set(paths.map(p=>p[0])); for(const [,to] of paths) if(!from.has(to)) return to; return '';
+  const from = new Set(paths.map((p) => p[0]));
+  for (const [, to] of paths) if (!from.has(to)) return to;
+  return '';
 }
 
 module.exports = { destCity };
@@ -45,7 +52,11 @@ module.exports = { destCity };
 - **Standard example case**
 
   ```js
-  return destCity([['London','New York'],['New York','Lima'],['Lima','Sao Paulo']]);
+  return destCity([
+    ['London', 'New York'],
+    ['New York', 'Lima'],
+    ['Lima', 'Sao Paulo'],
+  ]);
   ```
 
   Expected: `"Sao Paulo"`
@@ -53,7 +64,11 @@ module.exports = { destCity };
 - **Alternate test case**
 
   ```js
-  return destCity([['B','C'],['D','B'],['C','A']]);
+  return destCity([
+    ['B', 'C'],
+    ['D', 'B'],
+    ['C', 'A'],
+  ]);
   ```
 
   Expected: `"A"`
@@ -61,7 +76,7 @@ module.exports = { destCity };
 - **Edge/boundary case**
 
   ```js
-  return destCity([['A','Z']]);
+  return destCity([['A', 'Z']]);
   ```
 
   Expected: `"Z"`

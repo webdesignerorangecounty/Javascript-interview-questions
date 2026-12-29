@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-drop([1,2,3], 2);
+drop([1, 2, 3], 2);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +51,7 @@ module.exports = { drop };
 - **Handles standard input case**
 
   ```js
-  return drop([1,2,3], 2);
+  return drop([1, 2, 3], 2);
   ```
 
   Expected: `[3]`
@@ -58,7 +59,7 @@ module.exports = { drop };
 - **Handles alternate/edge case**
 
   ```js
-  return drop([1,2], 0);
+  return drop([1, 2], 0);
   ```
 
   Expected: `[1,2]`

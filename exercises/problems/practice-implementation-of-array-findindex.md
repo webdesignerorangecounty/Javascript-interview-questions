@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myFindIndex([10,20,30], x=>x>15);
+myFindIndex([10, 20, 30], (x) => x > 15);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function myFindIndex(arr, pred) {
-  for (let i=0;i<arr.length;i++) if (pred(arr[i], i, arr)) return i; return -1;
+  for (let i = 0; i < arr.length; i++) if (pred(arr[i], i, arr)) return i;
+  return -1;
 }
 
 module.exports = { myFindIndex };
@@ -50,7 +52,7 @@ module.exports = { myFindIndex };
 - **Handles standard input case**
 
   ```js
-  return myFindIndex([10,20,30], x=>x>15);
+  return myFindIndex([10, 20, 30], (x) => x > 15);
   ```
 
   Expected: `1`
@@ -58,7 +60,7 @@ module.exports = { myFindIndex };
 - **Handles alternate/edge case**
 
   ```js
-  return myFindIndex([1,2], x=>x>9);
+  return myFindIndex([1, 2], (x) => x > 9);
   ```
 
   Expected: `-1`
@@ -66,7 +68,7 @@ module.exports = { myFindIndex };
 - **Handles minimal/empty case**
 
   ```js
-  return myFindIndex([], ()=>true);
+  return myFindIndex([], () => true);
   ```
 
   Expected: `-1`

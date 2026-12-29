@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-differenceOfSum([1,15,6,3]);
+differenceOfSum([1, 15, 6, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function differenceOfSum(nums) {
-  let es=0, ds=0; for(let n of nums){ es+=n; while(n>0){ds+=n%10; n=Math.floor(n/10);} } return Math.abs(es-ds);
+  let es = 0,
+    ds = 0;
+  for (let n of nums) {
+    es += n;
+    while (n > 0) {
+      ds += n % 10;
+      n = Math.floor(n / 10);
+    }
+  }
+  return Math.abs(es - ds);
 }
 
 module.exports = { differenceOfSum };
@@ -45,7 +55,7 @@ module.exports = { differenceOfSum };
 - **Standard example case**
 
   ```js
-  return differenceOfSum([1,15,6,3]);
+  return differenceOfSum([1, 15, 6, 3]);
   ```
 
   Expected: `9`
@@ -53,7 +63,7 @@ module.exports = { differenceOfSum };
 - **Alternate test case**
 
   ```js
-  return differenceOfSum([1,2,3,4]);
+  return differenceOfSum([1, 2, 3, 4]);
   ```
 
   Expected: `0`

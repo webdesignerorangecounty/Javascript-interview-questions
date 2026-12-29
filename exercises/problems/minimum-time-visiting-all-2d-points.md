@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minTimeToVisitAllPoints([[1,1],[3,4],[-1,0]]);
+minTimeToVisitAllPoints([
+  [1, 1],
+  [3, 4],
+  [-1, 0],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,13 @@ Expected output:
 
 ```js
 function minTimeToVisitAllPoints(pts) {
-  let t=0; for(let i=1;i<pts.length;i++) t+=Math.max(Math.abs(pts[i][0]-pts[i-1][0]), Math.abs(pts[i][1]-pts[i-1][1])); return t;
+  let t = 0;
+  for (let i = 1; i < pts.length; i++)
+    t += Math.max(
+      Math.abs(pts[i][0] - pts[i - 1][0]),
+      Math.abs(pts[i][1] - pts[i - 1][1])
+    );
+  return t;
 }
 
 module.exports = { minTimeToVisitAllPoints };
@@ -45,7 +56,11 @@ module.exports = { minTimeToVisitAllPoints };
 - **Standard example case**
 
   ```js
-  return minTimeToVisitAllPoints([[1,1],[3,4],[-1,0]]);
+  return minTimeToVisitAllPoints([
+    [1, 1],
+    [3, 4],
+    [-1, 0],
+  ]);
   ```
 
   Expected: `7`
@@ -53,7 +68,10 @@ module.exports = { minTimeToVisitAllPoints };
 - **Alternate test case**
 
   ```js
-  return minTimeToVisitAllPoints([[3,2],[-2,2]]);
+  return minTimeToVisitAllPoints([
+    [3, 2],
+    [-2, 2],
+  ]);
   ```
 
   Expected: `5`
@@ -61,7 +79,7 @@ module.exports = { minTimeToVisitAllPoints };
 - **Edge/boundary case**
 
   ```js
-  return minTimeToVisitAllPoints([[0,0]]);
+  return minTimeToVisitAllPoints([[0, 0]]);
   ```
 
   Expected: `0`

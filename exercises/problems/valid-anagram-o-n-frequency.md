@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[isAnagram('anagram','nagaram'), isAnagram('rat','car')];
+[isAnagram('anagram', 'nagaram'), isAnagram('rat', 'car')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function isAnagram(s, t) {
-  if(s.length!==t.length) return false; const cnt={}; for(const c of s) cnt[c]=(cnt[c]||0)+1; for(const c of t){ if(!cnt[c]) return false; cnt[c]--; } return true;
+  if (s.length !== t.length) return false;
+  const cnt = {};
+  for (const c of s) cnt[c] = (cnt[c] || 0) + 1;
+  for (const c of t) {
+    if (!cnt[c]) return false;
+    cnt[c]--;
+  }
+  return true;
 }
 
 module.exports = { isAnagram };
@@ -45,7 +53,7 @@ module.exports = { isAnagram };
 - **Standard example case**
 
   ```js
-  return [isAnagram('anagram','nagaram'), isAnagram('rat','car')];
+  return [isAnagram('anagram', 'nagaram'), isAnagram('rat', 'car')];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +61,7 @@ module.exports = { isAnagram };
 - **Alternate test case**
 
   ```js
-  return isAnagram('a','ab');
+  return isAnagram('a', 'ab');
   ```
 
   Expected: `false`
@@ -61,7 +69,7 @@ module.exports = { isAnagram };
 - **Edge/boundary case**
 
   ```js
-  return isAnagram('','');
+  return isAnagram('', '');
   ```
 
   Expected: `true`

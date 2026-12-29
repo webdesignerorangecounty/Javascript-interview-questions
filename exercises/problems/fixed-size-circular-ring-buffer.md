@@ -27,8 +27,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const r = createRingBuffer(3); r.write(1); r.write(2); r.write(3); r.write(4); return r.items();
+const r = createRingBuffer(3);
+r.write(1);
+r.write(2);
+r.write(3);
+r.write(4);
+return r.items();
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +45,14 @@ Expected output:
 
 ```js
 function createRingBuffer(cap) {
-  const buf = []; return { write(v){ if(buf.length>=cap) buf.shift(); buf.push(v); }, items: ()=>[...buf] };
+  const buf = [];
+  return {
+    write(v) {
+      if (buf.length >= cap) buf.shift();
+      buf.push(v);
+    },
+    items: () => [...buf],
+  };
 }
 
 module.exports = { createRingBuffer };
@@ -50,7 +63,12 @@ module.exports = { createRingBuffer };
 - **Handles standard input case**
 
   ```js
-  const r = createRingBuffer(3); r.write(1); r.write(2); r.write(3); r.write(4); return r.items();
+  const r = createRingBuffer(3);
+  r.write(1);
+  r.write(2);
+  r.write(3);
+  r.write(4);
+  return r.items();
   ```
 
   Expected: `[2,3,4]`
@@ -58,7 +76,9 @@ module.exports = { createRingBuffer };
 - **Handles alternate/edge case**
 
   ```js
-  const r = createRingBuffer(2); r.write('a'); return r.items();
+  const r = createRingBuffer(2);
+  r.write('a');
+  return r.items();
   ```
 
   Expected: `["a"]`

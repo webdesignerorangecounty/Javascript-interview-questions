@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [maximum69Number(9669), maximum69Number(9996), maximum69Number(9999)];
 ```
+
 Expected output:
 
 ```text

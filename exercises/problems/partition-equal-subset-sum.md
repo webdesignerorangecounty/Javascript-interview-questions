@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-canPartition([1,5,11,5]);
+canPartition([1, 5, 11, 5]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ true
 
 ```js
 function canPartition(nums) {
-  const sum=nums.reduce((a,b)=>a+b,0); if(sum%2) return false; const t=sum/2, dp=new Set([0]); for(const n of nums) for(const v of [...dp]) if(v+n<=t) dp.add(v+n); return dp.has(t);
+  const sum = nums.reduce((a, b) => a + b, 0);
+  if (sum % 2) return false;
+  const t = sum / 2,
+    dp = new Set([0]);
+  for (const n of nums) for (const v of [...dp]) if (v + n <= t) dp.add(v + n);
+  return dp.has(t);
 }
 
 module.exports = { canPartition };
@@ -45,7 +51,7 @@ module.exports = { canPartition };
 - **Standard example case**
 
   ```js
-  return canPartition([1,5,11,5]);
+  return canPartition([1, 5, 11, 5]);
   ```
 
   Expected: `true`
@@ -53,7 +59,7 @@ module.exports = { canPartition };
 - **Alternate test case**
 
   ```js
-  return canPartition([1,2,3,5]);
+  return canPartition([1, 2, 3, 5]);
   ```
 
   Expected: `false`
@@ -61,7 +67,7 @@ module.exports = { canPartition };
 - **Edge/boundary case**
 
   ```js
-  return canPartition([2,2]);
+  return canPartition([2, 2]);
   ```
 
   Expected: `true`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-shufflePairs([2,5,1,3,4,7], 3);
+shufflePairs([2, 5, 1, 3, 4, 7], 3);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function shufflePairs(nums, n) {
-  const out=[]; for(let i=0;i<n;i++) out.push(nums[i], nums[i+n]); return out;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(nums[i], nums[i + n]);
+  return out;
 }
 
 module.exports = { shufflePairs };
@@ -45,7 +48,7 @@ module.exports = { shufflePairs };
 - **Standard example case**
 
   ```js
-  return shufflePairs([2,5,1,3,4,7], 3);
+  return shufflePairs([2, 5, 1, 3, 4, 7], 3);
   ```
 
   Expected: `[2,3,5,4,1,7]`
@@ -53,7 +56,7 @@ module.exports = { shufflePairs };
 - **Alternate test case**
 
   ```js
-  return shufflePairs([1,2,3,4,4,3,2,1], 4);
+  return shufflePairs([1, 2, 3, 4, 4, 3, 2, 1], 4);
   ```
 
   Expected: `[1,4,2,3,3,2,4,1]`
@@ -61,7 +64,7 @@ module.exports = { shufflePairs };
 - **Edge/boundary case**
 
   ```js
-  return shufflePairs([1,1], 1);
+  return shufflePairs([1, 1], 1);
   ```
 
   Expected: `[1,1]`

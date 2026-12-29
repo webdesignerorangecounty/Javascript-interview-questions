@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-decodeXor([1,2,3], 1);
+decodeXor([1, 2, 3], 1);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function decodeXor(enc, first) {
-  const res=[first]; for(const x of enc) res.push(res[res.length-1]^x); return res;
+  const res = [first];
+  for (const x of enc) res.push(res[res.length - 1] ^ x);
+  return res;
 }
 
 module.exports = { decodeXor };
@@ -45,7 +48,7 @@ module.exports = { decodeXor };
 - **Standard example case**
 
   ```js
-  return decodeXor([1,2,3], 1);
+  return decodeXor([1, 2, 3], 1);
   ```
 
   Expected: `[1,0,2,1]`
@@ -53,7 +56,7 @@ module.exports = { decodeXor };
 - **Alternate test case**
 
   ```js
-  return decodeXor([6,2,7,3], 4);
+  return decodeXor([6, 2, 7, 3], 4);
   ```
 
   Expected: `[4,2,0,7,4]`

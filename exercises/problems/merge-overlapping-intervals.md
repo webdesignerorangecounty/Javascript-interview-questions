@@ -22,8 +22,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mergeIntervals([[1,3],[2,6],[8,10],[15,18]]);
+mergeIntervals([
+  [1, 3],
+  [2, 6],
+  [8, 10],
+  [15, 18],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +40,15 @@ Expected output:
 
 ```js
 function mergeIntervals(intervals) {
-  if(!intervals.length) return []; const s=[...intervals].sort((a,b)=>a[0]-b[0]); const out=[s[0].slice()]; for(let i=1;i<s.length;i++){ const last=out[out.length-1]; if(s[i][0]<=last[1]) last[1]=Math.max(last[1], s[i][1]); else out.push(s[i].slice()); } return out;
+  if (!intervals.length) return [];
+  const s = [...intervals].sort((a, b) => a[0] - b[0]);
+  const out = [s[0].slice()];
+  for (let i = 1; i < s.length; i++) {
+    const last = out[out.length - 1];
+    if (s[i][0] <= last[1]) last[1] = Math.max(last[1], s[i][1]);
+    else out.push(s[i].slice());
+  }
+  return out;
 }
 
 module.exports = { mergeIntervals };
@@ -45,7 +59,12 @@ module.exports = { mergeIntervals };
 - **Standard example case**
 
   ```js
-  return mergeIntervals([[1,3],[2,6],[8,10],[15,18]]);
+  return mergeIntervals([
+    [1, 3],
+    [2, 6],
+    [8, 10],
+    [15, 18],
+  ]);
   ```
 
   Expected: `[[1,6],[8,10],[15,18]]`
@@ -53,7 +72,10 @@ module.exports = { mergeIntervals };
 - **Alternate test case**
 
   ```js
-  return mergeIntervals([[1,4],[4,5]]);
+  return mergeIntervals([
+    [1, 4],
+    [4, 5],
+  ]);
   ```
 
   Expected: `[[1,5]]`

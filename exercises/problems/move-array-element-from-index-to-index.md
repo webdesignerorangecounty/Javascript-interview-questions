@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-moveItem(['a','b','c','d'], 0, 2);
+moveItem(['a', 'b', 'c', 'd'], 0, 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function moveItem(arr, from, to) {
-  const copy = [...arr]; const [item] = copy.splice(from, 1); copy.splice(to, 0, item); return copy;
+  const copy = [...arr];
+  const [item] = copy.splice(from, 1);
+  copy.splice(to, 0, item);
+  return copy;
 }
 
 module.exports = { moveItem };
@@ -50,7 +54,7 @@ module.exports = { moveItem };
 - **Handles standard input case**
 
   ```js
-  return moveItem(['a','b','c','d'], 0, 2);
+  return moveItem(['a', 'b', 'c', 'd'], 0, 2);
   ```
 
   Expected: `["b","c","a","d"]`
@@ -58,7 +62,7 @@ module.exports = { moveItem };
 - **Handles alternate/edge case**
 
   ```js
-  return moveItem([1,2,3], 2, 0);
+  return moveItem([1, 2, 3], 2, 0);
   ```
 
   Expected: `[3,1,2]`
@@ -66,7 +70,7 @@ module.exports = { moveItem };
 - **Handles minimal/empty case**
 
   ```js
-  return moveItem([1,2], 1, 1);
+  return moveItem([1, 2], 1, 1);
   ```
 
   Expected: `[1,2]`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-asteroidCollision([5,10,-5]);
+asteroidCollision([5, 10, -5]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,19 @@ Expected output:
 
 ```js
 function asteroidCollision(asts) {
-  const st=[]; for(const a of asts){ let alive=true; while(alive && a<0 && st.length && st[st.length-1]>0){ if(st[st.length-1]<-a) st.pop(); else if(st[st.length-1]===-a){ st.pop(); alive=false; } else alive=false; } if(alive) st.push(a); } return st;
+  const st = [];
+  for (const a of asts) {
+    let alive = true;
+    while (alive && a < 0 && st.length && st[st.length - 1] > 0) {
+      if (st[st.length - 1] < -a) st.pop();
+      else if (st[st.length - 1] === -a) {
+        st.pop();
+        alive = false;
+      } else alive = false;
+    }
+    if (alive) st.push(a);
+  }
+  return st;
 }
 
 module.exports = { asteroidCollision };
@@ -45,7 +58,7 @@ module.exports = { asteroidCollision };
 - **Standard example case**
 
   ```js
-  return asteroidCollision([5,10,-5]);
+  return asteroidCollision([5, 10, -5]);
   ```
 
   Expected: `[5,10]`
@@ -53,7 +66,7 @@ module.exports = { asteroidCollision };
 - **Alternate test case**
 
   ```js
-  return asteroidCollision([8,-8]);
+  return asteroidCollision([8, -8]);
   ```
 
   Expected: `[]`
@@ -61,7 +74,7 @@ module.exports = { asteroidCollision };
 - **Edge/boundary case**
 
   ```js
-  return asteroidCollision([10,2,-5]);
+  return asteroidCollision([10, 2, -5]);
   ```
 
   Expected: `[10]`

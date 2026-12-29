@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countBy(['js','react','js'], (x)=>x);
+countBy(['js', 'react', 'js'], (x) => x);
 ```
+
 Expected output:
 
 ```text
@@ -56,7 +57,7 @@ module.exports = { countBy };
 - **Handles standard input case**
 
   ```js
-  return countBy(['js','react','js'], (x)=>x);
+  return countBy(['js', 'react', 'js'], (x) => x);
   ```
 
   Expected: `{"js":2,"react":1}`
@@ -72,7 +73,7 @@ module.exports = { countBy };
 - **Handles minimal/empty case**
 
   ```js
-  return countBy([], (x)=>x);
+  return countBy([], (x) => x);
   ```
 
   Expected: `{}`
@@ -80,7 +81,8 @@ module.exports = { countBy };
 - **Additional boundary regression**
 
   ```js
-  const result=countBy(['constructor','__proto__','constructor'],x=>x); return [result.constructor,result.__proto__];
+  const result = countBy(['constructor', '__proto__', 'constructor'], (x) => x);
+  return [result.constructor, result.__proto__];
   ```
 
   Expected: `[2,1]`

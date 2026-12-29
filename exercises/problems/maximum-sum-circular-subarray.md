@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxSubarraySumCircular([5,-3,5]);
+maxSubarraySumCircular([5, -3, 5]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,19 @@ Expected output:
 
 ```js
 function maxSubarraySumCircular(nums) {
-  let tot=0,curMax=0,maxS=-Infinity,curMin=0,minS=Infinity; for(const n of nums){ curMax=Math.max(curMax+n,n); maxS=Math.max(maxS,curMax); curMin=Math.min(curMin+n,n); minS=Math.min(minS,curMin); tot+=n; } return maxS>0 ? Math.max(maxS, tot-minS) : maxS;
+  let tot = 0,
+    curMax = 0,
+    maxS = -Infinity,
+    curMin = 0,
+    minS = Infinity;
+  for (const n of nums) {
+    curMax = Math.max(curMax + n, n);
+    maxS = Math.max(maxS, curMax);
+    curMin = Math.min(curMin + n, n);
+    minS = Math.min(minS, curMin);
+    tot += n;
+  }
+  return maxS > 0 ? Math.max(maxS, tot - minS) : maxS;
 }
 
 module.exports = { maxSubarraySumCircular };
@@ -45,7 +58,7 @@ module.exports = { maxSubarraySumCircular };
 - **Standard example case**
 
   ```js
-  return maxSubarraySumCircular([5,-3,5]);
+  return maxSubarraySumCircular([5, -3, 5]);
   ```
 
   Expected: `10`
@@ -53,7 +66,7 @@ module.exports = { maxSubarraySumCircular };
 - **Alternate test case**
 
   ```js
-  return maxSubarraySumCircular([1,-2,3,-2]);
+  return maxSubarraySumCircular([1, -2, 3, -2]);
   ```
 
   Expected: `3`
@@ -61,7 +74,7 @@ module.exports = { maxSubarraySumCircular };
 - **Edge/boundary case**
 
   ```js
-  return maxSubarraySumCircular([-3,-2,-3]);
+  return maxSubarraySumCircular([-3, -2, -3]);
   ```
 
   Expected: `-2`

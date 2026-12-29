@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 truncateSentence('Hello how are you Contestant', 4);
 ```
+
 Expected output:
 
 ```text

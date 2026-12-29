@@ -22,8 +22,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-numIslands([['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']]);
+numIslands([
+  ['1', '1', '0', '0'],
+  ['1', '1', '0', '0'],
+  ['0', '0', '1', '0'],
+  ['0', '0', '0', '1'],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +40,24 @@ Expected output:
 
 ```js
 function numIslands(grid) {
-  const g=grid.map(r=>[...r]); let cnt=0; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!=='1') return; g[r][c]='0'; dfs(r+1,c);dfs(r-1,c);dfs(r,c+1);dfs(r,c-1); } for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]==='1'){cnt++; dfs(r,c);} return cnt;
+  const g = grid.map((r) => [...r]);
+  let cnt = 0;
+  function dfs(r, c) {
+    if (r < 0 || c < 0 || r >= g.length || c >= g[0].length || g[r][c] !== '1')
+      return;
+    g[r][c] = '0';
+    dfs(r + 1, c);
+    dfs(r - 1, c);
+    dfs(r, c + 1);
+    dfs(r, c - 1);
+  }
+  for (let r = 0; r < g.length; r++)
+    for (let c = 0; c < g[0].length; c++)
+      if (g[r][c] === '1') {
+        cnt++;
+        dfs(r, c);
+      }
+  return cnt;
 }
 
 module.exports = { numIslands };
@@ -45,7 +68,12 @@ module.exports = { numIslands };
 - **Standard example case**
 
   ```js
-  return numIslands([['1','1','0','0'],['1','1','0','0'],['0','0','1','0'],['0','0','0','1']]);
+  return numIslands([
+    ['1', '1', '0', '0'],
+    ['1', '1', '0', '0'],
+    ['0', '0', '1', '0'],
+    ['0', '0', '0', '1'],
+  ]);
   ```
 
   Expected: `3`
@@ -53,7 +81,7 @@ module.exports = { numIslands };
 - **Alternate test case**
 
   ```js
-  return numIslands([['0','0']]);
+  return numIslands([['0', '0']]);
   ```
 
   Expected: `0`

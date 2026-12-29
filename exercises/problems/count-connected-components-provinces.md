@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findProvinces([[1,1,0],[1,1,0],[0,0,1]]);
+findProvinces([
+  [1, 1, 0],
+  [1, 1, 0],
+  [0, 0, 1],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,19 @@ Expected output:
 
 ```js
 function findProvinces(mat) {
-  const n=mat.length, seen=new Set(); let cnt=0; function dfs(i){ seen.add(i); for(let j=0;j<n;j++) if(mat[i][j]&&!seen.has(j)) dfs(j); } for(let i=0;i<n;i++) if(!seen.has(i)){cnt++; dfs(i);} return cnt;
+  const n = mat.length,
+    seen = new Set();
+  let cnt = 0;
+  function dfs(i) {
+    seen.add(i);
+    for (let j = 0; j < n; j++) if (mat[i][j] && !seen.has(j)) dfs(j);
+  }
+  for (let i = 0; i < n; i++)
+    if (!seen.has(i)) {
+      cnt++;
+      dfs(i);
+    }
+  return cnt;
 }
 
 module.exports = { findProvinces };
@@ -45,7 +62,11 @@ module.exports = { findProvinces };
 - **Standard example case**
 
   ```js
-  return findProvinces([[1,1,0],[1,1,0],[0,0,1]]);
+  return findProvinces([
+    [1, 1, 0],
+    [1, 1, 0],
+    [0, 0, 1],
+  ]);
   ```
 
   Expected: `2`
@@ -53,7 +74,11 @@ module.exports = { findProvinces };
 - **Alternate test case**
 
   ```js
-  return findProvinces([[1,0,0],[0,1,0],[0,0,1]]);
+  return findProvinces([
+    [1, 0, 0],
+    [0, 1, 0],
+    [0, 0, 1],
+  ]);
   ```
 
   Expected: `3`

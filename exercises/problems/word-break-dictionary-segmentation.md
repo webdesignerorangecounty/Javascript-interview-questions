@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-wordBreak('leetcode', ['leet','code']);
+wordBreak('leetcode', ['leet', 'code']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ true
 
 ```js
 function wordBreak(s, wordDict) {
-  const set=new Set(wordDict), dp=new Array(s.length+1).fill(false); dp[0]=true; for(let i=1;i<=s.length;i++) for(let j=0;j<i;j++) if(dp[j]&&set.has(s.slice(j,i))){dp[i]=true; break;} return dp[s.length];
+  const set = new Set(wordDict),
+    dp = new Array(s.length + 1).fill(false);
+  dp[0] = true;
+  for (let i = 1; i <= s.length; i++)
+    for (let j = 0; j < i; j++)
+      if (dp[j] && set.has(s.slice(j, i))) {
+        dp[i] = true;
+        break;
+      }
+  return dp[s.length];
 }
 
 module.exports = { wordBreak };
@@ -45,7 +55,7 @@ module.exports = { wordBreak };
 - **Standard example case**
 
   ```js
-  return wordBreak('leetcode', ['leet','code']);
+  return wordBreak('leetcode', ['leet', 'code']);
   ```
 
   Expected: `true`
@@ -53,7 +63,7 @@ module.exports = { wordBreak };
 - **Alternate test case**
 
   ```js
-  return wordBreak('catsandog', ['cats','dog','sand','and','cat']);
+  return wordBreak('catsandog', ['cats', 'dog', 'sand', 'and', 'cat']);
   ```
 
   Expected: `false`
@@ -61,7 +71,7 @@ module.exports = { wordBreak };
 - **Edge/boundary case**
 
   ```js
-  return wordBreak('applepenapple', ['apple','pen']);
+  return wordBreak('applepenapple', ['apple', 'pen']);
   ```
 
   Expected: `true`

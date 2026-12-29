@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[longestMountain([2,1,4,7,3,2,5]), longestMountain([2,2,2])];
+[longestMountain([2, 1, 4, 7, 3, 2, 5]), longestMountain([2, 2, 2])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,19 @@ Expected output:
 
 ```js
 function longestMountain(a) {
-  let best=0, i=1; while(i<a.length-1){ if(a[i]>a[i-1]&&a[i]>a[i+1]){ let l=i-1,r=i+1; while(l>0&&a[l]>a[l-1])l--; while(r<a.length-1&&a[r]>a[r+1])r++; best=Math.max(best,r-l+1); i=r+1; } else i++; } return best;
+  let best = 0,
+    i = 1;
+  while (i < a.length - 1) {
+    if (a[i] > a[i - 1] && a[i] > a[i + 1]) {
+      let l = i - 1,
+        r = i + 1;
+      while (l > 0 && a[l] > a[l - 1]) l--;
+      while (r < a.length - 1 && a[r] > a[r + 1]) r++;
+      best = Math.max(best, r - l + 1);
+      i = r + 1;
+    } else i++;
+  }
+  return best;
 }
 
 module.exports = { longestMountain };
@@ -45,7 +58,7 @@ module.exports = { longestMountain };
 - **Standard example case**
 
   ```js
-  return [longestMountain([2,1,4,7,3,2,5]), longestMountain([2,2,2])];
+  return [longestMountain([2, 1, 4, 7, 3, 2, 5]), longestMountain([2, 2, 2])];
   ```
 
   Expected: `[5,0]`
@@ -53,7 +66,7 @@ module.exports = { longestMountain };
 - **Alternate test case**
 
   ```js
-  return longestMountain([0,1,2,3,4,5,4,3,2,1,0]);
+  return longestMountain([0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0]);
   ```
 
   Expected: `11`
@@ -61,7 +74,7 @@ module.exports = { longestMountain };
 - **Edge/boundary case**
 
   ```js
-  return longestMountain([1,2]);
+  return longestMountain([1, 2]);
   ```
 
   Expected: `0`

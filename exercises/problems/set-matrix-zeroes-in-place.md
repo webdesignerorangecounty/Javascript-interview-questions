@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-setZeroes([[1,1,1],[1,0,1],[1,1,1]]);
+setZeroes([
+  [1, 1, 1],
+  [1, 0, 1],
+  [1, 1, 1],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,18 @@ Expected output:
 
 ```js
 function setZeroes(m) {
-  const rows=new Set(), cols=new Set(); for(let r=0;r<m.length;r++) for(let c=0;c<m[0].length;c++) if(m[r][c]===0){rows.add(r);cols.add(c);} for(let r=0;r<m.length;r++) for(let c=0;c<m[0].length;c++) if(rows.has(r)||cols.has(c)) m[r][c]=0; return m;
+  const rows = new Set(),
+    cols = new Set();
+  for (let r = 0; r < m.length; r++)
+    for (let c = 0; c < m[0].length; c++)
+      if (m[r][c] === 0) {
+        rows.add(r);
+        cols.add(c);
+      }
+  for (let r = 0; r < m.length; r++)
+    for (let c = 0; c < m[0].length; c++)
+      if (rows.has(r) || cols.has(c)) m[r][c] = 0;
+  return m;
 }
 
 module.exports = { setZeroes };
@@ -45,7 +61,11 @@ module.exports = { setZeroes };
 - **Standard example case**
 
   ```js
-  return setZeroes([[1,1,1],[1,0,1],[1,1,1]]);
+  return setZeroes([
+    [1, 1, 1],
+    [1, 0, 1],
+    [1, 1, 1],
+  ]);
   ```
 
   Expected: `[[1,0,1],[0,0,0],[1,0,1]]`
@@ -53,7 +73,7 @@ module.exports = { setZeroes };
 - **Alternate test case**
 
   ```js
-  return setZeroes([[0,1]]);
+  return setZeroes([[0, 1]]);
   ```
 
   Expected: `[[0,0]]`

@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findDeep({a:[{id:1},{id:2, ok:true}]}, x => x && x.ok === true);
+findDeep({ a: [{ id: 1 }, { id: 2, ok: true }] }, (x) => x && x.ok === true);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,14 @@ Expected output:
 
 ```js
 function findDeep(obj, pred) {
-  if (pred(obj)) return obj; if (!obj || typeof obj !== 'object') return null; const vals = Array.isArray(obj) ? obj : Object.values(obj); for (const v of vals) { const found = findDeep(v, pred); if (found !== null) return found; } return null;
+  if (pred(obj)) return obj;
+  if (!obj || typeof obj !== 'object') return null;
+  const vals = Array.isArray(obj) ? obj : Object.values(obj);
+  for (const v of vals) {
+    const found = findDeep(v, pred);
+    if (found !== null) return found;
+  }
+  return null;
 }
 
 module.exports = { findDeep };
@@ -50,7 +58,10 @@ module.exports = { findDeep };
 - **Handles standard input case**
 
   ```js
-  return findDeep({a:[{id:1},{id:2, ok:true}]}, x => x && x.ok === true);
+  return findDeep(
+    { a: [{ id: 1 }, { id: 2, ok: true }] },
+    (x) => x && x.ok === true
+  );
   ```
 
   Expected: `{"id":2,"ok":true}`
@@ -58,7 +69,7 @@ module.exports = { findDeep };
 - **Handles alternate/edge case**
 
   ```js
-  return findDeep({a:1}, x => x === 99);
+  return findDeep({ a: 1 }, (x) => x === 99);
   ```
 
   Expected: `null`

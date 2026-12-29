@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-zip(['a','b'], [1,2]);
+zip(['a', 'b'], [1, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function zip(a, b) {
-  const len = Math.max(a.length, b.length); const out = []; for (let i = 0; i < len; i++) out.push([a[i] ?? null, b[i] ?? null]); return out;
+  const len = Math.max(a.length, b.length);
+  const out = [];
+  for (let i = 0; i < len; i++) out.push([a[i] ?? null, b[i] ?? null]);
+  return out;
 }
 
 module.exports = { zip };
@@ -50,7 +54,7 @@ module.exports = { zip };
 - **Handles standard input case**
 
   ```js
-  return zip(['a','b'], [1,2]);
+  return zip(['a', 'b'], [1, 2]);
   ```
 
   Expected: `[["a",1],["b",2]]`
@@ -58,7 +62,7 @@ module.exports = { zip };
 - **Handles alternate/edge case**
 
   ```js
-  return zip([1], [2,3]);
+  return zip([1], [2, 3]);
   ```
 
   Expected: `[[1,2],[null,3]]`

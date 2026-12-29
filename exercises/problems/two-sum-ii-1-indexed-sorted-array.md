@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-twoSumSorted([2,7,11,15], 9);
+twoSumSorted([2, 7, 11, 15], 9);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function twoSumSorted(nums, target) {
-  let l=0,r=nums.length-1; while(l<r){ const s=nums[l]+nums[r]; if(s===target) return [l+1,r+1]; if(s<target) l++; else r--; } return [];
+  let l = 0,
+    r = nums.length - 1;
+  while (l < r) {
+    const s = nums[l] + nums[r];
+    if (s === target) return [l + 1, r + 1];
+    if (s < target) l++;
+    else r--;
+  }
+  return [];
 }
 
 module.exports = { twoSumSorted };
@@ -45,7 +54,7 @@ module.exports = { twoSumSorted };
 - **Standard example case**
 
   ```js
-  return twoSumSorted([2,7,11,15], 9);
+  return twoSumSorted([2, 7, 11, 15], 9);
   ```
 
   Expected: `[1,2]`
@@ -53,7 +62,7 @@ module.exports = { twoSumSorted };
 - **Alternate test case**
 
   ```js
-  return twoSumSorted([2,3,4], 6);
+  return twoSumSorted([2, 3, 4], 6);
   ```
 
   Expected: `[1,3]`
@@ -61,7 +70,7 @@ module.exports = { twoSumSorted };
 - **Edge/boundary case**
 
   ```js
-  return twoSumSorted([-1,0], -1);
+  return twoSumSorted([-1, 0], -1);
   ```
 
   Expected: `[1,2]`

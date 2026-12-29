@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 splitBy('a,b,c', ',');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,19 @@ Expected output:
 
 ```js
 function splitBy(str, sep) {
-  if (sep==='') return [...str]; const out=[]; let idx=0; while(true){ const found=str.indexOf(sep, idx); if(found===-1){ out.push(str.slice(idx)); break; } out.push(str.slice(idx, found)); idx=found+sep.length; } return out;
+  if (sep === '') return [...str];
+  const out = [];
+  let idx = 0;
+  while (true) {
+    const found = str.indexOf(sep, idx);
+    if (found === -1) {
+      out.push(str.slice(idx));
+      break;
+    }
+    out.push(str.slice(idx, found));
+    idx = found + sep.length;
+  }
+  return out;
 }
 
 module.exports = { splitBy };

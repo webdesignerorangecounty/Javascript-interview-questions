@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-isSymmetric({val:1,left:{val:2,left:{val:3},right:{val:4}},right:{val:2,left:{val:4},right:{val:3}}});
+isSymmetric({
+  val: 1,
+  left: { val: 2, left: { val: 3 }, right: { val: 4 } },
+  right: { val: 2, left: { val: 4 }, right: { val: 3 } },
+});
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,12 @@ true
 
 ```js
 function isSymmetric(root) {
-  const mir=(a,b)=>{ if(!a&&!b) return true; if(!a||!b||a.val!==b.val) return false; return mir(a.left,b.right)&&mir(a.right,b.left); }; return !root || mir(root.left, root.right);
+  const mir = (a, b) => {
+    if (!a && !b) return true;
+    if (!a || !b || a.val !== b.val) return false;
+    return mir(a.left, b.right) && mir(a.right, b.left);
+  };
+  return !root || mir(root.left, root.right);
 }
 
 module.exports = { isSymmetric };
@@ -45,7 +55,11 @@ module.exports = { isSymmetric };
 - **Standard example case**
 
   ```js
-  return isSymmetric({val:1,left:{val:2,left:{val:3},right:{val:4}},right:{val:2,left:{val:4},right:{val:3}}});
+  return isSymmetric({
+    val: 1,
+    left: { val: 2, left: { val: 3 }, right: { val: 4 } },
+    right: { val: 2, left: { val: 4 }, right: { val: 3 } },
+  });
   ```
 
   Expected: `true`
@@ -53,7 +67,11 @@ module.exports = { isSymmetric };
 - **Alternate test case**
 
   ```js
-  return isSymmetric({val:1,left:{val:2,right:{val:3}},right:{val:2,right:{val:3}}});
+  return isSymmetric({
+    val: 1,
+    left: { val: 2, right: { val: 3 } },
+    right: { val: 2, right: { val: 3 } },
+  });
   ```
 
   Expected: `false`

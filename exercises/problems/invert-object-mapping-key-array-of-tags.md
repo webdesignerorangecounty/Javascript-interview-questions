@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-invertGroups({a:['x','y'], b:['y']});
+invertGroups({ a: ['x', 'y'], b: ['y'] });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function invertGroups(obj) {
-  const out={}; for(const [k,list] of Object.entries(obj)) for(const tag of list) (out[tag]||=[]).push(k); return out;
+  const out = {};
+  for (const [k, list] of Object.entries(obj))
+    for (const tag of list) (out[tag] ||= []).push(k);
+  return out;
 }
 
 module.exports = { invertGroups };
@@ -50,7 +54,7 @@ module.exports = { invertGroups };
 - **Handles standard input**
 
   ```js
-  return invertGroups({a:['x','y'], b:['y']});
+  return invertGroups({ a: ['x', 'y'], b: ['y'] });
   ```
 
   Expected: `{"x":["a"],"y":["a","b"]}`
@@ -66,7 +70,7 @@ module.exports = { invertGroups };
 - **Handles boundary case**
 
   ```js
-  return invertGroups({u:[]});
+  return invertGroups({ u: [] });
   ```
 
   Expected: `{}`

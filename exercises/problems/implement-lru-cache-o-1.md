@@ -26,8 +26,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const lru = createLRUCache(2); lru.put(1, 1); lru.put(2, 2); const a = lru.get(1); lru.put(3, 3); return [a, lru.get(2), lru.get(3)];
+const lru = createLRUCache(2);
+lru.put(1, 1);
+lru.put(2, 2);
+const a = lru.get(1);
+lru.put(3, 3);
+return [a, lru.get(2), lru.get(3)];
 ```
+
 Expected output:
 
 ```text
@@ -65,7 +71,12 @@ module.exports = { createLRUCache };
 - **Evicts least recently used item cleanly**
 
   ```js
-  const lru = createLRUCache(2); lru.put(1, 1); lru.put(2, 2); const a = lru.get(1); lru.put(3, 3); return [a, lru.get(2), lru.get(3)];
+  const lru = createLRUCache(2);
+  lru.put(1, 1);
+  lru.put(2, 2);
+  const a = lru.get(1);
+  lru.put(3, 3);
+  return [a, lru.get(2), lru.get(3)];
   ```
 
   Expected: `[1,-1,3]`
@@ -73,7 +84,12 @@ module.exports = { createLRUCache };
 - **Updates existing key without losing capacity**
 
   ```js
-  const lru = createLRUCache(2); lru.put('a', 10); lru.put('b', 20); lru.put('a', 99); lru.put('c', 30); return [lru.get('a'), lru.get('b'), lru.get('c')];
+  const lru = createLRUCache(2);
+  lru.put('a', 10);
+  lru.put('b', 20);
+  lru.put('a', 99);
+  lru.put('c', 30);
+  return [lru.get('a'), lru.get('b'), lru.get('c')];
   ```
 
   Expected: `[99,-1,30]`
@@ -81,7 +97,10 @@ module.exports = { createLRUCache };
 - **Handles capacity 1**
 
   ```js
-  const lru = createLRUCache(1); lru.put(1, 5); lru.put(2, 8); return [lru.get(1), lru.get(2)];
+  const lru = createLRUCache(1);
+  lru.put(1, 5);
+  lru.put(2, 8);
+  return [lru.get(1), lru.get(2)];
   ```
 
   Expected: `[-1,8]`

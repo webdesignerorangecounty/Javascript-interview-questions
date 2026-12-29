@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-rob([1,2,3,1]);
+rob([1, 2, 3, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function rob(nums) {
-  let prev2=0, prev1=0; for(const n of nums){ const cur=Math.max(prev1, prev2+n); prev2=prev1; prev1=cur; } return prev1;
+  let prev2 = 0,
+    prev1 = 0;
+  for (const n of nums) {
+    const cur = Math.max(prev1, prev2 + n);
+    prev2 = prev1;
+    prev1 = cur;
+  }
+  return prev1;
 }
 
 module.exports = { rob };
@@ -45,7 +53,7 @@ module.exports = { rob };
 - **Standard example case**
 
   ```js
-  return rob([1,2,3,1]);
+  return rob([1, 2, 3, 1]);
   ```
 
   Expected: `4`
@@ -53,7 +61,7 @@ module.exports = { rob };
 - **Alternate test case**
 
   ```js
-  return rob([2,7,9,3,1]);
+  return rob([2, 7, 9, 3, 1]);
   ```
 
   Expected: `12`

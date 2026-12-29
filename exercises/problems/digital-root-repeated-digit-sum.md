@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [digitalRoot(38), digitalRoot(0), digitalRoot(99)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function digitalRoot(n) {
-  if (n === 0) return 0; return 1 + ((n - 1) % 9);
+  if (n === 0) return 0;
+  return 1 + ((n - 1) % 9);
 }
 
 module.exports = { digitalRoot };

@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countVal([1,2,2,3,2], 2);
+countVal([1, 2, 2, 3, 2], 2);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +51,7 @@ module.exports = { countVal };
 - **Handles standard input case**
 
   ```js
-  return countVal([1,2,2,3,2], 2);
+  return countVal([1, 2, 2, 3, 2], 2);
   ```
 
   Expected: `3`

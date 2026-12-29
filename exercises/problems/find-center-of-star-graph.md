@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findCenter([[1,2],[2,3],[4,2]]);
+findCenter([
+  [1, 2],
+  [2, 3],
+  [4, 2],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,9 @@ Expected output:
 
 ```js
 function findCenter(edges) {
-  return edges[0][0]===edges[1][0]||edges[0][0]===edges[1][1] ? edges[0][0] : edges[0][1];
+  return edges[0][0] === edges[1][0] || edges[0][0] === edges[1][1]
+    ? edges[0][0]
+    : edges[0][1];
 }
 
 module.exports = { findCenter };
@@ -45,7 +52,11 @@ module.exports = { findCenter };
 - **Standard example case**
 
   ```js
-  return findCenter([[1,2],[2,3],[4,2]]);
+  return findCenter([
+    [1, 2],
+    [2, 3],
+    [4, 2],
+  ]);
   ```
 
   Expected: `2`
@@ -53,7 +64,12 @@ module.exports = { findCenter };
 - **Alternate test case**
 
   ```js
-  return findCenter([[1,2],[5,1],[1,3],[1,4]]);
+  return findCenter([
+    [1, 2],
+    [5, 1],
+    [1, 3],
+    [1, 4],
+  ]);
   ```
 
   Expected: `1`
@@ -61,7 +77,10 @@ module.exports = { findCenter };
 - **Edge/boundary case**
 
   ```js
-  return findCenter([[7,9],[9,8]]);
+  return findCenter([
+    [7, 9],
+    [9, 8],
+  ]);
   ```
 
   Expected: `9`

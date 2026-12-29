@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mergeSorted([1,3,5], [2,4,6]);
+mergeSorted([1, 3, 5], [2, 4, 6]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,13 @@ Expected output:
 
 ```js
 function mergeSorted(a, b) {
-  const out = []; let i=0, j=0; while(i<a.length && j<b.length) out.push(a[i]<=b[j] ? a[i++] : b[j++]); while(i<a.length) out.push(a[i++]); while(j<b.length) out.push(b[j++]); return out;
+  const out = [];
+  let i = 0,
+    j = 0;
+  while (i < a.length && j < b.length) out.push(a[i] <= b[j] ? a[i++] : b[j++]);
+  while (i < a.length) out.push(a[i++]);
+  while (j < b.length) out.push(b[j++]);
+  return out;
 }
 
 module.exports = { mergeSorted };
@@ -50,7 +57,7 @@ module.exports = { mergeSorted };
 - **Handles standard input case**
 
   ```js
-  return mergeSorted([1,3,5], [2,4,6]);
+  return mergeSorted([1, 3, 5], [2, 4, 6]);
   ```
 
   Expected: `[1,2,3,4,5,6]`
@@ -58,7 +65,7 @@ module.exports = { mergeSorted };
 - **Handles alternate/edge case**
 
   ```js
-  return mergeSorted([], [1,2]);
+  return mergeSorted([], [1, 2]);
   ```
 
   Expected: `[1,2]`

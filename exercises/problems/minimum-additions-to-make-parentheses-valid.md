@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [minAddToMakeValid('())'), minAddToMakeValid('((('), minAddToMakeValid('()')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function minAddToMakeValid(s) {
-  let open=0, add=0; for(const c of s){ if(c==='(') open++; else if(open>0) open--; else add++; } return open+add;
+  let open = 0,
+    add = 0;
+  for (const c of s) {
+    if (c === '(') open++;
+    else if (open > 0) open--;
+    else add++;
+  }
+  return open + add;
 }
 
 module.exports = { minAddToMakeValid };
@@ -45,7 +53,11 @@ module.exports = { minAddToMakeValid };
 - **Standard example case**
 
   ```js
-  return [minAddToMakeValid('())'), minAddToMakeValid('((('), minAddToMakeValid('()')];
+  return [
+    minAddToMakeValid('())'),
+    minAddToMakeValid('((('),
+    minAddToMakeValid('()'),
+  ];
   ```
 
   Expected: `[1,3,0]`

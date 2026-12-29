@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-luckyNumbers([[3,7,8],[9,11,13],[15,16,17]]);
+luckyNumbers([
+  [3, 7, 8],
+  [9, 11, 13],
+  [15, 16, 17],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,14 @@ Expected output:
 
 ```js
 function luckyNumbers(m) {
-  const rowMins=m.map(r=>Math.min(...r)); const out=[]; for(let c=0;c<m[0].length;c++){ let colMax=-Infinity; for(let r=0;r<m.length;r++) colMax=Math.max(colMax,m[r][c]); if(rowMins.includes(colMax)) out.push(colMax); } return out;
+  const rowMins = m.map((r) => Math.min(...r));
+  const out = [];
+  for (let c = 0; c < m[0].length; c++) {
+    let colMax = -Infinity;
+    for (let r = 0; r < m.length; r++) colMax = Math.max(colMax, m[r][c]);
+    if (rowMins.includes(colMax)) out.push(colMax);
+  }
+  return out;
 }
 
 module.exports = { luckyNumbers };
@@ -45,7 +57,11 @@ module.exports = { luckyNumbers };
 - **Standard example case**
 
   ```js
-  return luckyNumbers([[3,7,8],[9,11,13],[15,16,17]]);
+  return luckyNumbers([
+    [3, 7, 8],
+    [9, 11, 13],
+    [15, 16, 17],
+  ]);
   ```
 
   Expected: `[15]`
@@ -53,7 +69,11 @@ module.exports = { luckyNumbers };
 - **Alternate test case**
 
   ```js
-  return luckyNumbers([[1,10,4,2],[9,3,8,7],[15,16,17,12]]);
+  return luckyNumbers([
+    [1, 10, 4, 2],
+    [9, 3, 8, 7],
+    [15, 16, 17, 12],
+  ]);
   ```
 
   Expected: `[12]`

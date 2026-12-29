@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 flattenOnce([1, [2, [3]], 4]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,11 @@ Expected output:
 
 ```js
 function flattenOnce(arr) {
-  const out = []; for (const x of arr) if (Array.isArray(x)) out.push(...x); else out.push(x); return out;
+  const out = [];
+  for (const x of arr)
+    if (Array.isArray(x)) out.push(...x);
+    else out.push(x);
+  return out;
 }
 
 module.exports = { flattenOnce };
@@ -66,7 +71,7 @@ module.exports = { flattenOnce };
 - **Handles minimal/empty case**
 
   ```js
-  return flattenOnce([[1],[2]]);
+  return flattenOnce([[1], [2]]);
   ```
 
   Expected: `[1,2]`

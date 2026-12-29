@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[canPlaceFlowers([1,0,0,0,1],1), canPlaceFlowers([1,0,0,0,1],2)];
+[canPlaceFlowers([1, 0, 0, 0, 1], 1), canPlaceFlowers([1, 0, 0, 0, 1], 2)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function canPlaceFlowers(bed, n) {
-  const a=[...bed]; let cnt=0; for(let i=0;i<a.length;i++) if(a[i]===0&&(i===0||a[i-1]===0)&&(i===a.length-1||a[i+1]===0)){a[i]=1;cnt++;} return cnt>=n;
+  const a = [...bed];
+  let cnt = 0;
+  for (let i = 0; i < a.length; i++)
+    if (
+      a[i] === 0 &&
+      (i === 0 || a[i - 1] === 0) &&
+      (i === a.length - 1 || a[i + 1] === 0)
+    ) {
+      a[i] = 1;
+      cnt++;
+    }
+  return cnt >= n;
 }
 
 module.exports = { canPlaceFlowers };
@@ -45,7 +57,7 @@ module.exports = { canPlaceFlowers };
 - **Standard example case**
 
   ```js
-  return [canPlaceFlowers([1,0,0,0,1],1), canPlaceFlowers([1,0,0,0,1],2)];
+  return [canPlaceFlowers([1, 0, 0, 0, 1], 1), canPlaceFlowers([1, 0, 0, 0, 1], 2)];
   ```
 
   Expected: `[true,false]`

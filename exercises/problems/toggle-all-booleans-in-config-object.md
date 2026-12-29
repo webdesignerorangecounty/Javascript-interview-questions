@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-invertFlags({dark:true, beta:false, name:'md'});
+invertFlags({ dark: true, beta: false, name: 'md' });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function invertFlags(obj) {
-  const out={}; for(const [k,v] of Object.entries(obj)) out[k] = typeof v==='boolean' ? !v : v; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj))
+    out[k] = typeof v === 'boolean' ? !v : v;
+  return out;
 }
 
 module.exports = { invertFlags };
@@ -50,7 +54,7 @@ module.exports = { invertFlags };
 - **Handles standard input case**
 
   ```js
-  return invertFlags({dark:true, beta:false, name:'md'});
+  return invertFlags({ dark: true, beta: false, name: 'md' });
   ```
 
   Expected: `{"dark":false,"beta":true,"name":"md"}`
@@ -66,7 +70,7 @@ module.exports = { invertFlags };
 - **Handles minimal/empty case**
 
   ```js
-  return invertFlags({a:true});
+  return invertFlags({ a: true });
   ```
 
   Expected: `{"a":false}`

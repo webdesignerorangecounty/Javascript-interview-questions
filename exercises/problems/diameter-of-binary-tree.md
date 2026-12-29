@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-diameterOfTree({val:1,left:{val:2,left:{val:4},right:{val:5}},right:{val:3}});
+diameterOfTree({
+  val: 1,
+  left: { val: 2, left: { val: 4 }, right: { val: 5 } },
+  right: { val: 3 },
+});
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,16 @@ Expected output:
 
 ```js
 function diameterOfTree(root) {
-  let best=0; function h(n){ if(!n) return 0; const l=h(n.left), r=h(n.right); best=Math.max(best, l+r); return 1+Math.max(l,r); } h(root); return best;
+  let best = 0;
+  function h(n) {
+    if (!n) return 0;
+    const l = h(n.left),
+      r = h(n.right);
+    best = Math.max(best, l + r);
+    return 1 + Math.max(l, r);
+  }
+  h(root);
+  return best;
 }
 
 module.exports = { diameterOfTree };
@@ -45,7 +59,11 @@ module.exports = { diameterOfTree };
 - **Standard example case**
 
   ```js
-  return diameterOfTree({val:1,left:{val:2,left:{val:4},right:{val:5}},right:{val:3}});
+  return diameterOfTree({
+    val: 1,
+    left: { val: 2, left: { val: 4 }, right: { val: 5 } },
+    right: { val: 3 },
+  });
   ```
 
   Expected: `3`
@@ -53,7 +71,7 @@ module.exports = { diameterOfTree };
 - **Alternate test case**
 
   ```js
-  return diameterOfTree({val:1,left:{val:2}});
+  return diameterOfTree({ val: 1, left: { val: 2 } });
   ```
 
   Expected: `1`

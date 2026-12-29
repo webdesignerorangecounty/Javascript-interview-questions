@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[toggleItem([1,2], 2), toggleItem([1], 2)];
+[toggleItem([1, 2], 2), toggleItem([1], 2)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,7 @@ Expected output:
 
 ```js
 function toggleItem(arr, val) {
-  return arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val];
+  return arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val];
 }
 
 module.exports = { toggleItem };
@@ -50,7 +51,7 @@ module.exports = { toggleItem };
 - **Handles standard input case**
 
   ```js
-  return [toggleItem([1,2], 2), toggleItem([1], 2)];
+  return [toggleItem([1, 2], 2), toggleItem([1], 2)];
   ```
 
   Expected: `[[1],[1,2]]`

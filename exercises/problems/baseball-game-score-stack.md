@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-calPoints(['5','2','C','D','+']);
+calPoints(['5', '2', 'C', 'D', '+']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function calPoints(ops) {
-  const st=[]; for(const o of ops){ if(o==='+') st.push(st[st.length-1]+st[st.length-2]); else if(o==='D') st.push(st[st.length-1]*2); else if(o==='C') st.pop(); else st.push(Number(o)); } return st.reduce((a,b)=>a+b,0);
+  const st = [];
+  for (const o of ops) {
+    if (o === '+') st.push(st[st.length - 1] + st[st.length - 2]);
+    else if (o === 'D') st.push(st[st.length - 1] * 2);
+    else if (o === 'C') st.pop();
+    else st.push(Number(o));
+  }
+  return st.reduce((a, b) => a + b, 0);
 }
 
 module.exports = { calPoints };
@@ -45,7 +53,7 @@ module.exports = { calPoints };
 - **Standard example case**
 
   ```js
-  return calPoints(['5','2','C','D','+']);
+  return calPoints(['5', '2', 'C', 'D', '+']);
   ```
 
   Expected: `30`
@@ -53,7 +61,7 @@ module.exports = { calPoints };
 - **Alternate test case**
 
   ```js
-  return calPoints(['5','-2','4','C','D','9','+','+']);
+  return calPoints(['5', '-2', '4', 'C', 'D', '9', '+', '+']);
   ```
 
   Expected: `27`

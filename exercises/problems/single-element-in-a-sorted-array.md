@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-singleNonDuplicate([1,1,2,3,3,4,4,8,8]);
+singleNonDuplicate([1, 1, 2, 3, 3, 4, 4, 8, 8]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function singleNonDuplicate(nums) {
-  let l=0,r=nums.length-1; while(l<r){ let m=(l+r)>>1; if(m%2) m--; if(nums[m]===nums[m+1]) l=m+2; else r=m; } return nums[l];
+  let l = 0,
+    r = nums.length - 1;
+  while (l < r) {
+    let m = (l + r) >> 1;
+    if (m % 2) m--;
+    if (nums[m] === nums[m + 1]) l = m + 2;
+    else r = m;
+  }
+  return nums[l];
 }
 
 module.exports = { singleNonDuplicate };
@@ -45,7 +54,7 @@ module.exports = { singleNonDuplicate };
 - **Standard example case**
 
   ```js
-  return singleNonDuplicate([1,1,2,3,3,4,4,8,8]);
+  return singleNonDuplicate([1, 1, 2, 3, 3, 4, 4, 8, 8]);
   ```
 
   Expected: `2`
@@ -53,7 +62,7 @@ module.exports = { singleNonDuplicate };
 - **Alternate test case**
 
   ```js
-  return singleNonDuplicate([3,3,7,7,10,11,11]);
+  return singleNonDuplicate([3, 3, 7, 7, 10, 11, 11]);
   ```
 
   Expected: `10`

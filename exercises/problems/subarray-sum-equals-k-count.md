@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-subarraySum([1,1,1], 2);
+subarraySum([1, 1, 1], 2);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function subarraySum(nums, k) {
-  const map=new Map([[0,1]]); let sum=0, count=0; for(const n of nums){ sum+=n; count+=map.get(sum-k)||0; map.set(sum,(map.get(sum)||0)+1); } return count;
+  const map = new Map([[0, 1]]);
+  let sum = 0,
+    count = 0;
+  for (const n of nums) {
+    sum += n;
+    count += map.get(sum - k) || 0;
+    map.set(sum, (map.get(sum) || 0) + 1);
+  }
+  return count;
 }
 
 module.exports = { subarraySum };
@@ -45,7 +54,7 @@ module.exports = { subarraySum };
 - **Standard example case**
 
   ```js
-  return subarraySum([1,1,1], 2);
+  return subarraySum([1, 1, 1], 2);
   ```
 
   Expected: `2`
@@ -53,7 +62,7 @@ module.exports = { subarraySum };
 - **Alternate test case**
 
   ```js
-  return subarraySum([1,2,3], 3);
+  return subarraySum([1, 2, 3], 3);
   ```
 
   Expected: `2`

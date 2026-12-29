@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minOperationsFolder(['d1/','d2/','../','d21/','./']);
+minOperationsFolder(['d1/', 'd2/', '../', 'd21/', './']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function minOperationsFolder(logs) {
-  let d=0; for(const l of logs){ if(l==='../') d=Math.max(0,d-1); else if(l!=='./') d++; } return d;
+  let d = 0;
+  for (const l of logs) {
+    if (l === '../') d = Math.max(0, d - 1);
+    else if (l !== './') d++;
+  }
+  return d;
 }
 
 module.exports = { minOperationsFolder };
@@ -45,7 +51,7 @@ module.exports = { minOperationsFolder };
 - **Standard example case**
 
   ```js
-  return minOperationsFolder(['d1/','d2/','../','d21/','./']);
+  return minOperationsFolder(['d1/', 'd2/', '../', 'd21/', './']);
   ```
 
   Expected: `2`
@@ -53,7 +59,7 @@ module.exports = { minOperationsFolder };
 - **Alternate test case**
 
   ```js
-  return minOperationsFolder(['d1/','../','../','../']);
+  return minOperationsFolder(['d1/', '../', '../', '../']);
   ```
 
   Expected: `0`
@@ -61,7 +67,7 @@ module.exports = { minOperationsFolder };
 - **Edge/boundary case**
 
   ```js
-  return minOperationsFolder(['a/','b/']);
+  return minOperationsFolder(['a/', 'b/']);
   ```
 
   Expected: `2`

@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-promisePool([async()=>1, async()=>2, async()=>3], 2);
+promisePool([async () => 1, async () => 2, async () => 3], 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,11 +40,20 @@ Expected output:
 ## Full sample solution
 
 ```js
-async function promisePool(tasks, concurrency=2) {
-  if(!Number.isInteger(concurrency)||concurrency<1)throw new RangeError('Positive integer concurrency required');
-  const results=new Array(tasks.length);let idx=0;
-  async function worker(){while(idx<tasks.length){const cur=idx++;results[cur]=await tasks[cur]();}}
-  await Promise.all(Array.from({length:Math.min(concurrency,tasks.length)},worker));
+async function promisePool(tasks, concurrency = 2) {
+  if (!Number.isInteger(concurrency) || concurrency < 1)
+    throw new RangeError('Positive integer concurrency required');
+  const results = new Array(tasks.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < tasks.length) {
+      const cur = idx++;
+      results[cur] = await tasks[cur]();
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, tasks.length) }, worker)
+  );
   return results;
 }
 
@@ -55,7 +65,7 @@ module.exports = { promisePool };
 - **Handles standard input case**
 
   ```js
-  return await promisePool([async()=>1, async()=>2, async()=>3], 2);
+  return await promisePool([async () => 1, async () => 2, async () => 3], 2);
   ```
 
   Expected: `[1,2,3]`
@@ -71,7 +81,7 @@ module.exports = { promisePool };
 - **Handles minimal/empty case**
 
   ```js
-  return await promisePool([async()=>'a'], 1);
+  return await promisePool([async () => 'a'], 1);
   ```
 
   Expected: `["a"]`
@@ -79,7 +89,13 @@ module.exports = { promisePool };
 - **Additional boundary regression**
 
   ```js
-  let failed=false;try{await promisePool([()=>1],0)}catch(e){failed=e instanceof RangeError}return [failed,await promisePool([],2)];
+  let failed = false;
+  try {
+    await promisePool([() => 1], 0);
+  } catch (e) {
+    failed = e instanceof RangeError;
+  }
+  return [failed, await promisePool([], 2)];
   ```
 
   Expected: `[true,[]]`

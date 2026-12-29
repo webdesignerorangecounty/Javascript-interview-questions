@@ -26,8 +26,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const sum = curry((a, b, c) => a + b + c); return [sum(1)(2)(3), sum(1, 2)(3), sum(1)(2, 3)];
+const sum = curry((a, b, c) => a + b + c);
+return [sum(1)(2)(3), sum(1, 2)(3), sum(1)(2, 3)];
 ```
+
 Expected output:
 
 ```text
@@ -51,7 +53,8 @@ module.exports = { curry };
 - **Supports single and grouped args**
 
   ```js
-  const sum = curry((a, b, c) => a + b + c); return [sum(1)(2)(3), sum(1, 2)(3), sum(1)(2, 3)];
+  const sum = curry((a, b, c) => a + b + c);
+  return [sum(1)(2)(3), sum(1, 2)(3), sum(1)(2, 3)];
   ```
 
   Expected: `[6,6,6]`
@@ -59,7 +62,8 @@ module.exports = { curry };
 - **Works with multiplication**
 
   ```js
-  const mul = curry((a, b, c) => a * b * c); return mul(2)(3)(4);
+  const mul = curry((a, b, c) => a * b * c);
+  return mul(2)(3)(4);
   ```
 
   Expected: `24`
@@ -67,7 +71,9 @@ module.exports = { curry };
 - **Does not leak args between separate calls**
 
   ```js
-  const add = curry((a, b) => a + b); const add5 = add(5); return [add5(1), add5(10)];
+  const add = curry((a, b) => a + b);
+  const add5 = add(5);
+  return [add5(1), add5(10)];
   ```
 
   Expected: `[6,15]`

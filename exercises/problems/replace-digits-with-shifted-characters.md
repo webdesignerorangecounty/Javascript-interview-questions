@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 replaceDigits('a1c1e1');
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function replaceDigits(s) {
-  let out=''; for(let i=0;i<s.length;i++) out += i%2 ? String.fromCharCode(s.charCodeAt(i-1)+Number(s[i])) : s[i]; return out;
+  let out = '';
+  for (let i = 0; i < s.length; i++)
+    out += i % 2 ? String.fromCharCode(s.charCodeAt(i - 1) + Number(s[i])) : s[i];
+  return out;
 }
 
 module.exports = { replaceDigits };

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-plusOne([1,2,9]);
+plusOne([1, 2, 9]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function plusOne(digits) {
-  const d=[...digits]; for(let i=d.length-1;i>=0;i--){ if(d[i]<9){d[i]++; return d;} d[i]=0; } d.unshift(1); return d;
+  const d = [...digits];
+  for (let i = d.length - 1; i >= 0; i--) {
+    if (d[i] < 9) {
+      d[i]++;
+      return d;
+    }
+    d[i] = 0;
+  }
+  d.unshift(1);
+  return d;
 }
 
 module.exports = { plusOne };
@@ -45,7 +55,7 @@ module.exports = { plusOne };
 - **Standard example case**
 
   ```js
-  return plusOne([1,2,9]);
+  return plusOne([1, 2, 9]);
   ```
 
   Expected: `[1,3,0]`
@@ -53,7 +63,7 @@ module.exports = { plusOne };
 - **Alternate test case**
 
   ```js
-  return plusOne([9,9]);
+  return plusOne([9, 9]);
   ```
 
   Expected: `[1,0,0]`

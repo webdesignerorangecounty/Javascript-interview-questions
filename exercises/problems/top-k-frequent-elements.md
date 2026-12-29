@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-topKFrequent([1,1,1,2,2,3], 2);
+topKFrequent([1, 1, 1, 2, 2, 3], 2);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function topKFrequent(nums, k) {
-  const freq=new Map(); for(const n of nums) freq.set(n,(freq.get(n)||0)+1); return [...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,k).map(e=>e[0]);
+  const freq = new Map();
+  for (const n of nums) freq.set(n, (freq.get(n) || 0) + 1);
+  return [...freq.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, k)
+    .map((e) => e[0]);
 }
 
 module.exports = { topKFrequent };
@@ -45,7 +51,7 @@ module.exports = { topKFrequent };
 - **Standard example case**
 
   ```js
-  return topKFrequent([1,1,1,2,2,3], 2);
+  return topKFrequent([1, 1, 1, 2, 2, 3], 2);
   ```
 
   Expected: `[1,2]`
@@ -61,7 +67,7 @@ module.exports = { topKFrequent };
 - **Edge/boundary case**
 
   ```js
-  return topKFrequent([5,5,5,1,2,2], 2);
+  return topKFrequent([5, 5, 5, 1, 2, 2], 2);
   ```
 
   Expected: `[5,2]`

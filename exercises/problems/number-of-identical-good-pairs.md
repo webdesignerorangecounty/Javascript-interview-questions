@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-numIdenticalPairs([1,2,3,1,1,3]);
+numIdenticalPairs([1, 2, 3, 1, 1, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function numIdenticalPairs(nums) {
-  const m=new Map(); let ans=0; for(const x of nums){ const c=m.get(x)||0; ans+=c; m.set(x,c+1); } return ans;
+  const m = new Map();
+  let ans = 0;
+  for (const x of nums) {
+    const c = m.get(x) || 0;
+    ans += c;
+    m.set(x, c + 1);
+  }
+  return ans;
 }
 
 module.exports = { numIdenticalPairs };
@@ -45,7 +53,7 @@ module.exports = { numIdenticalPairs };
 - **Standard example case**
 
   ```js
-  return numIdenticalPairs([1,2,3,1,1,3]);
+  return numIdenticalPairs([1, 2, 3, 1, 1, 3]);
   ```
 
   Expected: `4`
@@ -53,7 +61,7 @@ module.exports = { numIdenticalPairs };
 - **Alternate test case**
 
   ```js
-  return numIdenticalPairs([1,1,1,1]);
+  return numIdenticalPairs([1, 1, 1, 1]);
   ```
 
   Expected: `6`
@@ -61,7 +69,7 @@ module.exports = { numIdenticalPairs };
 - **Edge/boundary case**
 
   ```js
-  return numIdenticalPairs([1,2,3]);
+  return numIdenticalPairs([1, 2, 3]);
   ```
 
   Expected: `0`

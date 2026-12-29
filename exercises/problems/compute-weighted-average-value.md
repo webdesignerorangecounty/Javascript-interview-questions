@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-weightedAvg([{v:10,w:1},{v:20,w:3}]);
+weightedAvg([
+  { v: 10, w: 1 },
+  { v: 20, w: 3 },
+]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +43,10 @@ Expected output:
 
 ```js
 function weightedAvg(items) {
-  const tw=items.reduce((s,x)=>s+x.w,0); if(!tw) return 0; const sum=items.reduce((s,x)=>s+x.v*x.w,0); return Number((sum/tw).toFixed(2));
+  const tw = items.reduce((s, x) => s + x.w, 0);
+  if (!tw) return 0;
+  const sum = items.reduce((s, x) => s + x.v * x.w, 0);
+  return Number((sum / tw).toFixed(2));
 }
 
 module.exports = { weightedAvg };
@@ -50,7 +57,10 @@ module.exports = { weightedAvg };
 - **Handles standard input**
 
   ```js
-  return weightedAvg([{v:10,w:1},{v:20,w:3}]);
+  return weightedAvg([
+    { v: 10, w: 1 },
+    { v: 20, w: 3 },
+  ]);
   ```
 
   Expected: `17.5`
@@ -66,7 +76,7 @@ module.exports = { weightedAvg };
 - **Handles boundary case**
 
   ```js
-  return weightedAvg([{v:5,w:2}]);
+  return weightedAvg([{ v: 5, w: 2 }]);
   ```
 
   Expected: `5`

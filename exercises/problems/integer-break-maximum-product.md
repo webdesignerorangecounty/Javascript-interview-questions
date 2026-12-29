@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [integerBreak(2), integerBreak(10)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function integerBreak(n) {
-  if(n<=3) return n-1; let p=1; while(n>4){p*=3; n-=3;} return p*n;
+  if (n <= 3) return n - 1;
+  let p = 1;
+  while (n > 4) {
+    p *= 3;
+    n -= 3;
+  }
+  return p * n;
 }
 
 module.exports = { integerBreak };

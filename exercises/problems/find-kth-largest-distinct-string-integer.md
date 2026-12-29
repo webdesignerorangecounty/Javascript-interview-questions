@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxMinFreqDiff([1,1,1,2,2,3]);
+maxMinFreqDiff([1, 1, 1, 2, 2, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function maxMinFreqDiff(nums) {
-  if(!nums.length) return 0; const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); const vals=[...m.values()]; return Math.max(...vals)-Math.min(...vals);
+  if (!nums.length) return 0;
+  const m = new Map();
+  for (const n of nums) m.set(n, (m.get(n) || 0) + 1);
+  const vals = [...m.values()];
+  return Math.max(...vals) - Math.min(...vals);
 }
 
 module.exports = { maxMinFreqDiff };
@@ -45,7 +50,7 @@ module.exports = { maxMinFreqDiff };
 - **Standard example case**
 
   ```js
-  return maxMinFreqDiff([1,1,1,2,2,3]);
+  return maxMinFreqDiff([1, 1, 1, 2, 2, 3]);
   ```
 
   Expected: `2`
@@ -53,7 +58,7 @@ module.exports = { maxMinFreqDiff };
 - **Alternate test case**
 
   ```js
-  return maxMinFreqDiff([5,5]);
+  return maxMinFreqDiff([5, 5]);
   ```
 
   Expected: `0`

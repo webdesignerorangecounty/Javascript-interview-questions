@@ -239,7 +239,9 @@ Level: Intermediate
 **Runnable illustration — Error cause chain**
 
 ```js
-const root=new Error('disk');const err=new Error('save failed',{cause:root});return [err.message,err.cause.message];
+const root = new Error('disk');
+const err = new Error('save failed', { cause: root });
+return [err.message, err.cause.message];
 ```
 
 **Expected JSON:**

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-lengthOfLIS([10,9,2,5,3,7,101,18]);
+lengthOfLIS([10, 9, 2, 5, 3, 7, 101, 18]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function lengthOfLIS(nums) {
-  const tails=[]; for(const x of nums){ let l=0,r=tails.length; while(l<r){ const m=(l+r)>>1; if(tails[m]<x) l=m+1; else r=m; } tails[l]=x; } return tails.length;
+  const tails = [];
+  for (const x of nums) {
+    let l = 0,
+      r = tails.length;
+    while (l < r) {
+      const m = (l + r) >> 1;
+      if (tails[m] < x) l = m + 1;
+      else r = m;
+    }
+    tails[l] = x;
+  }
+  return tails.length;
 }
 
 module.exports = { lengthOfLIS };
@@ -45,7 +57,7 @@ module.exports = { lengthOfLIS };
 - **Standard example case**
 
   ```js
-  return lengthOfLIS([10,9,2,5,3,7,101,18]);
+  return lengthOfLIS([10, 9, 2, 5, 3, 7, 101, 18]);
   ```
 
   Expected: `4`
@@ -53,7 +65,7 @@ module.exports = { lengthOfLIS };
 - **Alternate test case**
 
   ```js
-  return lengthOfLIS([7,7,7]);
+  return lengthOfLIS([7, 7, 7]);
   ```
 
   Expected: `1`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[rotateString('abcde','cdeab'), rotateString('abcde','abced')];
+[rotateString('abcde', 'cdeab'), rotateString('abcde', 'abced')];
 ```
+
 Expected output:
 
 ```text
@@ -45,7 +46,7 @@ module.exports = { rotateString };
 - **Standard example case**
 
   ```js
-  return [rotateString('abcde','cdeab'), rotateString('abcde','abced')];
+  return [rotateString('abcde', 'cdeab'), rotateString('abcde', 'abced')];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +54,7 @@ module.exports = { rotateString };
 - **Alternate test case**
 
   ```js
-  return rotateString('','');
+  return rotateString('', '');
   ```
 
   Expected: `true`
@@ -61,7 +62,7 @@ module.exports = { rotateString };
 - **Edge/boundary case**
 
   ```js
-  return rotateString('a','aa');
+  return rotateString('a', 'aa');
   ```
 
   Expected: `false`

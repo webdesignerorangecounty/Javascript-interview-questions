@@ -27,8 +27,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const c = countdownFrom(3); return [c(), c(), c(), c()];
+const c = countdownFrom(3);
+return [c(), c(), c(), c()];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +41,8 @@ Expected output:
 
 ```js
 function countdownFrom(n) {
-  let cur = n; return () => cur > 0 ? cur-- : 0;
+  let cur = n;
+  return () => (cur > 0 ? cur-- : 0);
 }
 
 module.exports = { countdownFrom };
@@ -50,7 +53,8 @@ module.exports = { countdownFrom };
 - **Handles standard input case**
 
   ```js
-  const c = countdownFrom(3); return [c(), c(), c(), c()];
+  const c = countdownFrom(3);
+  return [c(), c(), c(), c()];
   ```
 
   Expected: `[3,2,1,0]`
@@ -58,7 +62,8 @@ module.exports = { countdownFrom };
 - **Handles alternate/edge case**
 
   ```js
-  const z = countdownFrom(0); return z();
+  const z = countdownFrom(0);
+  return z();
   ```
 
   Expected: `0`
@@ -66,7 +71,8 @@ module.exports = { countdownFrom };
 - **Handles minimal/empty case**
 
   ```js
-  const one = countdownFrom(1); return [one(), one()];
+  const one = countdownFrom(1);
+  return [one(), one()];
   ```
 
   Expected: `[1,0]`

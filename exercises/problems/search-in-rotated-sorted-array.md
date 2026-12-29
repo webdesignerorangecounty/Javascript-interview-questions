@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-searchRotated([4,5,6,7,0,1,2], 0);
+searchRotated([4, 5, 6, 7, 0, 1, 2], 0);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,20 @@ Expected output:
 
 ```js
 function searchRotated(nums, target) {
-  let l=0,r=nums.length-1; while(l<=r){ const m=(l+r)>>1; if(nums[m]===target) return m; if(nums[l]<=nums[m]){ if(target>=nums[l]&&target<nums[m]) r=m-1; else l=m+1; } else { if(target>nums[m]&&target<=nums[r]) l=m+1; else r=m-1; } } return -1;
+  let l = 0,
+    r = nums.length - 1;
+  while (l <= r) {
+    const m = (l + r) >> 1;
+    if (nums[m] === target) return m;
+    if (nums[l] <= nums[m]) {
+      if (target >= nums[l] && target < nums[m]) r = m - 1;
+      else l = m + 1;
+    } else {
+      if (target > nums[m] && target <= nums[r]) l = m + 1;
+      else r = m - 1;
+    }
+  }
+  return -1;
 }
 
 module.exports = { searchRotated };
@@ -45,7 +59,7 @@ module.exports = { searchRotated };
 - **Standard example case**
 
   ```js
-  return searchRotated([4,5,6,7,0,1,2], 0);
+  return searchRotated([4, 5, 6, 7, 0, 1, 2], 0);
   ```
 
   Expected: `4`
@@ -53,7 +67,7 @@ module.exports = { searchRotated };
 - **Alternate test case**
 
   ```js
-  return searchRotated([4,5,6,7,0,1,2], 3);
+  return searchRotated([4, 5, 6, 7, 0, 1, 2], 3);
   ```
 
   Expected: `-1`

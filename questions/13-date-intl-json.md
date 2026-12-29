@@ -32,7 +32,8 @@ Level: Intermediate
 **Runnable illustration — JSON date conversion**
 
 ```js
-const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.parse(JSON.stringify(x))];
+const x = new Date('2027-01-01T00:00:00Z');
+return [JSON.stringify(x), typeof JSON.parse(JSON.stringify(x))];
 ```
 
 **Expected JSON:**
@@ -82,7 +83,8 @@ Level: Intermediate
 **Runnable illustration — UTC calendar rollover**
 
 ```js
-const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()];
+const d = new Date('2026-12-31T23:30:00-02:00');
+return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
 ```
 
 **Expected JSON:**
@@ -272,7 +274,10 @@ Level: Intermediate
 **Runnable illustration — JSON omission and array nulls**
 
 ```js
-return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5])];
+return [
+  JSON.stringify({ a: undefined, b: NaN, c: 5 }),
+  JSON.stringify([undefined, NaN, 5]),
+];
 ```
 
 **Expected JSON:**
@@ -304,7 +309,9 @@ Level: Intermediate
 **Runnable illustration — JSON replacer omit key**
 
 ```js
-return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?undefined:v);
+return JSON.stringify({ id: 7, token: 'demo', active: true }, (key, v) =>
+  key === 'token' ? undefined : v
+);
 ```
 
 **Expected JSON:**
@@ -336,7 +343,7 @@ Level: Intermediate
 **Runnable illustration — JSON reviver removes field**
 
 ```js
-return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
+return JSON.parse('{"x":2,"y":4}', (k, v) => (k === 'x' ? undefined : v));
 ```
 
 **Expected JSON:**
@@ -386,7 +393,15 @@ Level: Advanced
 **Runnable illustration — JSON circular throw**
 
 ```js
-const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return n;
+const obj = {};
+obj.self = obj;
+let n;
+try {
+  JSON.stringify(obj);
+} catch (e) {
+  n = e.name;
+}
+return n;
 ```
 
 **Expected JSON:**

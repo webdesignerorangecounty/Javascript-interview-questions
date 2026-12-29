@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 escapeHtml('<script>"hi"</script>');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,14 @@ Expected output:
 
 ```js
 function escapeHtml(str) {
-  const map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}; return String(str).replace(/[&<>"']/g, (m)=>map[m]);
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  };
+  return String(str).replace(/[&<>"']/g, (m) => map[m]);
 }
 
 module.exports = { escapeHtml };

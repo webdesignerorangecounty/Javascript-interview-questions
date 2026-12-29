@@ -1,5 +1,11 @@
 function pivotIndex(nums) {
-  const tot=nums.reduce((a,b)=>a+b,0); let left=0; for(let i=0;i<nums.length;i++){ if(left===tot-left-nums[i]) return i; left+=nums[i]; } return -1;
+  const tot = nums.reduce((a, b) => a + b, 0);
+  let left = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (left === tot - left - nums[i]) return i;
+    left += nums[i];
+  }
+  return -1;
 }
 
 module.exports = { pivotIndex };

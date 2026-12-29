@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [climbStairs(2), climbStairs(3), climbStairs(5)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function climbStairs(n) {
-  if(n<=2) return Math.max(0,n); let a=1,b=2; for(let i=3;i<=n;i++){ [a,b]=[b,a+b]; } return b;
+  if (n <= 2) return Math.max(0, n);
+  let a = 1,
+    b = 2;
+  for (let i = 3; i <= n; i++) {
+    [a, b] = [b, a + b];
+  }
+  return b;
 }
 
 module.exports = { climbStairs };

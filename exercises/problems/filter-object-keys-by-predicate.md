@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-filterObject({a:10, b:2, c:30}, v=>v>=10);
+filterObject({ a: 10, b: 2, c: 30 }, (v) => v >= 10);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function filterObject(obj, pred) {
-  const out={}; for(const [k,v] of Object.entries(obj)) if(pred(v,k)) out[k]=v; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) if (pred(v, k)) out[k] = v;
+  return out;
 }
 
 module.exports = { filterObject };
@@ -50,7 +53,7 @@ module.exports = { filterObject };
 - **Handles standard input case**
 
   ```js
-  return filterObject({a:10, b:2, c:30}, v=>v>=10);
+  return filterObject({ a: 10, b: 2, c: 30 }, (v) => v >= 10);
   ```
 
   Expected: `{"a":10,"c":30}`
@@ -58,7 +61,7 @@ module.exports = { filterObject };
 - **Handles alternate/edge case**
 
   ```js
-  return filterObject({a:1}, ()=>false);
+  return filterObject({ a: 1 }, () => false);
   ```
 
   Expected: `{}`
@@ -66,7 +69,7 @@ module.exports = { filterObject };
 - **Handles minimal/empty case**
 
   ```js
-  return filterObject({}, ()=>true);
+  return filterObject({}, () => true);
   ```
 
   Expected: `{}`

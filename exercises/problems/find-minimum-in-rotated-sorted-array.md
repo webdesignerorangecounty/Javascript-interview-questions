@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findMinRotated([3,4,5,1,2]);
+findMinRotated([3, 4, 5, 1, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function findMinRotated(nums) {
-  let l=0,r=nums.length-1; while(l<r){ const m=(l+r)>>1; if(nums[m]>nums[r]) l=m+1; else r=m; } return nums[l];
+  let l = 0,
+    r = nums.length - 1;
+  while (l < r) {
+    const m = (l + r) >> 1;
+    if (nums[m] > nums[r]) l = m + 1;
+    else r = m;
+  }
+  return nums[l];
 }
 
 module.exports = { findMinRotated };
@@ -45,7 +53,7 @@ module.exports = { findMinRotated };
 - **Standard example case**
 
   ```js
-  return findMinRotated([3,4,5,1,2]);
+  return findMinRotated([3, 4, 5, 1, 2]);
   ```
 
   Expected: `1`
@@ -53,7 +61,7 @@ module.exports = { findMinRotated };
 - **Alternate test case**
 
   ```js
-  return findMinRotated([4,5,6,7,0,1,2]);
+  return findMinRotated([4, 5, 6, 7, 0, 1, 2]);
   ```
 
   Expected: `0`
@@ -61,7 +69,7 @@ module.exports = { findMinRotated };
 - **Edge/boundary case**
 
   ```js
-  return findMinRotated([11,13,15,17]);
+  return findMinRotated([11, 13, 15, 17]);
   ```
 
   Expected: `11`

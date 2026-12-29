@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-relativeSortArray([2,3,1,3,2,4,6,7,9,2,19], [2,1,4,3,9,6]);
+relativeSortArray([2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], [2, 1, 4, 3, 9, 6]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function relativeSortArray(a1, a2) {
-  const rank=new Map(a2.map((v,i)=>[v,i])); return [...a1].sort((a,b)=>{ const ra=rank.has(a)?rank.get(a):Infinity, rb=rank.has(b)?rank.get(b):Infinity; return ra!==rb ? ra-rb : a-b; });
+  const rank = new Map(a2.map((v, i) => [v, i]));
+  return [...a1].sort((a, b) => {
+    const ra = rank.has(a) ? rank.get(a) : Infinity,
+      rb = rank.has(b) ? rank.get(b) : Infinity;
+    return ra !== rb ? ra - rb : a - b;
+  });
 }
 
 module.exports = { relativeSortArray };
@@ -45,7 +51,7 @@ module.exports = { relativeSortArray };
 - **Standard example case**
 
   ```js
-  return relativeSortArray([2,3,1,3,2,4,6,7,9,2,19], [2,1,4,3,9,6]);
+  return relativeSortArray([2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], [2, 1, 4, 3, 9, 6]);
   ```
 
   Expected: `[2,2,2,1,4,3,3,9,6,7,19]`
@@ -53,7 +59,7 @@ module.exports = { relativeSortArray };
 - **Alternate test case**
 
   ```js
-  return relativeSortArray([28,6,22,8,44,17], [22,28,8,6]);
+  return relativeSortArray([28, 6, 22, 8, 44, 17], [22, 28, 8, 6]);
   ```
 
   Expected: `[22,28,8,6,17,44]`

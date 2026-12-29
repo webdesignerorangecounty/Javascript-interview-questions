@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[countBalls(1,10), countBalls(5,15)];
+[countBalls(1, 10), countBalls(5, 15)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,20 @@ Expected output:
 
 ```js
 function countBalls(low, high) {
-  const m=new Map(); let best=0; for(let i=low;i<=high;i++){ let x=i,s=0; while(x){s+=x%10;x=Math.floor(x/10);} const c=(m.get(s)||0)+1; m.set(s,c); best=Math.max(best,c); } return best;
+  const m = new Map();
+  let best = 0;
+  for (let i = low; i <= high; i++) {
+    let x = i,
+      s = 0;
+    while (x) {
+      s += x % 10;
+      x = Math.floor(x / 10);
+    }
+    const c = (m.get(s) || 0) + 1;
+    m.set(s, c);
+    best = Math.max(best, c);
+  }
+  return best;
 }
 
 module.exports = { countBalls };
@@ -45,7 +59,7 @@ module.exports = { countBalls };
 - **Standard example case**
 
   ```js
-  return [countBalls(1,10), countBalls(5,15)];
+  return [countBalls(1, 10), countBalls(5, 15)];
   ```
 
   Expected: `[2,2]`

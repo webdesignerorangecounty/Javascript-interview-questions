@@ -27,8 +27,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const add10 = partial((a,b,c)=>a+b+c, 4, 6); return add10(5);
+const add10 = partial((a, b, c) => a + b + c, 4, 6);
+return add10(5);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +41,9 @@ Expected output:
 
 ```js
 function partial(fn, ...bound) {
-  return function(...rest){ return fn.apply(this, [...bound, ...rest]); };
+  return function (...rest) {
+    return fn.apply(this, [...bound, ...rest]);
+  };
 }
 
 module.exports = { partial };
@@ -50,7 +54,8 @@ module.exports = { partial };
 - **Handles standard input case**
 
   ```js
-  const add10 = partial((a,b,c)=>a+b+c, 4, 6); return add10(5);
+  const add10 = partial((a, b, c) => a + b + c, 4, 6);
+  return add10(5);
   ```
 
   Expected: `15`
@@ -58,7 +63,8 @@ module.exports = { partial };
 - **Handles alternate/edge case**
 
   ```js
-  const greet = partial((g,n)=>g+', '+n, 'Hi'); return greet('Mohit');
+  const greet = partial((g, n) => g + ', ' + n, 'Hi');
+  return greet('Mohit');
   ```
 
   Expected: `"Hi, Mohit"`
@@ -66,7 +72,7 @@ module.exports = { partial };
 - **Handles minimal/empty case**
 
   ```js
-  return partial(()=>9)();
+  return partial(() => 9)();
   ```
 
   Expected: `9`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-middleNodeVal({val:1,next:{val:2,next:{val:3,next:null}}});
+middleNodeVal({ val: 1, next: { val: 2, next: { val: 3, next: null } } });
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function middleNodeVal(head) {
-  let s=head, f=head; while(f&&f.next){ s=s.next; f=f.next.next; } return s?s.val:null;
+  let s = head,
+    f = head;
+  while (f && f.next) {
+    s = s.next;
+    f = f.next.next;
+  }
+  return s ? s.val : null;
 }
 
 module.exports = { middleNodeVal };
@@ -45,7 +52,7 @@ module.exports = { middleNodeVal };
 - **Standard example case**
 
   ```js
-  return middleNodeVal({val:1,next:{val:2,next:{val:3,next:null}}});
+  return middleNodeVal({ val: 1, next: { val: 2, next: { val: 3, next: null } } });
   ```
 
   Expected: `2`
@@ -53,7 +60,10 @@ module.exports = { middleNodeVal };
 - **Alternate test case**
 
   ```js
-  return middleNodeVal({val:1,next:{val:2,next:{val:3,next:{val:4,next:null}}}});
+  return middleNodeVal({
+    val: 1,
+    next: { val: 2, next: { val: 3, next: { val: 4, next: null } } },
+  });
   ```
 
   Expected: `3`

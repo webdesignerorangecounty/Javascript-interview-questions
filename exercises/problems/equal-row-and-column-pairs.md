@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-equalPairs([[3,2,1],[1,7,6],[2,7,7]]);
+equalPairs([
+  [3, 2, 1],
+  [1, 7, 6],
+  [2, 7, 7],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,19 @@ Expected output:
 
 ```js
 function equalPairs(g) {
-  const n=g.length, rm=new Map(); for(const r of g){ const k=r.join(','); rm.set(k,(rm.get(k)||0)+1); } let ans=0; for(let c=0;c<n;c++){ const col=[]; for(let r=0;r<n;r++) col.push(g[r][c]); ans+=rm.get(col.join(','))||0; } return ans;
+  const n = g.length,
+    rm = new Map();
+  for (const r of g) {
+    const k = r.join(',');
+    rm.set(k, (rm.get(k) || 0) + 1);
+  }
+  let ans = 0;
+  for (let c = 0; c < n; c++) {
+    const col = [];
+    for (let r = 0; r < n; r++) col.push(g[r][c]);
+    ans += rm.get(col.join(',')) || 0;
+  }
+  return ans;
 }
 
 module.exports = { equalPairs };
@@ -45,7 +62,11 @@ module.exports = { equalPairs };
 - **Standard example case**
 
   ```js
-  return equalPairs([[3,2,1],[1,7,6],[2,7,7]]);
+  return equalPairs([
+    [3, 2, 1],
+    [1, 7, 6],
+    [2, 7, 7],
+  ]);
   ```
 
   Expected: `1`
@@ -53,7 +74,12 @@ module.exports = { equalPairs };
 - **Alternate test case**
 
   ```js
-  return equalPairs([[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]);
+  return equalPairs([
+    [3, 1, 2, 2],
+    [1, 4, 4, 5],
+    [2, 4, 2, 2],
+    [2, 4, 2, 2],
+  ]);
   ```
 
   Expected: `3`

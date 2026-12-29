@@ -22,8 +22,17 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countMatches([['phone','blue','pixel'],['computer','silver','lenovo'],['phone','gold','iphone']], 'color', 'silver');
+countMatches(
+  [
+    ['phone', 'blue', 'pixel'],
+    ['computer', 'silver', 'lenovo'],
+    ['phone', 'gold', 'iphone'],
+  ],
+  'color',
+  'silver'
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +43,8 @@ Expected output:
 
 ```js
 function countMatches(items, key, val) {
-  const idx={type:0,color:1,name:2}[key]; return items.filter(x=>x[idx]===val).length;
+  const idx = { type: 0, color: 1, name: 2 }[key];
+  return items.filter((x) => x[idx] === val).length;
 }
 
 module.exports = { countMatches };
@@ -45,7 +55,15 @@ module.exports = { countMatches };
 - **Standard example case**
 
   ```js
-  return countMatches([['phone','blue','pixel'],['computer','silver','lenovo'],['phone','gold','iphone']], 'color', 'silver');
+  return countMatches(
+    [
+      ['phone', 'blue', 'pixel'],
+      ['computer', 'silver', 'lenovo'],
+      ['phone', 'gold', 'iphone'],
+    ],
+    'color',
+    'silver'
+  );
   ```
 
   Expected: `1`
@@ -53,7 +71,14 @@ module.exports = { countMatches };
 - **Alternate test case**
 
   ```js
-  return countMatches([['phone','blue','pixel'],['phone','gold','iphone']], 'type', 'phone');
+  return countMatches(
+    [
+      ['phone', 'blue', 'pixel'],
+      ['phone', 'gold', 'iphone'],
+    ],
+    'type',
+    'phone'
+  );
   ```
 
   Expected: `2`

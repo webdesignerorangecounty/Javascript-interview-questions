@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sortColors([2,0,2,1,1,0]);
+sortColors([2, 0, 2, 1, 1, 0]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,21 @@ Expected output:
 
 ```js
 function sortColors(nums) {
-  let l=0,m=0,h=nums.length-1; while(m<=h){ if(nums[m]===0){ [nums[l],nums[m]]=[nums[m],nums[l]]; l++; m++; } else if(nums[m]===1) m++; else { [nums[m],nums[h]]=[nums[h],nums[m]]; h--; } } return nums;
+  let l = 0,
+    m = 0,
+    h = nums.length - 1;
+  while (m <= h) {
+    if (nums[m] === 0) {
+      [nums[l], nums[m]] = [nums[m], nums[l]];
+      l++;
+      m++;
+    } else if (nums[m] === 1) m++;
+    else {
+      [nums[m], nums[h]] = [nums[h], nums[m]];
+      h--;
+    }
+  }
+  return nums;
 }
 
 module.exports = { sortColors };
@@ -45,7 +60,7 @@ module.exports = { sortColors };
 - **Standard example case**
 
   ```js
-  return sortColors([2,0,2,1,1,0]);
+  return sortColors([2, 0, 2, 1, 1, 0]);
   ```
 
   Expected: `[0,0,1,1,2,2]`
@@ -53,7 +68,7 @@ module.exports = { sortColors };
 - **Alternate test case**
 
   ```js
-  return sortColors([2,0,1]);
+  return sortColors([2, 0, 1]);
   ```
 
   Expected: `[0,1,2]`

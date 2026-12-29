@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myFilter([1,2,3,4], (x)=>x%2===0);
+myFilter([1, 2, 3, 4], (x) => x % 2 === 0);
 ```
+
 Expected output:
 
 ```text
@@ -40,9 +41,14 @@ Expected output:
 
 ```js
 function myFilter(arr, cb) {
-  const length=arr.length, out=[];
-  if (typeof cb!=='function') throw new TypeError('Callback required');
-  for(let i=0;i<length;i++) if(i in arr) { const v=arr[i]; if(cb(v,i,arr))out.push(v); }
+  const length = arr.length,
+    out = [];
+  if (typeof cb !== 'function') throw new TypeError('Callback required');
+  for (let i = 0; i < length; i++)
+    if (i in arr) {
+      const v = arr[i];
+      if (cb(v, i, arr)) out.push(v);
+    }
   return out;
 }
 
@@ -54,7 +60,7 @@ module.exports = { myFilter };
 - **Handles standard input case**
 
   ```js
-  return myFilter([1,2,3,4], (x)=>x%2===0);
+  return myFilter([1, 2, 3, 4], (x) => x % 2 === 0);
   ```
 
   Expected: `[2,4]`
@@ -62,7 +68,7 @@ module.exports = { myFilter };
 - **Handles alternate/edge case**
 
   ```js
-  return myFilter([1,3], (x)=>x>5);
+  return myFilter([1, 3], (x) => x > 5);
   ```
 
   Expected: `[]`
@@ -70,7 +76,7 @@ module.exports = { myFilter };
 - **Handles minimal/empty case**
 
   ```js
-  return myFilter(['js','go'], (s,i)=>i===1);
+  return myFilter(['js', 'go'], (s, i) => i === 1);
   ```
 
   Expected: `["go"]`
@@ -78,7 +84,11 @@ module.exports = { myFilter };
 - **Additional boundary regression**
 
   ```js
-  const a=[1,,3];return myFilter(a,(v,i)=>{if(i===0)a[0]=9;return true});
+  const a = [1, , 3];
+  return myFilter(a, (v, i) => {
+    if (i === 0) a[0] = 9;
+    return true;
+  });
   ```
 
   Expected: `[1,3]`

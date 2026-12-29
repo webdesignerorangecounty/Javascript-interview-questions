@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxArea([1,8,6,2,5,4,8,3,7]);
+maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function maxArea(height) {
-  let l=0, r=height.length-1, best=0; while(l<r){ best=Math.max(best, Math.min(height[l],height[r])*(r-l)); if(height[l]<height[r]) l++; else r--; } return best;
+  let l = 0,
+    r = height.length - 1,
+    best = 0;
+  while (l < r) {
+    best = Math.max(best, Math.min(height[l], height[r]) * (r - l));
+    if (height[l] < height[r]) l++;
+    else r--;
+  }
+  return best;
 }
 
 module.exports = { maxArea };
@@ -45,7 +54,7 @@ module.exports = { maxArea };
 - **Standard example case**
 
   ```js
-  return maxArea([1,8,6,2,5,4,8,3,7]);
+  return maxArea([1, 8, 6, 2, 5, 4, 8, 3, 7]);
   ```
 
   Expected: `49`
@@ -53,7 +62,7 @@ module.exports = { maxArea };
 - **Alternate test case**
 
   ```js
-  return maxArea([1,1]);
+  return maxArea([1, 1]);
   ```
 
   Expected: `1`
@@ -61,7 +70,7 @@ module.exports = { maxArea };
 - **Edge/boundary case**
 
   ```js
-  return maxArea([4,3,2,1,4]);
+  return maxArea([4, 3, 2, 1, 4]);
   ```
 
   Expected: `16`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minSubArrayLen(7, [2,3,1,2,4,3]);
+minSubArrayLen(7, [2, 3, 1, 2, 4, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function minSubArrayLen(target, nums) {
-  let l=0,sum=0,best=Infinity; for(let r=0;r<nums.length;r++){ sum+=nums[r]; while(sum>=target){ best=Math.min(best,r-l+1); sum-=nums[l++]; } } return best===Infinity?0:best;
+  let l = 0,
+    sum = 0,
+    best = Infinity;
+  for (let r = 0; r < nums.length; r++) {
+    sum += nums[r];
+    while (sum >= target) {
+      best = Math.min(best, r - l + 1);
+      sum -= nums[l++];
+    }
+  }
+  return best === Infinity ? 0 : best;
 }
 
 module.exports = { minSubArrayLen };
@@ -45,7 +56,7 @@ module.exports = { minSubArrayLen };
 - **Standard example case**
 
   ```js
-  return minSubArrayLen(7, [2,3,1,2,4,3]);
+  return minSubArrayLen(7, [2, 3, 1, 2, 4, 3]);
   ```
 
   Expected: `2`
@@ -53,7 +64,7 @@ module.exports = { minSubArrayLen };
 - **Alternate test case**
 
   ```js
-  return minSubArrayLen(11, [1,1,1,1]);
+  return minSubArrayLen(11, [1, 1, 1, 1]);
   ```
 
   Expected: `0`
@@ -61,7 +72,7 @@ module.exports = { minSubArrayLen };
 - **Edge/boundary case**
 
   ```js
-  return minSubArrayLen(4, [1,4,4]);
+  return minSubArrayLen(4, [1, 4, 4]);
   ```
 
   Expected: `1`

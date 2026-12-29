@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 rleEncode('aaabbc');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,17 @@ Expected output:
 
 ```js
 function rleEncode(str) {
-  if (!str) return ''; let out='', count=1; for (let i=1;i<=str.length;i++) { if (str[i]===str[i-1]) count++; else { out += str[i-1]+count; count=1; } } return out;
+  if (!str) return '';
+  let out = '',
+    count = 1;
+  for (let i = 1; i <= str.length; i++) {
+    if (str[i] === str[i - 1]) count++;
+    else {
+      out += str[i - 1] + count;
+      count = 1;
+    }
+  }
+  return out;
 }
 
 module.exports = { rleEncode };

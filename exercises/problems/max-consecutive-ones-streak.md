@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findMaxConsecutiveOnes([1,1,0,1,1,1]);
+findMaxConsecutiveOnes([1, 1, 0, 1, 1, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function findMaxConsecutiveOnes(nums) {
-  let c=0, best=0; for(const n of nums){ c = n===1 ? c+1 : 0; best=Math.max(best,c); } return best;
+  let c = 0,
+    best = 0;
+  for (const n of nums) {
+    c = n === 1 ? c + 1 : 0;
+    best = Math.max(best, c);
+  }
+  return best;
 }
 
 module.exports = { findMaxConsecutiveOnes };
@@ -45,7 +52,7 @@ module.exports = { findMaxConsecutiveOnes };
 - **Standard example case**
 
   ```js
-  return findMaxConsecutiveOnes([1,1,0,1,1,1]);
+  return findMaxConsecutiveOnes([1, 1, 0, 1, 1, 1]);
   ```
 
   Expected: `3`
@@ -53,7 +60,7 @@ module.exports = { findMaxConsecutiveOnes };
 - **Alternate test case**
 
   ```js
-  return findMaxConsecutiveOnes([0,0]);
+  return findMaxConsecutiveOnes([0, 0]);
   ```
 
   Expected: `0`

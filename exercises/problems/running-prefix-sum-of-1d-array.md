@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-runningSum([1,2,3,4]);
+runningSum([1, 2, 3, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,8 @@ Expected output:
 
 ```js
 function runningSum(nums) {
-  let s=0; return nums.map(x=>(s+=x));
+  let s = 0;
+  return nums.map((x) => (s += x));
 }
 
 module.exports = { runningSum };
@@ -45,7 +47,7 @@ module.exports = { runningSum };
 - **Standard example case**
 
   ```js
-  return runningSum([1,2,3,4]);
+  return runningSum([1, 2, 3, 4]);
   ```
 
   Expected: `[1,3,6,10]`
@@ -53,7 +55,7 @@ module.exports = { runningSum };
 - **Alternate test case**
 
   ```js
-  return runningSum([1,1,1,1]);
+  return runningSum([1, 1, 1, 1]);
   ```
 
   Expected: `[1,2,3,4]`

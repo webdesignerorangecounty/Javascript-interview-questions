@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-singleNumber([2,2,1]);
+singleNumber([2, 2, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,7 @@ Expected output:
 
 ```js
 function singleNumber(nums) {
-  return nums.reduce((a,b)=>a^b, 0);
+  return nums.reduce((a, b) => a ^ b, 0);
 }
 
 module.exports = { singleNumber };
@@ -45,7 +46,7 @@ module.exports = { singleNumber };
 - **Standard example case**
 
   ```js
-  return singleNumber([2,2,1]);
+  return singleNumber([2, 2, 1]);
   ```
 
   Expected: `1`
@@ -53,7 +54,7 @@ module.exports = { singleNumber };
 - **Alternate test case**
 
   ```js
-  return singleNumber([4,1,2,1,2]);
+  return singleNumber([4, 1, 2, 1, 2]);
   ```
 
   Expected: `4`

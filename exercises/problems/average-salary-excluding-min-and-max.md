@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-averageSalary([4000,3000,1000,2000]);
+averageSalary([4000, 3000, 1000, 2000]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function averageSalary(sal) {
-  const min=Math.min(...sal), max=Math.max(...sal), sum=sal.reduce((a,b)=>a+b,0); return (sum-min-max)/(sal.length-2);
+  const min = Math.min(...sal),
+    max = Math.max(...sal),
+    sum = sal.reduce((a, b) => a + b, 0);
+  return (sum - min - max) / (sal.length - 2);
 }
 
 module.exports = { averageSalary };
@@ -45,7 +49,7 @@ module.exports = { averageSalary };
 - **Standard example case**
 
   ```js
-  return averageSalary([4000,3000,1000,2000]);
+  return averageSalary([4000, 3000, 1000, 2000]);
   ```
 
   Expected: `2500`
@@ -53,7 +57,7 @@ module.exports = { averageSalary };
 - **Alternate test case**
 
   ```js
-  return averageSalary([1000,2000,3000]);
+  return averageSalary([1000, 2000, 3000]);
   ```
 
   Expected: `2000`
@@ -61,7 +65,7 @@ module.exports = { averageSalary };
 - **Edge/boundary case**
 
   ```js
-  return averageSalary([10,20,30,40]);
+  return averageSalary([10, 20, 30, 40]);
   ```
 
   Expected: `25`

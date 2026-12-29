@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countKDifference([1,2,2,1], 1);
+countKDifference([1, 2, 2, 1], 1);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function countKDifference(nums, k) {
-  let c=0; for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) if(Math.abs(nums[i]-nums[j])===k) c++; return c;
+  let c = 0;
+  for (let i = 0; i < nums.length; i++)
+    for (let j = i + 1; j < nums.length; j++)
+      if (Math.abs(nums[i] - nums[j]) === k) c++;
+  return c;
 }
 
 module.exports = { countKDifference };
@@ -45,7 +50,7 @@ module.exports = { countKDifference };
 - **Standard example case**
 
   ```js
-  return countKDifference([1,2,2,1], 1);
+  return countKDifference([1, 2, 2, 1], 1);
   ```
 
   Expected: `4`
@@ -53,7 +58,7 @@ module.exports = { countKDifference };
 - **Alternate test case**
 
   ```js
-  return countKDifference([1,3], 3);
+  return countKDifference([1, 3], 3);
   ```
 
   Expected: `0`
@@ -61,7 +66,7 @@ module.exports = { countKDifference };
 - **Edge/boundary case**
 
   ```js
-  return countKDifference([3,2,1,5,4], 2);
+  return countKDifference([3, 2, 1, 5, 4], 2);
   ```
 
   Expected: `3`

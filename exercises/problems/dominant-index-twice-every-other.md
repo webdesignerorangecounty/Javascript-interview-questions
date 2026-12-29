@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[dominantIndex([3,6,1,0]), dominantIndex([1,2,3,4])];
+[dominantIndex([3, 6, 1, 0]), dominantIndex([1, 2, 3, 4])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function dominantIndex(nums) {
-  let max=-Infinity, idx=-1, sec=-Infinity; nums.forEach((n,i)=>{ if(n>max){sec=max; max=n; idx=i;} else if(n>sec) sec=n; }); return max >= 2 * sec ? idx : -1;
+  let max = -Infinity,
+    idx = -1,
+    sec = -Infinity;
+  nums.forEach((n, i) => {
+    if (n > max) {
+      sec = max;
+      max = n;
+      idx = i;
+    } else if (n > sec) sec = n;
+  });
+  return max >= 2 * sec ? idx : -1;
 }
 
 module.exports = { dominantIndex };
@@ -45,7 +56,7 @@ module.exports = { dominantIndex };
 - **Standard example case**
 
   ```js
-  return [dominantIndex([3,6,1,0]), dominantIndex([1,2,3,4])];
+  return [dominantIndex([3, 6, 1, 0]), dominantIndex([1, 2, 3, 4])];
   ```
 
   Expected: `[1,-1]`
@@ -61,7 +72,7 @@ module.exports = { dominantIndex };
 - **Edge/boundary case**
 
   ```js
-  return dominantIndex([0,0,0,1]);
+  return dominantIndex([0, 0, 0, 1]);
   ```
 
   Expected: `3`

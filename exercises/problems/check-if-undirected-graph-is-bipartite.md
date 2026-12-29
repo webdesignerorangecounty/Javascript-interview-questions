@@ -26,8 +26,22 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[isBipartite([[1,3],[0,2],[1,3],[0,2]]), isBipartite([[1,2,3],[0,2],[0,1,3],[0,2]])];
+[
+  isBipartite([
+    [1, 3],
+    [0, 2],
+    [1, 3],
+    [0, 2],
+  ]),
+  isBipartite([
+    [1, 2, 3],
+    [0, 2],
+    [0, 1, 3],
+    [0, 2],
+  ]),
+];
 ```
+
 Expected output:
 
 ```text
@@ -38,7 +52,24 @@ Expected output:
 
 ```js
 function isBipartite(adj) {
-  const n=adj.length, col=new Array(n).fill(0); for(let i=0;i<n;i++)if(col[i]===0){ col[i]=1; const q=[i]; while(q.length){ const u=q.shift(); for(const v of adj[u]){ if(col[v]===col[u])return false; if(col[v]===0){col[v]=-col[u];q.push(v);} } } } return true;
+  const n = adj.length,
+    col = new Array(n).fill(0);
+  for (let i = 0; i < n; i++)
+    if (col[i] === 0) {
+      col[i] = 1;
+      const q = [i];
+      while (q.length) {
+        const u = q.shift();
+        for (const v of adj[u]) {
+          if (col[v] === col[u]) return false;
+          if (col[v] === 0) {
+            col[v] = -col[u];
+            q.push(v);
+          }
+        }
+      }
+    }
+  return true;
 }
 
 module.exports = { isBipartite };
@@ -49,7 +80,20 @@ module.exports = { isBipartite };
 - **Standard example case**
 
   ```js
-  return [isBipartite([[1,3],[0,2],[1,3],[0,2]]), isBipartite([[1,2,3],[0,2],[0,1,3],[0,2]])];
+  return [
+    isBipartite([
+      [1, 3],
+      [0, 2],
+      [1, 3],
+      [0, 2],
+    ]),
+    isBipartite([
+      [1, 2, 3],
+      [0, 2],
+      [0, 1, 3],
+      [0, 2],
+    ]),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -65,7 +109,7 @@ module.exports = { isBipartite };
 - **Edge/boundary case**
 
   ```js
-  return isBipartite([[1],[0]]);
+  return isBipartite([[1], [0]]);
   ```
 
   Expected: `true`

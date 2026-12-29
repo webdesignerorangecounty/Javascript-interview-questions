@@ -60,7 +60,8 @@ Level: Intermediate
 **Runnable illustration — Response status handling**
 
 ```js
-const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
+const r = new Response('missing', { status: 404 });
+return [r.ok, r.status, await r.text()];
 ```
 
 **Expected JSON:**
@@ -92,7 +93,16 @@ Level: Intermediate
 **Runnable illustration — Response body consumed**
 
 ```js
-const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
+const r = new Response('ok');
+const a = await r.text();
+let second;
+try {
+  await r.text();
+  second = false;
+} catch {
+  second = true;
+}
+return [a, r.bodyUsed, second];
 ```
 
 **Expected JSON:**
@@ -142,7 +152,9 @@ Level: Intermediate
 **Runnable illustration — Repeated query values**
 
 ```js
-const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
+const p = new URLSearchParams('tag=js&tag=web');
+p.append('tag', 'api');
+return [p.get('tag'), p.getAll('tag')];
 ```
 
 **Expected JSON:**
@@ -174,7 +186,7 @@ Level: Intermediate
 **Runnable illustration — URL relative resolution**
 
 ```js
-return new URL('../x','https://example.com/a/b/').href;
+return new URL('../x', 'https://example.com/a/b/').href;
 ```
 
 **Expected JSON:**
@@ -530,7 +542,11 @@ Level: Intermediate
 **Runnable illustration — TextDecoder split UTF-8**
 
 ```js
-const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
+const bytes = new TextEncoder().encode('é');
+const d = new TextDecoder();
+const a = d.decode(bytes.slice(0, 1), { stream: true });
+const b = d.decode(bytes.slice(1));
+return [a, b];
 ```
 
 **Expected JSON:**

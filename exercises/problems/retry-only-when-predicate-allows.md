@@ -27,8 +27,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let c=0; return await retryIf(async()=>{c++; if(c===1) throw 'TEMP'; return 'ok';}, e=>e==='TEMP', 2);
+let c = 0;
+return await retryIf(
+  async () => {
+    c++;
+    if (c === 1) throw 'TEMP';
+    return 'ok';
+  },
+  (e) => e === 'TEMP',
+  2
+);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +49,15 @@ Expected output:
 
 ```js
 function retryIf(fn, shouldRetry, max) {
-  return (async()=>{ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=max || !shouldRetry(e)) throw e; } } })();
+  return (async () => {
+    for (let i = 0; ; i++) {
+      try {
+        return await fn();
+      } catch (e) {
+        if (i >= max || !shouldRetry(e)) throw e;
+      }
+    }
+  })();
 }
 
 module.exports = { retryIf };
@@ -50,7 +68,16 @@ module.exports = { retryIf };
 - **Handles standard input case**
 
   ```js
-  let c=0; return await retryIf(async()=>{c++; if(c===1) throw 'TEMP'; return 'ok';}, e=>e==='TEMP', 2);
+  let c = 0;
+  return await retryIf(
+    async () => {
+      c++;
+      if (c === 1) throw 'TEMP';
+      return 'ok';
+    },
+    (e) => e === 'TEMP',
+    2
+  );
   ```
 
   Expected: `"ok"`
@@ -58,7 +85,18 @@ module.exports = { retryIf };
 - **Handles alternate/edge case**
 
   ```js
-  try{ await retryIf(async()=>{throw 'FATAL';}, e=>e==='TEMP', 3); return 'ok'; }catch(e){ return e; }
+  try {
+    await retryIf(
+      async () => {
+        throw 'FATAL';
+      },
+      (e) => e === 'TEMP',
+      3
+    );
+    return 'ok';
+  } catch (e) {
+    return e;
+  }
   ```
 
   Expected: `"FATAL"`
@@ -66,7 +104,11 @@ module.exports = { retryIf };
 - **Handles minimal/empty case**
 
   ```js
-  return await retryIf(async()=>1, ()=>true, 1);
+  return await retryIf(
+    async () => 1,
+    () => true,
+    1
+  );
   ```
 
   Expected: `1`

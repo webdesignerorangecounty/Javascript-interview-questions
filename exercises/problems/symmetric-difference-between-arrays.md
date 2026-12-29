@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-symDiff([1,2,3], [2,3,4]);
+symDiff([1, 2, 3], [2, 3, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function symDiff(a, b) {
-  const sa=new Set(a), sb=new Set(b); return [...a.filter(x=>!sb.has(x)), ...b.filter(x=>!sa.has(x))];
+  const sa = new Set(a),
+    sb = new Set(b);
+  return [...a.filter((x) => !sb.has(x)), ...b.filter((x) => !sa.has(x))];
 }
 
 module.exports = { symDiff };
@@ -50,7 +53,7 @@ module.exports = { symDiff };
 - **Handles standard input case**
 
   ```js
-  return symDiff([1,2,3], [2,3,4]);
+  return symDiff([1, 2, 3], [2, 3, 4]);
   ```
 
   Expected: `[1,4]`
@@ -58,7 +61,7 @@ module.exports = { symDiff };
 - **Handles alternate/edge case**
 
   ```js
-  return symDiff([1,2], [1,2]);
+  return symDiff([1, 2], [1, 2]);
   ```
 
   Expected: `[]`

@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-diffObjects({a:1,b:2}, {a:1,b:9,c:3});
+diffObjects({ a: 1, b: 2 }, { a: 1, b: 9, c: 3 });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function diffObjects(prev, next) {
-  const keys = new Set([...Object.keys(prev), ...Object.keys(next)]); const diff = {}; for (const k of keys) if (prev[k] !== next[k]) diff[k] = next[k]; return diff;
+  const keys = new Set([...Object.keys(prev), ...Object.keys(next)]);
+  const diff = {};
+  for (const k of keys) if (prev[k] !== next[k]) diff[k] = next[k];
+  return diff;
 }
 
 module.exports = { diffObjects };
@@ -50,7 +54,7 @@ module.exports = { diffObjects };
 - **Handles standard input case**
 
   ```js
-  return diffObjects({a:1,b:2}, {a:1,b:9,c:3});
+  return diffObjects({ a: 1, b: 2 }, { a: 1, b: 9, c: 3 });
   ```
 
   Expected: `{"b":9,"c":3}`
@@ -58,7 +62,7 @@ module.exports = { diffObjects };
 - **Handles alternate/edge case**
 
   ```js
-  return diffObjects({a:1}, {a:1});
+  return diffObjects({ a: 1 }, { a: 1 });
   ```
 
   Expected: `{}`
@@ -66,7 +70,7 @@ module.exports = { diffObjects };
 - **Handles minimal/empty case**
 
   ```js
-  return diffObjects({}, {x:1});
+  return diffObjects({}, { x: 1 });
   ```
 
   Expected: `{"x":1}`

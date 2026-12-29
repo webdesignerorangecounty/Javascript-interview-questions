@@ -22,8 +22,21 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[checkStraightLine([[1,2],[2,3],[3,4],[4,5]]), checkStraightLine([[1,1],[2,2],[3,4]])];
+[
+  checkStraightLine([
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 5],
+  ]),
+  checkStraightLine([
+    [1, 1],
+    [2, 2],
+    [3, 4],
+  ]),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +47,11 @@ Expected output:
 
 ```js
 function checkStraightLine(c) {
-  const [x0,y0]=c[0], [x1,y1]=c[1]; for(let i=2;i<c.length;i++) if((y1-y0)*(c[i][0]-x0)!==(c[i][1]-y0)*(x1-x0)) return false; return true;
+  const [x0, y0] = c[0],
+    [x1, y1] = c[1];
+  for (let i = 2; i < c.length; i++)
+    if ((y1 - y0) * (c[i][0] - x0) !== (c[i][1] - y0) * (x1 - x0)) return false;
+  return true;
 }
 
 module.exports = { checkStraightLine };
@@ -45,7 +62,19 @@ module.exports = { checkStraightLine };
 - **Standard example case**
 
   ```js
-  return [checkStraightLine([[1,2],[2,3],[3,4],[4,5]]), checkStraightLine([[1,1],[2,2],[3,4]])];
+  return [
+    checkStraightLine([
+      [1, 2],
+      [2, 3],
+      [3, 4],
+      [4, 5],
+    ]),
+    checkStraightLine([
+      [1, 1],
+      [2, 2],
+      [3, 4],
+    ]),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +82,11 @@ module.exports = { checkStraightLine };
 - **Alternate test case**
 
   ```js
-  return checkStraightLine([[0,0],[0,1],[0,-1]]);
+  return checkStraightLine([
+    [0, 0],
+    [0, 1],
+    [0, -1],
+  ]);
   ```
 
   Expected: `true`
@@ -61,7 +94,10 @@ module.exports = { checkStraightLine };
 - **Edge/boundary case**
 
   ```js
-  return checkStraightLine([[1,2],[2,5]]);
+  return checkStraightLine([
+    [1, 2],
+    [2, 5],
+  ]);
   ```
 
   Expected: `true`

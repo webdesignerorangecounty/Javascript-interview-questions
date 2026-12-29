@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-intersectMultiset([1,2,2,1], [2,2]);
+intersectMultiset([1, 2, 2, 1], [2, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function intersectMultiset(a, b) {
-  const m=new Map(), out=[]; for(const x of a) m.set(x,(m.get(x)||0)+1); for(const y of b) if(m.get(y)>0){out.push(y); m.set(y,m.get(y)-1);} return out;
+  const m = new Map(),
+    out = [];
+  for (const x of a) m.set(x, (m.get(x) || 0) + 1);
+  for (const y of b)
+    if (m.get(y) > 0) {
+      out.push(y);
+      m.set(y, m.get(y) - 1);
+    }
+  return out;
 }
 
 module.exports = { intersectMultiset };
@@ -45,7 +54,7 @@ module.exports = { intersectMultiset };
 - **Standard example case**
 
   ```js
-  return intersectMultiset([1,2,2,1], [2,2]);
+  return intersectMultiset([1, 2, 2, 1], [2, 2]);
   ```
 
   Expected: `[2,2]`
@@ -53,7 +62,7 @@ module.exports = { intersectMultiset };
 - **Alternate test case**
 
   ```js
-  return intersectMultiset([4,9,5], [9,4,9,8,4]);
+  return intersectMultiset([4, 9, 5], [9, 4, 9, 8, 4]);
   ```
 
   Expected: `[9,4]`

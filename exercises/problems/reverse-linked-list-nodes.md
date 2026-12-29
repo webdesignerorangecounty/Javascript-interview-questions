@@ -22,8 +22,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const h=reverseList({val:1,next:{val:2,next:{val:3,next:null}}}); return [h.val, h.next.val, h.next.next.val];
+const h = reverseList({ val: 1, next: { val: 2, next: { val: 3, next: null } } });
+return [h.val, h.next.val, h.next.next.val];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +36,15 @@ Expected output:
 
 ```js
 function reverseList(head) {
-  let prev=null, cur=head; while(cur){ const next=cur.next; cur.next=prev; prev=cur; cur=next; } return prev;
+  let prev = null,
+    cur = head;
+  while (cur) {
+    const next = cur.next;
+    cur.next = prev;
+    prev = cur;
+    cur = next;
+  }
+  return prev;
 }
 
 module.exports = { reverseList };
@@ -45,7 +55,8 @@ module.exports = { reverseList };
 - **Standard example case**
 
   ```js
-  const h=reverseList({val:1,next:{val:2,next:{val:3,next:null}}}); return [h.val, h.next.val, h.next.next.val];
+  const h = reverseList({ val: 1, next: { val: 2, next: { val: 3, next: null } } });
+  return [h.val, h.next.val, h.next.next.val];
   ```
 
   Expected: `[3,2,1]`
@@ -61,7 +72,7 @@ module.exports = { reverseList };
 - **Edge/boundary case**
 
   ```js
-  return reverseList({val:9,next:null}).val;
+  return reverseList({ val: 9, next: null }).val;
   ```
 
   Expected: `9`

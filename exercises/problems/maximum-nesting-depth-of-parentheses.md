@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 maxDepthParens('(1+(2*3)+((8)/4))+1');
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function maxDepthParens(s) {
-  let d=0, best=0; for(const c of s){ if(c==='('){d++; best=Math.max(best,d);} else if(c===')') d--; } return best;
+  let d = 0,
+    best = 0;
+  for (const c of s) {
+    if (c === '(') {
+      d++;
+      best = Math.max(best, d);
+    } else if (c === ')') d--;
+  }
+  return best;
 }
 
 module.exports = { maxDepthParens };

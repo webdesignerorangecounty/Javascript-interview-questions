@@ -27,8 +27,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const b = createBus(); const out=[]; b.on('user:*', (e,d)=>out.push(e+':'+d)); b.emit('user:login', 'M'); b.emit('auth:fail', 'x'); return out;
+const b = createBus();
+const out = [];
+b.on('user:*', (e, d) => out.push(e + ':' + d));
+b.emit('user:login', 'M');
+b.emit('auth:fail', 'x');
+return out;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +45,15 @@ Expected output:
 
 ```js
 function createBus() {
-  const subs = []; return { on:(p, cb)=>subs.push({p,cb}), emit:(ev, data)=>subs.forEach(s=>{ if(s.p===ev || (s.p.endsWith('*') && ev.startsWith(s.p.slice(0,-1)))) s.cb(ev, data); }) };
+  const subs = [];
+  return {
+    on: (p, cb) => subs.push({ p, cb }),
+    emit: (ev, data) =>
+      subs.forEach((s) => {
+        if (s.p === ev || (s.p.endsWith('*') && ev.startsWith(s.p.slice(0, -1))))
+          s.cb(ev, data);
+      }),
+  };
 }
 
 module.exports = { createBus };
@@ -50,7 +64,12 @@ module.exports = { createBus };
 - **Handles standard input case**
 
   ```js
-  const b = createBus(); const out=[]; b.on('user:*', (e,d)=>out.push(e+':'+d)); b.emit('user:login', 'M'); b.emit('auth:fail', 'x'); return out;
+  const b = createBus();
+  const out = [];
+  b.on('user:*', (e, d) => out.push(e + ':' + d));
+  b.emit('user:login', 'M');
+  b.emit('auth:fail', 'x');
+  return out;
   ```
 
   Expected: `["user:login:M"]`
@@ -58,7 +77,9 @@ module.exports = { createBus };
 - **Handles alternate/edge case**
 
   ```js
-  const b = createBus(); b.emit('none', 1); return true;
+  const b = createBus();
+  b.emit('none', 1);
+  return true;
   ```
 
   Expected: `true`
@@ -66,7 +87,13 @@ module.exports = { createBus };
 - **Handles minimal/empty case**
 
   ```js
-  const b = createBus(); let v=0; b.on('ok', (_,x)=>{v=x;}); b.emit('ok', 9); return v;
+  const b = createBus();
+  let v = 0;
+  b.on('ok', (_, x) => {
+    v = x;
+  });
+  b.emit('ok', 9);
+  return v;
   ```
 
   Expected: `9`

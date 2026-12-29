@@ -28,7 +28,7 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 
 ## Interview theory
 
-Detailed chapter answers are expandable. All bilingual answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and 130 complete coding solutions are inline here. Every coding item links to a rendered chapter with its full code, then to the detailed exercise for fixtures and starter files. The expanded library avoids the GitHub README size limit without dropping any answer or solution. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
+Detailed chapter answers are expandable. All bilingual answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and 105 complete coding solutions are inline here. Every coding item links to a rendered chapter with its full code, then to the detailed exercise for fixtures and starter files. The expanded library avoids the GitHub README size limit without dropping any answer or solution. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
 
 | Chapter | Questions |
 |---|---:|
@@ -1277,7 +1277,9 @@ English and Hinglish explanations are expanded for direct navigation. Code examp
 **Illustration:** Freeze shallow mutation
 
 ```js
-const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+const a = Object.freeze({ nested: { x: 1 } });
+a.nested.x = 9;
+return [Object.isFrozen(a), a.nested.x];
 ```
 
 **Expected JSON:** [true,9]
@@ -1303,7 +1305,15 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 **Illustration:** Loop lexical bindings
 
 ```js
-const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
+const v = [],
+  l = [];
+for (var i = 0; i < 3; i++) {
+  v.push(() => i);
+}
+for (let j = 0; j < 3; j++) {
+  l.push(() => j);
+}
+return [v.map((f) => f()), l.map((f) => f())];
 ```
 
 **Expected JSON:** [[3,3,3],[0,1,2]]
@@ -1321,7 +1331,16 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 **Illustration:** TDZ under typeof
 
 ```js
-let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+let out;
+try {
+  {
+    out = typeof n;
+    let n = 1;
+  }
+} catch (e) {
+  out = e.name;
+}
+return out;
 ```
 
 **Expected JSON:** "ReferenceError"
@@ -1363,7 +1382,16 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 **Illustration:** TDZ under typeof
 
 ```js
-let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+let out;
+try {
+  {
+    out = typeof n;
+    let n = 1;
+  }
+} catch (e) {
+  out = e.name;
+}
+return out;
 ```
 
 **Expected JSON:** "ReferenceError"
@@ -1429,7 +1457,11 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 **Illustration:** Array reference replacement
 
 ```js
-const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
+const a = [{ n: 5 }];
+const b = [...a];
+b[0].n = 8;
+b.push({ n: 2 });
+return [a[0].n, a.length, b.length];
 ```
 
 **Expected JSON:** [8,1,2]
@@ -1447,7 +1479,10 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 **Illustration:** Optional chaining side effects
 
 ```js
-let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
+let n = 0;
+const o = null;
+const v = o?.[++n];
+return [v === undefined, n];
 ```
 
 **Expected JSON:** [true,0]
@@ -1465,7 +1500,7 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 **Illustration:** Short-circuit with truthy data
 
 ```js
-return [0||8,0??8,'ok'&&6,false&&6];
+return [0 || 8, 0 ?? 8, 'ok' && 6, false && 6];
 ```
 
 **Expected JSON:** [8,0,6,false]
@@ -1483,7 +1518,7 @@ return [0||8,0??8,'ok'&&6,false&&6];
 **Illustration:** Short-circuit with truthy data
 
 ```js
-return [0||8,0??8,'ok'&&6,false&&6];
+return [0 || 8, 0 ?? 8, 'ok' && 6, false && 6];
 ```
 
 **Expected JSON:** [8,0,6,false]
@@ -1561,7 +1596,7 @@ return [0||8,0??8,'ok'&&6,false&&6];
 **Illustration:** Object.is signed zero
 
 ```js
-return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+return [0 === -0, Object.is(0, -0), Object.is(NaN, NaN), NaN === NaN];
 ```
 
 **Expected JSON:** [true,false,true,false]
@@ -1579,7 +1614,9 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 **Illustration:** Set objects and primitive identities
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:** [2,2]
@@ -1613,7 +1650,12 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 **Illustration:** Number conversion selection
 
 ```js
-return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
+return [
+  Number('  '),
+  parseInt('16px', 10),
+  Number.isNaN(Number('16px')),
+  parseInt('101', 2),
+];
 ```
 
 **Expected JSON:** [0,16,true,5]
@@ -1631,7 +1673,12 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 **Illustration:** Number conversion selection
 
 ```js
-return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
+return [
+  Number('  '),
+  parseInt('16px', 10),
+  Number.isNaN(Number('16px')),
+  parseInt('101', 2),
+];
 ```
 
 **Expected JSON:** [0,16,true,5]
@@ -1665,7 +1712,14 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 **Illustration:** Object string coercion hint
 
 ```js
-const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}}; return [obj+2,String(obj),seen];
+const seen = [];
+const obj = {
+  [Symbol.toPrimitive](hint) {
+    seen.push(hint);
+    return 3;
+  },
+};
+return [obj + 2, String(obj), seen];
 ```
 
 **Expected JSON:** [5,"3",["default","string"]]
@@ -1691,7 +1745,9 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 **Illustration:** Set objects and primitive identities
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:** [2,2]
@@ -1709,7 +1765,7 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 **Illustration:** Loose equality empty string
 
 ```js
-return [''==0,''===0,null==undefined,null==0];
+return ['' == 0, '' === 0, null == undefined, null == 0];
 ```
 
 **Expected JSON:** [true,false,true,false]
@@ -1751,7 +1807,8 @@ return [''==0,''===0,null==undefined,null==0];
 **Illustration:** Boolean object truthiness
 
 ```js
-const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
+const x = new Boolean(false);
+return [Boolean(x), x.valueOf(), x === false];
 ```
 
 **Expected JSON:** [true,false,false]
@@ -1814,7 +1871,13 @@ factory() executes
 **Illustration:** Closure per factory
 
 ```js
-function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),b(),a()];
+function make() {
+  let n = 0;
+  return () => ++n;
+}
+const a = make(),
+  b = make();
+return [a(), a(), b(), a()];
 ```
 
 **Expected JSON:** [1,2,1,3]
@@ -1856,7 +1919,14 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 **Illustration:** Arrow call receiver ignored
 
 ```js
-const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({n:9});
+const obj = {
+  n: 4,
+  make() {
+    return () => this.n;
+  },
+};
+const fn = obj.make();
+return fn.call({ n: 9 });
 ```
 
 **Expected JSON:** 4
@@ -1898,7 +1968,12 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 **Illustration:** Bound arguments precedence
 
 ```js
-function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f.bind({base:99},3); return [f(4),g()];
+function add(a, b) {
+  return this.base + a + b;
+}
+const f = add.bind({ base: 10 }, 2);
+const g = f.bind({ base: 99 }, 3);
+return [f(4), g()];
 ```
 
 **Expected JSON:** [16,15]
@@ -1924,7 +1999,9 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 **Illustration:** Destructuring lazy default
 
 ```js
-let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
+let hits = 0;
+const { x = ++hits, y = ++hits } = { x: null };
+return [x, y, hits];
 ```
 
 **Expected JSON:** [null,1,1]
@@ -1942,7 +2019,12 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 **Illustration:** Default parameter environment
 
 ```js
-const x=4; function f(a=x){let x=8;return a} return f();
+const x = 4;
+function f(a = x) {
+  let x = 8;
+  return a;
+}
+return f();
 ```
 
 **Expected JSON:** 4
@@ -2024,7 +2106,10 @@ const x=4; function f(a=x){let x=8;return a} return f();
 **Illustration:** Rest parameter length
 
 ```js
-function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
+function f(a, b = 2, ...xs) {
+  return [f.length, a, b, xs];
+}
+return f(1, undefined, 3, 4);
 ```
 
 **Expected JSON:** [1,1,2,[3,4]]
@@ -2105,7 +2190,9 @@ Lookup obj.key
 **Illustration:** Own keys versus inherited keys
 
 ```js
-const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 1 });
+o.y = 2;
+return [Object.keys(o), 'x' in o, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:** [["y"],true,false]
@@ -2123,7 +2210,9 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 **Illustration:** Own keys versus inherited keys
 
 ```js
-const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 1 });
+o.y = 2;
+return [Object.keys(o), 'x' in o, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:** [["y"],true,false]
@@ -2157,7 +2246,9 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 **Illustration:** Object property descriptor flags
 
 ```js
-const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
+const o = {};
+Object.defineProperty(o, 'n', { value: 2 });
+return [Object.keys(o), Object.getOwnPropertyDescriptor(o, 'n').writable];
 ```
 
 **Expected JSON:** [[],false]
@@ -2191,7 +2282,9 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 **Illustration:** Freeze shallow mutation
 
 ```js
-const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+const a = Object.freeze({ nested: { x: 1 } });
+a.nested.x = 9;
+return [Object.isFrozen(a), a.nested.x];
 ```
 
 **Expected JSON:** [true,9]
@@ -2217,7 +2310,14 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 **Illustration:** Assign invokes a setter
 
 ```js
-let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
+let seen = [];
+const target = {
+  set n(v) {
+    seen.push(v);
+  },
+};
+Object.assign(target, { n: 6 });
+return seen;
 ```
 
 **Expected JSON:** [6]
@@ -2235,7 +2335,14 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 **Illustration:** Spread converts getter to data property
 
 ```js
-let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
+let count = 0;
+const src = {
+  get n() {
+    return ++count;
+  },
+};
+const dst = { ...src };
+return [dst.n, dst.n, count];
 ```
 
 **Expected JSON:** [1,1,1]
@@ -2261,7 +2368,10 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 **Illustration:** Structured graph clone
 
 ```js
-const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
+const o = { x: 1 };
+o.self = o;
+const c = structuredClone(o);
+return [c !== o, c.self === c, c.x];
 ```
 
 **Expected JSON:** [true,true,1]
@@ -2279,7 +2389,9 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 **Illustration:** ArrayBuffer transfer detaches
 
 ```js
-const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
+const b = new ArrayBuffer(4);
+const c = structuredClone(b, { transfer: [b] });
+return [b.byteLength, c.byteLength];
 ```
 
 **Expected JSON:** [0,4]
@@ -2297,7 +2409,8 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 **Illustration:** Object integer-like key ordering
 
 ```js
-const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
+const o = { z: 0, 10: 1, 2: 2, a: 3 };
+return Object.keys(o);
 ```
 
 **Expected JSON:** ["2","10","z","a"]
@@ -2315,7 +2428,13 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 **Illustration:** Symbol property enumeration
 
 ```js
-const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
+const s = Symbol('k'),
+  o = { [s]: 4, a: 2 };
+return [
+  Object.keys(o),
+  Reflect.ownKeys(o).length,
+  Object.getOwnPropertySymbols(o).length,
+];
 ```
 
 **Expected JSON:** [["a"],2,1]
@@ -2417,7 +2536,14 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 **Illustration:** Private fields inherited methods
 
 ```js
-class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
+class A {
+  #x = 7;
+  get() {
+    return this.#x;
+  }
+}
+class B extends A {}
+return new B().get();
 ```
 
 **Expected JSON:** 7
@@ -2459,7 +2585,14 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 **Illustration:** Static field initialization count
 
 ```js
-let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
+let n = 0;
+class Box {
+  static total = ++n;
+  value = ++n;
+}
+const a = new Box(),
+  b = new Box();
+return [Box.total, a.value, b.value];
 ```
 
 **Expected JSON:** [1,2,3]
@@ -2477,7 +2610,18 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 **Illustration:** Subclass method receiver
 
 ```js
-class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
+class A {
+  show() {
+    return this.label;
+  }
+}
+class B extends A {
+  label = 'B';
+  show() {
+    return super.show() + '!';
+  }
+}
+return new B().show();
 ```
 
 **Expected JSON:** "B!"
@@ -2539,7 +2683,9 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 **Illustration:** Remove versus copied splice
 
 ```js
-const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+const a = ['a', 'b', 'c'];
+const b = a.toSpliced(1, 1, 'x', 'y');
+return [a, b];
 ```
 
 **Expected JSON:** [["a","b","c"],["a","x","y","c"]]
@@ -2573,7 +2719,7 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 **Illustration:** Reduce sparse array without initial
 
 ```js
-return [,5,,2].reduce((a,b)=>a-b);
+return [, 5, , 2].reduce((a, b) => a - b);
 ```
 
 **Expected JSON:** 3
@@ -2607,7 +2753,7 @@ return [,5,,2].reduce((a,b)=>a-b);
 **Illustration:** Numeric string sorting
 
 ```js
-return [22,3,12,1].sort();
+return [22, 3, 12, 1].sort();
 ```
 
 **Expected JSON:** [1,12,22,3]
@@ -2633,7 +2779,12 @@ return [22,3,12,1].sort();
 **Illustration:** Stable order under equal comparison
 
 ```js
-const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
+const rows = [
+  { k: 2, id: 'a' },
+  { k: 1, id: 'b' },
+  { k: 2, id: 'c' },
+];
+return rows.sort((a, b) => a.k - b.k).map((r) => r.id);
 ```
 
 **Expected JSON:** ["b","a","c"]
@@ -2651,7 +2802,9 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 **Illustration:** Sort copy mutation check
 
 ```js
-const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
+const a = [4, 1, 3];
+const b = a.toSorted((x, y) => x - y);
+return [a, b];
 ```
 
 **Expected JSON:** [[4,1,3],[1,3,4]]
@@ -2677,7 +2830,9 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 **Illustration:** Remove versus copied splice
 
 ```js
-const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+const a = ['a', 'b', 'c'];
+const b = a.toSpliced(1, 1, 'x', 'y');
+return [a, b];
 ```
 
 **Expected JSON:** [["a","b","c"],["a","x","y","c"]]
@@ -2695,7 +2850,8 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 **Illustration:** Negative with index
 
 ```js
-const a=[7,8,9]; return [a.with(-2,5),a];
+const a = [7, 8, 9];
+return [a.with(-2, 5), a];
 ```
 
 **Expected JSON:** [[7,5,9],[7,8,9]]
@@ -2721,7 +2877,13 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 **Illustration:** Sparse array membership
 
 ```js
-const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+const arr = [, 9];
+return [
+  Object.hasOwn(arr, 0),
+  0 in arr,
+  arr.includes(undefined),
+  arr.indexOf(undefined),
+];
 ```
 
 **Expected JSON:** [false,false,true,-1]
@@ -2739,7 +2901,13 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 **Illustration:** Sparse array membership
 
 ```js
-const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+const arr = [, 9];
+return [
+  Object.hasOwn(arr, 0),
+  0 in arr,
+  arr.includes(undefined),
+  arr.indexOf(undefined),
+];
 ```
 
 **Expected JSON:** [false,false,true,-1]
@@ -2765,7 +2933,7 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 **Illustration:** Array.from map callback
 
 ```js
-return Array.from({length:4},(_,i)=>2*i+1);
+return Array.from({ length: 4 }, (_, i) => 2 * i + 1);
 ```
 
 **Expected JSON:** [1,3,5,7]
@@ -2783,7 +2951,7 @@ return Array.from({length:4},(_,i)=>2*i+1);
 **Illustration:** Array constructor versus of
 
 ```js
-return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
+return [new Array(4).length, Array.of(4).length, Object.hasOwn(new Array(4), 0)];
 ```
 
 **Expected JSON:** [4,1,false]
@@ -2801,7 +2969,7 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 **Illustration:** FlatMap with missing items
 
 ```js
-return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
+return [2, 3, 4].flatMap((n) => (n % 2 ? [n, n * 10] : []));
 ```
 
 **Expected JSON:** [3,30]
@@ -2827,7 +2995,9 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 **Illustration:** Set objects and primitive identities
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:** [2,2]
@@ -2853,7 +3023,14 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 **Illustration:** Map reinsertion order
 
 ```js
-const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
+const m = new Map([
+  ['p', 1],
+  ['q', 2],
+]);
+m.set('p', 3);
+m.delete('p');
+m.set('p', 4);
+return [...m];
 ```
 
 **Expected JSON:** [["q",2],["p",4]]
@@ -2911,7 +3088,8 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 **Illustration:** GroupBy key coercion
 
 ```js
-const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
+const a = Object.groupBy([1, 2, 3], (n) => n % 2);
+return [Object.getPrototypeOf(a) === null, a['0'], a['1']];
 ```
 
 **Expected JSON:** [true,[2],[1,3]]
@@ -2945,7 +3123,9 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 **Illustration:** DataView endian reading
 
 ```js
-const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
+const v = new DataView(new ArrayBuffer(2));
+v.setUint16(0, 0x1234, false);
+return [v.getUint16(0, false), v.getUint16(0, true)];
 ```
 
 **Expected JSON:** [4660,13330]
@@ -2963,7 +3143,10 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 **Illustration:** Typed array wrap and clamp
 
 ```js
-return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
+return [
+  [...new Uint8Array([260, -1, 2.9])],
+  [...new Uint8ClampedArray([260, -1, 2.9])],
+];
 ```
 
 **Expected JSON:** [[4,255,2],[255,0,3]]
@@ -2993,7 +3176,7 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 **Illustration:** Floating rounding formatting
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:** [false,"0.30"]
@@ -3019,7 +3202,8 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 **Illustration:** Safe integer boundary
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:** [true,true,false]
@@ -3037,7 +3221,8 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 **Illustration:** Safe integer boundary
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:** [true,true,false]
@@ -3055,7 +3240,7 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 **Illustration:** Object.is signed zero
 
 ```js
-return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+return [0 === -0, Object.is(0, -0), Object.is(NaN, NaN), NaN === NaN];
 ```
 
 **Expected JSON:** [true,false,true,false]
@@ -3081,7 +3266,7 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 **Illustration:** BigInt quotient and remainder
 
 ```js
-return [String(-11n/4n),String(-11n%4n)];
+return [String(-11n / 4n), String(-11n % 4n)];
 ```
 
 **Expected JSON:** ["-2","-3"]
@@ -3115,7 +3300,9 @@ return [String(-11n/4n),String(-11n%4n)];
 **Illustration:** Signed modulo correction
 
 ```js
-const n=-13,m=5; return [n%m,((n%m)+m)%m];
+const n = -13,
+  m = 5;
+return [n % m, ((n % m) + m) % m];
 ```
 
 **Expected JSON:** [-3,2]
@@ -3149,7 +3336,7 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 **Illustration:** Unsigned shift
 
 ```js
-return [-2>>1,-2>>>1];
+return [-2 >> 1, -2 >>> 1];
 ```
 
 **Expected JSON:** [-1,2147483647]
@@ -3183,7 +3370,7 @@ return [-2>>1,-2>>>1];
 **Illustration:** Floating rounding formatting
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:** [false,"0.30"]
@@ -3213,7 +3400,8 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 **Illustration:** UTF-16 versus code points
 
 ```js
-const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+const s = 'A😀';
+return [s.length, [...s].length, s.codePointAt(1)];
 ```
 
 **Expected JSON:** [3,2,128512]
@@ -3231,7 +3419,8 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 **Illustration:** UTF-16 versus code points
 
 ```js
-const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+const s = 'A😀';
+return [s.length, [...s].length, s.codePointAt(1)];
 ```
 
 **Expected JSON:** [3,2,128512]
@@ -3257,7 +3446,9 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 **Illustration:** Canonical Unicode forms
 
 ```js
-const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
+const a = 'e\u0301',
+  b = '\u00e9';
+return [a === b, a.normalize() === b.normalize()];
 ```
 
 **Expected JSON:** [false,true]
@@ -3307,7 +3498,7 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 **Illustration:** String replacement callback
 
 ```js
-return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
+return 'x2 y9'.replace(/\d/g, (d) => String(Number(d) + 1));
 ```
 
 **Expected JSON:** "x3 y10"
@@ -3325,7 +3516,7 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 **Illustration:** String split limit
 
 ```js
-return 'a:b:c:d'.split(':',2);
+return 'a:b:c:d'.split(':', 2);
 ```
 
 **Expected JSON:** ["a","b"]
@@ -3351,7 +3542,8 @@ return 'a:b:c:d'.split(':',2);
 **Illustration:** Global regex state
 
 ```js
-const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
+const r = /a/g;
+return [r.test('a'), r.lastIndex, r.test('a'), r.lastIndex];
 ```
 
 **Expected JSON:** [true,1,false,0]
@@ -3369,7 +3561,11 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 **Illustration:** Sticky regex position
 
 ```js
-const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
+const r = /x/y;
+r.lastIndex = 1;
+const a = r.test('abx');
+r.lastIndex = 2;
+return [a, r.test('abx')];
 ```
 
 **Expected JSON:** [false,true]
@@ -3427,7 +3623,8 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 **Illustration:** Regex match indices
 
 ```js
-const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
+const m = /(?<item>tea)/d.exec('iced tea');
+return m.indices.groups.item;
 ```
 
 **Expected JSON:** [5,8]
@@ -3445,7 +3642,8 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 **Illustration:** Well-formed string repair
 
 ```js
-const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
+const s = '\ud800x';
+return [s.isWellFormed(), s.toWellFormed()];
 ```
 
 **Expected JSON:** [false,"�x"]
@@ -3501,7 +3699,15 @@ fulfilled/rejected are settled; subsequent attempts cannot change outcome.
 **Illustration:** Promise executor scheduling
 
 ```js
-const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
+const a = [];
+const p = new Promise((r) => {
+  a.push('executor');
+  r(7);
+});
+p.then((n) => a.push(n));
+a.push('sync');
+await p;
+return a;
 ```
 
 **Expected JSON:** ["executor","sync",7]
@@ -3519,7 +3725,9 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 **Illustration:** Promise continuation return
 
 ```js
-return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
+return await Promise.resolve(3)
+  .then((n) => n + 4)
+  .then((n) => n * 2);
 ```
 
 **Expected JSON:** 14
@@ -3537,7 +3745,9 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 **Illustration:** Recovering from rejected promise
 
 ```js
-return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
+return await Promise.reject('missing')
+  .catch((x) => x.length)
+  .then((n) => n + 1);
 ```
 
 **Expected JSON:** 8
@@ -3555,7 +3765,7 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 **Illustration:** Finally preserving result
 
 ```js
-return await Promise.resolve(4).finally(()=>99);
+return await Promise.resolve(4).finally(() => 99);
 ```
 
 **Expected JSON:** 4
@@ -3581,7 +3791,8 @@ return await Promise.resolve(4).finally(()=>99);
 **Illustration:** All result input order
 
 ```js
-const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
+const a = new Promise((r) => setTimeout(() => r('slow'), 10));
+return await Promise.all([a, Promise.resolve('fast'), 7]);
 ```
 
 **Expected JSON:** ["slow","fast",7]
@@ -3599,7 +3810,7 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 **Illustration:** AllSettled records
 
 ```js
-return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
+return await Promise.allSettled([Promise.resolve(2), Promise.reject('bad')]);
 ```
 
 **Expected JSON:** [{"status":"fulfilled","value":2},{"status":"rejected","reason":"bad"}]
@@ -3617,7 +3828,14 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 **Illustration:** Race's empty pending status
 
 ```js
-const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
+const race = Promise.race([]);
+let settled = false;
+race.then(
+  () => (settled = true),
+  () => (settled = true)
+);
+await Promise.resolve();
+return settled;
 ```
 
 **Expected JSON:** false
@@ -3635,7 +3853,7 @@ const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>set
 **Illustration:** Any tolerates early rejection
 
 ```js
-return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
+return await Promise.any([Promise.reject('no'), Promise.resolve('yes')]);
 ```
 
 **Expected JSON:** "yes"
@@ -3653,7 +3871,11 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 **Illustration:** External resolver once only
 
 ```js
-const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
+const { promise, resolve, reject } = Promise.withResolvers();
+resolve(4);
+reject('later');
+resolve(5);
+return await promise;
 ```
 
 **Expected JSON:** 4
@@ -3679,7 +3901,12 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 **Illustration:** Async returning promise identity
 
 ```js
-const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
+const p = Promise.resolve(3);
+async function f() {
+  return p;
+}
+const q = f();
+return [q === p, await q];
 ```
 
 **Expected JSON:** [false,3]
@@ -3705,7 +3932,14 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 **Illustration:** Await in try catches rejection
 
 ```js
-async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
+async function f() {
+  try {
+    return await Promise.reject('fail');
+  } catch (e) {
+    return 'caught ' + e;
+  }
+}
+return await f();
 ```
 
 **Expected JSON:** "caught fail"
@@ -3830,7 +4064,14 @@ Browser event loop (simplified)
 **Illustration:** Microtask queued during reaction
 
 ```js
-const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push('nested'))});queueMicrotask(()=>a.push('second'));await new Promise(r=>setTimeout(r,0));return a;
+const a = [];
+Promise.resolve().then(() => {
+  a.push('first');
+  queueMicrotask(() => a.push('nested'));
+});
+queueMicrotask(() => a.push('second'));
+await new Promise((r) => setTimeout(r, 0));
+return a;
 ```
 
 **Expected JSON:** ["first","second","nested"]
@@ -3864,7 +4105,12 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 **Illustration:** Timer versus microtask
 
 ```js
-const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'));a.push('sync');await new Promise(r=>setTimeout(r,10));return a;
+const a = [];
+setTimeout(() => a.push('timer'), 0);
+queueMicrotask(() => a.push('micro'));
+a.push('sync');
+await new Promise((r) => setTimeout(r, 10));
+return a;
 ```
 
 **Expected JSON:** ["sync","micro","timer"]
@@ -4138,7 +4384,12 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 **Illustration:** Generator receive value
 
 ```js
-function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
+function* g() {
+  const n = yield 2;
+  return n * 3;
+}
+const it = g();
+return [it.next(100), it.next(5)];
 ```
 
 **Expected JSON:** [{"value":2,"done":false},{"value":15,"done":true}]
@@ -4164,7 +4415,12 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 **Illustration:** Generator receive value
 
 ```js
-function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
+function* g() {
+  const n = yield 2;
+  return n * 3;
+}
+const it = g();
+return [it.next(100), it.next(5)];
 ```
 
 **Expected JSON:** [{"value":2,"done":false},{"value":15,"done":true}]
@@ -4182,7 +4438,15 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 **Illustration:** Generator delegation result
 
 ```js
-function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [...b()];
+function* a() {
+  yield 1;
+  return 9;
+}
+function* b() {
+  const n = yield* a();
+  yield n;
+}
+return [...b()];
 ```
 
 **Expected JSON:** [1,9]
@@ -4208,7 +4472,19 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 **Illustration:** Iterator close via break
 
 ```js
-let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(const n of g()){break}return closed;
+let closed = false;
+function* g() {
+  try {
+    yield 1;
+    yield 2;
+  } finally {
+    closed = true;
+  }
+}
+for (const n of g()) {
+  break;
+}
+return closed;
 ```
 
 **Expected JSON:** true
@@ -4234,7 +4510,14 @@ let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(cons
 **Illustration:** Iterator laziness
 
 ```js
-let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const before=visits,v=it.next().value;return [before,v,visits];
+let visits = 0;
+const it = Iterator.from([1, 2, 3]).map((x) => {
+  visits++;
+  return x * 2;
+});
+const before = visits,
+  v = it.next().value;
+return [before, v, visits];
 ```
 
 **Expected JSON:** [0,2,1]
@@ -4276,7 +4559,13 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 **Illustration:** Async iterator sequence
 
 ```js
-async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(const n of g())out.push(n);return out;
+async function* g() {
+  yield 2;
+  yield Promise.resolve(3);
+}
+const out = [];
+for await (const n of g()) out.push(n);
+return out;
 ```
 
 **Expected JSON:** [2,3]
@@ -4306,7 +4595,8 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 **Illustration:** JSON date conversion
 
 ```js
-const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.parse(JSON.stringify(x))];
+const x = new Date('2027-01-01T00:00:00Z');
+return [JSON.stringify(x), typeof JSON.parse(JSON.stringify(x))];
 ```
 
 **Expected JSON:** ["\"2027-01-01T00:00:00.000Z\"","string"]
@@ -4332,7 +4622,8 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 **Illustration:** UTC calendar rollover
 
 ```js
-const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()];
+const d = new Date('2026-12-31T23:30:00-02:00');
+return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
 ```
 
 **Expected JSON:** [2027,0,1]
@@ -4424,7 +4715,10 @@ return Number.isNaN(new Date('not-a-date').getTime());
 **Illustration:** JSON omission and array nulls
 
 ```js
-return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5])];
+return [
+  JSON.stringify({ a: undefined, b: NaN, c: 5 }),
+  JSON.stringify([undefined, NaN, 5]),
+];
 ```
 
 **Expected JSON:** ["{\"b\":null,\"c\":5}","[null,null,5]"]
@@ -4442,7 +4736,9 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 **Illustration:** JSON replacer omit key
 
 ```js
-return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?undefined:v);
+return JSON.stringify({ id: 7, token: 'demo', active: true }, (key, v) =>
+  key === 'token' ? undefined : v
+);
 ```
 
 **Expected JSON:** "{\"id\":7,\"active\":true}"
@@ -4460,7 +4756,7 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 **Illustration:** JSON reviver removes field
 
 ```js
-return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
+return JSON.parse('{"x":2,"y":4}', (k, v) => (k === 'x' ? undefined : v));
 ```
 
 **Expected JSON:** {"y":4}
@@ -4486,7 +4782,15 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 **Illustration:** JSON circular throw
 
 ```js
-const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return n;
+const obj = {};
+obj.self = obj;
+let n;
+try {
+  JSON.stringify(obj);
+} catch (e) {
+  n = e.name;
+}
+return n;
 ```
 
 **Expected JSON:** "TypeError"
@@ -4752,7 +5056,8 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 **Illustration:** Response status handling
 
 ```js
-const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
+const r = new Response('missing', { status: 404 });
+return [r.ok, r.status, await r.text()];
 ```
 
 **Expected JSON:** [false,404,"missing"]
@@ -4770,7 +5075,16 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 **Illustration:** Response body consumed
 
 ```js
-const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
+const r = new Response('ok');
+const a = await r.text();
+let second;
+try {
+  await r.text();
+  second = false;
+} catch {
+  second = true;
+}
+return [a, r.bodyUsed, second];
 ```
 
 **Expected JSON:** ["ok",true,true]
@@ -4796,7 +5110,9 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 **Illustration:** Repeated query values
 
 ```js
-const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
+const p = new URLSearchParams('tag=js&tag=web');
+p.append('tag', 'api');
+return [p.get('tag'), p.getAll('tag')];
 ```
 
 **Expected JSON:** ["js",["js","web","api"]]
@@ -4814,7 +5130,7 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 **Illustration:** URL relative resolution
 
 ```js
-return new URL('../x','https://example.com/a/b/').href;
+return new URL('../x', 'https://example.com/a/b/').href;
 ```
 
 **Expected JSON:** "https://example.com/a/x"
@@ -4976,7 +5292,11 @@ return new URL('../x','https://example.com/a/b/').href;
 **Illustration:** TextDecoder split UTF-8
 
 ```js
-const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
+const bytes = new TextEncoder().encode('é');
+const d = new TextDecoder();
+const a = d.decode(bytes.slice(0, 1), { stream: true });
+const b = d.decode(bytes.slice(1));
+return [a, b];
 ```
 
 **Expected JSON:** ["","é"]
@@ -5739,7 +6059,9 @@ GC roots (reachable globals, active bindings, etc.)
 **Illustration:** Error cause chain
 
 ```js
-const root=new Error('disk');const err=new Error('save failed',{cause:root});return [err.message,err.cause.message];
+const root = new Error('disk');
+const err = new Error('save failed', { cause: root });
+return [err.message, err.cause.message];
 ```
 
 **Expected JSON:** ["save failed","disk"]
@@ -5963,7 +6285,8 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 **English:** The default is applied only to undefined, not all falsy or null values.
 
 ```js
-const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
+const choose = (x = 7) => x;
+return [choose(), choose(null), choose(0)];
 ```
 
 **Expected JSON:**
@@ -5981,7 +6304,13 @@ const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
 **English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
 
 ```js
-const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+const arr = [, 9];
+return [
+  Object.hasOwn(arr, 0),
+  0 in arr,
+  arr.includes(undefined),
+  arr.indexOf(undefined),
+];
 ```
 
 **Expected JSON:**
@@ -5999,7 +6328,11 @@ const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),ar
 **English:** Spread copies the containing array, not nested objects.
 
 ```js
-const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
+const a = [{ n: 5 }];
+const b = [...a];
+b[0].n = 8;
+b.push({ n: 2 });
+return [a[0].n, a.length, b.length];
 ```
 
 **Expected JSON:**
@@ -6017,7 +6350,7 @@ const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.lengt
 **English:** Default sort compares the string representations lexicographically.
 
 ```js
-return [22,3,12,1].sort();
+return [22, 3, 12, 1].sort();
 ```
 
 **Expected JSON:**
@@ -6035,7 +6368,12 @@ return [22,3,12,1].sort();
 **English:** Modern stable sort preserves relative order for equal comparator keys.
 
 ```js
-const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
+const rows = [
+  { k: 2, id: 'a' },
+  { k: 1, id: 'b' },
+  { k: 2, id: 'c' },
+];
+return rows.sort((a, b) => a.k - b.k).map((r) => r.id);
 ```
 
 **Expected JSON:**
@@ -6053,7 +6391,9 @@ const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k
 **English:** ToSorted sorts a copy; the receiver remains unchanged.
 
 ```js
-const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
+const a = [4, 1, 3];
+const b = a.toSorted((x, y) => x - y);
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -6071,7 +6411,9 @@ const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
 **English:** ToSpliced returns the updated array instead of mutating the input.
 
 ```js
-const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+const a = ['a', 'b', 'c'];
+const b = a.toSpliced(1, 1, 'x', 'y');
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -6089,7 +6431,8 @@ const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
 **English:** A negative index counts from the end; with returns a fresh copy.
 
 ```js
-const a=[7,8,9]; return [a.with(-2,5),a];
+const a = [7, 8, 9];
+return [a.with(-2, 5), a];
 ```
 
 **Expected JSON:**
@@ -6107,7 +6450,7 @@ const a=[7,8,9]; return [a.with(-2,5),a];
 **English:** Depth 2 removes at most two layers of nested arrays.
 
 ```js
-return [1,[2,[3,[4]]]].flat(2);
+return [1, [2, [3, [4]]]].flat(2);
 ```
 
 **Expected JSON:**
@@ -6125,7 +6468,7 @@ return [1,[2,[3,[4]]]].flat(2);
 **English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
 
 ```js
-return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
+return [2, 3, 4].flatMap((n) => (n % 2 ? [n, n * 10] : []));
 ```
 
 **Expected JSON:**
@@ -6143,7 +6486,7 @@ return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
 **English:** The initial accumulator participates before the first element.
 
 ```js
-return [2,3,5].reduce((acc,n)=>acc+n,10);
+return [2, 3, 5].reduce((acc, n) => acc + n, 10);
 ```
 
 **Expected JSON:**
@@ -6161,7 +6504,7 @@ return [2,3,5].reduce((acc,n)=>acc+n,10);
 **English:** Reduce chooses the first present element as its accumulator, then skips holes.
 
 ```js
-return [,5,,2].reduce((a,b)=>a-b);
+return [, 5, , 2].reduce((a, b) => a - b);
 ```
 
 **Expected JSON:**
@@ -6179,7 +6522,7 @@ return [,5,,2].reduce((a,b)=>a-b);
 **English:** Array.from reads the array-like length and invokes the mapper for successive indices.
 
 ```js
-return Array.from({length:4},(_,i)=>2*i+1);
+return Array.from({ length: 4 }, (_, i) => 2 * i + 1);
 ```
 
 **Expected JSON:**
@@ -6197,7 +6540,7 @@ return Array.from({length:4},(_,i)=>2*i+1);
 **English:** A single numeric Array constructor argument establishes length, not an element.
 
 ```js
-return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
+return [new Array(4).length, Array.of(4).length, Object.hasOwn(new Array(4), 0)];
 ```
 
 **Expected JSON:**
@@ -6215,7 +6558,9 @@ return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
 **English:** Map matches both NaN values using SameValueZero.
 
 ```js
-const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m.get(NaN)];
+const m = new Map([[NaN, 'first']]);
+m.set(Number('x'), 'updated');
+return [m.size, m.get(NaN)];
 ```
 
 **Expected JSON:**
@@ -6233,7 +6578,9 @@ const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m
 **English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:**
@@ -6251,7 +6598,14 @@ const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).s
 **English:** Replacement preserves position, while deletion followed by insertion appends a key.
 
 ```js
-const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
+const m = new Map([
+  ['p', 1],
+  ['q', 2],
+]);
+m.set('p', 3);
+m.delete('p');
+m.set('p', 4);
+return [...m];
 ```
 
 **Expected JSON:**
@@ -6269,7 +6623,8 @@ const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); r
 **English:** Object.groupBy stores coerced keys in a null-prototype object.
 
 ```js
-const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
+const a = Object.groupBy([1, 2, 3], (n) => n % 2);
+return [Object.getPrototypeOf(a) === null, a['0'], a['1']];
 ```
 
 **Expected JSON:**
@@ -6287,7 +6642,10 @@ const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,
 **English:** Map.groupBy uses original key identities, not string coercion.
 
 ```js
-const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m.size,m.get(keyA),m.get(keyB)];
+const keyA = {},
+  keyB = {};
+const m = Map.groupBy([1, 2, 3], (n) => (n % 2 ? keyA : keyB));
+return [m.size, m.get(keyA), m.get(keyB)];
 ```
 
 **Expected JSON:**
@@ -6305,7 +6663,9 @@ const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m
 **English:** These operations create new sets and do not mutate the input.
 
 ```js
-const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.difference(b)],[...a]];
+const a = new Set([1, 2, 3]),
+  b = new Set([2, 4]);
+return [[...a.intersection(b)], [...a.difference(b)], [...a]];
 ```
 
 **Expected JSON:**
@@ -6323,7 +6683,8 @@ const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.
 **English:** Index-like property names precede other string keys and are numerically ordered.
 
 ```js
-const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
+const o = { z: 0, 10: 1, 2: 2, a: 3 };
+return Object.keys(o);
 ```
 
 **Expected JSON:**
@@ -6341,7 +6702,9 @@ const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
 **English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
 
 ```js
-const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 1 });
+o.y = 2;
+return [Object.keys(o), 'x' in o, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:**
@@ -6359,7 +6722,9 @@ const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasO
 **English:** New descriptor flags omitted in defineProperty default to false.
 
 ```js
-const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
+const o = {};
+Object.defineProperty(o, 'n', { value: 2 });
+return [Object.keys(o), Object.getOwnPropertyDescriptor(o, 'n').writable];
 ```
 
 **Expected JSON:**
@@ -6377,7 +6742,13 @@ const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Objec
 **English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
 
 ```js
-const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
+const s = Symbol('k'),
+  o = { [s]: 4, a: 2 };
+return [
+  Object.keys(o),
+  Reflect.ownKeys(o).length,
+  Object.getOwnPropertySymbols(o).length,
+];
 ```
 
 **Expected JSON:**
@@ -6395,7 +6766,14 @@ const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).len
 **English:** Assignment semantics can invoke the target's setter.
 
 ```js
-let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
+let seen = [];
+const target = {
+  set n(v) {
+    seen.push(v);
+  },
+};
+Object.assign(target, { n: 6 });
+return seen;
 ```
 
 **Expected JSON:**
@@ -6413,7 +6791,14 @@ let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6});
 **English:** Spread reads the getter once, then creates an ordinary data property.
 
 ```js
-let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
+let count = 0;
+const src = {
+  get n() {
+    return ++count;
+  },
+};
+const dst = { ...src };
+return [dst.n, dst.n, count];
 ```
 
 **Expected JSON:**
@@ -6431,7 +6816,9 @@ let count=0; const src={get n(){return ++count}}; const dst={...src}; return [ds
 **English:** Freeze prevents changing outer own properties, not referenced objects.
 
 ```js
-const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+const a = Object.freeze({ nested: { x: 1 } });
+a.nested.x = 9;
+return [Object.isFrozen(a), a.nested.x];
 ```
 
 **Expected JSON:**
@@ -6449,7 +6836,10 @@ const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),
 **English:** Structured clone preserves graph cycles in the copied result.
 
 ```js
-const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
+const o = { x: 1 };
+o.self = o;
+const c = structuredClone(o);
+return [c !== o, c.self === c, c.x];
 ```
 
 **Expected JSON:**
@@ -6467,7 +6857,14 @@ const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.
 **English:** The derived instance includes private elements initialized by the base constructor.
 
 ```js
-class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
+class A {
+  #x = 7;
+  get() {
+    return this.#x;
+  }
+}
+class B extends A {}
+return new B().get();
 ```
 
 **Expected JSON:**
@@ -6485,7 +6882,14 @@ class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
 **English:** Static field evaluation runs once, instance field evaluation runs per construction.
 
 ```js
-let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
+let n = 0;
+class Box {
+  static total = ++n;
+  value = ++n;
+}
+const a = new Box(),
+  b = new Box();
+return [Box.total, a.value, b.value];
 ```
 
 **Expected JSON:**
@@ -6503,7 +6907,18 @@ let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); 
 **English:** Super chooses the base method but uses the derived receiver.
 
 ```js
-class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
+class A {
+  show() {
+    return this.label;
+  }
+}
+class B extends A {
+  label = 'B';
+  show() {
+    return super.show() + '!';
+  }
+}
+return new B().show();
 ```
 
 **Expected JSON:**
@@ -6521,7 +6936,11 @@ class A{show(){return this.label}} class B extends A{label='B'; show(){return su
 **English:** Ordinary constructor explicit object returns can replace the constructed instance.
 
 ```js
-function A(){this.n=1;return {n:2}} return new A().n;
+function A() {
+  this.n = 1;
+  return { n: 2 };
+}
+return new A().n;
 ```
 
 **Expected JSON:**
@@ -6539,7 +6958,13 @@ function A(){this.n=1;return {n:2}} return new A().n;
 **English:** Construction uses a newly created receiver; bound leading arguments still apply.
 
 ```js
-function User(name){this.name=name} const other={}; const Bound=User.bind(other,'Asha'); const u=new Bound(); return [u.name,other.name===undefined,u instanceof User];
+function User(name) {
+  this.name = name;
+}
+const other = {};
+const Bound = User.bind(other, 'Asha');
+const u = new Bound();
+return [u.name, other.name === undefined, u instanceof User];
 ```
 
 **Expected JSON:**
@@ -6557,7 +6982,13 @@ function User(name){this.name=name} const other={}; const Bound=User.bind(other,
 **English:** Each factory invocation establishes a separate captured environment.
 
 ```js
-function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),b(),a()];
+function make() {
+  let n = 0;
+  return () => ++n;
+}
+const a = make(),
+  b = make();
+return [a(), a(), b(), a()];
 ```
 
 **Expected JSON:**
@@ -6575,7 +7006,10 @@ function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),
 **English:** Closures read the binding's current value, not its original snapshot.
 
 ```js
-let score=1; const get=()=>score; score=9; return get();
+let score = 1;
+const get = () => score;
+score = 9;
+return get();
 ```
 
 **Expected JSON:**
@@ -6593,7 +7027,15 @@ let score=1; const get=()=>score; score=9; return get();
 **English:** Var shares a function binding while let provides per-iteration bindings.
 
 ```js
-const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
+const v = [],
+  l = [];
+for (var i = 0; i < 3; i++) {
+  v.push(() => i);
+}
+for (let j = 0; j < 3; j++) {
+  l.push(() => j);
+}
+return [v.map((f) => f()), l.map((f) => f())];
 ```
 
 **Expected JSON:**
@@ -6611,7 +7053,10 @@ const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push
 **English:** The inner function name is available recursively but not as an outer binding.
 
 ```js
-const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),typeof recur];
+const fib = function recur(n) {
+  return n < 2 ? n : recur(n - 1) + recur(n - 2);
+};
+return [fib(6), typeof recur];
 ```
 
 **Expected JSON:**
@@ -6629,7 +7074,12 @@ const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),t
 **English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
 
 ```js
-function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f.bind({base:99},3); return [f(4),g()];
+function add(a, b) {
+  return this.base + a + b;
+}
+const f = add.bind({ base: 10 }, 2);
+const g = f.bind({ base: 99 }, 3);
+return [f(4), g()];
 ```
 
 **Expected JSON:**
@@ -6647,7 +7097,14 @@ function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f
 **English:** The arrow captures the surrounding method call receiver.
 
 ```js
-const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({n:9});
+const obj = {
+  n: 4,
+  make() {
+    return () => this.n;
+  },
+};
+const fn = obj.make();
+return fn.call({ n: 9 });
 ```
 
 **Expected JSON:**
@@ -6665,7 +7122,10 @@ const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({
 **English:** Function.length stops before the first default parameter and excludes rest parameters.
 
 ```js
-function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
+function f(a, b = 2, ...xs) {
+  return [f.length, a, b, xs];
+}
+return f(1, undefined, 3, 4);
 ```
 
 **Expected JSON:**
@@ -6683,7 +7143,12 @@ function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
 **English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
 
 ```js
-const x=4; function f(a=x){let x=8;return a} return f();
+const x = 4;
+function f(a = x) {
+  let x = 8;
+  return a;
+}
+return f();
 ```
 
 **Expected JSON:**
@@ -6701,7 +7166,9 @@ const x=4; function f(a=x){let x=8;return a} return f();
 **English:** Null is retained; only the missing y triggers the default expression.
 
 ```js
-let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
+let hits = 0;
+const { x = ++hits, y = ++hits } = { x: null };
+return [x, y, hits];
 ```
 
 **Expected JSON:**
@@ -6719,7 +7186,8 @@ let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
 **English:** Object rest collects remaining own enumerable properties.
 
 ```js
-const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
+const { a, ...rest } = { a: 1, b: 2, c: 3 };
+return [a, rest];
 ```
 
 **Expected JSON:**
@@ -6737,7 +7205,10 @@ const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
 **English:** Set removes the duplicate and spread passes the iterable values as arguments.
 
 ```js
-function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4,5]));
+function sum(...xs) {
+  return xs.reduce((a, b) => a + b, 0);
+}
+return sum(...new Set([2, 2, 4, 5]));
 ```
 
 **Expected JSON:**
@@ -6755,7 +7226,11 @@ function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4
 **English:** Only b is nullish, so the right operand is evaluated once.
 
 ```js
-let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
+let n = 0;
+const o = { a: 0, b: null };
+o.a ??= ++n;
+o.b ??= ++n;
+return [o.a, o.b, n];
 ```
 
 **Expected JSON:**
@@ -6773,7 +7248,7 @@ let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
 **English:** Logical operators can return their operands instead of a boolean.
 
 ```js
-return [0||8,0??8,'ok'&&6,false&&6];
+return [0 || 8, 0 ?? 8, 'ok' && 6, false && 6];
 ```
 
 **Expected JSON:**
@@ -6791,7 +7266,10 @@ return [0||8,0??8,'ok'&&6,false&&6];
 **English:** The optional access short-circuits without evaluating its computed key.
 
 ```js
-let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
+let n = 0;
+const o = null;
+const v = o?.[++n];
+return [v === undefined, n];
 ```
 
 **Expected JSON:**
@@ -6809,7 +7287,14 @@ let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
 **English:** Addition requests default primitive conversion; String requests the string hint.
 
 ```js
-const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}}; return [obj+2,String(obj),seen];
+const seen = [];
+const obj = {
+  [Symbol.toPrimitive](hint) {
+    seen.push(hint);
+    return 3;
+  },
+};
+return [obj + 2, String(obj), seen];
 ```
 
 **Expected JSON:**
@@ -6827,7 +7312,7 @@ const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}};
 **English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
 
 ```js
-return [''==0,''===0,null==undefined,null==0];
+return ['' == 0, '' === 0, null == undefined, null == 0];
 ```
 
 **Expected JSON:**
@@ -6845,7 +7330,7 @@ return [''==0,''===0,null==undefined,null==0];
 **English:** Object.is differs from strict equality for NaN and signed zero.
 
 ```js
-return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+return [0 === -0, Object.is(0, -0), Object.is(NaN, NaN), NaN === NaN];
 ```
 
 **Expected JSON:**
@@ -6863,7 +7348,8 @@ return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
 **English:** The wrapper object is truthy even when its held primitive is false.
 
 ```js
-const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
+const x = new Boolean(false);
+return [Boolean(x), x.valueOf(), x === false];
 ```
 
 **Expected JSON:**
@@ -6881,7 +7367,8 @@ const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
 **English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:**
@@ -6899,7 +7386,7 @@ const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Numbe
 **English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
 
 ```js
-return [String(-11n/4n),String(-11n%4n)];
+return [String(-11n / 4n), String(-11n % 4n)];
 ```
 
 **Expected JSON:**
@@ -6917,7 +7404,12 @@ return [String(-11n/4n),String(-11n%4n)];
 **English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
 
 ```js
-return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
+return [
+  Number('  '),
+  parseInt('16px', 10),
+  Number.isNaN(Number('16px')),
+  parseInt('101', 2),
+];
 ```
 
 **Expected JSON:**
@@ -6935,7 +7427,9 @@ return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('
 **English:** Remainder may be negative; the second expression normalizes it for positive m.
 
 ```js
-const n=-13,m=5; return [n%m,((n%m)+m)%m];
+const n = -13,
+  m = 5;
+return [n % m, ((n % m) + m) % m];
 ```
 
 **Expected JSON:**
@@ -6953,7 +7447,7 @@ const n=-13,m=5; return [n%m,((n%m)+m)%m];
 **English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
 
 ```js
-return [-2>>1,-2>>>1];
+return [-2 >> 1, -2 >>> 1];
 ```
 
 **Expected JSON:**
@@ -6971,7 +7465,7 @@ return [-2>>1,-2>>>1];
 **English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:**
@@ -6989,7 +7483,8 @@ return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
 **English:** The emoji spans two UTF-16 code units but one Unicode code point.
 
 ```js
-const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+const s = 'A😀';
+return [s.length, [...s].length, s.codePointAt(1)];
 ```
 
 **Expected JSON:**
@@ -7007,7 +7502,9 @@ const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
 **English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
 
 ```js
-const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
+const a = 'e\u0301',
+  b = '\u00e9';
+return [a === b, a.normalize() === b.normalize()];
 ```
 
 **Expected JSON:**
@@ -7025,7 +7522,8 @@ const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
 **English:** A lone surrogate is ill-formed and replaced by U+FFFD.
 
 ```js
-const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
+const s = '\ud800x';
+return [s.isWellFormed(), s.toWellFormed()];
 ```
 
 **Expected JSON:**
@@ -7043,7 +7541,8 @@ const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
 **English:** The next search begins at lastIndex; a failed global match resets it.
 
 ```js
-const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
+const r = /a/g;
+return [r.test('a'), r.lastIndex, r.test('a'), r.lastIndex];
 ```
 
 **Expected JSON:**
@@ -7061,7 +7560,11 @@ const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
 **English:** Sticky matching cannot scan ahead of lastIndex.
 
 ```js
-const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
+const r = /x/y;
+r.lastIndex = 1;
+const a = r.test('abx');
+r.lastIndex = 2;
+return [a, r.test('abx')];
 ```
 
 **Expected JSON:**
@@ -7079,7 +7582,8 @@ const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test(
 **English:** The d flag exposes start and exclusive end offsets for captures.
 
 ```js
-const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
+const m = /(?<item>tea)/d.exec('iced tea');
+return m.indices.groups.item;
 ```
 
 **Expected JSON:**
@@ -7097,7 +7601,7 @@ const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
 **English:** Each matched digit is converted and independently replaced by the callback.
 
 ```js
-return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
+return 'x2 y9'.replace(/\d/g, (d) => String(Number(d) + 1));
 ```
 
 **Expected JSON:**
@@ -7115,7 +7619,7 @@ return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
 **English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
 
 ```js
-return 'a:b:c:d'.split(':',2);
+return 'a:b:c:d'.split(':', 2);
 ```
 
 **Expected JSON:**
@@ -7133,7 +7637,8 @@ return 'a:b:c:d'.split(':',2);
 **English:** Grapheme segmentation retains the combining mark with its base letter.
 
 ```js
-const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment('e\u0301🙂')].map(p=>p.segment);
+const sg = new Intl.Segmenter('en', { granularity: 'grapheme' });
+return [...sg.segment('e\u0301🙂')].map((p) => p.segment);
 ```
 
 **Expected JSON:**
@@ -7151,7 +7656,10 @@ const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment
 **English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
 
 ```js
-return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5])];
+return [
+  JSON.stringify({ a: undefined, b: NaN, c: 5 }),
+  JSON.stringify([undefined, NaN, 5]),
+];
 ```
 
 **Expected JSON:**
@@ -7169,7 +7677,9 @@ return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5]
 **English:** The replacer returns undefined to omit an object property.
 
 ```js
-return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?undefined:v);
+return JSON.stringify({ id: 7, token: 'demo', active: true }, (key, v) =>
+  key === 'token' ? undefined : v
+);
 ```
 
 **Expected JSON:**
@@ -7187,7 +7697,7 @@ return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?und
 **English:** An undefined reviver return removes that property from the reconstructed object.
 
 ```js
-return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
+return JSON.parse('{"x":2,"y":4}', (k, v) => (k === 'x' ? undefined : v));
 ```
 
 **Expected JSON:**
@@ -7205,7 +7715,8 @@ return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
 **English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
 
 ```js
-const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.parse(JSON.stringify(x))];
+const x = new Date('2027-01-01T00:00:00Z');
+return [JSON.stringify(x), typeof JSON.parse(JSON.stringify(x))];
 ```
 
 **Expected JSON:**
@@ -7223,7 +7734,8 @@ const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.
 **English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
 
 ```js
-const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()];
+const d = new Date('2026-12-31T23:30:00-02:00');
+return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
 ```
 
 **Expected JSON:**
@@ -7259,7 +7771,10 @@ true
 **English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
 
 ```js
-return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
+return [
+  [...new Uint8Array([260, -1, 2.9])],
+  [...new Uint8ClampedArray([260, -1, 2.9])],
+];
 ```
 
 **Expected JSON:**
@@ -7277,7 +7792,9 @@ return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9]
 **English:** Little-endian reading reverses the byte significance for this two-byte value.
 
 ```js
-const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
+const v = new DataView(new ArrayBuffer(2));
+v.setUint16(0, 0x1234, false);
+return [v.getUint16(0, false), v.getUint16(0, true)];
 ```
 
 **Expected JSON:**
@@ -7295,7 +7812,10 @@ const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.g
 **English:** Subarray creates another view over the same backing buffer.
 
 ```js
-const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
+const a = new Uint8Array([4, 5, 6]);
+const b = a.subarray(1);
+b[0] = 9;
+return [...a];
 ```
 
 **Expected JSON:**
@@ -7313,7 +7833,10 @@ const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
 **English:** Slice allocates new storage instead of preserving sharing.
 
 ```js
-const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
+const a = new Uint8Array([4, 5, 6]);
+const b = a.slice(1);
+b[0] = 9;
+return [...a];
 ```
 
 **Expected JSON:**
@@ -7331,7 +7854,9 @@ const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
 **English:** Transfer moves the buffer's backing memory and detaches the original.
 
 ```js
-const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
+const b = new ArrayBuffer(4);
+const c = structuredClone(b, { transfer: [b] });
+return [b.byteLength, c.byteLength];
 ```
 
 **Expected JSON:**
@@ -7349,7 +7874,12 @@ const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.b
 **English:** First next starts evaluation; the second supplies the suspended yield's result.
 
 ```js
-function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
+function* g() {
+  const n = yield 2;
+  return n * 3;
+}
+const it = g();
+return [it.next(100), it.next(5)];
 ```
 
 **Expected JSON:**
@@ -7367,7 +7897,19 @@ function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.
 **English:** For-of early exit closes a generator, allowing its finally cleanup.
 
 ```js
-let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(const n of g()){break}return closed;
+let closed = false;
+function* g() {
+  try {
+    yield 1;
+    yield 2;
+  } finally {
+    closed = true;
+  }
+}
+for (const n of g()) {
+  break;
+}
+return closed;
 ```
 
 **Expected JSON:**
@@ -7385,7 +7927,15 @@ true
 **English:** Yield* yields delegate values and evaluates to its completion value.
 
 ```js
-function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [...b()];
+function* a() {
+  yield 1;
+  return 9;
+}
+function* b() {
+  const n = yield* a();
+  yield n;
+}
+return [...b()];
 ```
 
 **Expected JSON:**
@@ -7403,7 +7953,14 @@ function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [
 **English:** Iterator helpers apply mapping on demand as next advances the pipeline.
 
 ```js
-let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const before=visits,v=it.next().value;return [before,v,visits];
+let visits = 0;
+const it = Iterator.from([1, 2, 3]).map((x) => {
+  visits++;
+  return x * 2;
+});
+const before = visits,
+  v = it.next().value;
+return [before, v, visits];
 ```
 
 **Expected JSON:**
@@ -7421,7 +7978,13 @@ let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const
 **English:** Async iteration awaits the produced values in sequence.
 
 ```js
-async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(const n of g())out.push(n);return out;
+async function* g() {
+  yield 2;
+  yield Promise.resolve(3);
+}
+const out = [];
+for await (const n of g()) out.push(n);
+return out;
 ```
 
 **Expected JSON:**
@@ -7439,7 +8002,15 @@ async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(cons
 **English:** The executor runs synchronously and then handlers are jobs queued after the current body.
 
 ```js
-const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
+const a = [];
+const p = new Promise((r) => {
+  a.push('executor');
+  r(7);
+});
+p.then((n) => a.push(n));
+a.push('sync');
+await p;
+return a;
 ```
 
 **Expected JSON:**
@@ -7457,7 +8028,9 @@ const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n)
 **English:** A callback return determines the next promise's fulfillment value.
 
 ```js
-return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
+return await Promise.resolve(3)
+  .then((n) => n + 4)
+  .then((n) => n * 2);
 ```
 
 **Expected JSON:**
@@ -7475,7 +8048,9 @@ return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
 **English:** The catch returns a fulfillment value, so the following then runs.
 
 ```js
-return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
+return await Promise.reject('missing')
+  .catch((x) => x.length)
+  .then((n) => n + 1);
 ```
 
 **Expected JSON:**
@@ -7493,7 +8068,7 @@ return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
 **English:** Normal finally completion preserves the original fulfillment value.
 
 ```js
-return await Promise.resolve(4).finally(()=>99);
+return await Promise.resolve(4).finally(() => 99);
 ```
 
 **Expected JSON:**
@@ -7511,7 +8086,11 @@ return await Promise.resolve(4).finally(()=>99);
 **English:** A thrown cleanup error rejects the downstream promise.
 
 ```js
-return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e.message);
+return await Promise.resolve(4)
+  .finally(() => {
+    throw Error('cleanup');
+  })
+  .catch((e) => e.message);
 ```
 
 **Expected JSON:**
@@ -7529,7 +8108,8 @@ return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e
 **English:** All preserves input order even when one promise finishes later.
 
 ```js
-const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
+const a = new Promise((r) => setTimeout(() => r('slow'), 10));
+return await Promise.all([a, Promise.resolve('fast'), 7]);
 ```
 
 **Expected JSON:**
@@ -7547,7 +8127,7 @@ const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a
 **English:** Each settled result describes its individual outcome.
 
 ```js
-return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
+return await Promise.allSettled([Promise.resolve(2), Promise.reject('bad')]);
 ```
 
 **Expected JSON:**
@@ -7565,7 +8145,7 @@ return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
 **English:** Rejection does not decide Promise.any if another input fulfills.
 
 ```js
-return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
+return await Promise.any([Promise.reject('no'), Promise.resolve('yes')]);
 ```
 
 **Expected JSON:**
@@ -7583,7 +8163,10 @@ return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
 **English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
 
 ```js
-return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.length]);
+return await Promise.any([]).catch((e) => [
+  e instanceof AggregateError,
+  e.errors.length,
+]);
 ```
 
 **Expected JSON:**
@@ -7601,7 +8184,14 @@ return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.leng
 **English:** Without inputs, no settlement can win.
 
 ```js
-const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
+const race = Promise.race([]);
+let settled = false;
+race.then(
+  () => (settled = true),
+  () => (settled = true)
+);
+await Promise.resolve();
+return settled;
 ```
 
 **Expected JSON:**
@@ -7619,7 +8209,11 @@ false
 **English:** Only the first settlement attempt fixes the outcome.
 
 ```js
-const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
+const { promise, resolve, reject } = Promise.withResolvers();
+resolve(4);
+reject('later');
+resolve(5);
+return await promise;
 ```
 
 **Expected JSON:**
@@ -7637,7 +8231,12 @@ const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later'
 **English:** Async functions return their own promise adopting the result.
 
 ```js
-const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
+const p = Promise.resolve(3);
+async function f() {
+  return p;
+}
+const q = f();
+return [q === p, await q];
 ```
 
 **Expected JSON:**
@@ -7655,7 +8254,14 @@ const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===
 **English:** Await converts rejection into a throw inside the surrounding try block.
 
 ```js
-async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
+async function f() {
+  try {
+    return await Promise.reject('fail');
+  } catch (e) {
+    return 'caught ' + e;
+  }
+}
+return await f();
 ```
 
 **Expected JSON:**
@@ -7673,7 +8279,14 @@ async function f(){try{return await Promise.reject('fail')}catch(e){return 'caug
 **English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
 
 ```js
-async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}return await f().catch(x=>x);
+async function f() {
+  try {
+    return Promise.reject('fail');
+  } catch (e) {
+    return 'caught';
+  }
+}
+return await f().catch((x) => x);
 ```
 
 **Expected JSON:**
@@ -7691,7 +8304,14 @@ async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}r
 **English:** A new microtask joins the tail after already queued jobs.
 
 ```js
-const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push('nested'))});queueMicrotask(()=>a.push('second'));await new Promise(r=>setTimeout(r,0));return a;
+const a = [];
+Promise.resolve().then(() => {
+  a.push('first');
+  queueMicrotask(() => a.push('nested'));
+});
+queueMicrotask(() => a.push('second'));
+await new Promise((r) => setTimeout(r, 0));
+return a;
 ```
 
 **Expected JSON:**
@@ -7709,7 +8329,12 @@ const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push
 **English:** Current synchronous work finishes, then pending microtasks run before later timers.
 
 ```js
-const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'));a.push('sync');await new Promise(r=>setTimeout(r,10));return a;
+const a = [];
+setTimeout(() => a.push('timer'), 0);
+queueMicrotask(() => a.push('micro'));
+a.push('sync');
+await new Promise((r) => setTimeout(r, 10));
+return a;
 ```
 
 **Expected JSON:**
@@ -7727,7 +8352,12 @@ const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'))
 **English:** Aborting fixes the signal's reason and dispatches the abort event once.
 
 ```js
-const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>hits++);c.abort('done');c.abort('again');return [c.signal.aborted,c.signal.reason,hits];
+const c = new AbortController();
+let hits = 0;
+c.signal.addEventListener('abort', () => hits++);
+c.abort('done');
+c.abort('again');
+return [c.signal.aborted, c.signal.reason, hits];
 ```
 
 **Expected JSON:**
@@ -7745,7 +8375,7 @@ const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>h
 **English:** The relative reference resolves against the base URL's path.
 
 ```js
-return new URL('../x','https://example.com/a/b/').href;
+return new URL('../x', 'https://example.com/a/b/').href;
 ```
 
 **Expected JSON:**
@@ -7763,7 +8393,9 @@ return new URL('../x','https://example.com/a/b/').href;
 **English:** Get selects the first value; getAll returns every occurrence.
 
 ```js
-const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
+const p = new URLSearchParams('tag=js&tag=web');
+p.append('tag', 'api');
+return [p.get('tag'), p.getAll('tag')];
 ```
 
 **Expected JSON:**
@@ -7781,7 +8413,9 @@ const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.ge
 **English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
 
 ```js
-const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
+const p = new URLSearchParams();
+p.set('q', 'a b+c');
+return p.toString();
 ```
 
 **Expected JSON:**
@@ -7799,7 +8433,8 @@ const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
 **English:** Response status is independent of successfully reading its body.
 
 ```js
-const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
+const r = new Response('missing', { status: 404 });
+return [r.ok, r.status, await r.text()];
 ```
 
 **Expected JSON:**
@@ -7817,7 +8452,16 @@ const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text(
 **English:** The stream is consumed after the first read; a second direct read fails.
 
 ```js
-const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
+const r = new Response('ok');
+const a = await r.text();
+let second;
+try {
+  await r.text();
+  second = false;
+} catch {
+  second = true;
+}
+return [a, r.bodyUsed, second];
 ```
 
 **Expected JSON:**
@@ -7835,7 +8479,11 @@ const r=new Response('ok');const a=await r.text();let second;try{await r.text();
 **English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
 
 ```js
-const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
+const bytes = new TextEncoder().encode('é');
+const d = new TextDecoder();
+const a = d.decode(bytes.slice(0, 1), { stream: true });
+const b = d.decode(bytes.slice(1));
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -7853,7 +8501,9 @@ const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.d
 **English:** Cause retains the original error while the outer error adds context.
 
 ```js
-const root=new Error('disk');const err=new Error('save failed',{cause:root});return [err.message,err.cause.message];
+const root = new Error('disk');
+const err = new Error('save failed', { cause: root });
+return [err.message, err.cause.message];
 ```
 
 **Expected JSON:**
@@ -7871,7 +8521,15 @@ const root=new Error('disk');const err=new Error('save failed',{cause:root});ret
 **English:** A catch binding isn't required when the error value is not used; finally still runs.
 
 ```js
-let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
+let done = false;
+try {
+  throw 7;
+} catch {
+  done = true;
+} finally {
+  done = done && true;
+}
+return done;
 ```
 
 **Expected JSON:**
@@ -7889,7 +8547,14 @@ true
 **English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
 
 ```js
-function f(){try{return 1}finally{return 2}}return f();
+function f() {
+  try {
+    return 1;
+  } finally {
+    return 2;
+  }
+}
+return f();
 ```
 
 **Expected JSON:**
@@ -7907,7 +8572,9 @@ function f(){try{return 1}finally{return 2}}return f();
 **English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
 
 ```js
-const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect.set(o,'x',9),o.x];
+const o = {};
+Object.defineProperty(o, 'x', { value: 1, writable: false });
+return [Reflect.set(o, 'x', 9), o.x];
 ```
 
 **Expected JSON:**
@@ -7925,7 +8592,19 @@ const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect
 **English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
 
 ```js
-const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,k,r){if(k==='x')return 5;return Reflect.get(t,k,r)}});return [p.total,target.total];
+const target = {
+  x: 2,
+  get total() {
+    return this.x * 3;
+  },
+};
+const p = new Proxy(target, {
+  get(t, k, r) {
+    if (k === 'x') return 5;
+    return Reflect.get(t, k, r);
+  },
+});
+return [p.total, target.total];
 ```
 
 **Expected JSON:**
@@ -7943,7 +8622,17 @@ const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,
 **English:** After revocation, the proxy no longer delegates operations and access throws.
 
 ```js
-const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;try{proxy.x;b=false}catch{b=true}return [a,b];
+const { proxy, revoke } = Proxy.revocable({ x: 1 }, {});
+const a = proxy.x;
+revoke();
+let b;
+try {
+  proxy.x;
+  b = false;
+} catch {
+  b = true;
+}
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -7961,7 +8650,11 @@ const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;tr
 **English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
 
 ```js
-return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFor(Symbol.for('x'))];
+return [
+  Symbol('x') === Symbol('x'),
+  Symbol.for('x') === Symbol.for('x'),
+  Symbol.keyFor(Symbol.for('x')),
+];
 ```
 
 **Expected JSON:**
@@ -7979,7 +8672,13 @@ return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFo
 **English:** Spread invokes the iterable's iterator protocol.
 
 ```js
-const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
+const x = {
+  *[Symbol.iterator]() {
+    yield 4;
+    yield 9;
+  },
+};
+return [...x];
 ```
 
 **Expected JSON:**
@@ -7997,7 +8696,12 @@ const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
 **English:** A custom hasInstance method controls the instanceof result.
 
 ```js
-class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}return [4 instanceof Even,3 instanceof Even];
+class Even {
+  static [Symbol.hasInstance](x) {
+    return typeof x === 'number' && x % 2 === 0;
+  }
+}
+return [4 instanceof Even, 3 instanceof Even];
 ```
 
 **Expected JSON:**
@@ -8015,7 +8719,10 @@ class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}r
 **English:** Different empty objects are different WeakMap keys.
 
 ```js
-const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)];
+const a = {},
+  b = {};
+const m = new WeakMap([[a, 6]]);
+return [m.has(a), m.has(b), m.get(a)];
 ```
 
 **Expected JSON:**
@@ -8033,7 +8740,10 @@ const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)]
 **English:** The right-side array is evaluated before destructuring assignments.
 
 ```js
-let a=2,b=5;[a,b]=[b,a];return [a,b];
+let a = 2,
+  b = 5;
+[a, b] = [b, a];
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -8051,7 +8761,10 @@ let a=2,b=5;[a,b]=[b,a];return [a,b];
 **English:** Computed keys use evaluated values; missing binding gets a default.
 
 ```js
-const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,rest.score];
+const key = 'score';
+const o = { [key]: 8 };
+const { missing = 1, ...rest } = o;
+return [missing, rest.score];
 ```
 
 **Expected JSON:**
@@ -8069,7 +8782,8 @@ const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,
 **English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
 
 ```js
-const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
+const vals = ['3', 'x', '2'];
+return vals.map(Number).map(Number.isNaN);
 ```
 
 **Expected JSON:**
@@ -8087,7 +8801,10 @@ const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
 **English:** Deleting the own property reveals the inherited value.
 
 ```js
-const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 4 });
+o.x = 7;
+delete o.x;
+return [o.x, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:**
@@ -8105,7 +8822,17 @@ const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
 **English:** Strict code throws on writing the nonwritable frozen property.
 
 ```js
-const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2})()}catch{threw=true}return [o.x,threw];
+const o = Object.freeze({ x: 1 });
+let threw = false;
+try {
+  (function () {
+    'use strict';
+    o.x = 2;
+  })();
+} catch {
+  threw = true;
+}
+return [o.x, threw];
 ```
 
 **Expected JSON:**
@@ -8123,7 +8850,10 @@ const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2}
 **English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
 
 ```js
-return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)?'NaN':n});
+return ['10', '10', '10'].map((x, i) => {
+  const n = parseInt(x, i);
+  return Number.isNaN(n) ? 'NaN' : n;
+});
 ```
 
 **Expected JSON:**
@@ -8141,7 +8871,16 @@ return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)
 **English:** Same-scope function declarations at function-body level can resolve to the later declaration.
 
 ```js
-function scope(){function f(){return 1} function f(){return 2}return f()}return scope();
+function scope() {
+  function f() {
+    return 1;
+  }
+  function f() {
+    return 2;
+  }
+  return f();
+}
+return scope();
 ```
 
 **Expected JSON:**
@@ -8159,7 +8898,16 @@ function scope(){function f(){return 1} function f(){return 2}return f()}return 
 **English:** Typeof does not bypass a lexical binding's uninitialized state.
 
 ```js
-let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+let out;
+try {
+  {
+    out = typeof n;
+    let n = 1;
+  }
+} catch (e) {
+  out = e.name;
+}
+return out;
 ```
 
 **Expected JSON:**
@@ -8177,7 +8925,15 @@ let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
 **English:** Ordinary JSON serialization cannot represent a cycle and throws.
 
 ```js
-const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return n;
+const obj = {};
+obj.self = obj;
+let n;
+try {
+  JSON.stringify(obj);
+} catch (e) {
+  n = e.name;
+}
+return n;
 ```
 
 **Expected JSON:**
@@ -8195,7 +8951,10 @@ const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return
 **English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
 
 ```js
-return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(9007199254740992)];
+return [
+  Number.isInteger(5.0000000000000001),
+  Number.isSafeInteger(9007199254740992),
+];
 ```
 
 **Expected JSON:**
@@ -8247,7 +9006,13 @@ module.exports = { debounce };
 
 ```js
 function twoSum(nums, target) {
-  const seen=new Map(); for(let i=0;i<nums.length;i++){ const need=target-nums[i]; if(seen.has(need)) return [seen.get(need), i]; seen.set(nums[i], i); } return [];
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i];
+    if (seen.has(need)) return [seen.get(need), i];
+    seen.set(nums[i], i);
+  }
+  return [];
 }
 
 module.exports = { twoSum };
@@ -8296,7 +9061,13 @@ module.exports = { throttle };
 
 ```js
 function maxSubArray(nums) {
-  let cur=nums[0], best=nums[0]; for(let i=1;i<nums.length;i++){ cur=Math.max(nums[i], cur+nums[i]); best=Math.max(best, cur); } return best;
+  let cur = nums[0],
+    best = nums[0];
+  for (let i = 1; i < nums.length; i++) {
+    cur = Math.max(nums[i], cur + nums[i]);
+    best = Math.max(best, cur);
+  }
+  return best;
 }
 
 module.exports = { maxSubArray };
@@ -8316,7 +9087,8 @@ module.exports = { maxSubArray };
 
 ```js
 function flattenArray(arr, depth = Infinity) {
-  if (!Array.isArray(arr) || depth <= 0) return Array.isArray(arr) ? arr.slice() : [arr];
+  if (!Array.isArray(arr) || depth <= 0)
+    return Array.isArray(arr) ? arr.slice() : [arr];
   const result = [];
   for (const item of arr) {
     if (Array.isArray(item)) {
@@ -8345,7 +9117,13 @@ module.exports = { flattenArray };
 
 ```js
 function isValidBrackets(s) {
-  const st=[], m={')':'(',']':'[','}':'{'}; for(const c of s){ if(c==='('||c==='['||c==='{') st.push(c); else if(st.pop()!==m[c]) return false; } return st.length===0;
+  const st = [],
+    m = { ')': '(', ']': '[', '}': '{' };
+  for (const c of s) {
+    if (c === '(' || c === '[' || c === '{') st.push(c);
+    else if (st.pop() !== m[c]) return false;
+  }
+  return st.length === 0;
 }
 
 module.exports = { isValidBrackets };
@@ -8371,11 +9149,13 @@ function myPromiseAll(promises) {
     const results = new Array(items.length);
     let completed = 0;
     items.forEach((p, index) => {
-      Promise.resolve(p).then((val) => {
-        results[index] = val;
-        completed += 1;
-        if (completed === items.length) resolve(results);
-      }).catch(reject);
+      Promise.resolve(p)
+        .then((val) => {
+          results[index] = val;
+          completed += 1;
+          if (completed === items.length) resolve(results);
+        })
+        .catch(reject);
     });
   });
 }
@@ -8397,7 +9177,13 @@ module.exports = { myPromiseAll };
 
 ```js
 function maxProfit(prices) {
-  let min=Infinity, best=0; for(const p of prices){ min=Math.min(min,p); best=Math.max(best, p-min); } return best;
+  let min = Infinity,
+    best = 0;
+  for (const p of prices) {
+    min = Math.min(min, p);
+    best = Math.max(best, p - min);
+  }
+  return best;
 }
 
 module.exports = { maxProfit };
@@ -8422,11 +9208,21 @@ function deepClone(value) {
     if (v === null || typeof v !== 'object') return v;
     if (seen.has(v)) return seen.get(v);
     if (v instanceof Date) {
-      const date = new Date(v.getTime()); seen.set(v,date); return date;
+      const date = new Date(v.getTime());
+      seen.set(v, date);
+      return date;
     }
-    const out = Array.isArray(v) ? new Array(v.length) : Object.create(Object.getPrototypeOf(v));
-    seen.set(v,out);
-    for (const key of Object.keys(v)) Object.defineProperty(out,key,{value:visit(v[key]),enumerable:true,writable:true,configurable:true});
+    const out = Array.isArray(v)
+      ? new Array(v.length)
+      : Object.create(Object.getPrototypeOf(v));
+    seen.set(v, out);
+    for (const key of Object.keys(v))
+      Object.defineProperty(out, key, {
+        value: visit(v[key]),
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
     return out;
   }
   return visit(value);
@@ -8491,7 +9287,18 @@ module.exports = { curry };
 
 ```js
 function productExceptSelf(nums) {
-  const res=new Array(nums.length).fill(1); let pre=1; for(let i=0;i<nums.length;i++){ res[i]=pre; pre*=nums[i]; } let suf=1; for(let i=nums.length-1;i>=0;i--){ res[i]*=suf; suf*=nums[i]; } return res;
+  const res = new Array(nums.length).fill(1);
+  let pre = 1;
+  for (let i = 0; i < nums.length; i++) {
+    res[i] = pre;
+    pre *= nums[i];
+  }
+  let suf = 1;
+  for (let i = nums.length - 1; i >= 0; i--) {
+    res[i] *= suf;
+    suf *= nums[i];
+  }
+  return res;
 }
 
 module.exports = { productExceptSelf };
@@ -8537,7 +9344,10 @@ module.exports = { memoize };
 
 ```js
 function moveZeroes(nums) {
-  let w=0; for(let i=0;i<nums.length;i++) if(nums[i]!==0) nums[w++]=nums[i]; while(w<nums.length) nums[w++]=0; return nums;
+  let w = 0;
+  for (let i = 0; i < nums.length; i++) if (nums[i] !== 0) nums[w++] = nums[i];
+  while (w < nums.length) nums[w++] = 0;
+  return nums;
 }
 
 module.exports = { moveZeroes };
@@ -8584,7 +9394,15 @@ module.exports = { once };
 
 ```js
 function lengthOfLongestSubstring(s) {
-  const seen=new Map(); let l=0, best=0; for(let r=0;r<s.length;r++){ if(seen.has(s[r])&&seen.get(s[r])>=l) l=seen.get(s[r])+1; seen.set(s[r], r); best=Math.max(best, r-l+1); } return best;
+  const seen = new Map();
+  let l = 0,
+    best = 0;
+  for (let r = 0; r < s.length; r++) {
+    if (seen.has(s[r]) && seen.get(s[r]) >= l) l = seen.get(s[r]) + 1;
+    seen.set(s[r], r);
+    best = Math.max(best, r - l + 1);
+  }
+  return best;
 }
 
 module.exports = { lengthOfLongestSubstring };
@@ -8643,7 +9461,15 @@ module.exports = { createEmitter };
 
 ```js
 function maxArea(height) {
-  let l=0, r=height.length-1, best=0; while(l<r){ best=Math.max(best, Math.min(height[l],height[r])*(r-l)); if(height[l]<height[r]) l++; else r--; } return best;
+  let l = 0,
+    r = height.length - 1,
+    best = 0;
+  while (l < r) {
+    best = Math.max(best, Math.min(height[l], height[r]) * (r - l));
+    if (height[l] < height[r]) l++;
+    else r--;
+  }
+  return best;
 }
 
 module.exports = { maxArea };
@@ -8699,7 +9525,21 @@ module.exports = { createLRUCache };
 
 ```js
 function trap(height) {
-  let l=0, r=height.length-1, lMax=0, rMax=0, water=0; while(l<r){ if(height[l]<height[r]){ lMax=Math.max(lMax,height[l]); water+=lMax-height[l++]; } else { rMax=Math.max(rMax,height[r]); water+=rMax-height[r--]; } } return water;
+  let l = 0,
+    r = height.length - 1,
+    lMax = 0,
+    rMax = 0,
+    water = 0;
+  while (l < r) {
+    if (height[l] < height[r]) {
+      lMax = Math.max(lMax, height[l]);
+      water += lMax - height[l++];
+    } else {
+      rMax = Math.max(rMax, height[r]);
+      water += rMax - height[r--];
+    }
+  }
+  return water;
 }
 
 module.exports = { trap };
@@ -8744,7 +9584,15 @@ module.exports = { groupBy };
 
 ```js
 function mergeIntervals(intervals) {
-  if(!intervals.length) return []; const s=[...intervals].sort((a,b)=>a[0]-b[0]); const out=[s[0].slice()]; for(let i=1;i<s.length;i++){ const last=out[out.length-1]; if(s[i][0]<=last[1]) last[1]=Math.max(last[1], s[i][1]); else out.push(s[i].slice()); } return out;
+  if (!intervals.length) return [];
+  const s = [...intervals].sort((a, b) => a[0] - b[0]);
+  const out = [s[0].slice()];
+  for (let i = 1; i < s.length; i++) {
+    const last = out[out.length - 1];
+    if (s[i][0] <= last[1]) last[1] = Math.max(last[1], s[i][1]);
+    else out.push(s[i].slice());
+  }
+  return out;
 }
 
 module.exports = { mergeIntervals };
@@ -8764,7 +9612,10 @@ module.exports = { mergeIntervals };
 
 ```js
 function chunk(arr, size = 1) {
-  if (size <= 0) return []; const res = []; for (let i = 0; i < arr.length; i += size) res.push(arr.slice(i, i + size)); return res;
+  if (size <= 0) return [];
+  const res = [];
+  for (let i = 0; i < arr.length; i += size) res.push(arr.slice(i, i + size));
+  return res;
 }
 
 module.exports = { chunk };
@@ -8784,7 +9635,25 @@ module.exports = { chunk };
 
 ```js
 function threeSum(nums) {
-  const s=[...nums].sort((a,b)=>a-b), out=[]; for(let i=0;i<s.length-2;i++){ if(i>0&&s[i]===s[i-1]) continue; let l=i+1, r=s.length-1; while(l<r){ const sum=s[i]+s[l]+s[r]; if(sum===0){ out.push([s[i],s[l],s[r]]); while(l<r&&s[l]===s[l+1])l++; while(l<r&&s[r]===s[r-1])r--; l++; r--; } else if(sum<0) l++; else r--; } } return out;
+  const s = [...nums].sort((a, b) => a - b),
+    out = [];
+  for (let i = 0; i < s.length - 2; i++) {
+    if (i > 0 && s[i] === s[i - 1]) continue;
+    let l = i + 1,
+      r = s.length - 1;
+    while (l < r) {
+      const sum = s[i] + s[l] + s[r];
+      if (sum === 0) {
+        out.push([s[i], s[l], s[r]]);
+        while (l < r && s[l] === s[l + 1]) l++;
+        while (l < r && s[r] === s[r - 1]) r--;
+        l++;
+        r--;
+      } else if (sum < 0) l++;
+      else r--;
+    }
+  }
+  return out;
 }
 
 module.exports = { threeSum };
@@ -8819,16 +9688,6 @@ module.exports = { pipe };
 **Climbing Stairs Ways**
 
 **English:** Compute the number of ways using the previous one-step and two-step totals.
-
-**Sample solution**
-
-```js
-function climbStairs(n) {
-  if(n<=2) return Math.max(0,n); let a=1,b=2; for(let i=3;i<=n;i++){ [a,b]=[b,a+b]; } return b;
-}
-
-module.exports = { climbStairs };
-```
 
 [Full code & tests](readmes/coding/part-01/README.md#c026)
 
@@ -8994,7 +9853,8 @@ module.exports = { compose };
 
 ```js
 function difference(a, b) {
-  const setB = new Set(b); return a.filter((x) => !setB.has(x));
+  const setB = new Set(b);
+  return a.filter((x) => !setB.has(x));
 }
 
 module.exports = { difference };
@@ -9054,7 +9914,7 @@ module.exports = { difference };
 
 ```js
 function singleNumber(nums) {
-  return nums.reduce((a,b)=>a^b, 0);
+  return nums.reduce((a, b) => a ^ b, 0);
 }
 
 module.exports = { singleNumber };
@@ -9144,7 +10004,9 @@ module.exports = { singleNumber };
 
 ```js
 function toSnakeCase(str) {
-  return String(str).replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+  return String(str)
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .toLowerCase();
 }
 
 module.exports = { toSnakeCase };
@@ -9324,7 +10186,9 @@ module.exports = { clamp };
 
 ```js
 function invertObject(obj) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[String(v)] = k; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) out[String(v)] = k;
+  return out;
 }
 
 module.exports = { invertObject };
@@ -9354,7 +10218,9 @@ module.exports = { invertObject };
 
 ```js
 function mapValues(obj, fn) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[k] = fn(v, k); return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) out[k] = fn(v, k);
+  return out;
 }
 
 module.exports = { mapValues };
@@ -9384,7 +10250,9 @@ module.exports = { mapValues };
 
 ```js
 function mapKeys(obj, fn) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[fn(v, k)] = v; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) out[fn(v, k)] = v;
+  return out;
 }
 
 module.exports = { mapKeys };
@@ -9404,7 +10272,7 @@ module.exports = { mapKeys };
 
 ```js
 function findKthLargest(nums, k) {
-  return [...nums].sort((a,b)=>b-a)[k-1];
+  return [...nums].sort((a, b) => b - a)[k - 1];
 }
 
 module.exports = { findKthLargest };
@@ -9604,7 +10472,9 @@ module.exports = { findKthLargest };
 
 ```js
 async function runSequential(tasks) {
-  const out = []; for (const t of tasks) out.push(await t()); return out;
+  const out = [];
+  for (const t of tasks) out.push(await t());
+  return out;
 }
 
 module.exports = { runSequential };
@@ -9990,16 +10860,6 @@ module.exports = { reverseWords };
 
 **English:** Slice the string into consecutive size-length pieces, including a shorter final piece.
 
-**Sample solution**
-
-```js
-function chunkString(str, size) {
-  const out = []; for (let i=0;i<str.length;i+=size) out.push(str.slice(i,i+size)); return out;
-}
-
-module.exports = { chunkString };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c125)
 
 **Hinglish:** Index size increment karke substring slice, last block chhota allowed. Positive size contract zaroori.
@@ -10024,7 +10884,12 @@ module.exports = { chunkString };
 
 ```js
 function isValidJson(str) {
-  try { JSON.parse(str); return true; } catch { return false; }
+  try {
+    JSON.parse(str);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 module.exports = { isValidJson };
@@ -10080,16 +10945,6 @@ module.exports = { extractNumbers };
 
 **English:** Lowercase, trim and collapse non-ASCII-alphanumeric runs into hyphens, then remove edge hyphens.
 
-**Sample solution**
-
-```js
-function slugify(str) {
-  return String(str).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-module.exports = { slugify };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c131)
 
 **Hinglish:** Title lowercase karo, punctuation/space runs '-' mein replace aur starting/ending hyphen remove.
@@ -10144,7 +10999,8 @@ module.exports = { union };
 
 ```js
 function without(arr, ...drop) {
-  const s = new Set(drop); return arr.filter(x => !s.has(x));
+  const s = new Set(drop);
+  return arr.filter((x) => !s.has(x));
 }
 
 module.exports = { without };
@@ -10174,7 +11030,8 @@ module.exports = { without };
 
 ```js
 function takeRight(arr, n = 1) {
-  if (n <= 0) return []; return arr.slice(-n);
+  if (n <= 0) return [];
+  return arr.slice(-n);
 }
 
 module.exports = { takeRight };
@@ -10244,7 +11101,7 @@ module.exports = { drop };
 
 ```js
 function kthSmallestMatrix(mat, k) {
-  return mat.flat().sort((a,b)=>a-b)[k-1];
+  return mat.flat().sort((a, b) => a - b)[k - 1];
 }
 
 module.exports = { kthSmallestMatrix };
@@ -10264,7 +11121,8 @@ module.exports = { kthSmallestMatrix };
 
 ```js
 function average(arr) {
-  if (!arr.length) return 0; return arr.reduce((a,b)=>a+b, 0) / arr.length;
+  if (!arr.length) return 0;
+  return arr.reduce((a, b) => a + b, 0) / arr.length;
 }
 
 module.exports = { average };
@@ -10284,7 +11142,8 @@ module.exports = { average };
 
 ```js
 function maxDepth(root) {
-  if(!root) return 0; return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+  if (!root) return 0;
+  return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
 }
 
 module.exports = { maxDepth };
@@ -10339,16 +11198,6 @@ module.exports = { maxDepth };
 **Sum Array Objects By Key**
 
 **English:** Add property or callback values across items, using the exercise's missing-property fallback.
-
-**Sample solution**
-
-```js
-function sumBy(arr, key) {
-  return arr.reduce((s, item) => s + (typeof key === 'function' ? key(item) : item[key] || 0), 0);
-}
-
-module.exports = { sumBy };
-```
 
 [Full code & tests](readmes/coding/part-02/README.md#c149)
 
@@ -10414,7 +11263,9 @@ module.exports = { sumBy };
 
 ```js
 function fromPairs(pairs) {
-  const out = {}; for (const [k, v] of pairs) out[k] = v; return out;
+  const out = {};
+  for (const [k, v] of pairs) out[k] = v;
+  return out;
 }
 
 module.exports = { fromPairs };
@@ -10470,16 +11321,6 @@ module.exports = { fromPairs };
 
 **English:** Advance slow pointer once and fast pointer twice until fast reaches end.
 
-**Sample solution**
-
-```js
-function middleNodeVal(head) {
-  let s=head, f=head; while(f&&f.next){ s=s.next; f=f.next.next; } return s?s.val:null;
-}
-
-module.exports = { middleNodeVal };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c160)
 
 **Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
@@ -10520,16 +11361,6 @@ module.exports = { middleNodeVal };
 
 **English:** Reuse dp[i>>1] and add the least significant bit (i & 1) to obtain the popcount for i.
 
-**Sample solution**
-
-```js
-function countBits(n) {
-  const dp=new Array(n+1).fill(0); for(let i=1;i<=n;i++) dp[i]=dp[i>>1]+(i&1); return dp;
-}
-
-module.exports = { countBits };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c164)
 
 **Hinglish:** i ko right-shift se half karo; dp[half] already available hai. i&1 last bit add karke next popcount.
@@ -10554,7 +11385,9 @@ module.exports = { countBits };
 
 ```js
 function factorial(n) {
-  let res = 1; for (let i=2; i<=n; i++) res *= i; return res;
+  let res = 1;
+  for (let i = 2; i <= n; i++) res *= i;
+  return res;
 }
 
 module.exports = { factorial };
@@ -10584,7 +11417,9 @@ module.exports = { factorial };
 
 ```js
 function isPrime(n) {
-  if (n < 2) return false; for (let i=2; i*i<=n; i++) if (n%i===0) return false; return true;
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
 }
 
 module.exports = { isPrime };
@@ -10614,7 +11449,12 @@ module.exports = { isPrime };
 
 ```js
 function gcd(a, b) {
-  a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a;
+  a = Math.abs(a);
+  b = Math.abs(b);
+  while (b) {
+    [a, b] = [b, a % b];
+  }
+  return a;
 }
 
 module.exports = { gcd };
@@ -10640,16 +11480,6 @@ module.exports = { gcd };
 
 **English:** Use absolute product divided by greatest common divisor, respecting zero input.
 
-**Sample solution**
-
-```js
-function lcm(a, b) {
-  if (!a || !b) return 0; let x=Math.abs(a), y=Math.abs(b); while(y){ [x,y]=[y,x%y]; } return Math.abs(a*b)/x;
-}
-
-module.exports = { lcm };
-```
-
 [Full code & tests](readmes/coding/part-02/README.md#c172)
 
 **Hinglish:** LCM smallest shared multiple hai; gcd se divide product ya equivalent formula. A/B zero ho toh LCM zero.
@@ -10674,7 +11504,7 @@ module.exports = { lcm };
 
 ```js
 function cToF(c) {
-  return Number(((c * 9/5) + 32).toFixed(2));
+  return Number(((c * 9) / 5 + 32).toFixed(2));
 }
 
 module.exports = { cToF };
@@ -10814,7 +11644,8 @@ module.exports = { rleDecode };
 
 ```js
 function myFindIndex(arr, pred) {
-  for (let i=0;i<arr.length;i++) if (pred(arr[i], i, arr)) return i; return -1;
+  for (let i = 0; i < arr.length; i++) if (pred(arr[i], i, arr)) return i;
+  return -1;
 }
 
 module.exports = { myFindIndex };
@@ -10844,7 +11675,9 @@ module.exports = { myFindIndex };
 
 ```js
 function myEntries(obj) {
-  const out = []; for (const k of Object.keys(obj)) out.push([k, obj[k]]); return out;
+  const out = [];
+  for (const k of Object.keys(obj)) out.push([k, obj[k]]);
+  return out;
 }
 
 module.exports = { myEntries };
@@ -10894,7 +11727,9 @@ module.exports = { myEntries };
 
 ```js
 function negate(pred) {
-  return function(...args){ return !pred.apply(this, args); };
+  return function (...args) {
+    return !pred.apply(this, args);
+  };
 }
 
 module.exports = { negate };
@@ -10924,7 +11759,9 @@ module.exports = { negate };
 
 ```js
 function partial(fn, ...bound) {
-  return function(...rest){ return fn.apply(this, [...bound, ...rest]); };
+  return function (...rest) {
+    return fn.apply(this, [...bound, ...rest]);
+  };
 }
 
 module.exports = { partial };
@@ -10954,7 +11791,9 @@ module.exports = { partial };
 
 ```js
 function times(n, fn) {
-  const out = []; for (let i=0;i<n;i++) out.push(fn(i)); return out;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(fn(i));
+  return out;
 }
 
 module.exports = { times };
@@ -10984,7 +11823,11 @@ module.exports = { times };
 
 ```js
 function zipObject(keys, vals) {
-  const out = {}; keys.forEach((k, i) => { out[k] = vals[i] ?? null; }); return out;
+  const out = {};
+  keys.forEach((k, i) => {
+    out[k] = vals[i] ?? null;
+  });
+  return out;
 }
 
 module.exports = { zipObject };
@@ -11034,7 +11877,7 @@ module.exports = { zipObject };
 
 ```js
 function startsWithAny(str, prefixes) {
-  return prefixes.some(p => str.startsWith(p));
+  return prefixes.some((p) => str.startsWith(p));
 }
 
 module.exports = { startsWithAny };
@@ -11094,7 +11937,11 @@ module.exports = { startsWithAny };
 
 ```js
 function fib(n) {
-  if(n<=1) return n; let a=0,b=1; for(let i=2;i<=n;i++) [a,b]=[b,a+b]; return b;
+  if (n <= 1) return n;
+  let a = 0,
+    b = 1;
+  for (let i = 2; i <= n; i++) [a, b] = [b, a + b];
+  return b;
 }
 
 module.exports = { fib };
@@ -11164,7 +12011,7 @@ module.exports = { fib };
 
 ```js
 async function sleep(ms) {
-  return new Promise(r => setTimeout(() => r(ms), ms));
+  return new Promise((r) => setTimeout(() => r(ms), ms));
 }
 
 module.exports = { sleep };
@@ -11209,16 +12056,6 @@ module.exports = { sleep };
 **Async Left-to-Right Pipe**
 
 **English:** Pass resolved output from each asynchronous step into the next using await.
-
-**Sample solution**
-
-```js
-function pipeAsync(...fns) {
-  return async (init) => { let acc = init; for (const fn of fns) acc = await fn(acc); return acc; };
-}
-
-module.exports = { pipeAsync };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c217)
 
@@ -11339,16 +12176,6 @@ module.exports = { pipeAsync };
 **Check Subsequence Order**
 
 **English:** Advance subsequence pointer only when a matching character is encountered in the larger string.
-
-**Sample solution**
-
-```js
-function isSubsequence(s, t) {
-  let i=0,j=0; while(i<s.length&&j<t.length){ if(s[i]===t[j]) i++; j++; } return i===s.length;
-}
-
-module.exports = { isSubsequence };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c229)
 
@@ -11504,7 +12331,9 @@ module.exports = { trimStr };
 
 ```js
 function repeatStr(s, count) {
-  let out=''; for(let i=0;i<count;i++) out+=s; return out;
+  let out = '';
+  for (let i = 0; i < count; i++) out += s;
+  return out;
 }
 
 module.exports = { repeatStr };
@@ -11550,16 +12379,6 @@ module.exports = { repeatStr };
 
 **English:** Swap symmetric array positions with two pointers until they meet.
 
-**Sample solution**
-
-```js
-function reverseInPlace(arr) {
-  let l=0, r=arr.length-1; while(l<r){ [arr[l],arr[r]]=[arr[r],arr[l]]; l++; r--; } return arr;
-}
-
-module.exports = { reverseInPlace };
-```
-
 [Full code & tests](readmes/coding/part-03/README.md#c247)
 
 **Hinglish:** Left/right end elements swap karo aur pointers andar move karo. Same array reverse ho jayegi bina reverse method ke.
@@ -11569,16 +12388,6 @@ module.exports = { reverseInPlace };
 **Matrix Diagonal Sum**
 
 **English:** Sum both diagonal index positions while ensuring odd center contributes only once.
-
-**Sample solution**
-
-```js
-function diagonalSum(m) {
-  let s=0, n=m.length; for(let i=0;i<n;i++){ s+=m[i][i]; if(i!==n-1-i) s+=m[i][n-1-i]; } return s;
-}
-
-module.exports = { diagonalSum };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c248)
 
@@ -11640,16 +12449,6 @@ module.exports = { countVal };
 
 **English:** Build a new shallow object with the supplied prefix prepended to each own enumerable string key.
 
-**Sample solution**
-
-```js
-function prefixKeys(obj, prefix) {
-  const out={}; for(const [k,v] of Object.entries(obj)) out[prefix+k]=v; return out;
-}
-
-module.exports = { prefixKeys };
-```
-
 [Full code & tests](readmes/coding/part-03/README.md#c253)
 
 **Hinglish:** Object.entries ke har top-level key ke aage prefix jodo. Value same reference rehti hai; nested keys change nahi.
@@ -11669,16 +12468,6 @@ module.exports = { prefixKeys };
 **Filter Object Keys By Predicate**
 
 **English:** Use an entry predicate to copy matching object properties into a new record.
-
-**Sample solution**
-
-```js
-function filterObject(obj, pred) {
-  const out={}; for(const [k,v] of Object.entries(obj)) if(pred(v,k)) out[k]=v; return out;
-}
-
-module.exports = { filterObject };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c255)
 
@@ -11864,7 +12653,7 @@ module.exports = { mapAsync };
 
 ```js
 function toggleItem(arr, val) {
-  return arr.includes(val) ? arr.filter(x => x !== val) : [...arr, val];
+  return arr.includes(val) ? arr.filter((x) => x !== val) : [...arr, val];
 }
 
 module.exports = { toggleItem };
@@ -11899,16 +12688,6 @@ module.exports = { toggleItem };
 **Find Center of Star Graph**
 
 **English:** Inspect the shared endpoint in first two edges of a valid star graph.
-
-**Sample solution**
-
-```js
-function findCenter(edges) {
-  return edges[0][0]===edges[1][0]||edges[0][0]===edges[1][1] ? edges[0][0] : edges[0][1];
-}
-
-module.exports = { findCenter };
-```
 
 [Full code & tests](readmes/coding/part-03/README.md#c275)
 
@@ -12044,7 +12823,7 @@ module.exports = { formatInr };
 
 ```js
 function sortDesc(arr) {
-  return [...arr].sort((a,b) => b - a);
+  return [...arr].sort((a, b) => b - a);
 }
 
 module.exports = { sortDesc };
@@ -12074,7 +12853,8 @@ module.exports = { sortDesc };
 
 ```js
 function nthLargest(arr, n) {
-  const u = Array.from(new Set(arr)).sort((a,b)=>b-a); return u[n-1] ?? null;
+  const u = Array.from(new Set(arr)).sort((a, b) => b - a);
+  return u[n - 1] ?? null;
 }
 
 module.exports = { nthLargest };
@@ -12104,7 +12884,8 @@ module.exports = { nthLargest };
 
 ```js
 function digitalRoot(n) {
-  if (n === 0) return 0; return 1 + ((n - 1) % 9);
+  if (n === 0) return 0;
+  return 1 + ((n - 1) % 9);
 }
 
 module.exports = { digitalRoot };
@@ -12174,7 +12955,9 @@ module.exports = { digitalRoot };
 
 ```js
 function isUgly(n) {
-  if(n<=0) return false; for(const p of [2,3,5]) while(n%p===0) n/=p; return n===1;
+  if (n <= 0) return false;
+  for (const p of [2, 3, 5]) while (n % p === 0) n /= p;
+  return n === 1;
 }
 
 module.exports = { isUgly };
@@ -12204,7 +12987,9 @@ module.exports = { isUgly };
 
 ```js
 function isPowerOfThree(n) {
-  if(n<1) return false; while(n%3===0) n/=3; return n===1;
+  if (n < 1) return false;
+  while (n % 3 === 0) n /= 3;
+  return n === 1;
 }
 
 module.exports = { isPowerOfThree };
@@ -12274,7 +13059,8 @@ module.exports = { isPowerOfThree };
 
 ```js
 function countdownFrom(n) {
-  let cur = n; return () => cur > 0 ? cur-- : 0;
+  let cur = n;
+  return () => (cur > 0 ? cur-- : 0);
 }
 
 module.exports = { countdownFrom };
@@ -12304,7 +13090,8 @@ module.exports = { countdownFrom };
 
 ```js
 function idMaker(prefix = 'id') {
-  let n=0; return () => prefix + '_' + (++n);
+  let n = 0;
+  return () => prefix + '_' + ++n;
 }
 
 module.exports = { idMaker };
@@ -12344,7 +13131,8 @@ module.exports = { idMaker };
 
 ```js
 function runningSum(nums) {
-  let s=0; return nums.map(x=>(s+=x));
+  let s = 0;
+  return nums.map((x) => (s += x));
 }
 
 module.exports = { runningSum };
@@ -12370,16 +13158,6 @@ module.exports = { runningSum };
 
 **English:** Find highest initial candy count and compare every child's candies plus extra against it.
 
-**Sample solution**
-
-```js
-function kidsWithCandies(candies, extra) {
-  const max=Math.max(...candies); return candies.map(c=>c+extra>=max);
-}
-
-module.exports = { kidsWithCandies };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c312)
 
 **Hinglish:** Original max candies determine, each current+extra >= max par true, otherwise false. Extra hypothetical per child.
@@ -12389,16 +13167,6 @@ module.exports = { kidsWithCandies };
 **Symmetric Difference Between Arrays**
 
 **English:** Return unique values that occur in one input but not the other.
-
-**Sample solution**
-
-```js
-function symDiff(a, b) {
-  const sa=new Set(a), sb=new Set(b); return [...a.filter(x=>!sb.has(x)), ...b.filter(x=>!sa.has(x))];
-}
-
-module.exports = { symDiff };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c313)
 
@@ -12414,7 +13182,9 @@ module.exports = { symDiff };
 
 ```js
 function shufflePairs(nums, n) {
-  const out=[]; for(let i=0;i<n;i++) out.push(nums[i], nums[i+n]); return out;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(nums[i], nums[i + n]);
+  return out;
 }
 
 module.exports = { shufflePairs };
@@ -12444,7 +13214,7 @@ module.exports = { shufflePairs };
 
 ```js
 function maximumWealth(accounts) {
-  return Math.max(0, ...accounts.map(r=>r.reduce((a,b)=>a+b,0)));
+  return Math.max(0, ...accounts.map((r) => r.reduce((a, b) => a + b, 0)));
 }
 
 module.exports = { maximumWealth };
@@ -12484,7 +13254,7 @@ module.exports = { maximumWealth };
 
 ```js
 function checkIfPangram(s) {
-  return new Set(s.toLowerCase().replace(/[^a-z]/g,'')).size === 26;
+  return new Set(s.toLowerCase().replace(/[^a-z]/g, '')).size === 26;
 }
 
 module.exports = { checkIfPangram };
@@ -12594,7 +13364,9 @@ module.exports = { countOdds };
 
 ```js
 function titleToNumber(col) {
-  let ans=0; for(const c of col) ans = ans*26 + (c.charCodeAt(0)-64); return ans;
+  let ans = 0;
+  for (const c of col) ans = ans * 26 + (c.charCodeAt(0) - 64);
+  return ans;
 }
 
 module.exports = { titleToNumber };
@@ -12620,16 +13392,6 @@ module.exports = { titleToNumber };
 
 **English:** XOR two bounded integers, then count set bits representing differing positions.
 
-**Sample solution**
-
-```js
-function hammingDistance(x, y) {
-  let v=x^y, c=0; while(v>0){ c+=v&1; v>>>=1; } return c;
-}
-
-module.exports = { hammingDistance };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c329)
 
 **Hinglish:** Different bit par XOR 1 deta hai. Set-bit count Hamming distance, 32-bit domain constraint.
@@ -12644,7 +13406,9 @@ module.exports = { hammingDistance };
 
 ```js
 function camelize(str) {
-  return String(str).trim().replace(/[-_\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : '');
+  return String(str)
+    .trim()
+    .replace(/[-_\s]+(.)?/g, (_, c) => (c ? c.toUpperCase() : ''));
 }
 
 module.exports = { camelize };
@@ -12664,7 +13428,7 @@ module.exports = { camelize };
 
 ```js
 function sortArrayByParity(nums) {
-  return [...nums.filter(x=>x%2===0), ...nums.filter(x=>x%2!==0)];
+  return [...nums.filter((x) => x % 2 === 0), ...nums.filter((x) => x % 2 !== 0)];
 }
 
 module.exports = { sortArrayByParity };
@@ -12679,16 +13443,6 @@ module.exports = { sortArrayByParity };
 **Convert camelCase/Space to kebab-case**
 
 **English:** Insert separators at camel transitions and spaces, lowercase, and normalize into kebab case.
-
-**Sample solution**
-
-```js
-function kebabCase(str) {
-  return String(str).replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/[\s_]+/g, '-').toLowerCase();
-}
-
-module.exports = { kebabCase };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c332)
 
@@ -12730,16 +13484,6 @@ module.exports = { kebabCase };
 
 **English:** Accumulate altitude gains from zero and track maximum altitude reached.
 
-**Sample solution**
-
-```js
-function largestAltitude(gain) {
-  let cur=0, best=0; for(const g of gain){ cur+=g; best=Math.max(best,cur); } return best;
-}
-
-module.exports = { largestAltitude };
-```
-
 [Full code & tests](readmes/coding/part-04/README.md#c336)
 
 **Hinglish:** Starting altitude 0, each gain add. Har step par max altitude update incl initial zero.
@@ -12774,7 +13518,9 @@ module.exports = { largestAltitude };
 
 ```js
 function sumBetween(a, b) {
-  const lo=Math.min(a,b), hi=Math.max(a,b); return ((hi - lo + 1) * (lo + hi)) / 2;
+  const lo = Math.min(a, b),
+    hi = Math.max(a, b);
+  return ((hi - lo + 1) * (lo + hi)) / 2;
 }
 
 module.exports = { sumBetween };
@@ -12804,7 +13550,7 @@ module.exports = { sumBetween };
 
 ```js
 function mergeUniqueSorted(...arrays) {
-  return Array.from(new Set(arrays.flat())).sort((a,b)=>a-b);
+  return Array.from(new Set(arrays.flat())).sort((a, b) => a - b);
 }
 
 module.exports = { mergeUniqueSorted };
@@ -12839,16 +13585,6 @@ module.exports = { mergeUniqueSorted };
 **Count Items Matching Filter Rule**
 
 **English:** Resolve the selected field according to the exercise's rule key and count matching values.
-
-**Sample solution**
-
-```js
-function countMatches(items, key, val) {
-  const idx={type:0,color:1,name:2}[key]; return items.filter(x=>x[idx]===val).length;
-}
-
-module.exports = { countMatches };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c344)
 
@@ -12919,16 +13655,6 @@ module.exports = { truncateSentence };
 **Reconstruct Shuffled Indexed Sentence**
 
 **English:** Sort tokens by their final single-digit position, strip each trailing digit, then join in sorted order.
-
-**Sample solution**
-
-```js
-function sortSentence(s) {
-  return s.split(' ').sort((a,b)=>a.slice(-1)-b.slice(-1)).map(w=>w.slice(0,-1)).join(' ');
-}
-
-module.exports = { sortSentence };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c349)
 
@@ -13039,16 +13765,6 @@ module.exports = { sortSentence };
 **Check Three Points Are Non-Collinear**
 
 **English:** Compute cross product of vectors between three points; nonzero implies noncollinearity.
-
-**Sample solution**
-
-```js
-function isBoomerang(p) {
-  return (p[1][0]-p[0][0])*(p[2][1]-p[0][1]) !== (p[2][0]-p[0][0])*(p[1][1]-p[0][1]);
-}
-
-module.exports = { isBoomerang };
-```
 
 [Full code & tests](readmes/coding/part-04/README.md#c360)
 
@@ -13404,7 +14120,7 @@ module.exports = { isHexColor };
 
 ```js
 function mostWordsFound(sentences) {
-  return Math.max(0, ...sentences.map(s=>s.trim().split(/\s+/).length));
+  return Math.max(0, ...sentences.map((s) => s.trim().split(/\s+/).length));
 }
 
 module.exports = { mostWordsFound };
@@ -13574,7 +14290,7 @@ module.exports = { checkABeforeB };
 
 ```js
 function findTheDistanceValue(a, b, d) {
-  return a.filter(x => b.every(y => Math.abs(x - y) > d)).length;
+  return a.filter((x) => b.every((y) => Math.abs(x - y) > d)).length;
 }
 
 module.exports = { findTheDistanceValue };
@@ -13730,16 +14446,6 @@ module.exports = { maximum69Number };
 
 **English:** Reverse characters within each word and keep the original word sequence.
 
-**Sample solution**
-
-```js
-function reverseWordsChars(s) {
-  return s.split(' ').map(w=>w.split('').reverse().join('')).join(' ');
-}
-
-module.exports = { reverseWordsChars };
-```
-
 [Full code & tests](readmes/coding/part-05/README.md#c420)
 
 **Hinglish:** Sentence words order unchanged; har word split/reverse/join, phir words join as specified.
@@ -13764,7 +14470,8 @@ module.exports = { reverseWordsChars };
 
 ```js
 function thirdMax(nums) {
-  const u=[...new Set(nums)].sort((a,b)=>b-a); return u.length>=3 ? u[2] : u[0];
+  const u = [...new Set(nums)].sort((a, b) => b - a);
+  return u.length >= 3 ? u[2] : u[0];
 }
 
 module.exports = { thirdMax };
@@ -13809,16 +14516,6 @@ module.exports = { thirdMax };
 **Integer Break Maximum Product**
 
 **English:** For n>3 repeatedly extract factor 3 until the remainder is 2, 3 or 4, then multiply; handle small n by n-1.
-
-**Sample solution**
-
-```js
-function integerBreak(n) {
-  if(n<=3) return n-1; let p=1; while(n>4){p*=3; n-=3;} return p*n;
-}
-
-module.exports = { integerBreak };
-```
 
 [Full code & tests](readmes/coding/part-05/README.md#c426)
 
@@ -13874,7 +14571,9 @@ module.exports = { sameSign };
 
 ```js
 function decodeXor(enc, first) {
-  const res=[first]; for(const x of enc) res.push(res[res.length-1]^x); return res;
+  const res = [first];
+  for (const x of enc) res.push(res[res.length - 1] ^ x);
+  return res;
 }
 
 module.exports = { decodeXor };
@@ -13894,7 +14593,9 @@ module.exports = { decodeXor };
 
 ```js
 function xorOperation(n, start) {
-  let ans=0; for(let i=0;i<n;i++) ans ^= start + 2*i; return ans;
+  let ans = 0;
+  for (let i = 0; i < n; i++) ans ^= start + 2 * i;
+  return ans;
 }
 
 module.exports = { xorOperation };
@@ -13959,16 +14660,6 @@ module.exports = { xorOperation };
 **Sign of the Product of an Array**
 
 **English:** Track sign through negatives and return zero immediately if any zero occurs.
-
-**Sample solution**
-
-```js
-function arraySign(nums) {
-  let s=1; for(const n of nums){ if(n===0) return 0; if(n<0) s=-s; } return s;
-}
-
-module.exports = { arraySign };
-```
 
 [Full code & tests](readmes/coding/part-05/README.md#c437)
 
@@ -14294,7 +14985,8 @@ module.exports = { arraySign };
 
 ```js
 function sumTreeVals(root) {
-  if(!root)return 0; return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
+  if (!root) return 0;
+  return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
 }
 
 module.exports = { sumTreeVals };

@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 diStringMatch('IDID');
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function diStringMatch(s) {
-  let l=0, r=s.length, out=[]; for(const c of s) out.push(c==='I'?l++:r--); out.push(l); return out;
+  let l = 0,
+    r = s.length,
+    out = [];
+  for (const c of s) out.push(c === 'I' ? l++ : r--);
+  out.push(l);
+  return out;
 }
 
 module.exports = { diStringMatch };

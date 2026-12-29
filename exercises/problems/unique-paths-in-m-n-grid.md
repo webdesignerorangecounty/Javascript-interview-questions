@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 uniquePaths(3, 7);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function uniquePaths(m, n) {
-  const dp=new Array(n).fill(1); for(let r=1;r<m;r++) for(let c=1;c<n;c++) dp[c]+=dp[c-1]; return dp[n-1];
+  const dp = new Array(n).fill(1);
+  for (let r = 1; r < m; r++) for (let c = 1; c < n; c++) dp[c] += dp[c - 1];
+  return dp[n - 1];
 }
 
 module.exports = { uniquePaths };

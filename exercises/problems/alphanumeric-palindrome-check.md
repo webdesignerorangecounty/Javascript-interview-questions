@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isPalindromeStr('A man, a plan, a canal: Panama'), isPalindromeStr('hello')];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function isPalindromeStr(str) {
-  const clean = String(str).toLowerCase().replace(/[^a-z0-9]/g, ''); return clean === clean.split('').reverse().join('');
+  const clean = String(str)
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+  return clean === clean.split('').reverse().join('');
 }
 
 module.exports = { isPalindromeStr };
@@ -50,7 +54,10 @@ module.exports = { isPalindromeStr };
 - **Handles standard input case**
 
   ```js
-  return [isPalindromeStr('A man, a plan, a canal: Panama'), isPalindromeStr('hello')];
+  return [
+    isPalindromeStr('A man, a plan, a canal: Panama'),
+    isPalindromeStr('hello'),
+  ];
   ```
 
   Expected: `[true,false]`

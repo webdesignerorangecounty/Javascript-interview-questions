@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-threeSum([-1,0,1,2,-1,-4]);
+threeSum([-1, 0, 1, 2, -1, -4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,25 @@ Expected output:
 
 ```js
 function threeSum(nums) {
-  const s=[...nums].sort((a,b)=>a-b), out=[]; for(let i=0;i<s.length-2;i++){ if(i>0&&s[i]===s[i-1]) continue; let l=i+1, r=s.length-1; while(l<r){ const sum=s[i]+s[l]+s[r]; if(sum===0){ out.push([s[i],s[l],s[r]]); while(l<r&&s[l]===s[l+1])l++; while(l<r&&s[r]===s[r-1])r--; l++; r--; } else if(sum<0) l++; else r--; } } return out;
+  const s = [...nums].sort((a, b) => a - b),
+    out = [];
+  for (let i = 0; i < s.length - 2; i++) {
+    if (i > 0 && s[i] === s[i - 1]) continue;
+    let l = i + 1,
+      r = s.length - 1;
+    while (l < r) {
+      const sum = s[i] + s[l] + s[r];
+      if (sum === 0) {
+        out.push([s[i], s[l], s[r]]);
+        while (l < r && s[l] === s[l + 1]) l++;
+        while (l < r && s[r] === s[r - 1]) r--;
+        l++;
+        r--;
+      } else if (sum < 0) l++;
+      else r--;
+    }
+  }
+  return out;
 }
 
 module.exports = { threeSum };
@@ -45,7 +64,7 @@ module.exports = { threeSum };
 - **Standard example case**
 
   ```js
-  return threeSum([-1,0,1,2,-1,-4]);
+  return threeSum([-1, 0, 1, 2, -1, -4]);
   ```
 
   Expected: `[[-1,-1,2],[-1,0,1]]`
@@ -53,7 +72,7 @@ module.exports = { threeSum };
 - **Alternate test case**
 
   ```js
-  return threeSum([0,1,1]);
+  return threeSum([0, 1, 1]);
   ```
 
   Expected: `[]`
@@ -61,7 +80,7 @@ module.exports = { threeSum };
 - **Edge/boundary case**
 
   ```js
-  return threeSum([0,0,0]);
+  return threeSum([0, 0, 0]);
   ```
 
   Expected: `[[0,0,0]]`

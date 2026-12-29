@@ -27,8 +27,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const s = createMinStack(); s.push(5); s.push(2); s.push(8); const a = s.min(); s.pop(); s.pop(); return [a, s.min()];
+const s = createMinStack();
+s.push(5);
+s.push(2);
+s.push(8);
+const a = s.min();
+s.pop();
+s.pop();
+return [a, s.min()];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +47,21 @@ Expected output:
 
 ```js
 function createMinStack() {
-  const st=[], mins=[]; return { push(v){ st.push(v); mins.push(mins.length?Math.min(v, mins[mins.length-1]):v); }, pop(){ mins.pop(); return st.pop(); }, min(){ return mins[mins.length-1]; } };
+  const st = [],
+    mins = [];
+  return {
+    push(v) {
+      st.push(v);
+      mins.push(mins.length ? Math.min(v, mins[mins.length - 1]) : v);
+    },
+    pop() {
+      mins.pop();
+      return st.pop();
+    },
+    min() {
+      return mins[mins.length - 1];
+    },
+  };
 }
 
 module.exports = { createMinStack };
@@ -50,7 +72,14 @@ module.exports = { createMinStack };
 - **Handles standard input case**
 
   ```js
-  const s = createMinStack(); s.push(5); s.push(2); s.push(8); const a = s.min(); s.pop(); s.pop(); return [a, s.min()];
+  const s = createMinStack();
+  s.push(5);
+  s.push(2);
+  s.push(8);
+  const a = s.min();
+  s.pop();
+  s.pop();
+  return [a, s.min()];
   ```
 
   Expected: `[2,5]`
@@ -58,7 +87,9 @@ module.exports = { createMinStack };
 - **Handles alternate/edge case**
 
   ```js
-  const s = createMinStack(); s.push(-1); return s.min();
+  const s = createMinStack();
+  s.push(-1);
+  return s.min();
   ```
 
   Expected: `-1`
@@ -66,7 +97,10 @@ module.exports = { createMinStack };
 - **Handles minimal/empty case**
 
   ```js
-  const s = createMinStack(); s.push(3); s.push(1); return s.min();
+  const s = createMinStack();
+  s.push(3);
+  s.push(1);
+  return s.min();
   ```
 
   Expected: `1`

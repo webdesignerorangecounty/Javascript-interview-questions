@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[isSubsequence('abc','ahbgdc'), isSubsequence('axc','ahbgdc')];
+[isSubsequence('abc', 'ahbgdc'), isSubsequence('axc', 'ahbgdc')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function isSubsequence(s, t) {
-  let i=0,j=0; while(i<s.length&&j<t.length){ if(s[i]===t[j]) i++; j++; } return i===s.length;
+  let i = 0,
+    j = 0;
+  while (i < s.length && j < t.length) {
+    if (s[i] === t[j]) i++;
+    j++;
+  }
+  return i === s.length;
 }
 
 module.exports = { isSubsequence };
@@ -45,7 +52,7 @@ module.exports = { isSubsequence };
 - **Standard example case**
 
   ```js
-  return [isSubsequence('abc','ahbgdc'), isSubsequence('axc','ahbgdc')];
+  return [isSubsequence('abc', 'ahbgdc'), isSubsequence('axc', 'ahbgdc')];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +60,7 @@ module.exports = { isSubsequence };
 - **Alternate test case**
 
   ```js
-  return isSubsequence('','abc');
+  return isSubsequence('', 'abc');
   ```
 
   Expected: `true`
@@ -61,7 +68,7 @@ module.exports = { isSubsequence };
 - **Edge/boundary case**
 
   ```js
-  return isSubsequence('a','');
+  return isSubsequence('a', '');
   ```
 
   Expected: `false`

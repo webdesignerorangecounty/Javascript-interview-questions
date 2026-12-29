@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[myEvery([2,4,6], x=>x%2===0), myEvery([2,3], x=>x%2===0)];
+[myEvery([2, 4, 6], (x) => x % 2 === 0), myEvery([2, 3], (x) => x % 2 === 0)];
 ```
+
 Expected output:
 
 ```text
@@ -40,9 +41,10 @@ Expected output:
 
 ```js
 function myEvery(arr, pred) {
-  const length=arr.length;
-  if(typeof pred!=='function') throw new TypeError('Callback required');
-  for(let i=0;i<length;i++) if(i in arr && !pred(arr[i],i,arr)) return false;
+  const length = arr.length;
+  if (typeof pred !== 'function') throw new TypeError('Callback required');
+  for (let i = 0; i < length; i++)
+    if (i in arr && !pred(arr[i], i, arr)) return false;
   return true;
 }
 
@@ -54,7 +56,10 @@ module.exports = { myEvery };
 - **Handles standard input case**
 
   ```js
-  return [myEvery([2,4,6], x=>x%2===0), myEvery([2,3], x=>x%2===0)];
+  return [
+    myEvery([2, 4, 6], (x) => x % 2 === 0),
+    myEvery([2, 3], (x) => x % 2 === 0),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -62,7 +67,7 @@ module.exports = { myEvery };
 - **Handles alternate/edge case**
 
   ```js
-  return myEvery([], ()=>false);
+  return myEvery([], () => false);
   ```
 
   Expected: `true`
@@ -70,7 +75,7 @@ module.exports = { myEvery };
 - **Handles minimal/empty case**
 
   ```js
-  return myEvery([1], x=>x===1);
+  return myEvery([1], (x) => x === 1);
   ```
 
   Expected: `true`
@@ -78,7 +83,12 @@ module.exports = { myEvery };
 - **Additional boundary regression**
 
   ```js
-  let calls=0; const result=myEvery(new Array(3),()=>{calls++;return false});return [result,calls];
+  let calls = 0;
+  const result = myEvery(new Array(3), () => {
+    calls++;
+    return false;
+  });
+  return [result, calls];
   ```
 
   Expected: `[true,0]`

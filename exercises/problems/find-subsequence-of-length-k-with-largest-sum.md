@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[maxSubsequenceK([2,1,3,3], 2), maxSubsequenceK([-1,-2,3,4], 3)];
+[maxSubsequenceK([2, 1, 3, 3], 2), maxSubsequenceK([-1, -2, 3, 4], 3)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function maxSubsequenceK(nums, k) {
-  return nums.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  return nums
+    .map((v, i) => [v, i])
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, k)
+    .sort((a, b) => a[1] - b[1])
+    .map((x) => x[0]);
 }
 
 module.exports = { maxSubsequenceK };
@@ -45,7 +51,7 @@ module.exports = { maxSubsequenceK };
 - **Standard example case**
 
   ```js
-  return [maxSubsequenceK([2,1,3,3], 2), maxSubsequenceK([-1,-2,3,4], 3)];
+  return [maxSubsequenceK([2, 1, 3, 3], 2), maxSubsequenceK([-1, -2, 3, 4], 3)];
   ```
 
   Expected: `[[3,3],[-1,3,4]]`
@@ -53,7 +59,7 @@ module.exports = { maxSubsequenceK };
 - **Alternate test case**
 
   ```js
-  return maxSubsequenceK([3,4,3,3], 2);
+  return maxSubsequenceK([3, 4, 3, 3], 2);
   ```
 
   Expected: `[3,4]`

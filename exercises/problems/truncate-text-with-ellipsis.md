@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 truncate('Mohit Decodes', 5);
 ```
+
 Expected output:
 
 ```text

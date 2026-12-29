@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-permute([1,2]);
+permute([1, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,20 @@ Expected output:
 
 ```js
 function permute(nums) {
-  const out=[]; function dfs(cur, used){ if(cur.length===nums.length) return out.push([...cur]); for(let i=0;i<nums.length;i++){ if(used[i]) continue; used[i]=true; cur.push(nums[i]); dfs(cur,used); cur.pop(); used[i]=false; } } dfs([],[]); return out;
+  const out = [];
+  function dfs(cur, used) {
+    if (cur.length === nums.length) return out.push([...cur]);
+    for (let i = 0; i < nums.length; i++) {
+      if (used[i]) continue;
+      used[i] = true;
+      cur.push(nums[i]);
+      dfs(cur, used);
+      cur.pop();
+      used[i] = false;
+    }
+  }
+  dfs([], []);
+  return out;
 }
 
 module.exports = { permute };
@@ -45,7 +59,7 @@ module.exports = { permute };
 - **Standard example case**
 
   ```js
-  return permute([1,2]);
+  return permute([1, 2]);
   ```
 
   Expected: `[[1,2],[2,1]]`
@@ -53,7 +67,7 @@ module.exports = { permute };
 - **Alternate test case**
 
   ```js
-  return permute([1,2,3]).length;
+  return permute([1, 2, 3]).length;
   ```
 
   Expected: `6`

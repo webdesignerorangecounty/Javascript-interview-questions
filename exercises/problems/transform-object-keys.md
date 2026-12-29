@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mapKeys({a:1, b:2}, (_, k)=>k.toUpperCase());
+mapKeys({ a: 1, b: 2 }, (_, k) => k.toUpperCase());
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function mapKeys(obj, fn) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[fn(v, k)] = v; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) out[fn(v, k)] = v;
+  return out;
 }
 
 module.exports = { mapKeys };
@@ -50,7 +53,7 @@ module.exports = { mapKeys };
 - **Handles standard input case**
 
   ```js
-  return mapKeys({a:1, b:2}, (_, k)=>k.toUpperCase());
+  return mapKeys({ a: 1, b: 2 }, (_, k) => k.toUpperCase());
   ```
 
   Expected: `{"A":1,"B":2}`
@@ -58,7 +61,7 @@ module.exports = { mapKeys };
 - **Handles alternate/edge case**
 
   ```js
-  return mapKeys({x:9}, (v,k)=>k+v);
+  return mapKeys({ x: 9 }, (v, k) => k + v);
   ```
 
   Expected: `{"x9":9}`
@@ -66,7 +69,7 @@ module.exports = { mapKeys };
 - **Handles minimal/empty case**
 
   ```js
-  return mapKeys({}, (v,k)=>k);
+  return mapKeys({}, (v, k) => k);
   ```
 
   Expected: `{}`

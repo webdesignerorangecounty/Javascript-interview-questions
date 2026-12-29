@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-ladderLength('hit','cog',['hot','dot','dog','lot','log','cog']);
+ladderLength('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,22 @@ Expected output:
 
 ```js
 function ladderLength(begin, end, wordList) {
-  const set=new Set(wordList); if(!set.has(end)) return 0; const q=[[begin,1]]; while(q.length){ const [w,steps]=q.shift(); if(w===end) return steps; for(let i=0;i<w.length;i++) for(let c=97;c<=122;c++){ const nw=w.slice(0,i)+String.fromCharCode(c)+w.slice(i+1); if(set.has(nw)){ set.delete(nw); q.push([nw, steps+1]); } } } return 0;
+  const set = new Set(wordList);
+  if (!set.has(end)) return 0;
+  const q = [[begin, 1]];
+  while (q.length) {
+    const [w, steps] = q.shift();
+    if (w === end) return steps;
+    for (let i = 0; i < w.length; i++)
+      for (let c = 97; c <= 122; c++) {
+        const nw = w.slice(0, i) + String.fromCharCode(c) + w.slice(i + 1);
+        if (set.has(nw)) {
+          set.delete(nw);
+          q.push([nw, steps + 1]);
+        }
+      }
+  }
+  return 0;
 }
 
 module.exports = { ladderLength };
@@ -45,7 +61,7 @@ module.exports = { ladderLength };
 - **Standard example case**
 
   ```js
-  return ladderLength('hit','cog',['hot','dot','dog','lot','log','cog']);
+  return ladderLength('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']);
   ```
 
   Expected: `5`
@@ -53,7 +69,7 @@ module.exports = { ladderLength };
 - **Alternate test case**
 
   ```js
-  return ladderLength('hit','cog',['hot','dot','dog','lot','log']);
+  return ladderLength('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log']);
   ```
 
   Expected: `0`
@@ -61,7 +77,7 @@ module.exports = { ladderLength };
 - **Edge/boundary case**
 
   ```js
-  return ladderLength('a','c',['c']);
+  return ladderLength('a', 'c', ['c']);
   ```
 
   Expected: `2`

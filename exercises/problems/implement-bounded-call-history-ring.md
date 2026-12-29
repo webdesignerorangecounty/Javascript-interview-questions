@@ -27,8 +27,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const h=createHistory(2); h.log('a'); h.log('b'); h.log('c'); return h.recent();
+const h = createHistory(2);
+h.log('a');
+h.log('b');
+h.log('c');
+return h.recent();
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +44,14 @@ Expected output:
 
 ```js
 function createHistory(cap) {
-  const arr=[]; return { log(x){ arr.push(x); if(arr.length>cap) arr.shift(); }, recent:()=>[...arr] };
+  const arr = [];
+  return {
+    log(x) {
+      arr.push(x);
+      if (arr.length > cap) arr.shift();
+    },
+    recent: () => [...arr],
+  };
 }
 
 module.exports = { createHistory };
@@ -50,7 +62,11 @@ module.exports = { createHistory };
 - **Handles standard input**
 
   ```js
-  const h=createHistory(2); h.log('a'); h.log('b'); h.log('c'); return h.recent();
+  const h = createHistory(2);
+  h.log('a');
+  h.log('b');
+  h.log('c');
+  return h.recent();
   ```
 
   Expected: `["b","c"]`
@@ -66,7 +82,9 @@ module.exports = { createHistory };
 - **Handles boundary case**
 
   ```js
-  const h=createHistory(1); h.log(5); return h.recent();
+  const h = createHistory(1);
+  h.log(5);
+  return h.recent();
   ```
 
   Expected: `[5]`

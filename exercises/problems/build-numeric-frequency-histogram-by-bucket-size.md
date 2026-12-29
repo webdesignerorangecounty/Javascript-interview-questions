@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-bucketHistogram([3,7,12,18,19,21], 10);
+bucketHistogram([3, 7, 12, 18, 19, 21], 10);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function bucketHistogram(nums, size) {
-  const out={}; for(const n of nums){ const b=Math.floor(n/size)*size; out[b]=(out[b]||0)+1; } return out;
+  const out = {};
+  for (const n of nums) {
+    const b = Math.floor(n / size) * size;
+    out[b] = (out[b] || 0) + 1;
+  }
+  return out;
 }
 
 module.exports = { bucketHistogram };
@@ -50,7 +56,7 @@ module.exports = { bucketHistogram };
 - **Handles standard input**
 
   ```js
-  return bucketHistogram([3,7,12,18,19,21], 10);
+  return bucketHistogram([3, 7, 12, 18, 19, 21], 10);
   ```
 
   Expected: `{"0":2,"10":3,"20":1}`

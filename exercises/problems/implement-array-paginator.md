@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-paginate([1,2,3,4,5], 2, 2);
+paginate([1, 2, 3, 4, 5], 2, 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function paginate(arr, page = 1, pageSize = 5) {
-  const totalPages = Math.max(1, Math.ceil(arr.length / pageSize)); const p = Math.min(Math.max(1, page), totalPages); const start = (p - 1) * pageSize; return { items: arr.slice(start, start + pageSize), page: p, totalPages };
+  const totalPages = Math.max(1, Math.ceil(arr.length / pageSize));
+  const p = Math.min(Math.max(1, page), totalPages);
+  const start = (p - 1) * pageSize;
+  return { items: arr.slice(start, start + pageSize), page: p, totalPages };
 }
 
 module.exports = { paginate };
@@ -50,7 +54,7 @@ module.exports = { paginate };
 - **Handles standard input case**
 
   ```js
-  return paginate([1,2,3,4,5], 2, 2);
+  return paginate([1, 2, 3, 4, 5], 2, 2);
   ```
 
   Expected: `{"items":[3,4],"page":2,"totalPages":3}`
@@ -58,7 +62,7 @@ module.exports = { paginate };
 - **Handles alternate/edge case**
 
   ```js
-  return paginate([1,2], 5, 2);
+  return paginate([1, 2], 5, 2);
   ```
 
   Expected: `{"items":[1,2],"page":1,"totalPages":1}`

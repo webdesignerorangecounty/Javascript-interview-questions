@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-evalRPN(['2','1','+','3','*']);
+evalRPN(['2', '1', '+', '3', '*']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function evalRPN(tokens) {
-  const st=[]; for(const t of tokens){ if(t==='+'||t==='-'||t==='*'||t==='/'){ const b=st.pop(), a=st.pop(); if(t==='+') st.push(a+b); else if(t==='-') st.push(a-b); else if(t==='*') st.push(a*b); else st.push(Math.trunc(a/b)); } else st.push(Number(t)); } return st[0];
+  const st = [];
+  for (const t of tokens) {
+    if (t === '+' || t === '-' || t === '*' || t === '/') {
+      const b = st.pop(),
+        a = st.pop();
+      if (t === '+') st.push(a + b);
+      else if (t === '-') st.push(a - b);
+      else if (t === '*') st.push(a * b);
+      else st.push(Math.trunc(a / b));
+    } else st.push(Number(t));
+  }
+  return st[0];
 }
 
 module.exports = { evalRPN };
@@ -45,7 +57,7 @@ module.exports = { evalRPN };
 - **Standard example case**
 
   ```js
-  return evalRPN(['2','1','+','3','*']);
+  return evalRPN(['2', '1', '+', '3', '*']);
   ```
 
   Expected: `9`
@@ -53,7 +65,7 @@ module.exports = { evalRPN };
 - **Alternate test case**
 
   ```js
-  return evalRPN(['4','13','5','/','+']);
+  return evalRPN(['4', '13', '5', '/', '+']);
   ```
 
   Expected: `6`

@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 chunkString('abcdefg', 3);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function chunkString(str, size) {
-  const out = []; for (let i=0;i<str.length;i+=size) out.push(str.slice(i,i+size)); return out;
+  const out = [];
+  for (let i = 0; i < str.length; i += size) out.push(str.slice(i, i + size));
+  return out;
 }
 
 module.exports = { chunkString };

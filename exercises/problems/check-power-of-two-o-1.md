@@ -28,6 +28,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isPowerOfTwo(1), isPowerOfTwo(16), isPowerOfTwo(3), isPowerOfTwo(0)];
 ```
+
 Expected output:
 
 ```text
@@ -38,9 +39,9 @@ Expected output:
 
 ```js
 function isPowerOfTwo(n) {
-  if (!Number.isSafeInteger(n) || n<=0) return false;
-  const x=BigInt(n);
-  return (x & (x-1n))===0n;
+  if (!Number.isSafeInteger(n) || n <= 0) return false;
+  const x = BigInt(n);
+  return (x & (x - 1n)) === 0n;
 }
 
 module.exports = { isPowerOfTwo };
@@ -75,7 +76,12 @@ module.exports = { isPowerOfTwo };
 - **Additional boundary regression**
 
   ```js
-  return [isPowerOfTwo(2**40),isPowerOfTwo(2**40+1),isPowerOfTwo(1.5),isPowerOfTwo(2**53)];
+  return [
+    isPowerOfTwo(2 ** 40),
+    isPowerOfTwo(2 ** 40 + 1),
+    isPowerOfTwo(1.5),
+    isPowerOfTwo(2 ** 53),
+  ];
   ```
 
   Expected: `[true,false,false,false]`

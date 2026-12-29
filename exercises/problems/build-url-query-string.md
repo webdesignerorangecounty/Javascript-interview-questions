@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-buildQuery({q:'react js', page:2});
+buildQuery({ q: 'react js', page: 2 });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function buildQuery(obj) {
-  return Object.entries(obj).filter(([,v]) => v !== undefined && v !== null).map(([k,v]) => encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
+  return Object.entries(obj)
+    .filter(([, v]) => v !== undefined && v !== null)
+    .map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v))
+    .join('&');
 }
 
 module.exports = { buildQuery };
@@ -50,7 +54,7 @@ module.exports = { buildQuery };
 - **Handles standard input case**
 
   ```js
-  return buildQuery({q:'react js', page:2});
+  return buildQuery({ q: 'react js', page: 2 });
   ```
 
   Expected: `"q=react%20js&page=2"`
@@ -58,7 +62,7 @@ module.exports = { buildQuery };
 - **Handles alternate/edge case**
 
   ```js
-  return buildQuery({a:1, b:undefined});
+  return buildQuery({ a: 1, b: undefined });
   ```
 
   Expected: `"a=1"`

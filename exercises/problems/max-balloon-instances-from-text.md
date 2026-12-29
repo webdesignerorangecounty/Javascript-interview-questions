@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [maxNumberOfBalloons('nlaebolko'), maxNumberOfBalloons('loonbalxballpoon')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function maxNumberOfBalloons(text) {
-  const c={}; for(const ch of text) c[ch]=(c[ch]||0)+1; return Math.min(c.b||0, c.a||0, Math.floor((c.l||0)/2), Math.floor((c.o||0)/2), c.n||0);
+  const c = {};
+  for (const ch of text) c[ch] = (c[ch] || 0) + 1;
+  return Math.min(
+    c.b || 0,
+    c.a || 0,
+    Math.floor((c.l || 0) / 2),
+    Math.floor((c.o || 0) / 2),
+    c.n || 0
+  );
 }
 
 module.exports = { maxNumberOfBalloons };
@@ -45,7 +54,10 @@ module.exports = { maxNumberOfBalloons };
 - **Standard example case**
 
   ```js
-  return [maxNumberOfBalloons('nlaebolko'), maxNumberOfBalloons('loonbalxballpoon')];
+  return [
+    maxNumberOfBalloons('nlaebolko'),
+    maxNumberOfBalloons('loonbalxballpoon'),
+  ];
   ```
 
   Expected: `[1,2]`

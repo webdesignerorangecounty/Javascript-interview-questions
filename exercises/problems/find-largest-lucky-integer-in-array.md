@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findLucky([2,2,3,4]);
+findLucky([2, 2, 3, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function findLucky(arr) {
-  const m=new Map(); for(const x of arr) m.set(x,(m.get(x)||0)+1); let best=-1; for(const [k,v] of m) if(k===v) best=Math.max(best,k); return best;
+  const m = new Map();
+  for (const x of arr) m.set(x, (m.get(x) || 0) + 1);
+  let best = -1;
+  for (const [k, v] of m) if (k === v) best = Math.max(best, k);
+  return best;
 }
 
 module.exports = { findLucky };
@@ -45,7 +50,7 @@ module.exports = { findLucky };
 - **Standard example case**
 
   ```js
-  return findLucky([2,2,3,4]);
+  return findLucky([2, 2, 3, 4]);
   ```
 
   Expected: `2`
@@ -53,7 +58,7 @@ module.exports = { findLucky };
 - **Alternate test case**
 
   ```js
-  return findLucky([1,2,2,3,3,3]);
+  return findLucky([1, 2, 2, 3, 3, 3]);
   ```
 
   Expected: `3`
@@ -61,7 +66,7 @@ module.exports = { findLucky };
 - **Edge/boundary case**
 
   ```js
-  return findLucky([2,2,2,3,3]);
+  return findLucky([2, 2, 2, 3, 3]);
   ```
 
   Expected: `-1`

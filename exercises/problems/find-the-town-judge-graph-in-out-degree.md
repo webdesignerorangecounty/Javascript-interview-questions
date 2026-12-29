@@ -22,8 +22,19 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[findJudge(3, [[1,3],[2,3]]), findJudge(3, [[1,3],[2,3],[3,1]])];
+[
+  findJudge(3, [
+    [1, 3],
+    [2, 3],
+  ]),
+  findJudge(3, [
+    [1, 3],
+    [2, 3],
+    [3, 1],
+  ]),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +45,13 @@ Expected output:
 
 ```js
 function findJudge(n, trust) {
-  const score=new Array(n+1).fill(0); for(const [a,b] of trust){score[a]--; score[b]++;} for(let i=1;i<=n;i++) if(score[i]===n-1) return i; return -1;
+  const score = new Array(n + 1).fill(0);
+  for (const [a, b] of trust) {
+    score[a]--;
+    score[b]++;
+  }
+  for (let i = 1; i <= n; i++) if (score[i] === n - 1) return i;
+  return -1;
 }
 
 module.exports = { findJudge };
@@ -45,7 +62,17 @@ module.exports = { findJudge };
 - **Standard example case**
 
   ```js
-  return [findJudge(3, [[1,3],[2,3]]), findJudge(3, [[1,3],[2,3],[3,1]])];
+  return [
+    findJudge(3, [
+      [1, 3],
+      [2, 3],
+    ]),
+    findJudge(3, [
+      [1, 3],
+      [2, 3],
+      [3, 1],
+    ]),
+  ];
   ```
 
   Expected: `[3,-1]`
@@ -53,7 +80,7 @@ module.exports = { findJudge };
 - **Alternate test case**
 
   ```js
-  return findJudge(2, [[1,2]]);
+  return findJudge(2, [[1, 2]]);
   ```
 
   Expected: `2`

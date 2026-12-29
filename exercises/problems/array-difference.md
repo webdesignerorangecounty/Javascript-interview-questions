@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-difference([1,2,3,4], [2,4]);
+difference([1, 2, 3, 4], [2, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function difference(a, b) {
-  const setB = new Set(b); return a.filter((x) => !setB.has(x));
+  const setB = new Set(b);
+  return a.filter((x) => !setB.has(x));
 }
 
 module.exports = { difference };
@@ -50,7 +52,7 @@ module.exports = { difference };
 - **Handles standard input case**
 
   ```js
-  return difference([1,2,3,4], [2,4]);
+  return difference([1, 2, 3, 4], [2, 4]);
   ```
 
   Expected: `[1,3]`
@@ -58,7 +60,7 @@ module.exports = { difference };
 - **Handles alternate/edge case**
 
   ```js
-  return difference([1,2], [1,2]);
+  return difference([1, 2], [1, 2]);
   ```
 
   Expected: `[]`

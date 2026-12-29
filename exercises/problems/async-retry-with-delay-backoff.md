@@ -27,8 +27,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let a=0; return await retryDelay(async()=>{a++; if(a<2) throw 'x'; return 'done';}, 2, 10);
+let a = 0;
+return await retryDelay(
+  async () => {
+    a++;
+    if (a < 2) throw 'x';
+    return 'done';
+  },
+  2,
+  10
+);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +49,16 @@ Expected output:
 
 ```js
 async function retryDelay(fn, retries, delayMs) {
-  return (async()=>{ for(let i=0;;i++){ try{return await fn();}catch(e){ if(i>=retries) throw e; await new Promise(r=>setTimeout(r, delayMs)); } } })();
+  return (async () => {
+    for (let i = 0; ; i++) {
+      try {
+        return await fn();
+      } catch (e) {
+        if (i >= retries) throw e;
+        await new Promise((r) => setTimeout(r, delayMs));
+      }
+    }
+  })();
 }
 
 module.exports = { retryDelay };
@@ -50,7 +69,16 @@ module.exports = { retryDelay };
 - **Handles standard input case**
 
   ```js
-  let a=0; return await retryDelay(async()=>{a++; if(a<2) throw 'x'; return 'done';}, 2, 10);
+  let a = 0;
+  return await retryDelay(
+    async () => {
+      a++;
+      if (a < 2) throw 'x';
+      return 'done';
+    },
+    2,
+    10
+  );
   ```
 
   Expected: `"done"`
@@ -58,7 +86,18 @@ module.exports = { retryDelay };
 - **Handles alternate/edge case**
 
   ```js
-  try{await retryDelay(async()=>{throw 'err';}, 1, 5); return 'ok';}catch(e){return e;}
+  try {
+    await retryDelay(
+      async () => {
+        throw 'err';
+      },
+      1,
+      5
+    );
+    return 'ok';
+  } catch (e) {
+    return e;
+  }
   ```
 
   Expected: `"err"`
@@ -66,7 +105,7 @@ module.exports = { retryDelay };
 - **Handles minimal/empty case**
 
   ```js
-  return await retryDelay(async()=>7, 0, 5);
+  return await retryDelay(async () => 7, 0, 5);
   ```
 
   Expected: `7`

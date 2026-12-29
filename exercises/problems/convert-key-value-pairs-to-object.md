@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-fromPairs([['a',1],['b',2]]);
+fromPairs([
+  ['a', 1],
+  ['b', 2],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +43,9 @@ Expected output:
 
 ```js
 function fromPairs(pairs) {
-  const out = {}; for (const [k, v] of pairs) out[k] = v; return out;
+  const out = {};
+  for (const [k, v] of pairs) out[k] = v;
+  return out;
 }
 
 module.exports = { fromPairs };
@@ -50,7 +56,10 @@ module.exports = { fromPairs };
 - **Handles standard input case**
 
   ```js
-  return fromPairs([['a',1],['b',2]]);
+  return fromPairs([
+    ['a', 1],
+    ['b', 2],
+  ]);
   ```
 
   Expected: `{"a":1,"b":2}`
@@ -66,7 +75,7 @@ module.exports = { fromPairs };
 - **Handles minimal/empty case**
 
   ```js
-  return fromPairs([['x',null]]);
+  return fromPairs([['x', null]]);
   ```
 
   Expected: `{"x":null}`

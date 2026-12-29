@@ -22,8 +22,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-searchMatrix([[1,3,5,7],[10,11,16,20],[23,30,34,60]], 3);
+searchMatrix(
+  [
+    [1, 3, 5, 7],
+    [10, 11, 16, 20],
+    [23, 30, 34, 60],
+  ],
+  3
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +42,19 @@ true
 
 ```js
 function searchMatrix(m, target) {
-  if(!m.length) return false; const rows=m.length, cols=m[0].length; let l=0,r=rows*cols-1; while(l<=r){ const mid=(l+r)>>1, val=m[Math.floor(mid/cols)][mid%cols]; if(val===target) return true; if(val<target) l=mid+1; else r=mid-1; } return false;
+  if (!m.length) return false;
+  const rows = m.length,
+    cols = m[0].length;
+  let l = 0,
+    r = rows * cols - 1;
+  while (l <= r) {
+    const mid = (l + r) >> 1,
+      val = m[Math.floor(mid / cols)][mid % cols];
+    if (val === target) return true;
+    if (val < target) l = mid + 1;
+    else r = mid - 1;
+  }
+  return false;
 }
 
 module.exports = { searchMatrix };
@@ -45,7 +65,14 @@ module.exports = { searchMatrix };
 - **Standard example case**
 
   ```js
-  return searchMatrix([[1,3,5,7],[10,11,16,20],[23,30,34,60]], 3);
+  return searchMatrix(
+    [
+      [1, 3, 5, 7],
+      [10, 11, 16, 20],
+      [23, 30, 34, 60],
+    ],
+    3
+  );
   ```
 
   Expected: `true`
@@ -53,7 +80,13 @@ module.exports = { searchMatrix };
 - **Alternate test case**
 
   ```js
-  return searchMatrix([[1,3,5,7],[10,11,16,20]], 13);
+  return searchMatrix(
+    [
+      [1, 3, 5, 7],
+      [10, 11, 16, 20],
+    ],
+    13
+  );
   ```
 
   Expected: `false`

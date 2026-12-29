@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-uniqBy([{id:1},{id:2},{id:1}], 'id').length;
+uniqBy([{ id: 1 }, { id: 2 }, { id: 1 }], 'id').length;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,16 @@ Expected output:
 
 ```js
 function uniqBy(arr, by) {
-  const seen = new Set(); const res = []; for (const item of arr) { const k = typeof by === 'function' ? by(item) : item[by]; if (!seen.has(k)) { seen.add(k); res.push(item); } } return res;
+  const seen = new Set();
+  const res = [];
+  for (const item of arr) {
+    const k = typeof by === 'function' ? by(item) : item[by];
+    if (!seen.has(k)) {
+      seen.add(k);
+      res.push(item);
+    }
+  }
+  return res;
 }
 
 module.exports = { uniqBy };
@@ -50,7 +60,7 @@ module.exports = { uniqBy };
 - **Handles standard input case**
 
   ```js
-  return uniqBy([{id:1},{id:2},{id:1}], 'id').length;
+  return uniqBy([{ id: 1 }, { id: 2 }, { id: 1 }], 'id').length;
   ```
 
   Expected: `2`

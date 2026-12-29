@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-arrayPairSum([1,4,3,2]);
+arrayPairSum([1, 4, 3, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function arrayPairSum(nums) {
-  const s=[...nums].sort((a,b)=>a-b); let sum=0; for(let i=0;i<s.length;i+=2) sum+=s[i]; return sum;
+  const s = [...nums].sort((a, b) => a - b);
+  let sum = 0;
+  for (let i = 0; i < s.length; i += 2) sum += s[i];
+  return sum;
 }
 
 module.exports = { arrayPairSum };
@@ -45,7 +49,7 @@ module.exports = { arrayPairSum };
 - **Standard example case**
 
   ```js
-  return arrayPairSum([1,4,3,2]);
+  return arrayPairSum([1, 4, 3, 2]);
   ```
 
   Expected: `4`
@@ -53,7 +57,7 @@ module.exports = { arrayPairSum };
 - **Alternate test case**
 
   ```js
-  return arrayPairSum([6,2,6,5,1,2]);
+  return arrayPairSum([6, 2, 6, 5, 1, 2]);
   ```
 
   Expected: `9`
@@ -61,7 +65,7 @@ module.exports = { arrayPairSum };
 - **Edge/boundary case**
 
   ```js
-  return arrayPairSum([1,2]);
+  return arrayPairSum([1, 2]);
   ```
 
   Expected: `1`

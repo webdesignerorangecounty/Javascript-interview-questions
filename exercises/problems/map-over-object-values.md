@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mapValues({a:1, b:2}, (v)=>v*10);
+mapValues({ a: 1, b: 2 }, (v) => v * 10);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function mapValues(obj, fn) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[k] = fn(v, k); return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) out[k] = fn(v, k);
+  return out;
 }
 
 module.exports = { mapValues };
@@ -50,7 +53,7 @@ module.exports = { mapValues };
 - **Handles standard input case**
 
   ```js
-  return mapValues({a:1, b:2}, (v)=>v*10);
+  return mapValues({ a: 1, b: 2 }, (v) => v * 10);
   ```
 
   Expected: `{"a":10,"b":20}`
@@ -58,7 +61,7 @@ module.exports = { mapValues };
 - **Handles alternate/edge case**
 
   ```js
-  return mapValues({x:'hi'}, (v,k)=>k+':'+v);
+  return mapValues({ x: 'hi' }, (v, k) => k + ':' + v);
   ```
 
   Expected: `{"x":"x:hi"}`
@@ -66,7 +69,7 @@ module.exports = { mapValues };
 - **Handles minimal/empty case**
 
   ```js
-  return mapValues({}, (v)=>v);
+  return mapValues({}, (v) => v);
   ```
 
   Expected: `{}`

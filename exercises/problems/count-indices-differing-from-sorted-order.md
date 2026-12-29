@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-heightChecker([1,1,4,2,1,3]);
+heightChecker([1, 1, 4, 2, 1, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function heightChecker(heights) {
-  const s=[...heights].sort((a,b)=>a-b); let c=0; for(let i=0;i<heights.length;i++) if(heights[i]!==s[i]) c++; return c;
+  const s = [...heights].sort((a, b) => a - b);
+  let c = 0;
+  for (let i = 0; i < heights.length; i++) if (heights[i] !== s[i]) c++;
+  return c;
 }
 
 module.exports = { heightChecker };
@@ -45,7 +49,7 @@ module.exports = { heightChecker };
 - **Standard example case**
 
   ```js
-  return heightChecker([1,1,4,2,1,3]);
+  return heightChecker([1, 1, 4, 2, 1, 3]);
   ```
 
   Expected: `3`
@@ -53,7 +57,7 @@ module.exports = { heightChecker };
 - **Alternate test case**
 
   ```js
-  return heightChecker([5,1,2,3,4]);
+  return heightChecker([5, 1, 2, 3, 4]);
   ```
 
   Expected: `5`
@@ -61,7 +65,7 @@ module.exports = { heightChecker };
 - **Edge/boundary case**
 
   ```js
-  return heightChecker([1,2,3]);
+  return heightChecker([1, 2, 3]);
   ```
 
   Expected: `0`

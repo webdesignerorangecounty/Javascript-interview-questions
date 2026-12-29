@@ -26,8 +26,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[coinWays(5,[1,2,5]), coinWays(3,[2])];
+[coinWays(5, [1, 2, 5]), coinWays(3, [2])];
 ```
+
 Expected output:
 
 ```text
@@ -38,7 +39,10 @@ Expected output:
 
 ```js
 function coinWays(amount, coins) {
-  const dp=new Array(amount+1).fill(0); dp[0]=1; for(const c of coins) for(let a=c;a<=amount;a++) dp[a]+=dp[a-c]; return dp[amount];
+  const dp = new Array(amount + 1).fill(0);
+  dp[0] = 1;
+  for (const c of coins) for (let a = c; a <= amount; a++) dp[a] += dp[a - c];
+  return dp[amount];
 }
 
 module.exports = { coinWays };
@@ -49,7 +53,7 @@ module.exports = { coinWays };
 - **Standard example case**
 
   ```js
-  return [coinWays(5,[1,2,5]), coinWays(3,[2])];
+  return [coinWays(5, [1, 2, 5]), coinWays(3, [2])];
   ```
 
   Expected: `[4,0]`
@@ -57,7 +61,7 @@ module.exports = { coinWays };
 - **Alternate test case**
 
   ```js
-  return coinWays(0,[1]);
+  return coinWays(0, [1]);
   ```
 
   Expected: `1`
@@ -65,7 +69,7 @@ module.exports = { coinWays };
 - **Edge/boundary case**
 
   ```js
-  return coinWays(10,[10]);
+  return coinWays(10, [10]);
   ```
 
   Expected: `1`

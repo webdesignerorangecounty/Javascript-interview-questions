@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [sumBetween(1, 5), sumBetween(5, 1)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function sumBetween(a, b) {
-  const lo=Math.min(a,b), hi=Math.max(a,b); return ((hi - lo + 1) * (lo + hi)) / 2;
+  const lo = Math.min(a, b),
+    hi = Math.max(a, b);
+  return ((hi - lo + 1) * (lo + hi)) / 2;
 }
 
 module.exports = { sumBetween };

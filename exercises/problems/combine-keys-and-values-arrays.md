@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-zipObject(['a','b'], [1,2]);
+zipObject(['a', 'b'], [1, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,11 @@ Expected output:
 
 ```js
 function zipObject(keys, vals) {
-  const out = {}; keys.forEach((k, i) => { out[k] = vals[i] ?? null; }); return out;
+  const out = {};
+  keys.forEach((k, i) => {
+    out[k] = vals[i] ?? null;
+  });
+  return out;
 }
 
 module.exports = { zipObject };
@@ -50,7 +55,7 @@ module.exports = { zipObject };
 - **Handles standard input case**
 
   ```js
-  return zipObject(['a','b'], [1,2]);
+  return zipObject(['a', 'b'], [1, 2]);
   ```
 
   Expected: `{"a":1,"b":2}`
@@ -58,7 +63,7 @@ module.exports = { zipObject };
 - **Handles alternate/edge case**
 
   ```js
-  return zipObject(['a','b'], [1]);
+  return zipObject(['a', 'b'], [1]);
   ```
 
   Expected: `{"a":1,"b":null}`

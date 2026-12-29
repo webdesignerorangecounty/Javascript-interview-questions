@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findKthLargest([3,2,1,5,6,4], 2);
+findKthLargest([3, 2, 1, 5, 6, 4], 2);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,7 @@ Expected output:
 
 ```js
 function findKthLargest(nums, k) {
-  return [...nums].sort((a,b)=>b-a)[k-1];
+  return [...nums].sort((a, b) => b - a)[k - 1];
 }
 
 module.exports = { findKthLargest };
@@ -45,7 +46,7 @@ module.exports = { findKthLargest };
 - **Standard example case**
 
   ```js
-  return findKthLargest([3,2,1,5,6,4], 2);
+  return findKthLargest([3, 2, 1, 5, 6, 4], 2);
   ```
 
   Expected: `5`
@@ -53,7 +54,7 @@ module.exports = { findKthLargest };
 - **Alternate test case**
 
   ```js
-  return findKthLargest([3,2,3,1,2,4,5,5,6], 4);
+  return findKthLargest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4);
   ```
 
   Expected: `4`

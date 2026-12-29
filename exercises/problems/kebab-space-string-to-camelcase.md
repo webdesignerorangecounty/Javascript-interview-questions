@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 camelize('font-size-small');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function camelize(str) {
-  return String(str).trim().replace(/[-_\s]+(.)?/g, (_, c) => c ? c.toUpperCase() : '');
+  return String(str)
+    .trim()
+    .replace(/[-_\s]+(.)?/g, (_, c) => (c ? c.toUpperCase() : ''));
 }
 
 module.exports = { camelize };

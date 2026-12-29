@@ -49,7 +49,7 @@ Level: Beginner
 **Illustration:** Floating rounding formatting
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:** [false,"0.30"]
@@ -77,7 +77,8 @@ Level: Beginner
 **Illustration:** Safe integer boundary
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:** [true,true,false]
@@ -95,7 +96,8 @@ Level: Intermediate
 **Illustration:** Safe integer boundary
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:** [true,true,false]
@@ -113,7 +115,7 @@ Level: Intermediate
 **Illustration:** Object.is signed zero
 
 ```js
-return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+return [0 === -0, Object.is(0, -0), Object.is(NaN, NaN), NaN === NaN];
 ```
 
 **Expected JSON:** [true,false,true,false]
@@ -141,7 +143,7 @@ Level: Intermediate
 **Illustration:** BigInt quotient and remainder
 
 ```js
-return [String(-11n/4n),String(-11n%4n)];
+return [String(-11n / 4n), String(-11n % 4n)];
 ```
 
 **Expected JSON:** ["-2","-3"]
@@ -179,7 +181,9 @@ Level: Intermediate
 **Illustration:** Signed modulo correction
 
 ```js
-const n=-13,m=5; return [n%m,((n%m)+m)%m];
+const n = -13,
+  m = 5;
+return [n % m, ((n % m) + m) % m];
 ```
 
 **Expected JSON:** [-3,2]
@@ -217,7 +221,7 @@ Level: Intermediate
 **Illustration:** Unsigned shift
 
 ```js
-return [-2>>1,-2>>>1];
+return [-2 >> 1, -2 >>> 1];
 ```
 
 **Expected JSON:** [-1,2147483647]
@@ -255,7 +259,7 @@ Level: Advanced
 **Illustration:** Floating rounding formatting
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:** [false,"0.30"]

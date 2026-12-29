@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[checkIfDoubleExist([10,2,5,3]), checkIfDoubleExist([3,1,7,11])];
+[checkIfDoubleExist([10, 2, 5, 3]), checkIfDoubleExist([3, 1, 7, 11])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function checkIfDoubleExist(arr) {
-  const seen=new Set(); for(const x of arr){ if(seen.has(x*2)||(x%2===0&&seen.has(x/2))) return true; seen.add(x); } return false;
+  const seen = new Set();
+  for (const x of arr) {
+    if (seen.has(x * 2) || (x % 2 === 0 && seen.has(x / 2))) return true;
+    seen.add(x);
+  }
+  return false;
 }
 
 module.exports = { checkIfDoubleExist };
@@ -45,7 +51,7 @@ module.exports = { checkIfDoubleExist };
 - **Standard example case**
 
   ```js
-  return [checkIfDoubleExist([10,2,5,3]), checkIfDoubleExist([3,1,7,11])];
+  return [checkIfDoubleExist([10, 2, 5, 3]), checkIfDoubleExist([3, 1, 7, 11])];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +59,7 @@ module.exports = { checkIfDoubleExist };
 - **Alternate test case**
 
   ```js
-  return checkIfDoubleExist([0,0]);
+  return checkIfDoubleExist([0, 0]);
   ```
 
   Expected: `true`

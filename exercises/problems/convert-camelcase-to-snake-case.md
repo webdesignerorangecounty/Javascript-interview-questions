@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 toSnakeCase('userFirstName');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function toSnakeCase(str) {
-  return String(str).replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+  return String(str)
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .toLowerCase();
 }
 
 module.exports = { toSnakeCase };

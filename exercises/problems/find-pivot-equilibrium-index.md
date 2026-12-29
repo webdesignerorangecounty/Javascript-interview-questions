@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-pivotIndex([1,7,3,6,5,6]);
+pivotIndex([1, 7, 3, 6, 5, 6]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function pivotIndex(nums) {
-  const tot=nums.reduce((a,b)=>a+b,0); let left=0; for(let i=0;i<nums.length;i++){ if(left===tot-left-nums[i]) return i; left+=nums[i]; } return -1;
+  const tot = nums.reduce((a, b) => a + b, 0);
+  let left = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (left === tot - left - nums[i]) return i;
+    left += nums[i];
+  }
+  return -1;
 }
 
 module.exports = { pivotIndex };
@@ -45,7 +52,7 @@ module.exports = { pivotIndex };
 - **Standard example case**
 
   ```js
-  return pivotIndex([1,7,3,6,5,6]);
+  return pivotIndex([1, 7, 3, 6, 5, 6]);
   ```
 
   Expected: `3`
@@ -53,7 +60,7 @@ module.exports = { pivotIndex };
 - **Alternate test case**
 
   ```js
-  return pivotIndex([1,2,3]);
+  return pivotIndex([1, 2, 3]);
   ```
 
   Expected: `-1`
@@ -61,7 +68,7 @@ module.exports = { pivotIndex };
 - **Edge/boundary case**
 
   ```js
-  return pivotIndex([2,1,-1]);
+  return pivotIndex([2, 1, -1]);
   ```
 
   Expected: `0`

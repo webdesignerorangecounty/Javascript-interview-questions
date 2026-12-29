@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-compose((x)=>x*3, (x)=>x+1)(4);
+compose(
+  (x) => x * 3,
+  (x) => x + 1
+)(4);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +54,10 @@ module.exports = { compose };
 - **Handles standard input case**
 
   ```js
-  return compose((x)=>x*3, (x)=>x+1)(4);
+  return compose(
+    (x) => x * 3,
+    (x) => x + 1
+  )(4);
   ```
 
   Expected: `15`
@@ -58,7 +65,10 @@ module.exports = { compose };
 - **Handles alternate/edge case**
 
   ```js
-  return compose((x)=>x-2, (x)=>x*5)(3);
+  return compose(
+    (x) => x - 2,
+    (x) => x * 5
+  )(3);
   ```
 
   Expected: `13`

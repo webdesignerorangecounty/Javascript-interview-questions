@@ -27,8 +27,15 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let out=0; const d = flushDebounce(x=>{out=x;}, 500); d(42); d.flush(); return out;
+let out = 0;
+const d = flushDebounce((x) => {
+  out = x;
+}, 500);
+d(42);
+d.flush();
+return out;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +46,23 @@ Expected output:
 
 ```js
 function flushDebounce(fn, ms) {
-  let t, lastArgs; const d = (...args) => { lastArgs = args; clearTimeout(t); t = setTimeout(() => { t = null; fn(...lastArgs); }, ms); }; d.flush = () => { if (t) { clearTimeout(t); t = null; fn(...lastArgs); } }; return d;
+  let t, lastArgs;
+  const d = (...args) => {
+    lastArgs = args;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      t = null;
+      fn(...lastArgs);
+    }, ms);
+  };
+  d.flush = () => {
+    if (t) {
+      clearTimeout(t);
+      t = null;
+      fn(...lastArgs);
+    }
+  };
+  return d;
 }
 
 module.exports = { flushDebounce };
@@ -50,7 +73,13 @@ module.exports = { flushDebounce };
 - **Handles standard input case**
 
   ```js
-  let out=0; const d = flushDebounce(x=>{out=x;}, 500); d(42); d.flush(); return out;
+  let out = 0;
+  const d = flushDebounce((x) => {
+    out = x;
+  }, 500);
+  d(42);
+  d.flush();
+  return out;
   ```
 
   Expected: `42`
@@ -58,7 +87,13 @@ module.exports = { flushDebounce };
 - **Handles alternate/edge case**
 
   ```js
-  let out=0; const d = flushDebounce(x=>{out=x;}, 20); d(7); await new Promise(r=>setTimeout(r,50)); return out;
+  let out = 0;
+  const d = flushDebounce((x) => {
+    out = x;
+  }, 20);
+  d(7);
+  await new Promise((r) => setTimeout(r, 50));
+  return out;
   ```
 
   Expected: `7`
@@ -66,7 +101,12 @@ module.exports = { flushDebounce };
 - **Handles minimal/empty case**
 
   ```js
-  let out=0; const d = flushDebounce(()=>{out++;}, 20); d.flush(); return out;
+  let out = 0;
+  const d = flushDebounce(() => {
+    out++;
+  }, 20);
+  d.flush();
+  return out;
   ```
 
   Expected: `0`

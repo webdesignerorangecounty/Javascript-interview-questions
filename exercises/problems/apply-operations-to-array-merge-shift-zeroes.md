@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-applyArrayOps([1,2,2,1,1,0]);
+applyArrayOps([1, 2, 2, 1, 1, 0]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function applyArrayOps(nums) {
-  const a=[...nums]; for(let i=0;i<a.length-1;i++) if(a[i]===a[i+1]&&a[i]!==0){a[i]*=2;a[i+1]=0;} const non=a.filter(Boolean); return [...non, ...new Array(a.length-non.length).fill(0)];
+  const a = [...nums];
+  for (let i = 0; i < a.length - 1; i++)
+    if (a[i] === a[i + 1] && a[i] !== 0) {
+      a[i] *= 2;
+      a[i + 1] = 0;
+    }
+  const non = a.filter(Boolean);
+  return [...non, ...new Array(a.length - non.length).fill(0)];
 }
 
 module.exports = { applyArrayOps };
@@ -45,7 +53,7 @@ module.exports = { applyArrayOps };
 - **Standard example case**
 
   ```js
-  return applyArrayOps([1,2,2,1,1,0]);
+  return applyArrayOps([1, 2, 2, 1, 1, 0]);
   ```
 
   Expected: `[1,4,2,0,0,0]`
@@ -53,7 +61,7 @@ module.exports = { applyArrayOps };
 - **Alternate test case**
 
   ```js
-  return applyArrayOps([0,1]);
+  return applyArrayOps([0, 1]);
   ```
 
   Expected: `[1,0]`
@@ -61,7 +69,7 @@ module.exports = { applyArrayOps };
 - **Edge/boundary case**
 
   ```js
-  return applyArrayOps([2,2]);
+  return applyArrayOps([2, 2]);
   ```
 
   Expected: `[4,0]`

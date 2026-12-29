@@ -22,8 +22,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-kWeakestRows([[1,1,0,0,0],[1,1,1,1,0],[1,0,0,0,0],[1,1,0,0,0],[1,1,1,1,1]], 3);
+kWeakestRows(
+  [
+    [1, 1, 0, 0, 0],
+    [1, 1, 1, 1, 0],
+    [1, 0, 0, 0, 0],
+    [1, 1, 0, 0, 0],
+    [1, 1, 1, 1, 1],
+  ],
+  3
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +44,11 @@ Expected output:
 
 ```js
 function kWeakestRows(mat, k) {
-  return mat.map((r,i)=>[r.reduce((a,b)=>a+b,0), i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,k).map(x=>x[1]);
+  return mat
+    .map((r, i) => [r.reduce((a, b) => a + b, 0), i])
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    .slice(0, k)
+    .map((x) => x[1]);
 }
 
 module.exports = { kWeakestRows };
@@ -45,7 +59,16 @@ module.exports = { kWeakestRows };
 - **Standard example case**
 
   ```js
-  return kWeakestRows([[1,1,0,0,0],[1,1,1,1,0],[1,0,0,0,0],[1,1,0,0,0],[1,1,1,1,1]], 3);
+  return kWeakestRows(
+    [
+      [1, 1, 0, 0, 0],
+      [1, 1, 1, 1, 0],
+      [1, 0, 0, 0, 0],
+      [1, 1, 0, 0, 0],
+      [1, 1, 1, 1, 1],
+    ],
+    3
+  );
   ```
 
   Expected: `[2,0,3]`
@@ -53,7 +76,14 @@ module.exports = { kWeakestRows };
 - **Alternate test case**
 
   ```js
-  return kWeakestRows([[1,0],[0,0],[1,0]], 2);
+  return kWeakestRows(
+    [
+      [1, 0],
+      [0, 0],
+      [1, 0],
+    ],
+    2
+  );
   ```
 
   Expected: `[1,0]`

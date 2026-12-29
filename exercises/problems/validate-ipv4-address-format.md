@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isValidIPv4('192.168.1.1'), isValidIPv4('256.1.1.1'), isValidIPv4('01.2.3.4')];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function isValidIPv4(ip) {
-  const parts=String(ip).split('.'); if(parts.length!==4) return false; return parts.every(p=>/^(0|[1-9]\d*)$/.test(p)&&Number(p)<=255);
+  const parts = String(ip).split('.');
+  if (parts.length !== 4) return false;
+  return parts.every((p) => /^(0|[1-9]\d*)$/.test(p) && Number(p) <= 255);
 }
 
 module.exports = { isValidIPv4 };
@@ -50,7 +53,11 @@ module.exports = { isValidIPv4 };
 - **Handles standard input**
 
   ```js
-  return [isValidIPv4('192.168.1.1'), isValidIPv4('256.1.1.1'), isValidIPv4('01.2.3.4')];
+  return [
+    isValidIPv4('192.168.1.1'),
+    isValidIPv4('256.1.1.1'),
+    isValidIPv4('01.2.3.4'),
+  ];
   ```
 
   Expected: `[true,false,false]`

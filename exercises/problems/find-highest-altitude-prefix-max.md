@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-largestAltitude([-5,1,5,0,-7]);
+largestAltitude([-5, 1, 5, 0, -7]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function largestAltitude(gain) {
-  let cur=0, best=0; for(const g of gain){ cur+=g; best=Math.max(best,cur); } return best;
+  let cur = 0,
+    best = 0;
+  for (const g of gain) {
+    cur += g;
+    best = Math.max(best, cur);
+  }
+  return best;
 }
 
 module.exports = { largestAltitude };
@@ -45,7 +52,7 @@ module.exports = { largestAltitude };
 - **Standard example case**
 
   ```js
-  return largestAltitude([-5,1,5,0,-7]);
+  return largestAltitude([-5, 1, 5, 0, -7]);
   ```
 
   Expected: `1`
@@ -53,7 +60,7 @@ module.exports = { largestAltitude };
 - **Alternate test case**
 
   ```js
-  return largestAltitude([-4,-3,-2,-1,4,3,2]);
+  return largestAltitude([-4, -3, -2, -1, 4, 3, 2]);
   ```
 
   Expected: `0`

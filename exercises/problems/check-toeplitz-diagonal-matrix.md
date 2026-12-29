@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-isToeplitzMatrix([[1,2,3,4],[5,1,2,3],[9,5,1,2]]);
+isToeplitzMatrix([
+  [1, 2, 3, 4],
+  [5, 1, 2, 3],
+  [9, 5, 1, 2],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,10 @@ true
 
 ```js
 function isToeplitzMatrix(m) {
-  for(let r=1;r<m.length;r++) for(let c=1;c<m[0].length;c++) if(m[r][c]!==m[r-1][c-1]) return false; return true;
+  for (let r = 1; r < m.length; r++)
+    for (let c = 1; c < m[0].length; c++)
+      if (m[r][c] !== m[r - 1][c - 1]) return false;
+  return true;
 }
 
 module.exports = { isToeplitzMatrix };
@@ -45,7 +53,11 @@ module.exports = { isToeplitzMatrix };
 - **Standard example case**
 
   ```js
-  return isToeplitzMatrix([[1,2,3,4],[5,1,2,3],[9,5,1,2]]);
+  return isToeplitzMatrix([
+    [1, 2, 3, 4],
+    [5, 1, 2, 3],
+    [9, 5, 1, 2],
+  ]);
   ```
 
   Expected: `true`
@@ -53,7 +65,10 @@ module.exports = { isToeplitzMatrix };
 - **Alternate test case**
 
   ```js
-  return isToeplitzMatrix([[1,2],[2,2]]);
+  return isToeplitzMatrix([
+    [1, 2],
+    [2, 2],
+  ]);
   ```
 
   Expected: `false`

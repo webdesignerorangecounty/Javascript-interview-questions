@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 withTimeout(Promise.resolve('ok'), 50);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 async function withTimeout(promise, ms) {
-  return Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(new Error('Timeout')), ms))]);
+  return Promise.race([
+    promise,
+    new Promise((_, rej) => setTimeout(() => rej(new Error('Timeout')), ms)),
+  ]);
 }
 
 module.exports = { withTimeout };
@@ -58,7 +62,12 @@ module.exports = { withTimeout };
 - **Handles alternate/edge case**
 
   ```js
-  try{ await withTimeout(new Promise(r=>setTimeout(()=>r('late'),60)), 15); return 'ok'; }catch(e){ return e.message; }
+  try {
+    await withTimeout(new Promise((r) => setTimeout(() => r('late'), 60)), 15);
+    return 'ok';
+  } catch (e) {
+    return e.message;
+  }
   ```
 
   Expected: `"Timeout"`

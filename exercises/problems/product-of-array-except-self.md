@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-productExceptSelf([1,2,3,4]);
+productExceptSelf([1, 2, 3, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function productExceptSelf(nums) {
-  const res=new Array(nums.length).fill(1); let pre=1; for(let i=0;i<nums.length;i++){ res[i]=pre; pre*=nums[i]; } let suf=1; for(let i=nums.length-1;i>=0;i--){ res[i]*=suf; suf*=nums[i]; } return res;
+  const res = new Array(nums.length).fill(1);
+  let pre = 1;
+  for (let i = 0; i < nums.length; i++) {
+    res[i] = pre;
+    pre *= nums[i];
+  }
+  let suf = 1;
+  for (let i = nums.length - 1; i >= 0; i--) {
+    res[i] *= suf;
+    suf *= nums[i];
+  }
+  return res;
 }
 
 module.exports = { productExceptSelf };
@@ -45,7 +57,7 @@ module.exports = { productExceptSelf };
 - **Standard example case**
 
   ```js
-  return productExceptSelf([1,2,3,4]);
+  return productExceptSelf([1, 2, 3, 4]);
   ```
 
   Expected: `[24,12,8,6]`
@@ -53,7 +65,7 @@ module.exports = { productExceptSelf };
 - **Alternate test case**
 
   ```js
-  return productExceptSelf([2,3]);
+  return productExceptSelf([2, 3]);
   ```
 
   Expected: `[3,2]`
@@ -61,7 +73,7 @@ module.exports = { productExceptSelf };
 - **Edge/boundary case**
 
   ```js
-  return productExceptSelf([1,0,3]);
+  return productExceptSelf([1, 0, 3]);
   ```
 
   Expected: `[0,3,0]`

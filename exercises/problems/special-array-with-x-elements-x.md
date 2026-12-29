@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[specialArray([3,5]), specialArray([0,0]), specialArray([0,4,3,0,4])];
+[specialArray([3, 5]), specialArray([0, 0]), specialArray([0, 4, 3, 0, 4])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function specialArray(nums) {
-  const s=[...nums].sort((a,b)=>a-b), n=s.length; for(let x=1;x<=n;x++){ const idx=s.findIndex(v=>v>=x); if(idx!==-1 && n-idx===x) return x; } return -1;
+  const s = [...nums].sort((a, b) => a - b),
+    n = s.length;
+  for (let x = 1; x <= n; x++) {
+    const idx = s.findIndex((v) => v >= x);
+    if (idx !== -1 && n - idx === x) return x;
+  }
+  return -1;
 }
 
 module.exports = { specialArray };
@@ -45,7 +52,11 @@ module.exports = { specialArray };
 - **Standard example case**
 
   ```js
-  return [specialArray([3,5]), specialArray([0,0]), specialArray([0,4,3,0,4])];
+  return [
+    specialArray([3, 5]),
+    specialArray([0, 0]),
+    specialArray([0, 4, 3, 0, 4]),
+  ];
   ```
 
   Expected: `[2,-1,3]`

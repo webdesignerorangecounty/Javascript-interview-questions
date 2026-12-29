@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 sortSentence('is2 sentence4 This1 a3');
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function sortSentence(s) {
-  return s.split(' ').sort((a,b)=>a.slice(-1)-b.slice(-1)).map(w=>w.slice(0,-1)).join(' ');
+  return s
+    .split(' ')
+    .sort((a, b) => a.slice(-1) - b.slice(-1))
+    .map((w) => w.slice(0, -1))
+    .join(' ');
 }
 
 module.exports = { sortSentence };

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findShortestSubArray([1,2,2,3,1]);
+findShortestSubArray([1, 2, 2, 3, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,20 @@ Expected output:
 
 ```js
 function findShortestSubArray(nums) {
-  const cnt=new Map(), first=new Map(); let deg=0, best=0; nums.forEach((n,i)=>{ if(!first.has(n)) first.set(n,i); const c=(cnt.get(n)||0)+1; cnt.set(n,c); if(c>deg){deg=c; best=i-first.get(n)+1;} else if(c===deg) best=Math.min(best, i-first.get(n)+1); }); return best;
+  const cnt = new Map(),
+    first = new Map();
+  let deg = 0,
+    best = 0;
+  nums.forEach((n, i) => {
+    if (!first.has(n)) first.set(n, i);
+    const c = (cnt.get(n) || 0) + 1;
+    cnt.set(n, c);
+    if (c > deg) {
+      deg = c;
+      best = i - first.get(n) + 1;
+    } else if (c === deg) best = Math.min(best, i - first.get(n) + 1);
+  });
+  return best;
 }
 
 module.exports = { findShortestSubArray };
@@ -45,7 +59,7 @@ module.exports = { findShortestSubArray };
 - **Standard example case**
 
   ```js
-  return findShortestSubArray([1,2,2,3,1]);
+  return findShortestSubArray([1, 2, 2, 3, 1]);
   ```
 
   Expected: `2`
@@ -53,7 +67,7 @@ module.exports = { findShortestSubArray };
 - **Alternate test case**
 
   ```js
-  return findShortestSubArray([1,2,2,3,1,4,2]);
+  return findShortestSubArray([1, 2, 2, 3, 1, 4, 2]);
   ```
 
   Expected: `6`

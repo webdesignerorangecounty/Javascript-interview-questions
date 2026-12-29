@@ -22,8 +22,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let h=mergeTwoLists({val:1,next:{val:3,next:null}}, {val:2,next:{val:4,next:null}}); const out=[]; while(h){out.push(h.val);h=h.next;} return out;
+let h = mergeTwoLists(
+  { val: 1, next: { val: 3, next: null } },
+  { val: 2, next: { val: 4, next: null } }
+);
+const out = [];
+while (h) {
+  out.push(h.val);
+  h = h.next;
+}
+return out;
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +44,20 @@ Expected output:
 
 ```js
 function mergeTwoLists(l1, l2) {
-  const dummy={val:0,next:null}; let tail=dummy; while(l1&&l2){ if(l1.val<=l2.val){tail.next=l1; l1=l1.next;} else {tail.next=l2; l2=l2.next;} tail=tail.next; } tail.next=l1||l2; return dummy.next;
+  const dummy = { val: 0, next: null };
+  let tail = dummy;
+  while (l1 && l2) {
+    if (l1.val <= l2.val) {
+      tail.next = l1;
+      l1 = l1.next;
+    } else {
+      tail.next = l2;
+      l2 = l2.next;
+    }
+    tail = tail.next;
+  }
+  tail.next = l1 || l2;
+  return dummy.next;
 }
 
 module.exports = { mergeTwoLists };
@@ -45,7 +68,16 @@ module.exports = { mergeTwoLists };
 - **Standard example case**
 
   ```js
-  let h=mergeTwoLists({val:1,next:{val:3,next:null}}, {val:2,next:{val:4,next:null}}); const out=[]; while(h){out.push(h.val);h=h.next;} return out;
+  let h = mergeTwoLists(
+    { val: 1, next: { val: 3, next: null } },
+    { val: 2, next: { val: 4, next: null } }
+  );
+  const out = [];
+  while (h) {
+    out.push(h.val);
+    h = h.next;
+  }
+  return out;
   ```
 
   Expected: `[1,2,3,4]`
@@ -61,7 +93,7 @@ module.exports = { mergeTwoLists };
 - **Edge/boundary case**
 
   ```js
-  return mergeTwoLists({val:5,next:null}, null).val;
+  return mergeTwoLists({ val: 5, next: null }, null).val;
   ```
 
   Expected: `5`

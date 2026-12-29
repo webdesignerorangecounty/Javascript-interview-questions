@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 slugify('Learn Next.js 16 & React!');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,11 @@ Expected output:
 
 ```js
 function slugify(str) {
-  return String(str).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return String(str)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 module.exports = { slugify };

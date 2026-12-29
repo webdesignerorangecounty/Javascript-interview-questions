@@ -27,8 +27,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const isOdd = negate(n => n % 2 === 0); return [1,2,3,4].filter(isOdd);
+const isOdd = negate((n) => n % 2 === 0);
+return [1, 2, 3, 4].filter(isOdd);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +41,9 @@ Expected output:
 
 ```js
 function negate(pred) {
-  return function(...args){ return !pred.apply(this, args); };
+  return function (...args) {
+    return !pred.apply(this, args);
+  };
 }
 
 module.exports = { negate };
@@ -50,7 +54,8 @@ module.exports = { negate };
 - **Handles standard input case**
 
   ```js
-  const isOdd = negate(n => n % 2 === 0); return [1,2,3,4].filter(isOdd);
+  const isOdd = negate((n) => n % 2 === 0);
+  return [1, 2, 3, 4].filter(isOdd);
   ```
 
   Expected: `[1,3]`
@@ -58,7 +63,7 @@ module.exports = { negate };
 - **Handles alternate/edge case**
 
   ```js
-  return negate(()=>true)();
+  return negate(() => true)();
   ```
 
   Expected: `false`
@@ -66,7 +71,7 @@ module.exports = { negate };
 - **Handles minimal/empty case**
 
   ```js
-  return negate(()=>false)();
+  return negate(() => false)();
   ```
 
   Expected: `true`

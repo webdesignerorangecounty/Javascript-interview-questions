@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sumOfLeftLeaves({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+sumOfLeftLeaves({
+  val: 3,
+  left: { val: 9 },
+  right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+});
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,10 @@ Expected output:
 
 ```js
 function sumOfLeftLeaves(root) {
-  if(!root) return 0; let s=0; if(root.left&&!root.left.left&&!root.left.right) s+=root.left.val; return s+sumOfLeftLeaves(root.left)+sumOfLeftLeaves(root.right);
+  if (!root) return 0;
+  let s = 0;
+  if (root.left && !root.left.left && !root.left.right) s += root.left.val;
+  return s + sumOfLeftLeaves(root.left) + sumOfLeftLeaves(root.right);
 }
 
 module.exports = { sumOfLeftLeaves };
@@ -45,7 +53,11 @@ module.exports = { sumOfLeftLeaves };
 - **Standard example case**
 
   ```js
-  return sumOfLeftLeaves({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+  return sumOfLeftLeaves({
+    val: 3,
+    left: { val: 9 },
+    right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+  });
   ```
 
   Expected: `24`
@@ -53,7 +65,7 @@ module.exports = { sumOfLeftLeaves };
 - **Alternate test case**
 
   ```js
-  return sumOfLeftLeaves({val:1});
+  return sumOfLeftLeaves({ val: 1 });
   ```
 
   Expected: `0`

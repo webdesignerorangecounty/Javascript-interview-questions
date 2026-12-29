@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-pick({a:1,b:2,c:3}, ['a','c']);
+pick({ a: 1, b: 2, c: 3 }, ['a', 'c']);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function pick(obj, keys) {
-  const out = {}; for (const k of keys) if (Object.prototype.hasOwnProperty.call(obj, k)) out[k] = obj[k]; return out;
+  const out = {};
+  for (const k of keys)
+    if (Object.prototype.hasOwnProperty.call(obj, k)) out[k] = obj[k];
+  return out;
 }
 
 module.exports = { pick };
@@ -50,7 +54,7 @@ module.exports = { pick };
 - **Handles standard input case**
 
   ```js
-  return pick({a:1,b:2,c:3}, ['a','c']);
+  return pick({ a: 1, b: 2, c: 3 }, ['a', 'c']);
   ```
 
   Expected: `{"a":1,"c":3}`
@@ -58,7 +62,7 @@ module.exports = { pick };
 - **Handles alternate/edge case**
 
   ```js
-  return pick({a:1}, ['missing']);
+  return pick({ a: 1 }, ['missing']);
   ```
 
   Expected: `{}`

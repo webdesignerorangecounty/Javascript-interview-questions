@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 longestWord('Master React and TypeScript quickly!');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function longestWord(str) {
-  const words = String(str).match(/[a-zA-Z0-9]+/g) || []; return words.reduce((best, w) => w.length > best.length ? w : best, '');
+  const words = String(str).match(/[a-zA-Z0-9]+/g) || [];
+  return words.reduce((best, w) => (w.length > best.length ? w : best), '');
 }
 
 module.exports = { longestWord };

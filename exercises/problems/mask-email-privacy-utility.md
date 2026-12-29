@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 maskEmail('mohit@gmail.com');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function maskEmail(email) {
-  const [user, domain] = String(email).split('@'); if (!domain) return email; if (user.length <= 2) return user[0] + '*@' + domain; return user[0] + '*'.repeat(user.length - 2) + user[user.length - 1] + '@' + domain;
+  const [user, domain] = String(email).split('@');
+  if (!domain) return email;
+  if (user.length <= 2) return user[0] + '*@' + domain;
+  return (
+    user[0] + '*'.repeat(user.length - 2) + user[user.length - 1] + '@' + domain
+  );
 }
 
 module.exports = { maskEmail };

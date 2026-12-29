@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sumNested([1, [2, {a: 3, b: [4, 'x']}]]);
+sumNested([1, [2, { a: 3, b: [4, 'x'] }]]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function sumNested(val) {
-  if (typeof val === 'number') return val; if (!val || typeof val !== 'object') return 0; const items = Array.isArray(val) ? val : Object.values(val); return items.reduce((s, x) => s + sumNested(x), 0);
+  if (typeof val === 'number') return val;
+  if (!val || typeof val !== 'object') return 0;
+  const items = Array.isArray(val) ? val : Object.values(val);
+  return items.reduce((s, x) => s + sumNested(x), 0);
 }
 
 module.exports = { sumNested };
@@ -50,7 +54,7 @@ module.exports = { sumNested };
 - **Handles standard input case**
 
   ```js
-  return sumNested([1, [2, {a: 3, b: [4, 'x']}]]);
+  return sumNested([1, [2, { a: 3, b: [4, 'x'] }]]);
   ```
 
   Expected: `10`

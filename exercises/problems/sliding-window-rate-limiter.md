@@ -27,8 +27,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const allow = createRateLimiter(2, 1000); return [allow('u1', 100), allow('u1', 200), allow('u1', 300), allow('u1', 1200)];
+const allow = createRateLimiter(2, 1000);
+return [allow('u1', 100), allow('u1', 200), allow('u1', 300), allow('u1', 1200)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +41,17 @@ Expected output:
 
 ```js
 function createRateLimiter(limit, windowMs) {
-  const hits = new Map(); return (id, now = Date.now()) => { const list = (hits.get(id) || []).filter(t => now - t < windowMs); if (list.length >= limit) { hits.set(id, list); return false; } list.push(now); hits.set(id, list); return true; };
+  const hits = new Map();
+  return (id, now = Date.now()) => {
+    const list = (hits.get(id) || []).filter((t) => now - t < windowMs);
+    if (list.length >= limit) {
+      hits.set(id, list);
+      return false;
+    }
+    list.push(now);
+    hits.set(id, list);
+    return true;
+  };
 }
 
 module.exports = { createRateLimiter };
@@ -50,7 +62,8 @@ module.exports = { createRateLimiter };
 - **Handles standard input case**
 
   ```js
-  const allow = createRateLimiter(2, 1000); return [allow('u1', 100), allow('u1', 200), allow('u1', 300), allow('u1', 1200)];
+  const allow = createRateLimiter(2, 1000);
+  return [allow('u1', 100), allow('u1', 200), allow('u1', 300), allow('u1', 1200)];
   ```
 
   Expected: `[true,true,false,true]`
@@ -58,7 +71,8 @@ module.exports = { createRateLimiter };
 - **Handles alternate/edge case**
 
   ```js
-  const allow = createRateLimiter(1, 500); return [allow('a', 10), allow('b', 10)];
+  const allow = createRateLimiter(1, 500);
+  return [allow('a', 10), allow('b', 10)];
   ```
 
   Expected: `[true,true]`
@@ -66,7 +80,8 @@ module.exports = { createRateLimiter };
 - **Handles minimal/empty case**
 
   ```js
-  const allow = createRateLimiter(0, 100); return allow('a', 1);
+  const allow = createRateLimiter(0, 100);
+  return allow('a', 1);
   ```
 
   Expected: `false`

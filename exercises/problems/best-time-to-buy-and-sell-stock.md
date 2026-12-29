@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxProfit([7,1,5,3,6,4]);
+maxProfit([7, 1, 5, 3, 6, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function maxProfit(prices) {
-  let min=Infinity, best=0; for(const p of prices){ min=Math.min(min,p); best=Math.max(best, p-min); } return best;
+  let min = Infinity,
+    best = 0;
+  for (const p of prices) {
+    min = Math.min(min, p);
+    best = Math.max(best, p - min);
+  }
+  return best;
 }
 
 module.exports = { maxProfit };
@@ -45,7 +52,7 @@ module.exports = { maxProfit };
 - **Standard example case**
 
   ```js
-  return maxProfit([7,1,5,3,6,4]);
+  return maxProfit([7, 1, 5, 3, 6, 4]);
   ```
 
   Expected: `5`
@@ -53,7 +60,7 @@ module.exports = { maxProfit };
 - **Alternate test case**
 
   ```js
-  return maxProfit([7,6,4,3,1]);
+  return maxProfit([7, 6, 4, 3, 1]);
   ```
 
   Expected: `0`

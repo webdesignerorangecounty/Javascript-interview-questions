@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 removeAdjDups('abbaca');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function removeAdjDups(s) {
-  const st=[]; for(const c of s){ if(st[st.length-1]===c) st.pop(); else st.push(c); } return st.join('');
+  const st = [];
+  for (const c of s) {
+    if (st[st.length - 1] === c) st.pop();
+    else st.push(c);
+  }
+  return st.join('');
 }
 
 module.exports = { removeAdjDups };

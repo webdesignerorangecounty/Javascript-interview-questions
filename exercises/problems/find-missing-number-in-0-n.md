@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-missingNumber([3,0,1]);
+missingNumber([3, 0, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function missingNumber(nums) {
-  const n=nums.length; let expected=(n*(n+1))/2; for(const x of nums) expected-=x; return expected;
+  const n = nums.length;
+  let expected = (n * (n + 1)) / 2;
+  for (const x of nums) expected -= x;
+  return expected;
 }
 
 module.exports = { missingNumber };
@@ -45,7 +49,7 @@ module.exports = { missingNumber };
 - **Standard example case**
 
   ```js
-  return missingNumber([3,0,1]);
+  return missingNumber([3, 0, 1]);
   ```
 
   Expected: `2`
@@ -53,7 +57,7 @@ module.exports = { missingNumber };
 - **Alternate test case**
 
   ```js
-  return missingNumber([0,1]);
+  return missingNumber([0, 1]);
   ```
 
   Expected: `2`
@@ -61,7 +65,7 @@ module.exports = { missingNumber };
 - **Edge/boundary case**
 
   ```js
-  return missingNumber([9,6,4,2,3,5,7,0,1]);
+  return missingNumber([9, 6, 4, 2, 3, 5, 7, 0, 1]);
   ```
 
   Expected: `8`

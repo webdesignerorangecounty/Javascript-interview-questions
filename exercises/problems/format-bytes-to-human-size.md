@@ -30,6 +30,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [formatBytes(0), formatBytes(1536), formatBytes(1048576)];
 ```
+
 Expected output:
 
 ```text
@@ -40,11 +41,16 @@ Expected output:
 
 ```js
 function formatBytes(bytes) {
-  if(!Number.isFinite(bytes)||bytes<0)throw new RangeError('Expected nonnegative finite bytes');
-  const units=['B','KB','MB','GB','TB','PB','EB','ZB','YB'];
-  let n=bytes,i=0;
-  while(n>=1024&&i<units.length-1){n/=1024;i++;}
-  return n.toFixed(i===0?0:1)+' '+units[i];
+  if (!Number.isFinite(bytes) || bytes < 0)
+    throw new RangeError('Expected nonnegative finite bytes');
+  const units = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+  let n = bytes,
+    i = 0;
+  while (n >= 1024 && i < units.length - 1) {
+    n /= 1024;
+    i++;
+  }
+  return n.toFixed(i === 0 ? 0 : 1) + ' ' + units[i];
 }
 
 module.exports = { formatBytes };
@@ -79,7 +85,13 @@ module.exports = { formatBytes };
 - **Additional boundary regression**
 
   ```js
-  let invalid=false;try{formatBytes(-1)}catch(e){invalid=e instanceof RangeError}return [formatBytes(2**50),invalid];
+  let invalid = false;
+  try {
+    formatBytes(-1);
+  } catch (e) {
+    invalid = e instanceof RangeError;
+  }
+  return [formatBytes(2 ** 50), invalid];
   ```
 
   Expected: `["1.0 PB",true]`

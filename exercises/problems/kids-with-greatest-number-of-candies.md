@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-kidsWithCandies([2,3,5,1,3], 3);
+kidsWithCandies([2, 3, 5, 1, 3], 3);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,8 @@ Expected output:
 
 ```js
 function kidsWithCandies(candies, extra) {
-  const max=Math.max(...candies); return candies.map(c=>c+extra>=max);
+  const max = Math.max(...candies);
+  return candies.map((c) => c + extra >= max);
 }
 
 module.exports = { kidsWithCandies };
@@ -45,7 +47,7 @@ module.exports = { kidsWithCandies };
 - **Standard example case**
 
   ```js
-  return kidsWithCandies([2,3,5,1,3], 3);
+  return kidsWithCandies([2, 3, 5, 1, 3], 3);
   ```
 
   Expected: `[true,true,true,false,true]`
@@ -53,7 +55,7 @@ module.exports = { kidsWithCandies };
 - **Alternate test case**
 
   ```js
-  return kidsWithCandies([4,2,1,1,2], 1);
+  return kidsWithCandies([4, 2, 1, 1, 2], 1);
   ```
 
   Expected: `[true,false,false,false,false]`
@@ -61,7 +63,7 @@ module.exports = { kidsWithCandies };
 - **Edge/boundary case**
 
   ```js
-  return kidsWithCandies([12,1,12], 10);
+  return kidsWithCandies([12, 1, 12], 10);
   ```
 
   Expected: `[true,false,true]`

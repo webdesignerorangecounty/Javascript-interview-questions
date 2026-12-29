@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-twoOutOfThree([1,1,3,2],[2,3],[3]).sort((x,y)=>x-y);
+twoOutOfThree([1, 1, 3, 2], [2, 3], [3]).sort((x, y) => x - y);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function twoOutOfThree(a, b, c) {
-  const s1=new Set(a),s2=new Set(b),s3=new Set(c), all=new Set([...s1,...s2,...s3]); return [...all].filter(x=>(s1.has(x)+s2.has(x)+s3.has(x))>=2);
+  const s1 = new Set(a),
+    s2 = new Set(b),
+    s3 = new Set(c),
+    all = new Set([...s1, ...s2, ...s3]);
+  return [...all].filter((x) => s1.has(x) + s2.has(x) + s3.has(x) >= 2);
 }
 
 module.exports = { twoOutOfThree };
@@ -45,7 +50,7 @@ module.exports = { twoOutOfThree };
 - **Standard example case**
 
   ```js
-  return twoOutOfThree([1,1,3,2],[2,3],[3]).sort((x,y)=>x-y);
+  return twoOutOfThree([1, 1, 3, 2], [2, 3], [3]).sort((x, y) => x - y);
   ```
 
   Expected: `[2,3]`
@@ -53,7 +58,7 @@ module.exports = { twoOutOfThree };
 - **Alternate test case**
 
   ```js
-  return twoOutOfThree([1,2],[3,4],[5,6]);
+  return twoOutOfThree([1, 2], [3, 4], [5, 6]);
   ```
 
   Expected: `[]`
@@ -61,7 +66,7 @@ module.exports = { twoOutOfThree };
 - **Edge/boundary case**
 
   ```js
-  return twoOutOfThree([1],[1],[2]);
+  return twoOutOfThree([1], [1], [2]);
   ```
 
   Expected: `[1]`

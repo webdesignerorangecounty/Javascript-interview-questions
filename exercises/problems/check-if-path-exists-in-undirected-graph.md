@@ -22,8 +22,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-validPath(3, [[0,1],[1,2],[2,0]], 0, 2);
+validPath(
+  3,
+  [
+    [0, 1],
+    [1, 2],
+    [2, 0],
+  ],
+  0,
+  2
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +44,23 @@ true
 
 ```js
 function validPath(n, edges, src, dst) {
-  const adj=Array.from({length:n},()=>[]); for(const [u,v] of edges){adj[u].push(v);adj[v].push(u);} const seen=new Set([src]), q=[src]; while(q.length){ const u=q.shift(); if(u===dst) return true; for(const v of adj[u]) if(!seen.has(v)){seen.add(v);q.push(v);} } return false;
+  const adj = Array.from({ length: n }, () => []);
+  for (const [u, v] of edges) {
+    adj[u].push(v);
+    adj[v].push(u);
+  }
+  const seen = new Set([src]),
+    q = [src];
+  while (q.length) {
+    const u = q.shift();
+    if (u === dst) return true;
+    for (const v of adj[u])
+      if (!seen.has(v)) {
+        seen.add(v);
+        q.push(v);
+      }
+  }
+  return false;
 }
 
 module.exports = { validPath };
@@ -45,7 +71,16 @@ module.exports = { validPath };
 - **Standard example case**
 
   ```js
-  return validPath(3, [[0,1],[1,2],[2,0]], 0, 2);
+  return validPath(
+    3,
+    [
+      [0, 1],
+      [1, 2],
+      [2, 0],
+    ],
+    0,
+    2
+  );
   ```
 
   Expected: `true`
@@ -53,7 +88,18 @@ module.exports = { validPath };
 - **Alternate test case**
 
   ```js
-  return validPath(6, [[0,1],[0,2],[3,5],[5,4],[4,3]], 0, 5);
+  return validPath(
+    6,
+    [
+      [0, 1],
+      [0, 2],
+      [3, 5],
+      [5, 4],
+      [4, 3],
+    ],
+    0,
+    5
+  );
   ```
 
   Expected: `false`

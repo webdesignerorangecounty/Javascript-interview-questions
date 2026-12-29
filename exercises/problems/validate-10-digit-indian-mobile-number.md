@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isValidIndianMobile('+91 98765 43210'), isValidIndianMobile('1234567890')];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,11 @@ Expected output:
 
 ```js
 function isValidIndianMobile(phone) {
-  const digits = String(phone).replace(/[^\d]/g, '').replace(/^91(?=[6-9]\d{9}$)/, '').replace(/^0(?=[6-9]\d{9}$)/, ''); return /^[6-9]\d{9}$/.test(digits);
+  const digits = String(phone)
+    .replace(/[^\d]/g, '')
+    .replace(/^91(?=[6-9]\d{9}$)/, '')
+    .replace(/^0(?=[6-9]\d{9}$)/, '');
+  return /^[6-9]\d{9}$/.test(digits);
 }
 
 module.exports = { isValidIndianMobile };
@@ -50,7 +55,10 @@ module.exports = { isValidIndianMobile };
 - **Handles standard input case**
 
   ```js
-  return [isValidIndianMobile('+91 98765 43210'), isValidIndianMobile('1234567890')];
+  return [
+    isValidIndianMobile('+91 98765 43210'),
+    isValidIndianMobile('1234567890'),
+  ];
   ```
 
   Expected: `[true,false]`

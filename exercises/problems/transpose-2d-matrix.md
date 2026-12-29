@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-transpose([[1,2,3],[4,5,6]]);
+transpose([
+  [1, 2, 3],
+  [4, 5, 6],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +38,11 @@ Expected output:
 
 ```js
 function transpose(m) {
-  const R=m.length, C=m[0].length, out=Array.from({length:C},()=>new Array(R)); for(let r=0;r<R;r++) for(let c=0;c<C;c++) out[c][r]=m[r][c]; return out;
+  const R = m.length,
+    C = m[0].length,
+    out = Array.from({ length: C }, () => new Array(R));
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) out[c][r] = m[r][c];
+  return out;
 }
 
 module.exports = { transpose };
@@ -45,7 +53,10 @@ module.exports = { transpose };
 - **Standard example case**
 
   ```js
-  return transpose([[1,2,3],[4,5,6]]);
+  return transpose([
+    [1, 2, 3],
+    [4, 5, 6],
+  ]);
   ```
 
   Expected: `[[1,4],[2,5],[3,6]]`
@@ -61,7 +72,10 @@ module.exports = { transpose };
 - **Edge/boundary case**
 
   ```js
-  return transpose([[1,2],[3,4]]);
+  return transpose([
+    [1, 2],
+    [3, 4],
+  ]);
   ```
 
   Expected: `[[1,3],[2,4]]`

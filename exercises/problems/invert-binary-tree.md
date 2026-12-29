@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-invertTree({val:2,left:{val:1},right:{val:3}});
+invertTree({ val: 2, left: { val: 1 }, right: { val: 3 } });
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ Expected output:
 
 ```js
 function invertTree(root) {
-  if(!root) return null; return { val: root.val, left: invertTree(root.right), right: invertTree(root.left) };
+  if (!root) return null;
+  return {
+    val: root.val,
+    left: invertTree(root.right),
+    right: invertTree(root.left),
+  };
 }
 
 module.exports = { invertTree };
@@ -45,7 +51,7 @@ module.exports = { invertTree };
 - **Standard example case**
 
   ```js
-  return invertTree({val:2,left:{val:1},right:{val:3}});
+  return invertTree({ val: 2, left: { val: 1 }, right: { val: 3 } });
   ```
 
   Expected: `{"val":2,"left":{"val":3,"left":null,"right":null},"right":{"val":1,"left":null,"right":null}}`
@@ -61,7 +67,7 @@ module.exports = { invertTree };
 - **Edge/boundary case**
 
   ```js
-  return invertTree({val:1});
+  return invertTree({ val: 1 });
   ```
 
   Expected: `{"val":1,"left":null,"right":null}`

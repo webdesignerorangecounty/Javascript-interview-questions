@@ -22,8 +22,17 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-lowestCommonAncestorBST({val:6,left:{val:2,left:{val:0},right:{val:4}},right:{val:8}}, 2, 8);
+lowestCommonAncestorBST(
+  {
+    val: 6,
+    left: { val: 2, left: { val: 0 }, right: { val: 4 } },
+    right: { val: 8 },
+  },
+  2,
+  8
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +43,13 @@ Expected output:
 
 ```js
 function lowestCommonAncestorBST(root, p, q) {
-  let cur=root; while(cur){ if(p<cur.val&&q<cur.val) cur=cur.left; else if(p>cur.val&&q>cur.val) cur=cur.right; else return cur.val; } return null;
+  let cur = root;
+  while (cur) {
+    if (p < cur.val && q < cur.val) cur = cur.left;
+    else if (p > cur.val && q > cur.val) cur = cur.right;
+    else return cur.val;
+  }
+  return null;
 }
 
 module.exports = { lowestCommonAncestorBST };
@@ -45,7 +60,15 @@ module.exports = { lowestCommonAncestorBST };
 - **Standard example case**
 
   ```js
-  return lowestCommonAncestorBST({val:6,left:{val:2,left:{val:0},right:{val:4}},right:{val:8}}, 2, 8);
+  return lowestCommonAncestorBST(
+    {
+      val: 6,
+      left: { val: 2, left: { val: 0 }, right: { val: 4 } },
+      right: { val: 8 },
+    },
+    2,
+    8
+  );
   ```
 
   Expected: `6`
@@ -53,7 +76,15 @@ module.exports = { lowestCommonAncestorBST };
 - **Alternate test case**
 
   ```js
-  return lowestCommonAncestorBST({val:6,left:{val:2,left:{val:0},right:{val:4}},right:{val:8}}, 0, 4);
+  return lowestCommonAncestorBST(
+    {
+      val: 6,
+      left: { val: 2, left: { val: 0 }, right: { val: 4 } },
+      right: { val: 8 },
+    },
+    0,
+    4
+  );
   ```
 
   Expected: `2`
@@ -61,7 +92,7 @@ module.exports = { lowestCommonAncestorBST };
 - **Edge/boundary case**
 
   ```js
-  return lowestCommonAncestorBST({val:2,left:{val:1}}, 2, 1);
+  return lowestCommonAncestorBST({ val: 2, left: { val: 1 } }, 2, 1);
   ```
 
   Expected: `2`

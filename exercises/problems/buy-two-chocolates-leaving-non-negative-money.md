@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[buyChoco([1,2,2], 3), buyChoco([3,2,3], 3)];
+[buyChoco([1, 2, 2], 3), buyChoco([3, 2, 3], 3)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function buyChoco(prices, money) {
-  let m1=Infinity, m2=Infinity; for(const p of prices){ if(p<m1){m2=m1;m1=p;} else if(p<m2) m2=p; } return m1+m2<=money ? money-m1-m2 : money;
+  let m1 = Infinity,
+    m2 = Infinity;
+  for (const p of prices) {
+    if (p < m1) {
+      m2 = m1;
+      m1 = p;
+    } else if (p < m2) m2 = p;
+  }
+  return m1 + m2 <= money ? money - m1 - m2 : money;
 }
 
 module.exports = { buyChoco };
@@ -45,7 +54,7 @@ module.exports = { buyChoco };
 - **Standard example case**
 
   ```js
-  return [buyChoco([1,2,2], 3), buyChoco([3,2,3], 3)];
+  return [buyChoco([1, 2, 2], 3), buyChoco([3, 2, 3], 3)];
   ```
 
   Expected: `[0,3]`
@@ -53,7 +62,7 @@ module.exports = { buyChoco };
 - **Alternate test case**
 
   ```js
-  return buyChoco([1,1], 5);
+  return buyChoco([1, 1], 5);
   ```
 
   Expected: `3`
@@ -61,7 +70,7 @@ module.exports = { buyChoco };
 - **Edge/boundary case**
 
   ```js
-  return buyChoco([5,5], 2);
+  return buyChoco([5, 5], 2);
   ```
 
   Expected: `2`

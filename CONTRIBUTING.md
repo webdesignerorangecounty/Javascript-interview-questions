@@ -22,7 +22,7 @@ Markdown is generated. Update the source rather than manually editing generated 
 | Coding English and Hinglish explanation | `content/bilingual/coding.tsv` |
 | Theory's runnable illustration mapping | `scripts/sample-ids.mjs` |
 
-Preserve existing ID order. For a genuinely new theory or output item, append the matching bilingual row using the next numeric ID; never renumber existing items. Theory fields use the pipe delimiter; output fields use `~!~`. Avoid introducing these delimiters into field text.
+Preserve existing ID order. For a genuinely new theory or output item, append the matching bilingual row using the next numeric ID; never renumber existing items. Theory fields use the pipe delimiter; output fields use `~!~`. The output case function-body field is a JSON-encoded string so it can contain multiline JavaScript with preserved indentation. Avoid introducing delimiters into field text. Format JavaScript readably with 2-space indentation (Prettier 3.8.x, Babel parser, 84-column target); do not minify examples to fit the README.
 
 The student-facing order is **English question → complete English answer → relevant actual code/example, output or diagram → separate Roman-script Hinglish explanation**. Theory without a meaningful runnable example does not need one. Use friendly, precise Hinglish, explain why the code works, and do not merely repeat the English with a few Hindi words. Cite official documentation/specifications in the PR. For browser behavior, state the browser version rather than extrapolating from Node.
 

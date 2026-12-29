@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isPrime(1), isPrime(2), isPrime(17), isPrime(18)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function isPrime(n) {
-  if (n < 2) return false; for (let i=2; i*i<=n; i++) if (n%i===0) return false; return true;
+  if (n < 2) return false;
+  for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+  return true;
 }
 
 module.exports = { isPrime };

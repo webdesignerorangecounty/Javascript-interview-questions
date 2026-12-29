@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 trimStr('   mohit decodes \n ');
 ```
+
 Expected output:
 
 ```text

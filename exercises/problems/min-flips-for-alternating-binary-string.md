@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [minOperationsAlt('0100'), minOperationsAlt('10'), minOperationsAlt('1111')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function minOperationsAlt(s) {
-  let f0=0; for(let i=0;i<s.length;i++) if(Number(s[i]) !== i%2) f0++; return Math.min(f0, s.length-f0);
+  let f0 = 0;
+  for (let i = 0; i < s.length; i++) if (Number(s[i]) !== i % 2) f0++;
+  return Math.min(f0, s.length - f0);
 }
 
 module.exports = { minOperationsAlt };
@@ -45,7 +48,11 @@ module.exports = { minOperationsAlt };
 - **Standard example case**
 
   ```js
-  return [minOperationsAlt('0100'), minOperationsAlt('10'), minOperationsAlt('1111')];
+  return [
+    minOperationsAlt('0100'),
+    minOperationsAlt('10'),
+    minOperationsAlt('1111'),
+  ];
   ```
 
   Expected: `[1,0,2]`

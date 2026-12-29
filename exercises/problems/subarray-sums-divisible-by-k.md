@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-subarraysDivByK([4,5,0,-2,-3,1], 5);
+subarraysDivByK([4, 5, 0, -2, -3, 1], 5);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function subarraysDivByK(nums, k) {
-  const remCnt=new Array(k).fill(0); remCnt[0]=1; let sum=0, ans=0; for(const n of nums){ sum+=n; const r=((sum%k)+k)%k; ans+=remCnt[r]; remCnt[r]++; } return ans;
+  const remCnt = new Array(k).fill(0);
+  remCnt[0] = 1;
+  let sum = 0,
+    ans = 0;
+  for (const n of nums) {
+    sum += n;
+    const r = ((sum % k) + k) % k;
+    ans += remCnt[r];
+    remCnt[r]++;
+  }
+  return ans;
 }
 
 module.exports = { subarraysDivByK };
@@ -45,7 +56,7 @@ module.exports = { subarraysDivByK };
 - **Standard example case**
 
   ```js
-  return subarraysDivByK([4,5,0,-2,-3,1], 5);
+  return subarraysDivByK([4, 5, 0, -2, -3, 1], 5);
   ```
 
   Expected: `7`
@@ -61,7 +72,7 @@ module.exports = { subarraysDivByK };
 - **Edge/boundary case**
 
   ```js
-  return subarraysDivByK([0,0], 2);
+  return subarraysDivByK([0, 0], 2);
   ```
 
   Expected: `3`

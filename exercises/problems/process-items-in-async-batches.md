@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-batchAsync([1,2,3,4,5], 2, async x => x * 10);
+batchAsync([1, 2, 3, 4, 5], 2, async (x) => x * 10);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 async function batchAsync(items, size, fn) {
-  const out = []; for (let i=0;i<items.length;i+=size) { const part = await Promise.all(items.slice(i,i+size).map(fn)); out.push(...part); } return out;
+  const out = [];
+  for (let i = 0; i < items.length; i += size) {
+    const part = await Promise.all(items.slice(i, i + size).map(fn));
+    out.push(...part);
+  }
+  return out;
 }
 
 module.exports = { batchAsync };
@@ -50,7 +56,7 @@ module.exports = { batchAsync };
 - **Handles standard input case**
 
   ```js
-  return await batchAsync([1,2,3,4,5], 2, async x => x * 10);
+  return await batchAsync([1, 2, 3, 4, 5], 2, async (x) => x * 10);
   ```
 
   Expected: `[10,20,30,40,50]`
@@ -58,7 +64,7 @@ module.exports = { batchAsync };
 - **Handles alternate/edge case**
 
   ```js
-  return await batchAsync([], 2, async x => x);
+  return await batchAsync([], 2, async (x) => x);
   ```
 
   Expected: `[]`
@@ -66,7 +72,7 @@ module.exports = { batchAsync };
 - **Handles minimal/empty case**
 
   ```js
-  return await batchAsync([7], 5, async x => x + 1);
+  return await batchAsync([7], 5, async (x) => x + 1);
   ```
 
   Expected: `[8]`

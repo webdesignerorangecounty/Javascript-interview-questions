@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-partition([1,2,3,4], (x)=>x%2===0);
+partition([1, 2, 3, 4], (x) => x % 2 === 0);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function partition(arr, pred) {
-  const pass = [], fail = []; for (const x of arr) (pred(x) ? pass : fail).push(x); return [pass, fail];
+  const pass = [],
+    fail = [];
+  for (const x of arr) (pred(x) ? pass : fail).push(x);
+  return [pass, fail];
 }
 
 module.exports = { partition };
@@ -50,7 +54,7 @@ module.exports = { partition };
 - **Handles standard input case**
 
   ```js
-  return partition([1,2,3,4], (x)=>x%2===0);
+  return partition([1, 2, 3, 4], (x) => x % 2 === 0);
   ```
 
   Expected: `[[2,4],[1,3]]`
@@ -58,7 +62,7 @@ module.exports = { partition };
 - **Handles alternate/edge case**
 
   ```js
-  return partition([], ()=>true);
+  return partition([], () => true);
   ```
 
   Expected: `[[],[]]`
@@ -66,7 +70,7 @@ module.exports = { partition };
 - **Handles minimal/empty case**
 
   ```js
-  return partition([5,6], (x)=>x>10);
+  return partition([5, 6], (x) => x > 10);
   ```
 
   Expected: `[[],[5,6]]`

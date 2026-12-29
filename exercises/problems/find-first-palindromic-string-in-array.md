@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-firstPalindrome(['abc','car','ada','racecar','cool']);
+firstPalindrome(['abc', 'car', 'ada', 'racecar', 'cool']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function firstPalindrome(words) {
-  const isP=w=>{let l=0,r=w.length-1;while(l<r)if(w[l++]!==w[r--])return false;return true;}; return words.find(isP) || '';
+  const isP = (w) => {
+    let l = 0,
+      r = w.length - 1;
+    while (l < r) if (w[l++] !== w[r--]) return false;
+    return true;
+  };
+  return words.find(isP) || '';
 }
 
 module.exports = { firstPalindrome };
@@ -45,7 +52,7 @@ module.exports = { firstPalindrome };
 - **Standard example case**
 
   ```js
-  return firstPalindrome(['abc','car','ada','racecar','cool']);
+  return firstPalindrome(['abc', 'car', 'ada', 'racecar', 'cool']);
   ```
 
   Expected: `"ada"`
@@ -53,7 +60,7 @@ module.exports = { firstPalindrome };
 - **Alternate test case**
 
   ```js
-  return firstPalindrome(['def','ghi']);
+  return firstPalindrome(['def', 'ghi']);
   ```
 
   Expected: `""`

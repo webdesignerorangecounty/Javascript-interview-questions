@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-longestConsecutive([100,4,200,1,3,2]);
+longestConsecutive([100, 4, 200, 1, 3, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,20 @@ Expected output:
 
 ```js
 function longestConsecutive(nums) {
-  const set=new Set(nums); let best=0; for(const n of set){ if(!set.has(n-1)){ let cur=n, len=1; while(set.has(cur+1)){ cur++; len++; } best=Math.max(best, len); } } return best;
+  const set = new Set(nums);
+  let best = 0;
+  for (const n of set) {
+    if (!set.has(n - 1)) {
+      let cur = n,
+        len = 1;
+      while (set.has(cur + 1)) {
+        cur++;
+        len++;
+      }
+      best = Math.max(best, len);
+    }
+  }
+  return best;
 }
 
 module.exports = { longestConsecutive };
@@ -45,7 +59,7 @@ module.exports = { longestConsecutive };
 - **Standard example case**
 
   ```js
-  return longestConsecutive([100,4,200,1,3,2]);
+  return longestConsecutive([100, 4, 200, 1, 3, 2]);
   ```
 
   Expected: `4`
@@ -61,7 +75,7 @@ module.exports = { longestConsecutive };
 - **Edge/boundary case**
 
   ```js
-  return longestConsecutive([0,3,7,2,5,8,4,6,0,1]);
+  return longestConsecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]);
   ```
 
   Expected: `9`

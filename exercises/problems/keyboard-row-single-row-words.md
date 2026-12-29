@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findWordsRow(['Hello','Alaska','Dad','Peace']);
+findWordsRow(['Hello', 'Alaska', 'Dad', 'Peace']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function findWordsRow(words) {
-  const rows=[new Set('qwertyuiop'), new Set('asdfghjkl'), new Set('zxcvbnm')]; return words.filter(w=>{ const ls=[...w.toLowerCase()]; return rows.some(r=>ls.every(c=>r.has(c))); });
+  const rows = [new Set('qwertyuiop'), new Set('asdfghjkl'), new Set('zxcvbnm')];
+  return words.filter((w) => {
+    const ls = [...w.toLowerCase()];
+    return rows.some((r) => ls.every((c) => r.has(c)));
+  });
 }
 
 module.exports = { findWordsRow };
@@ -45,7 +50,7 @@ module.exports = { findWordsRow };
 - **Standard example case**
 
   ```js
-  return findWordsRow(['Hello','Alaska','Dad','Peace']);
+  return findWordsRow(['Hello', 'Alaska', 'Dad', 'Peace']);
   ```
 
   Expected: `["Alaska","Dad"]`
@@ -61,7 +66,7 @@ module.exports = { findWordsRow };
 - **Edge/boundary case**
 
   ```js
-  return findWordsRow(['adsdf','sfd']);
+  return findWordsRow(['adsdf', 'sfd']);
   ```
 
   Expected: `["adsdf","sfd"]`

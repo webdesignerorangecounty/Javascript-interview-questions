@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minCostClimbingStairs([10,15,20]);
+minCostClimbingStairs([10, 15, 20]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function minCostClimbingStairs(cost) {
-  let a=0,b=0; for(let i=2;i<=cost.length;i++){ const c=Math.min(b+cost[i-1], a+cost[i-2]); a=b; b=c; } return b;
+  let a = 0,
+    b = 0;
+  for (let i = 2; i <= cost.length; i++) {
+    const c = Math.min(b + cost[i - 1], a + cost[i - 2]);
+    a = b;
+    b = c;
+  }
+  return b;
 }
 
 module.exports = { minCostClimbingStairs };
@@ -45,7 +53,7 @@ module.exports = { minCostClimbingStairs };
 - **Standard example case**
 
   ```js
-  return minCostClimbingStairs([10,15,20]);
+  return minCostClimbingStairs([10, 15, 20]);
   ```
 
   Expected: `15`
@@ -53,7 +61,7 @@ module.exports = { minCostClimbingStairs };
 - **Alternate test case**
 
   ```js
-  return minCostClimbingStairs([1,100,1,1,1,100,1,1,100,1]);
+  return minCostClimbingStairs([1, 100, 1, 1, 1, 100, 1, 1, 100, 1]);
   ```
 
   Expected: `6`
@@ -61,7 +69,7 @@ module.exports = { minCostClimbingStairs };
 - **Edge/boundary case**
 
   ```js
-  return minCostClimbingStairs([5,10]);
+  return minCostClimbingStairs([5, 10]);
   ```
 
   Expected: `5`

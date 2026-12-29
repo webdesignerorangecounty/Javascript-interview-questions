@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[minSetSize([3,3,3,3,5,5,5,2,2,7]), minSetSize([7,7,7,7,7,7])];
+[minSetSize([3, 3, 3, 3, 5, 5, 5, 2, 2, 7]), minSetSize([7, 7, 7, 7, 7, 7])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function minSetSize(arr) {
-  const m=new Map(); for(const x of arr) m.set(x,(m.get(x)||0)+1); const freqs=[...m.values()].sort((a,b)=>b-a); let removed=0, cnt=0; for(const f of freqs){ removed+=f; cnt++; if(removed>=arr.length/2) return cnt; } return cnt;
+  const m = new Map();
+  for (const x of arr) m.set(x, (m.get(x) || 0) + 1);
+  const freqs = [...m.values()].sort((a, b) => b - a);
+  let removed = 0,
+    cnt = 0;
+  for (const f of freqs) {
+    removed += f;
+    cnt++;
+    if (removed >= arr.length / 2) return cnt;
+  }
+  return cnt;
 }
 
 module.exports = { minSetSize };
@@ -45,7 +56,10 @@ module.exports = { minSetSize };
 - **Standard example case**
 
   ```js
-  return [minSetSize([3,3,3,3,5,5,5,2,2,7]), minSetSize([7,7,7,7,7,7])];
+  return [
+    minSetSize([3, 3, 3, 3, 5, 5, 5, 2, 2, 7]),
+    minSetSize([7, 7, 7, 7, 7, 7]),
+  ];
   ```
 
   Expected: `[2,1]`
@@ -53,7 +67,7 @@ module.exports = { minSetSize };
 - **Alternate test case**
 
   ```js
-  return minSetSize([1,2]);
+  return minSetSize([1, 2]);
   ```
 
   Expected: `1`
@@ -61,7 +75,7 @@ module.exports = { minSetSize };
 - **Edge/boundary case**
 
   ```js
-  return minSetSize([1,9,2,8]);
+  return minSetSize([1, 9, 2, 8]);
   ```
 
   Expected: `2`

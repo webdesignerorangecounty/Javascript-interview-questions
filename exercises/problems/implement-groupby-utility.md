@@ -28,8 +28,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-Object.keys(groupBy([{t:'a',v:1},{t:'b',v:2},{t:'a',v:3}], 't')).length;
+Object.keys(
+  groupBy(
+    [
+      { t: 'a', v: 1 },
+      { t: 'b', v: 2 },
+      { t: 'a', v: 3 },
+    ],
+    't'
+  )
+).length;
 ```
+
 Expected output:
 
 ```text
@@ -56,7 +66,16 @@ module.exports = { groupBy };
 - **Handles standard input case**
 
   ```js
-  return Object.keys(groupBy([{t:'a',v:1},{t:'b',v:2},{t:'a',v:3}], 't')).length;
+  return Object.keys(
+    groupBy(
+      [
+        { t: 'a', v: 1 },
+        { t: 'b', v: 2 },
+        { t: 'a', v: 3 },
+      ],
+      't'
+    )
+  ).length;
   ```
 
   Expected: `2`
@@ -64,7 +83,7 @@ module.exports = { groupBy };
 - **Handles alternate/edge case**
 
   ```js
-  return groupBy([{a:1},{a:2},{a:1}], (x)=>x.a)[1].length;
+  return groupBy([{ a: 1 }, { a: 2 }, { a: 1 }], (x) => x.a)[1].length;
   ```
 
   Expected: `2`
@@ -80,7 +99,12 @@ module.exports = { groupBy };
 - **Additional boundary regression**
 
   ```js
-  const result=groupBy(['__proto__','constructor','__proto__'],v=>v); return [result.__proto__.length,result.constructor.length,Object.getPrototypeOf(result)===null];
+  const result = groupBy(['__proto__', 'constructor', '__proto__'], (v) => v);
+  return [
+    result.__proto__.length,
+    result.constructor.length,
+    Object.getPrototypeOf(result) === null,
+  ];
   ```
 
   Expected: `[2,1,true]`

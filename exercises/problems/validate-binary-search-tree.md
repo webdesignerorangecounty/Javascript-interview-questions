@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-isValidBST({val:2,left:{val:1},right:{val:3}});
+isValidBST({ val: 2, left: { val: 1 }, right: { val: 3 } });
 ```
+
 Expected output:
 
 ```text
@@ -33,8 +34,12 @@ true
 ## Full sample solution
 
 ```js
-function isValidBST(root, min=-Infinity, max=Infinity) {
-  if(!root) return true; if(root.val<=min||root.val>=max) return false; return isValidBST(root.left, min, root.val) && isValidBST(root.right, root.val, max);
+function isValidBST(root, min = -Infinity, max = Infinity) {
+  if (!root) return true;
+  if (root.val <= min || root.val >= max) return false;
+  return (
+    isValidBST(root.left, min, root.val) && isValidBST(root.right, root.val, max)
+  );
 }
 
 module.exports = { isValidBST };
@@ -45,7 +50,7 @@ module.exports = { isValidBST };
 - **Standard example case**
 
   ```js
-  return isValidBST({val:2,left:{val:1},right:{val:3}});
+  return isValidBST({ val: 2, left: { val: 1 }, right: { val: 3 } });
   ```
 
   Expected: `true`
@@ -53,7 +58,11 @@ module.exports = { isValidBST };
 - **Alternate test case**
 
   ```js
-  return isValidBST({val:5,left:{val:1},right:{val:4,left:{val:3},right:{val:6}}});
+  return isValidBST({
+    val: 5,
+    left: { val: 1 },
+    right: { val: 4, left: { val: 3 }, right: { val: 6 } },
+  });
   ```
 
   Expected: `false`

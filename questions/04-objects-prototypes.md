@@ -95,7 +95,9 @@ Level: Beginner
 **Runnable illustration — Own keys versus inherited keys**
 
 ```js
-const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 1 });
+o.y = 2;
+return [Object.keys(o), 'x' in o, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:**
@@ -127,7 +129,9 @@ Level: Intermediate
 **Runnable illustration — Own keys versus inherited keys**
 
 ```js
-const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 1 });
+o.y = 2;
+return [Object.keys(o), 'x' in o, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:**
@@ -195,7 +199,9 @@ Level: Intermediate
 **Runnable illustration — Object property descriptor flags**
 
 ```js
-const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
+const o = {};
+Object.defineProperty(o, 'n', { value: 2 });
+return [Object.keys(o), Object.getOwnPropertyDescriptor(o, 'n').writable];
 ```
 
 **Expected JSON:**
@@ -263,7 +269,9 @@ Level: Intermediate
 **Runnable illustration — Freeze shallow mutation**
 
 ```js
-const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+const a = Object.freeze({ nested: { x: 1 } });
+a.nested.x = 9;
+return [Object.isFrozen(a), a.nested.x];
 ```
 
 **Expected JSON:**
@@ -313,7 +321,14 @@ Level: Intermediate
 **Runnable illustration — Assign invokes a setter**
 
 ```js
-let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
+let seen = [];
+const target = {
+  set n(v) {
+    seen.push(v);
+  },
+};
+Object.assign(target, { n: 6 });
+return seen;
 ```
 
 **Expected JSON:**
@@ -345,7 +360,14 @@ Level: Intermediate
 **Runnable illustration — Spread converts getter to data property**
 
 ```js
-let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
+let count = 0;
+const src = {
+  get n() {
+    return ++count;
+  },
+};
+const dst = { ...src };
+return [dst.n, dst.n, count];
 ```
 
 **Expected JSON:**
@@ -395,7 +417,10 @@ Level: Intermediate
 **Runnable illustration — Structured graph clone**
 
 ```js
-const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
+const o = { x: 1 };
+o.self = o;
+const c = structuredClone(o);
+return [c !== o, c.self === c, c.x];
 ```
 
 **Expected JSON:**
@@ -427,7 +452,9 @@ Level: Advanced
 **Runnable illustration — ArrayBuffer transfer detaches**
 
 ```js
-const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
+const b = new ArrayBuffer(4);
+const c = structuredClone(b, { transfer: [b] });
+return [b.byteLength, c.byteLength];
 ```
 
 **Expected JSON:**
@@ -459,7 +486,8 @@ Level: Intermediate
 **Runnable illustration — Object integer-like key ordering**
 
 ```js
-const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
+const o = { z: 0, 10: 1, 2: 2, a: 3 };
+return Object.keys(o);
 ```
 
 **Expected JSON:**
@@ -491,7 +519,13 @@ Level: Intermediate
 **Runnable illustration — Symbol property enumeration**
 
 ```js
-const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
+const s = Symbol('k'),
+  o = { [s]: 4, a: 2 };
+return [
+  Object.keys(o),
+  Reflect.ownKeys(o).length,
+  Object.getOwnPropertySymbols(o).length,
+];
 ```
 
 **Expected JSON:**

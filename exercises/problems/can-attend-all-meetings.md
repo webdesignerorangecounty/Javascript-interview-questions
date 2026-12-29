@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-canAttendMeetings([[0,30],[5,10],[15,20]]);
+canAttendMeetings([
+  [0, 30],
+  [5, 10],
+  [15, 20],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,9 @@ false
 
 ```js
 function canAttendMeetings(intervals) {
-  const s=[...intervals].sort((a,b)=>a[0]-b[0]); for(let i=1;i<s.length;i++) if(s[i][0]<s[i-1][1]) return false; return true;
+  const s = [...intervals].sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < s.length; i++) if (s[i][0] < s[i - 1][1]) return false;
+  return true;
 }
 
 module.exports = { canAttendMeetings };
@@ -45,7 +52,11 @@ module.exports = { canAttendMeetings };
 - **Standard example case**
 
   ```js
-  return canAttendMeetings([[0,30],[5,10],[15,20]]);
+  return canAttendMeetings([
+    [0, 30],
+    [5, 10],
+    [15, 20],
+  ]);
   ```
 
   Expected: `false`
@@ -53,7 +64,10 @@ module.exports = { canAttendMeetings };
 - **Alternate test case**
 
   ```js
-  return canAttendMeetings([[7,10],[2,4]]);
+  return canAttendMeetings([
+    [7, 10],
+    [2, 4],
+  ]);
   ```
 
   Expected: `true`

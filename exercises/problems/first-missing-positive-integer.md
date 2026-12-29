@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-firstMissingPositive([3,4,-1,1]);
+firstMissingPositive([3, 4, -1, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function firstMissingPositive(nums) {
-  const n=nums.length; for(let i=0;i<n;i++) while(nums[i]>0&&nums[i]<=n&&nums[nums[i]-1]!==nums[i]){ const j=nums[i]-1; [nums[i],nums[j]]=[nums[j],nums[i]]; } for(let i=0;i<n;i++) if(nums[i]!==i+1) return i+1; return n+1;
+  const n = nums.length;
+  for (let i = 0; i < n; i++)
+    while (nums[i] > 0 && nums[i] <= n && nums[nums[i] - 1] !== nums[i]) {
+      const j = nums[i] - 1;
+      [nums[i], nums[j]] = [nums[j], nums[i]];
+    }
+  for (let i = 0; i < n; i++) if (nums[i] !== i + 1) return i + 1;
+  return n + 1;
 }
 
 module.exports = { firstMissingPositive };
@@ -45,7 +53,7 @@ module.exports = { firstMissingPositive };
 - **Standard example case**
 
   ```js
-  return firstMissingPositive([3,4,-1,1]);
+  return firstMissingPositive([3, 4, -1, 1]);
   ```
 
   Expected: `2`
@@ -53,7 +61,7 @@ module.exports = { firstMissingPositive };
 - **Alternate test case**
 
   ```js
-  return firstMissingPositive([1,2,0]);
+  return firstMissingPositive([1, 2, 0]);
   ```
 
   Expected: `3`
@@ -61,7 +69,7 @@ module.exports = { firstMissingPositive };
 - **Edge/boundary case**
 
   ```js
-  return firstMissingPositive([7,8,9]);
+  return firstMissingPositive([7, 8, 9]);
   ```
 
   Expected: `1`

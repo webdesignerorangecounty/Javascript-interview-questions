@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sortBy([{n:3},{n:1},{n:2}], 'n').map(x=>x.n);
+sortBy([{ n: 3 }, { n: 1 }, { n: 2 }], 'n').map((x) => x.n);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +51,7 @@ module.exports = { sortBy };
 - **Handles standard input case**
 
   ```js
-  return sortBy([{n:3},{n:1},{n:2}], 'n').map(x=>x.n);
+  return sortBy([{ n: 3 }, { n: 1 }, { n: 2 }], 'n').map((x) => x.n);
   ```
 
   Expected: `[1,2,3]`
@@ -58,7 +59,7 @@ module.exports = { sortBy };
 - **Handles alternate/edge case**
 
   ```js
-  return sortBy([{s:'b'},{s:'a'}], 's').map(x=>x.s);
+  return sortBy([{ s: 'b' }, { s: 'a' }], 's').map((x) => x.s);
   ```
 
   Expected: `["a","b"]`

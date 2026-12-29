@@ -87,7 +87,14 @@ Level: Intermediate
 **Illustration:** Private fields inherited methods
 
 ```js
-class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
+class A {
+  #x = 7;
+  get() {
+    return this.#x;
+  }
+}
+class B extends A {}
+return new B().get();
 ```
 
 **Expected JSON:** 7
@@ -135,7 +142,14 @@ Level: Intermediate
 **Illustration:** Static field initialization count
 
 ```js
-let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
+let n = 0;
+class Box {
+  static total = ++n;
+  value = ++n;
+}
+const a = new Box(),
+  b = new Box();
+return [Box.total, a.value, b.value];
 ```
 
 **Expected JSON:** [1,2,3]
@@ -153,7 +167,18 @@ Level: Advanced
 **Illustration:** Subclass method receiver
 
 ```js
-class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
+class A {
+  show() {
+    return this.label;
+  }
+}
+class B extends A {
+  label = 'B';
+  show() {
+    return super.show() + '!';
+  }
+}
+return new B().show();
 ```
 
 **Expected JSON:** "B!"

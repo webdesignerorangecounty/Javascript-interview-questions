@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [cToF(0), cToF(100)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,7 @@ Expected output:
 
 ```js
 function cToF(c) {
-  return Number(((c * 9/5) + 32).toFixed(2));
+  return Number(((c * 9) / 5 + 32).toFixed(2));
 }
 
 module.exports = { cToF };

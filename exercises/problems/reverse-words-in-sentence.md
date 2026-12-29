@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 reverseWords('  learn  mern stack  ');
 ```
+
 Expected output:
 
 ```text

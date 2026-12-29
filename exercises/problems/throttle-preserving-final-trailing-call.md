@@ -27,8 +27,15 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const out=[]; const t = throttleTrailing(x=>out.push(x), 30); t(1); t(2); t(3); await new Promise(r=>setTimeout(r, 70)); return out;
+const out = [];
+const t = throttleTrailing((x) => out.push(x), 30);
+t(1);
+t(2);
+t(3);
+await new Promise((r) => setTimeout(r, 70));
+return out;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +46,23 @@ Expected output:
 
 ```js
 function throttleTrailing(fn, ms) {
-  let wait=false, queued=null; return function(...args){ if(!wait){ fn.apply(this,args); wait=true; const step=()=>{ if(queued){ const a=queued; queued=null; fn.apply(this,a); setTimeout(step, ms); } else wait=false; }; setTimeout(step, ms); } else queued=args; };
+  let wait = false,
+    queued = null;
+  return function (...args) {
+    if (!wait) {
+      fn.apply(this, args);
+      wait = true;
+      const step = () => {
+        if (queued) {
+          const a = queued;
+          queued = null;
+          fn.apply(this, a);
+          setTimeout(step, ms);
+        } else wait = false;
+      };
+      setTimeout(step, ms);
+    } else queued = args;
+  };
 }
 
 module.exports = { throttleTrailing };
@@ -50,7 +73,13 @@ module.exports = { throttleTrailing };
 - **Handles standard input case**
 
   ```js
-  const out=[]; const t = throttleTrailing(x=>out.push(x), 30); t(1); t(2); t(3); await new Promise(r=>setTimeout(r, 70)); return out;
+  const out = [];
+  const t = throttleTrailing((x) => out.push(x), 30);
+  t(1);
+  t(2);
+  t(3);
+  await new Promise((r) => setTimeout(r, 70));
+  return out;
   ```
 
   Expected: `[1,3]`
@@ -58,7 +87,10 @@ module.exports = { throttleTrailing };
 - **Handles alternate/edge case**
 
   ```js
-  const out=[]; const t = throttleTrailing(x=>out.push(x), 20); t('a'); return out;
+  const out = [];
+  const t = throttleTrailing((x) => out.push(x), 20);
+  t('a');
+  return out;
   ```
 
   Expected: `["a"]`
@@ -66,7 +98,12 @@ module.exports = { throttleTrailing };
 - **Handles minimal/empty case**
 
   ```js
-  const out=[]; const t = throttleTrailing(x=>out.push(x), 20); t(5); await new Promise(r=>setTimeout(r,45)); t(6); return out;
+  const out = [];
+  const t = throttleTrailing((x) => out.push(x), 20);
+  t(5);
+  await new Promise((r) => setTimeout(r, 45));
+  t(6);
+  return out;
   ```
 
   Expected: `[5,6]`

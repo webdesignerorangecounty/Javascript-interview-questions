@@ -27,8 +27,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const o = deepFreeze({a:{b:1}}); return [Object.isFrozen(o), Object.isFrozen(o.a)];
+const o = deepFreeze({ a: { b: 1 } });
+return [Object.isFrozen(o), Object.isFrozen(o.a)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +41,11 @@ Expected output:
 
 ```js
 function deepFreeze(obj) {
-  if (obj && typeof obj === 'object') { Object.freeze(obj); for (const v of Object.values(obj)) deepFreeze(v); } return obj;
+  if (obj && typeof obj === 'object') {
+    Object.freeze(obj);
+    for (const v of Object.values(obj)) deepFreeze(v);
+  }
+  return obj;
 }
 
 module.exports = { deepFreeze };
@@ -50,7 +56,8 @@ module.exports = { deepFreeze };
 - **Handles standard input case**
 
   ```js
-  const o = deepFreeze({a:{b:1}}); return [Object.isFrozen(o), Object.isFrozen(o.a)];
+  const o = deepFreeze({ a: { b: 1 } });
+  return [Object.isFrozen(o), Object.isFrozen(o.a)];
   ```
 
   Expected: `[true,true]`
@@ -66,7 +73,7 @@ module.exports = { deepFreeze };
 - **Handles minimal/empty case**
 
   ```js
-  return Object.isFrozen(deepFreeze([1,2]));
+  return Object.isFrozen(deepFreeze([1, 2]));
   ```
 
   Expected: `true`

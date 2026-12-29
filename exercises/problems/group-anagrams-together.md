@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-groupAnagrams(['eat','tea','tan','ate','nat','bat']).length;
+groupAnagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']).length;
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function groupAnagrams(strs) {
-  const map=new Map(); for(const s of strs){ const k=s.split('').sort().join(''); if(!map.has(k)) map.set(k,[]); map.get(k).push(s); } return Array.from(map.values());
+  const map = new Map();
+  for (const s of strs) {
+    const k = s.split('').sort().join('');
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(s);
+  }
+  return Array.from(map.values());
 }
 
 module.exports = { groupAnagrams };
@@ -45,7 +52,7 @@ module.exports = { groupAnagrams };
 - **Standard example case**
 
   ```js
-  return groupAnagrams(['eat','tea','tan','ate','nat','bat']).length;
+  return groupAnagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']).length;
   ```
 
   Expected: `3`

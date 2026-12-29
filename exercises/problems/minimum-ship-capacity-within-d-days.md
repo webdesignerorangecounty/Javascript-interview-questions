@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-shipWithinDays([1,2,3,4,5,6,7,8,9,10], 5);
+shipWithinDays([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,23 @@ Expected output:
 
 ```js
 function shipWithinDays(weights, days) {
-  let l=Math.max(...weights), r=weights.reduce((a,b)=>a+b,0); while(l<r){ const m=(l+r)>>1; let d=1, cur=0; for(const w of weights){ if(cur+w>m){ d++; cur=0; } cur+=w; } if(d<=days) r=m; else l=m+1; } return l;
+  let l = Math.max(...weights),
+    r = weights.reduce((a, b) => a + b, 0);
+  while (l < r) {
+    const m = (l + r) >> 1;
+    let d = 1,
+      cur = 0;
+    for (const w of weights) {
+      if (cur + w > m) {
+        d++;
+        cur = 0;
+      }
+      cur += w;
+    }
+    if (d <= days) r = m;
+    else l = m + 1;
+  }
+  return l;
 }
 
 module.exports = { shipWithinDays };
@@ -45,7 +62,7 @@ module.exports = { shipWithinDays };
 - **Standard example case**
 
   ```js
-  return shipWithinDays([1,2,3,4,5,6,7,8,9,10], 5);
+  return shipWithinDays([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5);
   ```
 
   Expected: `15`
@@ -53,7 +70,7 @@ module.exports = { shipWithinDays };
 - **Alternate test case**
 
   ```js
-  return shipWithinDays([3,2,2,4,1,4], 3);
+  return shipWithinDays([3, 2, 2, 4, 1, 4], 3);
   ```
 
   Expected: `6`
@@ -61,7 +78,7 @@ module.exports = { shipWithinDays };
 - **Edge/boundary case**
 
   ```js
-  return shipWithinDays([1,2,3], 3);
+  return shipWithinDays([1, 2, 3], 3);
   ```
 
   Expected: `3`

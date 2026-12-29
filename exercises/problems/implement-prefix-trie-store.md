@@ -27,8 +27,11 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const t = createTrie(); t.insert('react'); return [t.startsWith('re'), t.has('re'), t.has('react')];
+const t = createTrie();
+t.insert('react');
+return [t.startsWith('re'), t.has('re'), t.has('react')];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +42,33 @@ Expected output:
 
 ```js
 function createTrie() {
-  const root = {}; return { insert(w){ let n=root; for(const c of w){ n[c]||={}; n=n[c]; } n.$=true; }, startsWith(p){ let n=root; for(const c of p){ if(!n[c]) return false; n=n[c]; } return true; }, has(w){ let n=root; for(const c of w){ if(!n[c]) return false; n=n[c]; } return !!n.$; } };
+  const root = {};
+  return {
+    insert(w) {
+      let n = root;
+      for (const c of w) {
+        n[c] ||= {};
+        n = n[c];
+      }
+      n.$ = true;
+    },
+    startsWith(p) {
+      let n = root;
+      for (const c of p) {
+        if (!n[c]) return false;
+        n = n[c];
+      }
+      return true;
+    },
+    has(w) {
+      let n = root;
+      for (const c of w) {
+        if (!n[c]) return false;
+        n = n[c];
+      }
+      return !!n.$;
+    },
+  };
 }
 
 module.exports = { createTrie };
@@ -50,7 +79,9 @@ module.exports = { createTrie };
 - **Handles standard input case**
 
   ```js
-  const t = createTrie(); t.insert('react'); return [t.startsWith('re'), t.has('re'), t.has('react')];
+  const t = createTrie();
+  t.insert('react');
+  return [t.startsWith('re'), t.has('re'), t.has('react')];
   ```
 
   Expected: `[true,false,true]`
@@ -58,7 +89,8 @@ module.exports = { createTrie };
 - **Handles alternate/edge case**
 
   ```js
-  const t = createTrie(); return t.startsWith('a');
+  const t = createTrie();
+  return t.startsWith('a');
   ```
 
   Expected: `false`
@@ -66,7 +98,9 @@ module.exports = { createTrie };
 - **Handles minimal/empty case**
 
   ```js
-  const t = createTrie(); t.insert('go'); return t.has('go');
+  const t = createTrie();
+  t.insert('go');
+  return t.has('go');
   ```
 
   Expected: `true`

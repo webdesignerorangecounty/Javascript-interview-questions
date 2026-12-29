@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-containsDuplicate([1,2,3,1]);
+containsDuplicate([1, 2, 3, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -45,7 +46,7 @@ module.exports = { containsDuplicate };
 - **Standard example case**
 
   ```js
-  return containsDuplicate([1,2,3,1]);
+  return containsDuplicate([1, 2, 3, 1]);
   ```
 
   Expected: `true`
@@ -53,7 +54,7 @@ module.exports = { containsDuplicate };
 - **Alternate test case**
 
   ```js
-  return containsDuplicate([1,2,3,4]);
+  return containsDuplicate([1, 2, 3, 4]);
   ```
 
   Expected: `false`

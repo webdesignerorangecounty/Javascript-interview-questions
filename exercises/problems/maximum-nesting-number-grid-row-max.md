@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-deleteGreatestValue([[1,2,4],[3,3,1]]);
+deleteGreatestValue([
+  [1, 2, 4],
+  [3, 3, 1],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +38,11 @@ Expected output:
 
 ```js
 function deleteGreatestValue(grid) {
-  const rows=grid.map(r=>[...r].sort((a,b)=>a-b)); let ans=0; for(let c=0;c<rows[0].length;c++) ans+=Math.max(...rows.map(r=>r[c])); return ans;
+  const rows = grid.map((r) => [...r].sort((a, b) => a - b));
+  let ans = 0;
+  for (let c = 0; c < rows[0].length; c++)
+    ans += Math.max(...rows.map((r) => r[c]));
+  return ans;
 }
 
 module.exports = { deleteGreatestValue };
@@ -45,7 +53,10 @@ module.exports = { deleteGreatestValue };
 - **Standard example case**
 
   ```js
-  return deleteGreatestValue([[1,2,4],[3,3,1]]);
+  return deleteGreatestValue([
+    [1, 2, 4],
+    [3, 3, 1],
+  ]);
   ```
 
   Expected: `8`
@@ -61,7 +72,10 @@ module.exports = { deleteGreatestValue };
 - **Edge/boundary case**
 
   ```js
-  return deleteGreatestValue([[1,2],[2,1]]);
+  return deleteGreatestValue([
+    [1, 2],
+    [2, 1],
+  ]);
   ```
 
   Expected: `3`

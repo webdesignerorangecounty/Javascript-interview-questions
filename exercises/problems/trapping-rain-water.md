@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-trap([0,1,0,2,1,0,1,3,2,1,2,1]);
+trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,21 @@ Expected output:
 
 ```js
 function trap(height) {
-  let l=0, r=height.length-1, lMax=0, rMax=0, water=0; while(l<r){ if(height[l]<height[r]){ lMax=Math.max(lMax,height[l]); water+=lMax-height[l++]; } else { rMax=Math.max(rMax,height[r]); water+=rMax-height[r--]; } } return water;
+  let l = 0,
+    r = height.length - 1,
+    lMax = 0,
+    rMax = 0,
+    water = 0;
+  while (l < r) {
+    if (height[l] < height[r]) {
+      lMax = Math.max(lMax, height[l]);
+      water += lMax - height[l++];
+    } else {
+      rMax = Math.max(rMax, height[r]);
+      water += rMax - height[r--];
+    }
+  }
+  return water;
 }
 
 module.exports = { trap };
@@ -45,7 +60,7 @@ module.exports = { trap };
 - **Standard example case**
 
   ```js
-  return trap([0,1,0,2,1,0,1,3,2,1,2,1]);
+  return trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]);
   ```
 
   Expected: `6`
@@ -53,7 +68,7 @@ module.exports = { trap };
 - **Alternate test case**
 
   ```js
-  return trap([4,2,0,3,2,5]);
+  return trap([4, 2, 0, 3, 2, 5]);
   ```
 
   Expected: `9`

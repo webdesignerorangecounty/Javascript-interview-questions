@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findTheDistanceValue([4,5,8], [10,9,1,8], 2);
+findTheDistanceValue([4, 5, 8], [10, 9, 1, 8], 2);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,7 @@ Expected output:
 
 ```js
 function findTheDistanceValue(a, b, d) {
-  return a.filter(x => b.every(y => Math.abs(x - y) > d)).length;
+  return a.filter((x) => b.every((y) => Math.abs(x - y) > d)).length;
 }
 
 module.exports = { findTheDistanceValue };
@@ -45,7 +46,7 @@ module.exports = { findTheDistanceValue };
 - **Standard example case**
 
   ```js
-  return findTheDistanceValue([4,5,8], [10,9,1,8], 2);
+  return findTheDistanceValue([4, 5, 8], [10, 9, 1, 8], 2);
   ```
 
   Expected: `2`
@@ -53,7 +54,7 @@ module.exports = { findTheDistanceValue };
 - **Alternate test case**
 
   ```js
-  return findTheDistanceValue([1,4,2,3], [-4,-3,6,10,20,30], 3);
+  return findTheDistanceValue([1, 4, 2, 3], [-4, -3, 6, 10, 20, 30], 3);
   ```
 
   Expected: `2`

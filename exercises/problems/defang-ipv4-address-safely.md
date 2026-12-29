@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 defangIPaddr('1.1.1.1');
 ```
+
 Expected output:
 
 ```text

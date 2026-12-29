@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const t = throttle(fn, 100); t(1); t(2); t(3);
+const t = throttle(fn, 100);
+t(1);
+t(2);
+t(3);
 ```
+
 Expected output:
 
 ```text
@@ -59,7 +63,13 @@ module.exports = { throttle };
 - **Executes leading call immediately and drops bursts**
 
   ```js
-  const res = []; const t = throttle((v) => res.push(v), 40); t(1); t(2); t(3); await new Promise(r => setTimeout(r, 20)); return res;
+  const res = [];
+  const t = throttle((v) => res.push(v), 40);
+  t(1);
+  t(2);
+  t(3);
+  await new Promise((r) => setTimeout(r, 20));
+  return res;
   ```
 
   Expected: `[1]`
@@ -67,7 +77,12 @@ module.exports = { throttle };
 - **Runs again once limit elapses**
 
   ```js
-  const res = []; const t = throttle((v) => res.push(v), 30); t('a'); await new Promise(r => setTimeout(r, 50)); t('b'); return res;
+  const res = [];
+  const t = throttle((v) => res.push(v), 30);
+  t('a');
+  await new Promise((r) => setTimeout(r, 50));
+  t('b');
+  return res;
   ```
 
   Expected: `["a","b"]`
@@ -75,7 +90,15 @@ module.exports = { throttle };
 - **Preserves `this` context**
 
   ```js
-  const o = { k: 7, out: 0, fn: throttle(function(m){ this.out = this.k * m; }, 30) }; o.fn(3); return o.out;
+  const o = {
+    k: 7,
+    out: 0,
+    fn: throttle(function (m) {
+      this.out = this.k * m;
+    }, 30),
+  };
+  o.fn(3);
+  return o.out;
   ```
 
   Expected: `21`

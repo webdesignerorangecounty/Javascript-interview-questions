@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[largestPerimeter([2,1,2]), largestPerimeter([1,2,1,10])];
+[largestPerimeter([2, 1, 2]), largestPerimeter([1, 2, 1, 10])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function largestPerimeter(nums) {
-  const s=[...nums].sort((a,b)=>b-a); for(let i=0;i<s.length-2;i++) if(s[i]<s[i+1]+s[i+2]) return s[i]+s[i+1]+s[i+2]; return 0;
+  const s = [...nums].sort((a, b) => b - a);
+  for (let i = 0; i < s.length - 2; i++)
+    if (s[i] < s[i + 1] + s[i + 2]) return s[i] + s[i + 1] + s[i + 2];
+  return 0;
 }
 
 module.exports = { largestPerimeter };
@@ -45,7 +49,7 @@ module.exports = { largestPerimeter };
 - **Standard example case**
 
   ```js
-  return [largestPerimeter([2,1,2]), largestPerimeter([1,2,1,10])];
+  return [largestPerimeter([2, 1, 2]), largestPerimeter([1, 2, 1, 10])];
   ```
 
   Expected: `[5,0]`
@@ -53,7 +57,7 @@ module.exports = { largestPerimeter };
 - **Alternate test case**
 
   ```js
-  return largestPerimeter([3,6,2,3]);
+  return largestPerimeter([3, 6, 2, 3]);
   ```
 
   Expected: `8`
@@ -61,7 +65,7 @@ module.exports = { largestPerimeter };
 - **Edge/boundary case**
 
   ```js
-  return largestPerimeter([1,1,2]);
+  return largestPerimeter([1, 1, 2]);
   ```
 
   Expected: `0`

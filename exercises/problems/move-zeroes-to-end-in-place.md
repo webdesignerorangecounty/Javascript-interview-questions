@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-moveZeroes([0,1,0,3,12]);
+moveZeroes([0, 1, 0, 3, 12]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function moveZeroes(nums) {
-  let w=0; for(let i=0;i<nums.length;i++) if(nums[i]!==0) nums[w++]=nums[i]; while(w<nums.length) nums[w++]=0; return nums;
+  let w = 0;
+  for (let i = 0; i < nums.length; i++) if (nums[i] !== 0) nums[w++] = nums[i];
+  while (w < nums.length) nums[w++] = 0;
+  return nums;
 }
 
 module.exports = { moveZeroes };
@@ -45,7 +49,7 @@ module.exports = { moveZeroes };
 - **Standard example case**
 
   ```js
-  return moveZeroes([0,1,0,3,12]);
+  return moveZeroes([0, 1, 0, 3, 12]);
   ```
 
   Expected: `[1,3,12,0,0]`
@@ -61,7 +65,7 @@ module.exports = { moveZeroes };
 - **Edge/boundary case**
 
   ```js
-  return moveZeroes([1,2]);
+  return moveZeroes([1, 2]);
   ```
 
   Expected: `[1,2]`

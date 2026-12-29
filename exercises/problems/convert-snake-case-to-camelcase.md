@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 toCamelCase('user_first_name');
 ```
+
 Expected output:
 
 ```text

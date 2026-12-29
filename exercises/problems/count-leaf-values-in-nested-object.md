@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countLeaves({a:1, b:{c:2, d:[3,4]}});
+countLeaves({ a: 1, b: { c: 2, d: [3, 4] } });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function countLeaves(obj) {
-  if (obj === null || typeof obj !== 'object') return 1; let sum = 0; for (const v of Object.values(obj)) sum += countLeaves(v); return sum;
+  if (obj === null || typeof obj !== 'object') return 1;
+  let sum = 0;
+  for (const v of Object.values(obj)) sum += countLeaves(v);
+  return sum;
 }
 
 module.exports = { countLeaves };
@@ -50,7 +54,7 @@ module.exports = { countLeaves };
 - **Handles standard input case**
 
   ```js
-  return countLeaves({a:1, b:{c:2, d:[3,4]}});
+  return countLeaves({ a: 1, b: { c: 2, d: [3, 4] } });
   ```
 
   Expected: `4`
@@ -58,7 +62,7 @@ module.exports = { countLeaves };
 - **Handles alternate/edge case**
 
   ```js
-  return countLeaves({x:null});
+  return countLeaves({ x: null });
   ```
 
   Expected: `1`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-canJump([2,3,1,1,4]);
+canJump([2, 3, 1, 1, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,12 @@ true
 
 ```js
 function canJump(nums) {
-  let reach=0; for(let i=0;i<nums.length;i++){ if(i>reach) return false; reach=Math.max(reach, i+nums[i]); } return true;
+  let reach = 0;
+  for (let i = 0; i < nums.length; i++) {
+    if (i > reach) return false;
+    reach = Math.max(reach, i + nums[i]);
+  }
+  return true;
 }
 
 module.exports = { canJump };
@@ -45,7 +51,7 @@ module.exports = { canJump };
 - **Standard example case**
 
   ```js
-  return canJump([2,3,1,1,4]);
+  return canJump([2, 3, 1, 1, 4]);
   ```
 
   Expected: `true`
@@ -53,7 +59,7 @@ module.exports = { canJump };
 - **Alternate test case**
 
   ```js
-  return canJump([3,2,1,0,4]);
+  return canJump([3, 2, 1, 0, 4]);
   ```
 
   Expected: `false`

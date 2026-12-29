@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[mergeAlternately('abc','pqr'), mergeAlternately('ab','pqrs')];
+[mergeAlternately('abc', 'pqr'), mergeAlternately('ab', 'pqrs')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function mergeAlternately(w1, w2) {
-  let out='', n=Math.max(w1.length,w2.length); for(let i=0;i<n;i++){ if(i<w1.length) out+=w1[i]; if(i<w2.length) out+=w2[i]; } return out;
+  let out = '',
+    n = Math.max(w1.length, w2.length);
+  for (let i = 0; i < n; i++) {
+    if (i < w1.length) out += w1[i];
+    if (i < w2.length) out += w2[i];
+  }
+  return out;
 }
 
 module.exports = { mergeAlternately };
@@ -45,7 +52,7 @@ module.exports = { mergeAlternately };
 - **Standard example case**
 
   ```js
-  return [mergeAlternately('abc','pqr'), mergeAlternately('ab','pqrs')];
+  return [mergeAlternately('abc', 'pqr'), mergeAlternately('ab', 'pqrs')];
   ```
 
   Expected: `["apbqcr","apbqrs"]`
@@ -53,7 +60,7 @@ module.exports = { mergeAlternately };
 - **Alternate test case**
 
   ```js
-  return mergeAlternately('abcd','pq');
+  return mergeAlternately('abcd', 'pq');
   ```
 
   Expected: `"apbqcd"`
@@ -61,7 +68,7 @@ module.exports = { mergeAlternately };
 - **Edge/boundary case**
 
   ```js
-  return mergeAlternately('','x');
+  return mergeAlternately('', 'x');
   ```
 
   Expected: `"x"`

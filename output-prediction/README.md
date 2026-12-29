@@ -141,7 +141,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The default is applied only to undefined, not all falsy or null values.
 
 ```js
-const choose=(x=7)=>x; return [choose(),choose(null),choose(0)];
+const choose = (x = 7) => x;
+return [choose(), choose(null), choose(0)];
 ```
 
 **Expected JSON:**
@@ -169,7 +170,13 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A hole is absent; includes reads it as undefined, whereas indexOf skips absent elements.
 
 ```js
-const arr=[,9]; return [Object.hasOwn(arr,0),0 in arr,arr.includes(undefined),arr.indexOf(undefined)];
+const arr = [, 9];
+return [
+  Object.hasOwn(arr, 0),
+  0 in arr,
+  arr.includes(undefined),
+  arr.indexOf(undefined),
+];
 ```
 
 **Expected JSON:**
@@ -197,7 +204,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Spread copies the containing array, not nested objects.
 
 ```js
-const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
+const a = [{ n: 5 }];
+const b = [...a];
+b[0].n = 8;
+b.push({ n: 2 });
+return [a[0].n, a.length, b.length];
 ```
 
 **Expected JSON:**
@@ -225,7 +236,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Default sort compares the string representations lexicographically.
 
 ```js
-return [22,3,12,1].sort();
+return [22, 3, 12, 1].sort();
 ```
 
 **Expected JSON:**
@@ -253,7 +264,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Modern stable sort preserves relative order for equal comparator keys.
 
 ```js
-const rows=[{k:2,id:'a'},{k:1,id:'b'},{k:2,id:'c'}]; return rows.sort((a,b)=>a.k-b.k).map(r=>r.id);
+const rows = [
+  { k: 2, id: 'a' },
+  { k: 1, id: 'b' },
+  { k: 2, id: 'c' },
+];
+return rows.sort((a, b) => a.k - b.k).map((r) => r.id);
 ```
 
 **Expected JSON:**
@@ -281,7 +297,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** ToSorted sorts a copy; the receiver remains unchanged.
 
 ```js
-const a=[4,1,3]; const b=a.toSorted((x,y)=>x-y); return [a,b];
+const a = [4, 1, 3];
+const b = a.toSorted((x, y) => x - y);
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -309,7 +327,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** ToSpliced returns the updated array instead of mutating the input.
 
 ```js
-const a=['a','b','c']; const b=a.toSpliced(1,1,'x','y'); return [a,b];
+const a = ['a', 'b', 'c'];
+const b = a.toSpliced(1, 1, 'x', 'y');
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -337,7 +357,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A negative index counts from the end; with returns a fresh copy.
 
 ```js
-const a=[7,8,9]; return [a.with(-2,5),a];
+const a = [7, 8, 9];
+return [a.with(-2, 5), a];
 ```
 
 **Expected JSON:**
@@ -365,7 +386,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Depth 2 removes at most two layers of nested arrays.
 
 ```js
-return [1,[2,[3,[4]]]].flat(2);
+return [1, [2, [3, [4]]]].flat(2);
 ```
 
 **Expected JSON:**
@@ -393,7 +414,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Returning an empty array removes an item; one-element or multi-element arrays emit results.
 
 ```js
-return [2,3,4].flatMap(n=>n%2?[n,n*10]:[]);
+return [2, 3, 4].flatMap((n) => (n % 2 ? [n, n * 10] : []));
 ```
 
 **Expected JSON:**
@@ -421,7 +442,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The initial accumulator participates before the first element.
 
 ```js
-return [2,3,5].reduce((acc,n)=>acc+n,10);
+return [2, 3, 5].reduce((acc, n) => acc + n, 10);
 ```
 
 **Expected JSON:**
@@ -449,7 +470,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Reduce chooses the first present element as its accumulator, then skips holes.
 
 ```js
-return [,5,,2].reduce((a,b)=>a-b);
+return [, 5, , 2].reduce((a, b) => a - b);
 ```
 
 **Expected JSON:**
@@ -477,7 +498,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Array.from reads the array-like length and invokes the mapper for successive indices.
 
 ```js
-return Array.from({length:4},(_,i)=>2*i+1);
+return Array.from({ length: 4 }, (_, i) => 2 * i + 1);
 ```
 
 **Expected JSON:**
@@ -505,7 +526,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A single numeric Array constructor argument establishes length, not an element.
 
 ```js
-return [new Array(4).length,Array.of(4).length,Object.hasOwn(new Array(4),0)];
+return [new Array(4).length, Array.of(4).length, Object.hasOwn(new Array(4), 0)];
 ```
 
 **Expected JSON:**
@@ -533,7 +554,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Map matches both NaN values using SameValueZero.
 
 ```js
-const m=new Map([[NaN,'first']]); m.set(Number('x'),'updated'); return [m.size,m.get(NaN)];
+const m = new Map([[NaN, 'first']]);
+m.set(Number('x'), 'updated');
+return [m.size, m.get(NaN)];
 ```
 
 **Expected JSON:**
@@ -561,7 +584,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Object keys use identity, while signed zeros and NaN follow SameValueZero.
 
 ```js
-const a={n:1}, b={n:1}; return [new Set([a,b,a]).size,new Set([+0,-0,NaN,NaN]).size];
+const a = { n: 1 },
+  b = { n: 1 };
+return [new Set([a, b, a]).size, new Set([+0, -0, NaN, NaN]).size];
 ```
 
 **Expected JSON:**
@@ -589,7 +614,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Replacement preserves position, while deletion followed by insertion appends a key.
 
 ```js
-const m=new Map([['p',1],['q',2]]); m.set('p',3); m.delete('p'); m.set('p',4); return [...m];
+const m = new Map([
+  ['p', 1],
+  ['q', 2],
+]);
+m.set('p', 3);
+m.delete('p');
+m.set('p', 4);
+return [...m];
 ```
 
 **Expected JSON:**
@@ -617,7 +649,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Object.groupBy stores coerced keys in a null-prototype object.
 
 ```js
-const a=Object.groupBy([1,2,3],n=>n%2); return [Object.getPrototypeOf(a)===null,a['0'],a['1']];
+const a = Object.groupBy([1, 2, 3], (n) => n % 2);
+return [Object.getPrototypeOf(a) === null, a['0'], a['1']];
 ```
 
 **Expected JSON:**
@@ -645,7 +678,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Map.groupBy uses original key identities, not string coercion.
 
 ```js
-const keyA={}, keyB={}; const m=Map.groupBy([1,2,3],n=>n%2?keyA:keyB); return [m.size,m.get(keyA),m.get(keyB)];
+const keyA = {},
+  keyB = {};
+const m = Map.groupBy([1, 2, 3], (n) => (n % 2 ? keyA : keyB));
+return [m.size, m.get(keyA), m.get(keyB)];
 ```
 
 **Expected JSON:**
@@ -673,7 +709,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** These operations create new sets and do not mutate the input.
 
 ```js
-const a=new Set([1,2,3]),b=new Set([2,4]); return [[...a.intersection(b)],[...a.difference(b)],[...a]];
+const a = new Set([1, 2, 3]),
+  b = new Set([2, 4]);
+return [[...a.intersection(b)], [...a.difference(b)], [...a]];
 ```
 
 **Expected JSON:**
@@ -701,7 +739,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Index-like property names precede other string keys and are numerically ordered.
 
 ```js
-const o={z:0,'10':1,'2':2,a:3}; return Object.keys(o);
+const o = { z: 0, 10: 1, 2: 2, a: 3 };
+return Object.keys(o);
 ```
 
 **Expected JSON:**
@@ -729,7 +768,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Object.keys enumerates own enumerable keys; in traverses prototypes.
 
 ```js
-const o=Object.create({x:1}); o.y=2; return [Object.keys(o),'x' in o,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 1 });
+o.y = 2;
+return [Object.keys(o), 'x' in o, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:**
@@ -757,7 +798,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** New descriptor flags omitted in defineProperty default to false.
 
 ```js
-const o={}; Object.defineProperty(o,'n',{value:2}); return [Object.keys(o),Object.getOwnPropertyDescriptor(o,'n').writable];
+const o = {};
+Object.defineProperty(o, 'n', { value: 2 });
+return [Object.keys(o), Object.getOwnPropertyDescriptor(o, 'n').writable];
 ```
 
 **Expected JSON:**
@@ -785,7 +828,13 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Object.keys excludes symbols; Reflect.ownKeys and symbol-specific enumeration include them.
 
 ```js
-const s=Symbol('k'),o={[s]:4,a:2}; return [Object.keys(o),Reflect.ownKeys(o).length,Object.getOwnPropertySymbols(o).length];
+const s = Symbol('k'),
+  o = { [s]: 4, a: 2 };
+return [
+  Object.keys(o),
+  Reflect.ownKeys(o).length,
+  Object.getOwnPropertySymbols(o).length,
+];
 ```
 
 **Expected JSON:**
@@ -813,7 +862,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Assignment semantics can invoke the target's setter.
 
 ```js
-let seen=[]; const target={set n(v){seen.push(v)}}; Object.assign(target,{n:6}); return seen;
+let seen = [];
+const target = {
+  set n(v) {
+    seen.push(v);
+  },
+};
+Object.assign(target, { n: 6 });
+return seen;
 ```
 
 **Expected JSON:**
@@ -841,7 +897,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Spread reads the getter once, then creates an ordinary data property.
 
 ```js
-let count=0; const src={get n(){return ++count}}; const dst={...src}; return [dst.n,dst.n,count];
+let count = 0;
+const src = {
+  get n() {
+    return ++count;
+  },
+};
+const dst = { ...src };
+return [dst.n, dst.n, count];
 ```
 
 **Expected JSON:**
@@ -869,7 +932,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Freeze prevents changing outer own properties, not referenced objects.
 
 ```js
-const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+const a = Object.freeze({ nested: { x: 1 } });
+a.nested.x = 9;
+return [Object.isFrozen(a), a.nested.x];
 ```
 
 **Expected JSON:**
@@ -897,7 +962,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Structured clone preserves graph cycles in the copied result.
 
 ```js
-const o={x:1}; o.self=o; const c=structuredClone(o); return [c!==o,c.self===c,c.x];
+const o = { x: 1 };
+o.self = o;
+const c = structuredClone(o);
+return [c !== o, c.self === c, c.x];
 ```
 
 **Expected JSON:**
@@ -925,7 +993,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The derived instance includes private elements initialized by the base constructor.
 
 ```js
-class A{#x=7; get(){return this.#x}} class B extends A{} return new B().get();
+class A {
+  #x = 7;
+  get() {
+    return this.#x;
+  }
+}
+class B extends A {}
+return new B().get();
 ```
 
 **Expected JSON:**
@@ -953,7 +1028,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Static field evaluation runs once, instance field evaluation runs per construction.
 
 ```js
-let n=0; class Box{static total=++n; value=++n;} const a=new Box(),b=new Box(); return [Box.total,a.value,b.value];
+let n = 0;
+class Box {
+  static total = ++n;
+  value = ++n;
+}
+const a = new Box(),
+  b = new Box();
+return [Box.total, a.value, b.value];
 ```
 
 **Expected JSON:**
@@ -981,7 +1063,18 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Super chooses the base method but uses the derived receiver.
 
 ```js
-class A{show(){return this.label}} class B extends A{label='B'; show(){return super.show()+'!'}} return new B().show();
+class A {
+  show() {
+    return this.label;
+  }
+}
+class B extends A {
+  label = 'B';
+  show() {
+    return super.show() + '!';
+  }
+}
+return new B().show();
 ```
 
 **Expected JSON:**
@@ -1009,7 +1102,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Ordinary constructor explicit object returns can replace the constructed instance.
 
 ```js
-function A(){this.n=1;return {n:2}} return new A().n;
+function A() {
+  this.n = 1;
+  return { n: 2 };
+}
+return new A().n;
 ```
 
 **Expected JSON:**
@@ -1037,7 +1134,13 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Construction uses a newly created receiver; bound leading arguments still apply.
 
 ```js
-function User(name){this.name=name} const other={}; const Bound=User.bind(other,'Asha'); const u=new Bound(); return [u.name,other.name===undefined,u instanceof User];
+function User(name) {
+  this.name = name;
+}
+const other = {};
+const Bound = User.bind(other, 'Asha');
+const u = new Bound();
+return [u.name, other.name === undefined, u instanceof User];
 ```
 
 **Expected JSON:**
@@ -1065,7 +1168,13 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Each factory invocation establishes a separate captured environment.
 
 ```js
-function make(){let n=0;return()=>++n} const a=make(),b=make(); return [a(),a(),b(),a()];
+function make() {
+  let n = 0;
+  return () => ++n;
+}
+const a = make(),
+  b = make();
+return [a(), a(), b(), a()];
 ```
 
 **Expected JSON:**
@@ -1093,7 +1202,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Closures read the binding's current value, not its original snapshot.
 
 ```js
-let score=1; const get=()=>score; score=9; return get();
+let score = 1;
+const get = () => score;
+score = 9;
+return get();
 ```
 
 **Expected JSON:**
@@ -1121,7 +1233,15 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Var shares a function binding while let provides per-iteration bindings.
 
 ```js
-const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
+const v = [],
+  l = [];
+for (var i = 0; i < 3; i++) {
+  v.push(() => i);
+}
+for (let j = 0; j < 3; j++) {
+  l.push(() => j);
+}
+return [v.map((f) => f()), l.map((f) => f())];
 ```
 
 **Expected JSON:**
@@ -1149,7 +1269,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The inner function name is available recursively but not as an outer binding.
 
 ```js
-const fib=function recur(n){return n<2?n:recur(n-1)+recur(n-2)};return [fib(6),typeof recur];
+const fib = function recur(n) {
+  return n < 2 ? n : recur(n - 1) + recur(n - 2);
+};
+return [fib(6), typeof recur];
 ```
 
 **Expected JSON:**
@@ -1177,7 +1300,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Rebinding a bound function adds arguments but doesn't replace the originally bound receiver.
 
 ```js
-function add(a,b){return this.base+a+b} const f=add.bind({base:10},2); const g=f.bind({base:99},3); return [f(4),g()];
+function add(a, b) {
+  return this.base + a + b;
+}
+const f = add.bind({ base: 10 }, 2);
+const g = f.bind({ base: 99 }, 3);
+return [f(4), g()];
 ```
 
 **Expected JSON:**
@@ -1205,7 +1333,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The arrow captures the surrounding method call receiver.
 
 ```js
-const obj={n:4,make(){return ()=>this.n}}; const fn=obj.make(); return fn.call({n:9});
+const obj = {
+  n: 4,
+  make() {
+    return () => this.n;
+  },
+};
+const fn = obj.make();
+return fn.call({ n: 9 });
 ```
 
 **Expected JSON:**
@@ -1233,7 +1368,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Function.length stops before the first default parameter and excludes rest parameters.
 
 ```js
-function f(a,b=2,...xs){return [f.length,a,b,xs]} return f(1,undefined,3,4);
+function f(a, b = 2, ...xs) {
+  return [f.length, a, b, xs];
+}
+return f(1, undefined, 3, 4);
 ```
 
 **Expected JSON:**
@@ -1261,7 +1399,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Default evaluation sees its surrounding lexical environment, not later body bindings.
 
 ```js
-const x=4; function f(a=x){let x=8;return a} return f();
+const x = 4;
+function f(a = x) {
+  let x = 8;
+  return a;
+}
+return f();
 ```
 
 **Expected JSON:**
@@ -1289,7 +1432,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Null is retained; only the missing y triggers the default expression.
 
 ```js
-let hits=0; const {x=++hits,y=++hits}={x:null}; return [x,y,hits];
+let hits = 0;
+const { x = ++hits, y = ++hits } = { x: null };
+return [x, y, hits];
 ```
 
 **Expected JSON:**
@@ -1317,7 +1462,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Object rest collects remaining own enumerable properties.
 
 ```js
-const {a,...rest}={a:1,b:2,c:3}; return [a,rest];
+const { a, ...rest } = { a: 1, b: 2, c: 3 };
+return [a, rest];
 ```
 
 **Expected JSON:**
@@ -1345,7 +1491,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Set removes the duplicate and spread passes the iterable values as arguments.
 
 ```js
-function sum(...xs){return xs.reduce((a,b)=>a+b,0)} return sum(...new Set([2,2,4,5]));
+function sum(...xs) {
+  return xs.reduce((a, b) => a + b, 0);
+}
+return sum(...new Set([2, 2, 4, 5]));
 ```
 
 **Expected JSON:**
@@ -1373,7 +1522,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Only b is nullish, so the right operand is evaluated once.
 
 ```js
-let n=0; const o={a:0,b:null}; o.a??=++n; o.b??=++n; return [o.a,o.b,n];
+let n = 0;
+const o = { a: 0, b: null };
+o.a ??= ++n;
+o.b ??= ++n;
+return [o.a, o.b, n];
 ```
 
 **Expected JSON:**
@@ -1401,7 +1554,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Logical operators can return their operands instead of a boolean.
 
 ```js
-return [0||8,0??8,'ok'&&6,false&&6];
+return [0 || 8, 0 ?? 8, 'ok' && 6, false && 6];
 ```
 
 **Expected JSON:**
@@ -1429,7 +1582,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The optional access short-circuits without evaluating its computed key.
 
 ```js
-let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
+let n = 0;
+const o = null;
+const v = o?.[++n];
+return [v === undefined, n];
 ```
 
 **Expected JSON:**
@@ -1457,7 +1613,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Addition requests default primitive conversion; String requests the string hint.
 
 ```js
-const seen=[]; const obj={[Symbol.toPrimitive](hint){seen.push(hint);return 3}}; return [obj+2,String(obj),seen];
+const seen = [];
+const obj = {
+  [Symbol.toPrimitive](hint) {
+    seen.push(hint);
+    return 3;
+  },
+};
+return [obj + 2, String(obj), seen];
 ```
 
 **Expected JSON:**
@@ -1485,7 +1648,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Loose equality coerces the empty string to Number, and null/undefined have their own special equivalence.
 
 ```js
-return [''==0,''===0,null==undefined,null==0];
+return ['' == 0, '' === 0, null == undefined, null == 0];
 ```
 
 **Expected JSON:**
@@ -1513,7 +1676,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Object.is differs from strict equality for NaN and signed zero.
 
 ```js
-return [0===-0,Object.is(0,-0),Object.is(NaN,NaN),NaN===NaN];
+return [0 === -0, Object.is(0, -0), Object.is(NaN, NaN), NaN === NaN];
 ```
 
 **Expected JSON:**
@@ -1541,7 +1704,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The wrapper object is truthy even when its held primitive is false.
 
 ```js
-const x=new Boolean(false); return [Boolean(x),x.valueOf(),x===false];
+const x = new Boolean(false);
+return [Boolean(x), x.valueOf(), x === false];
 ```
 
 **Expected JSON:**
@@ -1569,7 +1733,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Beyond the safe boundary, distinct integer intentions can round to the same Number.
 
 ```js
-const n=Number.MAX_SAFE_INTEGER; return [n+1===n+2,Number.isSafeInteger(n),Number.isSafeInteger(n+1)];
+const n = Number.MAX_SAFE_INTEGER;
+return [n + 1 === n + 2, Number.isSafeInteger(n), Number.isSafeInteger(n + 1)];
 ```
 
 **Expected JSON:**
@@ -1597,7 +1762,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** BigInt division truncates toward zero; its remainder retains the dividend's sign.
 
 ```js
-return [String(-11n/4n),String(-11n%4n)];
+return [String(-11n / 4n), String(-11n % 4n)];
 ```
 
 **Expected JSON:**
@@ -1625,7 +1790,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Number requires complete numeric syntax while parseInt can stop at a nonmatching digit.
 
 ```js
-return [Number('  '),parseInt('16px',10),Number.isNaN(Number('16px')),parseInt('101',2)];
+return [
+  Number('  '),
+  parseInt('16px', 10),
+  Number.isNaN(Number('16px')),
+  parseInt('101', 2),
+];
 ```
 
 **Expected JSON:**
@@ -1653,7 +1823,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Remainder may be negative; the second expression normalizes it for positive m.
 
 ```js
-const n=-13,m=5; return [n%m,((n%m)+m)%m];
+const n = -13,
+  m = 5;
+return [n % m, ((n % m) + m) % m];
 ```
 
 **Expected JSON:**
@@ -1681,7 +1853,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Arithmetic shift preserves the sign bit; unsigned shift fills high bits with zeros.
 
 ```js
-return [-2>>1,-2>>>1];
+return [-2 >> 1, -2 >>> 1];
 ```
 
 **Expected JSON:**
@@ -1709,7 +1881,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Formatting displays rounded text but doesn't change equality of underlying numeric results.
 
 ```js
-return [0.1+0.2===0.3,(0.1+0.2).toFixed(2)];
+return [0.1 + 0.2 === 0.3, (0.1 + 0.2).toFixed(2)];
 ```
 
 **Expected JSON:**
@@ -1737,7 +1909,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The emoji spans two UTF-16 code units but one Unicode code point.
 
 ```js
-const s='A😀'; return [s.length,[...s].length,s.codePointAt(1)];
+const s = 'A😀';
+return [s.length, [...s].length, s.codePointAt(1)];
 ```
 
 **Expected JSON:**
@@ -1765,7 +1938,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Visually equivalent strings may have different encodings; NFC normalization aligns this example.
 
 ```js
-const a='e\u0301',b='\u00e9'; return [a===b,a.normalize()===b.normalize()];
+const a = 'e\u0301',
+  b = '\u00e9';
+return [a === b, a.normalize() === b.normalize()];
 ```
 
 **Expected JSON:**
@@ -1793,7 +1968,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A lone surrogate is ill-formed and replaced by U+FFFD.
 
 ```js
-const s='\ud800x'; return [s.isWellFormed(),s.toWellFormed()];
+const s = '\ud800x';
+return [s.isWellFormed(), s.toWellFormed()];
 ```
 
 **Expected JSON:**
@@ -1821,7 +1997,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The next search begins at lastIndex; a failed global match resets it.
 
 ```js
-const r=/a/g;return [r.test('a'),r.lastIndex,r.test('a'),r.lastIndex];
+const r = /a/g;
+return [r.test('a'), r.lastIndex, r.test('a'), r.lastIndex];
 ```
 
 **Expected JSON:**
@@ -1849,7 +2026,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Sticky matching cannot scan ahead of lastIndex.
 
 ```js
-const r=/x/y;r.lastIndex=1;const a=r.test('abx');r.lastIndex=2;return [a,r.test('abx')];
+const r = /x/y;
+r.lastIndex = 1;
+const a = r.test('abx');
+r.lastIndex = 2;
+return [a, r.test('abx')];
 ```
 
 **Expected JSON:**
@@ -1877,7 +2058,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The d flag exposes start and exclusive end offsets for captures.
 
 ```js
-const m=/(?<item>tea)/d.exec('iced tea'); return m.indices.groups.item;
+const m = /(?<item>tea)/d.exec('iced tea');
+return m.indices.groups.item;
 ```
 
 **Expected JSON:**
@@ -1905,7 +2087,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Each matched digit is converted and independently replaced by the callback.
 
 ```js
-return 'x2 y9'.replace(/\d/g,d=>String(Number(d)+1));
+return 'x2 y9'.replace(/\d/g, (d) => String(Number(d) + 1));
 ```
 
 **Expected JSON:**
@@ -1933,7 +2115,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Limit caps the returned substrings; it does not retain the unprocessed remainder.
 
 ```js
-return 'a:b:c:d'.split(':',2);
+return 'a:b:c:d'.split(':', 2);
 ```
 
 **Expected JSON:**
@@ -1961,7 +2143,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Grapheme segmentation retains the combining mark with its base letter.
 
 ```js
-const sg=new Intl.Segmenter('en',{granularity:'grapheme'});return [...sg.segment('e\u0301🙂')].map(p=>p.segment);
+const sg = new Intl.Segmenter('en', { granularity: 'grapheme' });
+return [...sg.segment('e\u0301🙂')].map((p) => p.segment);
 ```
 
 **Expected JSON:**
@@ -1989,7 +2172,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Object undefined values are omitted; array positions and nonfinite numbers serialize as null.
 
 ```js
-return [JSON.stringify({a:undefined,b:NaN,c:5}),JSON.stringify([undefined,NaN,5])];
+return [
+  JSON.stringify({ a: undefined, b: NaN, c: 5 }),
+  JSON.stringify([undefined, NaN, 5]),
+];
 ```
 
 **Expected JSON:**
@@ -2017,7 +2203,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The replacer returns undefined to omit an object property.
 
 ```js
-return JSON.stringify({id:7,token:'demo',active:true},(key,v)=>key==='token'?undefined:v);
+return JSON.stringify({ id: 7, token: 'demo', active: true }, (key, v) =>
+  key === 'token' ? undefined : v
+);
 ```
 
 **Expected JSON:**
@@ -2045,7 +2233,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** An undefined reviver return removes that property from the reconstructed object.
 
 ```js
-return JSON.parse('{"x":2,"y":4}',(k,v)=>k==='x'?undefined:v);
+return JSON.parse('{"x":2,"y":4}', (k, v) => (k === 'x' ? undefined : v));
 ```
 
 **Expected JSON:**
@@ -2073,7 +2261,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Date.toJSON supplies a string; parsing alone doesn't reconstruct a Date instance.
 
 ```js
-const x=new Date('2027-01-01T00:00:00Z'); return [JSON.stringify(x),typeof JSON.parse(JSON.stringify(x))];
+const x = new Date('2027-01-01T00:00:00Z');
+return [JSON.stringify(x), typeof JSON.parse(JSON.stringify(x))];
 ```
 
 **Expected JSON:**
@@ -2101,7 +2290,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The explicit offset shifts the instant into January in UTC; months are zero-based.
 
 ```js
-const d=new Date('2026-12-31T23:30:00-02:00'); return [d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()];
+const d = new Date('2026-12-31T23:30:00-02:00');
+return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
 ```
 
 **Expected JSON:**
@@ -2157,7 +2347,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Unsigned conversion truncates and wraps; clamped conversion bounds and rounds.
 
 ```js
-return [[...new Uint8Array([260,-1,2.9])],[...new Uint8ClampedArray([260,-1,2.9])]];
+return [
+  [...new Uint8Array([260, -1, 2.9])],
+  [...new Uint8ClampedArray([260, -1, 2.9])],
+];
 ```
 
 **Expected JSON:**
@@ -2185,7 +2378,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Little-endian reading reverses the byte significance for this two-byte value.
 
 ```js
-const v=new DataView(new ArrayBuffer(2));v.setUint16(0,0x1234,false);return [v.getUint16(0,false),v.getUint16(0,true)];
+const v = new DataView(new ArrayBuffer(2));
+v.setUint16(0, 0x1234, false);
+return [v.getUint16(0, false), v.getUint16(0, true)];
 ```
 
 **Expected JSON:**
@@ -2213,7 +2408,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Subarray creates another view over the same backing buffer.
 
 ```js
-const a=new Uint8Array([4,5,6]);const b=a.subarray(1);b[0]=9;return [...a];
+const a = new Uint8Array([4, 5, 6]);
+const b = a.subarray(1);
+b[0] = 9;
+return [...a];
 ```
 
 **Expected JSON:**
@@ -2241,7 +2439,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Slice allocates new storage instead of preserving sharing.
 
 ```js
-const a=new Uint8Array([4,5,6]);const b=a.slice(1);b[0]=9;return [...a];
+const a = new Uint8Array([4, 5, 6]);
+const b = a.slice(1);
+b[0] = 9;
+return [...a];
 ```
 
 **Expected JSON:**
@@ -2269,7 +2470,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Transfer moves the buffer's backing memory and detaches the original.
 
 ```js
-const b=new ArrayBuffer(4);const c=structuredClone(b,{transfer:[b]});return [b.byteLength,c.byteLength];
+const b = new ArrayBuffer(4);
+const c = structuredClone(b, { transfer: [b] });
+return [b.byteLength, c.byteLength];
 ```
 
 **Expected JSON:**
@@ -2297,7 +2500,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** First next starts evaluation; the second supplies the suspended yield's result.
 
 ```js
-function* g(){const n=yield 2;return n*3} const it=g(); return [it.next(100),it.next(5)];
+function* g() {
+  const n = yield 2;
+  return n * 3;
+}
+const it = g();
+return [it.next(100), it.next(5)];
 ```
 
 **Expected JSON:**
@@ -2325,7 +2533,19 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** For-of early exit closes a generator, allowing its finally cleanup.
 
 ```js
-let closed=false;function* g(){try{yield 1;yield 2}finally{closed=true}}for(const n of g()){break}return closed;
+let closed = false;
+function* g() {
+  try {
+    yield 1;
+    yield 2;
+  } finally {
+    closed = true;
+  }
+}
+for (const n of g()) {
+  break;
+}
+return closed;
 ```
 
 **Expected JSON:**
@@ -2353,7 +2573,15 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Yield* yields delegate values and evaluates to its completion value.
 
 ```js
-function* a(){yield 1;return 9}function* b(){const n=yield* a();yield n}return [...b()];
+function* a() {
+  yield 1;
+  return 9;
+}
+function* b() {
+  const n = yield* a();
+  yield n;
+}
+return [...b()];
 ```
 
 **Expected JSON:**
@@ -2381,7 +2609,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Iterator helpers apply mapping on demand as next advances the pipeline.
 
 ```js
-let visits=0;const it=Iterator.from([1,2,3]).map(x=>{visits++;return x*2});const before=visits,v=it.next().value;return [before,v,visits];
+let visits = 0;
+const it = Iterator.from([1, 2, 3]).map((x) => {
+  visits++;
+  return x * 2;
+});
+const before = visits,
+  v = it.next().value;
+return [before, v, visits];
 ```
 
 **Expected JSON:**
@@ -2409,7 +2644,13 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Async iteration awaits the produced values in sequence.
 
 ```js
-async function* g(){yield 2;yield Promise.resolve(3)}const out=[];for await(const n of g())out.push(n);return out;
+async function* g() {
+  yield 2;
+  yield Promise.resolve(3);
+}
+const out = [];
+for await (const n of g()) out.push(n);
+return out;
 ```
 
 **Expected JSON:**
@@ -2437,7 +2678,15 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The executor runs synchronously and then handlers are jobs queued after the current body.
 
 ```js
-const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
+const a = [];
+const p = new Promise((r) => {
+  a.push('executor');
+  r(7);
+});
+p.then((n) => a.push(n));
+a.push('sync');
+await p;
+return a;
 ```
 
 **Expected JSON:**
@@ -2465,7 +2714,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A callback return determines the next promise's fulfillment value.
 
 ```js
-return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
+return await Promise.resolve(3)
+  .then((n) => n + 4)
+  .then((n) => n * 2);
 ```
 
 **Expected JSON:**
@@ -2493,7 +2744,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The catch returns a fulfillment value, so the following then runs.
 
 ```js
-return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
+return await Promise.reject('missing')
+  .catch((x) => x.length)
+  .then((n) => n + 1);
 ```
 
 **Expected JSON:**
@@ -2521,7 +2774,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Normal finally completion preserves the original fulfillment value.
 
 ```js
-return await Promise.resolve(4).finally(()=>99);
+return await Promise.resolve(4).finally(() => 99);
 ```
 
 **Expected JSON:**
@@ -2549,7 +2802,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A thrown cleanup error rejects the downstream promise.
 
 ```js
-return await Promise.resolve(4).finally(()=>{throw Error('cleanup')}).catch(e=>e.message);
+return await Promise.resolve(4)
+  .finally(() => {
+    throw Error('cleanup');
+  })
+  .catch((e) => e.message);
 ```
 
 **Expected JSON:**
@@ -2577,7 +2834,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** All preserves input order even when one promise finishes later.
 
 ```js
-const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
+const a = new Promise((r) => setTimeout(() => r('slow'), 10));
+return await Promise.all([a, Promise.resolve('fast'), 7]);
 ```
 
 **Expected JSON:**
@@ -2605,7 +2863,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Each settled result describes its individual outcome.
 
 ```js
-return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
+return await Promise.allSettled([Promise.resolve(2), Promise.reject('bad')]);
 ```
 
 **Expected JSON:**
@@ -2633,7 +2891,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Rejection does not decide Promise.any if another input fulfills.
 
 ```js
-return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
+return await Promise.any([Promise.reject('no'), Promise.resolve('yes')]);
 ```
 
 **Expected JSON:**
@@ -2661,7 +2919,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** An empty collection has no fulfillment and rejects with an empty AggregateError.
 
 ```js
-return await Promise.any([]).catch(e=>[e instanceof AggregateError,e.errors.length]);
+return await Promise.any([]).catch((e) => [
+  e instanceof AggregateError,
+  e.errors.length,
+]);
 ```
 
 **Expected JSON:**
@@ -2689,7 +2950,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Without inputs, no settlement can win.
 
 ```js
-const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
+const race = Promise.race([]);
+let settled = false;
+race.then(
+  () => (settled = true),
+  () => (settled = true)
+);
+await Promise.resolve();
+return settled;
 ```
 
 **Expected JSON:**
@@ -2717,7 +2985,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Only the first settlement attempt fixes the outcome.
 
 ```js
-const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
+const { promise, resolve, reject } = Promise.withResolvers();
+resolve(4);
+reject('later');
+resolve(5);
+return await promise;
 ```
 
 **Expected JSON:**
@@ -2745,7 +3017,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Async functions return their own promise adopting the result.
 
 ```js
-const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
+const p = Promise.resolve(3);
+async function f() {
+  return p;
+}
+const q = f();
+return [q === p, await q];
 ```
 
 **Expected JSON:**
@@ -2773,7 +3050,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Await converts rejection into a throw inside the surrounding try block.
 
 ```js
-async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
+async function f() {
+  try {
+    return await Promise.reject('fail');
+  } catch (e) {
+    return 'caught ' + e;
+  }
+}
+return await f();
 ```
 
 **Expected JSON:**
@@ -2801,7 +3085,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Returning the rejected promise adopts its eventual state after the local try body has returned.
 
 ```js
-async function f(){try{return Promise.reject('fail')}catch(e){return 'caught'}}return await f().catch(x=>x);
+async function f() {
+  try {
+    return Promise.reject('fail');
+  } catch (e) {
+    return 'caught';
+  }
+}
+return await f().catch((x) => x);
 ```
 
 **Expected JSON:**
@@ -2829,7 +3120,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A new microtask joins the tail after already queued jobs.
 
 ```js
-const a=[];Promise.resolve().then(()=>{a.push('first');queueMicrotask(()=>a.push('nested'))});queueMicrotask(()=>a.push('second'));await new Promise(r=>setTimeout(r,0));return a;
+const a = [];
+Promise.resolve().then(() => {
+  a.push('first');
+  queueMicrotask(() => a.push('nested'));
+});
+queueMicrotask(() => a.push('second'));
+await new Promise((r) => setTimeout(r, 0));
+return a;
 ```
 
 **Expected JSON:**
@@ -2857,7 +3155,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Current synchronous work finishes, then pending microtasks run before later timers.
 
 ```js
-const a=[];setTimeout(()=>a.push('timer'),0);queueMicrotask(()=>a.push('micro'));a.push('sync');await new Promise(r=>setTimeout(r,10));return a;
+const a = [];
+setTimeout(() => a.push('timer'), 0);
+queueMicrotask(() => a.push('micro'));
+a.push('sync');
+await new Promise((r) => setTimeout(r, 10));
+return a;
 ```
 
 **Expected JSON:**
@@ -2885,7 +3188,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Aborting fixes the signal's reason and dispatches the abort event once.
 
 ```js
-const c=new AbortController();let hits=0;c.signal.addEventListener('abort',()=>hits++);c.abort('done');c.abort('again');return [c.signal.aborted,c.signal.reason,hits];
+const c = new AbortController();
+let hits = 0;
+c.signal.addEventListener('abort', () => hits++);
+c.abort('done');
+c.abort('again');
+return [c.signal.aborted, c.signal.reason, hits];
 ```
 
 **Expected JSON:**
@@ -2913,7 +3221,7 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The relative reference resolves against the base URL's path.
 
 ```js
-return new URL('../x','https://example.com/a/b/').href;
+return new URL('../x', 'https://example.com/a/b/').href;
 ```
 
 **Expected JSON:**
@@ -2941,7 +3249,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Get selects the first value; getAll returns every occurrence.
 
 ```js
-const p=new URLSearchParams('tag=js&tag=web');p.append('tag','api');return [p.get('tag'),p.getAll('tag')];
+const p = new URLSearchParams('tag=js&tag=web');
+p.append('tag', 'api');
+return [p.get('tag'), p.getAll('tag')];
 ```
 
 **Expected JSON:**
@@ -2969,7 +3279,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Form-style serialization writes spaces as plus and encodes literal plus signs.
 
 ```js
-const p=new URLSearchParams();p.set('q','a b+c');return p.toString();
+const p = new URLSearchParams();
+p.set('q', 'a b+c');
+return p.toString();
 ```
 
 **Expected JSON:**
@@ -2997,7 +3309,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Response status is independent of successfully reading its body.
 
 ```js
-const r=new Response('missing',{status:404});return [r.ok,r.status,await r.text()];
+const r = new Response('missing', { status: 404 });
+return [r.ok, r.status, await r.text()];
 ```
 
 **Expected JSON:**
@@ -3025,7 +3338,16 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The stream is consumed after the first read; a second direct read fails.
 
 ```js
-const r=new Response('ok');const a=await r.text();let second;try{await r.text();second=false}catch{second=true}return [a,r.bodyUsed,second];
+const r = new Response('ok');
+const a = await r.text();
+let second;
+try {
+  await r.text();
+  second = false;
+} catch {
+  second = true;
+}
+return [a, r.bodyUsed, second];
 ```
 
 **Expected JSON:**
@@ -3053,7 +3375,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Streaming decode buffers an incomplete multibyte sequence until the remaining bytes arrive.
 
 ```js
-const bytes=new TextEncoder().encode('é');const d=new TextDecoder();const a=d.decode(bytes.slice(0,1),{stream:true});const b=d.decode(bytes.slice(1));return [a,b];
+const bytes = new TextEncoder().encode('é');
+const d = new TextDecoder();
+const a = d.decode(bytes.slice(0, 1), { stream: true });
+const b = d.decode(bytes.slice(1));
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -3081,7 +3407,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Cause retains the original error while the outer error adds context.
 
 ```js
-const root=new Error('disk');const err=new Error('save failed',{cause:root});return [err.message,err.cause.message];
+const root = new Error('disk');
+const err = new Error('save failed', { cause: root });
+return [err.message, err.cause.message];
 ```
 
 **Expected JSON:**
@@ -3109,7 +3437,15 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A catch binding isn't required when the error value is not used; finally still runs.
 
 ```js
-let done=false;try{throw 7}catch{done=true}finally{done=done&&true}return done;
+let done = false;
+try {
+  throw 7;
+} catch {
+  done = true;
+} finally {
+  done = done && true;
+}
+return done;
 ```
 
 **Expected JSON:**
@@ -3137,7 +3473,14 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** An abrupt completion of finally overrides the earlier return, often an unintended bug.
 
 ```js
-function f(){try{return 1}finally{return 2}}return f();
+function f() {
+  try {
+    return 1;
+  } finally {
+    return 2;
+  }
+}
+return f();
 ```
 
 **Expected JSON:**
@@ -3165,7 +3508,9 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Reflect.set reports inability to write without strict-assignment syntax throwing here.
 
 ```js
-const o={};Object.defineProperty(o,'x',{value:1,writable:false});return [Reflect.set(o,'x',9),o.x];
+const o = {};
+Object.defineProperty(o, 'x', { value: 1, writable: false });
+return [Reflect.set(o, 'x', 9), o.x];
 ```
 
 **Expected JSON:**
@@ -3193,7 +3538,19 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Reflect.get forwards the proxy receiver to the getter, whose this.x accesses the trap.
 
 ```js
-const target={x:2,get total(){return this.x*3}};const p=new Proxy(target,{get(t,k,r){if(k==='x')return 5;return Reflect.get(t,k,r)}});return [p.total,target.total];
+const target = {
+  x: 2,
+  get total() {
+    return this.x * 3;
+  },
+};
+const p = new Proxy(target, {
+  get(t, k, r) {
+    if (k === 'x') return 5;
+    return Reflect.get(t, k, r);
+  },
+});
+return [p.total, target.total];
 ```
 
 **Expected JSON:**
@@ -3221,7 +3578,17 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** After revocation, the proxy no longer delegates operations and access throws.
 
 ```js
-const {proxy,revoke}=Proxy.revocable({x:1},{});const a=proxy.x;revoke();let b;try{proxy.x;b=false}catch{b=true}return [a,b];
+const { proxy, revoke } = Proxy.revocable({ x: 1 }, {});
+const a = proxy.x;
+revoke();
+let b;
+try {
+  proxy.x;
+  b = false;
+} catch {
+  b = true;
+}
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -3249,7 +3616,11 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Ordinary Symbol calls create fresh identities; Symbol.for reuses registry entries.
 
 ```js
-return [Symbol('x')===Symbol('x'),Symbol.for('x')===Symbol.for('x'),Symbol.keyFor(Symbol.for('x'))];
+return [
+  Symbol('x') === Symbol('x'),
+  Symbol.for('x') === Symbol.for('x'),
+  Symbol.keyFor(Symbol.for('x')),
+];
 ```
 
 **Expected JSON:**
@@ -3277,7 +3648,13 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Spread invokes the iterable's iterator protocol.
 
 ```js
-const x={*[Symbol.iterator](){yield 4;yield 9}};return [...x];
+const x = {
+  *[Symbol.iterator]() {
+    yield 4;
+    yield 9;
+  },
+};
+return [...x];
 ```
 
 **Expected JSON:**
@@ -3305,7 +3682,12 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A custom hasInstance method controls the instanceof result.
 
 ```js
-class Even{static [Symbol.hasInstance](x){return typeof x==='number'&&x%2===0}}return [4 instanceof Even,3 instanceof Even];
+class Even {
+  static [Symbol.hasInstance](x) {
+    return typeof x === 'number' && x % 2 === 0;
+  }
+}
+return [4 instanceof Even, 3 instanceof Even];
 ```
 
 **Expected JSON:**
@@ -3333,7 +3715,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Different empty objects are different WeakMap keys.
 
 ```js
-const a={},b={};const m=new WeakMap([[a,6]]);return [m.has(a),m.has(b),m.get(a)];
+const a = {},
+  b = {};
+const m = new WeakMap([[a, 6]]);
+return [m.has(a), m.has(b), m.get(a)];
 ```
 
 **Expected JSON:**
@@ -3361,7 +3746,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The right-side array is evaluated before destructuring assignments.
 
 ```js
-let a=2,b=5;[a,b]=[b,a];return [a,b];
+let a = 2,
+  b = 5;
+[a, b] = [b, a];
+return [a, b];
 ```
 
 **Expected JSON:**
@@ -3389,7 +3777,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Computed keys use evaluated values; missing binding gets a default.
 
 ```js
-const key='score';const o={[key]:8};const {missing=1,...rest}=o;return [missing,rest.score];
+const key = 'score';
+const o = { [key]: 8 };
+const { missing = 1, ...rest } = o;
+return [missing, rest.score];
 ```
 
 **Expected JSON:**
@@ -3417,7 +3808,8 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** One invalid numeric conversion produces NaN; handle invalid values explicitly before numeric sort.
 
 ```js
-const vals=['3','x','2'];return vals.map(Number).map(Number.isNaN);
+const vals = ['3', 'x', '2'];
+return vals.map(Number).map(Number.isNaN);
 ```
 
 **Expected JSON:**
@@ -3445,7 +3837,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Deleting the own property reveals the inherited value.
 
 ```js
-const o=Object.create({x:4});o.x=7;delete o.x;return [o.x,Object.hasOwn(o,'x')];
+const o = Object.create({ x: 4 });
+o.x = 7;
+delete o.x;
+return [o.x, Object.hasOwn(o, 'x')];
 ```
 
 **Expected JSON:**
@@ -3473,7 +3868,17 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Strict code throws on writing the nonwritable frozen property.
 
 ```js
-const o=Object.freeze({x:1});let threw=false;try{(function(){'use strict';o.x=2})()}catch{threw=true}return [o.x,threw];
+const o = Object.freeze({ x: 1 });
+let threw = false;
+try {
+  (function () {
+    'use strict';
+    o.x = 2;
+  })();
+} catch {
+  threw = true;
+}
+return [o.x, threw];
 ```
 
 **Expected JSON:**
@@ -3501,7 +3906,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** A mapping index used as radix changes parseInt behavior; explicitly choose decimal.
 
 ```js
-return ['10','10','10'].map((x,i)=>{const n=parseInt(x,i);return Number.isNaN(n)?'NaN':n});
+return ['10', '10', '10'].map((x, i) => {
+  const n = parseInt(x, i);
+  return Number.isNaN(n) ? 'NaN' : n;
+});
 ```
 
 **Expected JSON:**
@@ -3529,7 +3937,16 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Same-scope function declarations at function-body level can resolve to the later declaration.
 
 ```js
-function scope(){function f(){return 1} function f(){return 2}return f()}return scope();
+function scope() {
+  function f() {
+    return 1;
+  }
+  function f() {
+    return 2;
+  }
+  return f();
+}
+return scope();
 ```
 
 **Expected JSON:**
@@ -3557,7 +3974,16 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Typeof does not bypass a lexical binding's uninitialized state.
 
 ```js
-let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+let out;
+try {
+  {
+    out = typeof n;
+    let n = 1;
+  }
+} catch (e) {
+  out = e.name;
+}
+return out;
 ```
 
 **Expected JSON:**
@@ -3585,7 +4011,15 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** Ordinary JSON serialization cannot represent a cycle and throws.
 
 ```js
-const obj={};obj.self=obj;let n;try{JSON.stringify(obj)}catch(e){n=e.name}return n;
+const obj = {};
+obj.self = obj;
+let n;
+try {
+  JSON.stringify(obj);
+} catch (e) {
+  n = e.name;
+}
+return n;
 ```
 
 **Expected JSON:**
@@ -3613,7 +4047,10 @@ What value does this function return? CommonJS/ESM top-level behaviors are not a
 **English:** The first literal rounds to the representable integer 5; the second exceeds the safe range.
 
 ```js
-return [Number.isInteger(5.0000000000000001),Number.isSafeInteger(9007199254740992)];
+return [
+  Number.isInteger(5.0000000000000001),
+  Number.isSafeInteger(9007199254740992),
+];
 ```
 
 **Expected JSON:**

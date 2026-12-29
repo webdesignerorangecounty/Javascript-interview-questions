@@ -22,8 +22,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-islandPerimeter([[0,1,0,0],[1,1,1,0],[0,1,0,0],[1,1,0,0]]);
+islandPerimeter([
+  [0, 1, 0, 0],
+  [1, 1, 1, 0],
+  [0, 1, 0, 0],
+  [1, 1, 0, 0],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +40,15 @@ Expected output:
 
 ```js
 function islandPerimeter(g) {
-  let p=0; for(let r=0;r<g.length;r++) for(let c=0;c<g[0].length;c++) if(g[r][c]===1){ p+=4; if(r>0&&g[r-1][c]) p-=2; if(c>0&&g[r][c-1]) p-=2; } return p;
+  let p = 0;
+  for (let r = 0; r < g.length; r++)
+    for (let c = 0; c < g[0].length; c++)
+      if (g[r][c] === 1) {
+        p += 4;
+        if (r > 0 && g[r - 1][c]) p -= 2;
+        if (c > 0 && g[r][c - 1]) p -= 2;
+      }
+  return p;
 }
 
 module.exports = { islandPerimeter };
@@ -45,7 +59,12 @@ module.exports = { islandPerimeter };
 - **Standard example case**
 
   ```js
-  return islandPerimeter([[0,1,0,0],[1,1,1,0],[0,1,0,0],[1,1,0,0]]);
+  return islandPerimeter([
+    [0, 1, 0, 0],
+    [1, 1, 1, 0],
+    [0, 1, 0, 0],
+    [1, 1, 0, 0],
+  ]);
   ```
 
   Expected: `16`
@@ -61,7 +80,7 @@ module.exports = { islandPerimeter };
 - **Edge/boundary case**
 
   ```js
-  return islandPerimeter([[1,0]]);
+  return islandPerimeter([[1, 0]]);
   ```
 
   Expected: `4`

@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-collectKey({id:1, children:[{id:2},{id:3, nested:{id:4}}]}, 'id');
+collectKey({ id: 1, children: [{ id: 2 }, { id: 3, nested: { id: 4 } }] }, 'id');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,17 @@ Expected output:
 
 ```js
 function collectKey(obj, targetKey) {
-  const out=[]; function walk(x){ if(!x||typeof x!=='object') return; if(Array.isArray(x)) return x.forEach(walk); for(const [k,v] of Object.entries(x)){ if(k===targetKey) out.push(v); walk(v); } } walk(obj); return out;
+  const out = [];
+  function walk(x) {
+    if (!x || typeof x !== 'object') return;
+    if (Array.isArray(x)) return x.forEach(walk);
+    for (const [k, v] of Object.entries(x)) {
+      if (k === targetKey) out.push(v);
+      walk(v);
+    }
+  }
+  walk(obj);
+  return out;
 }
 
 module.exports = { collectKey };
@@ -50,7 +61,10 @@ module.exports = { collectKey };
 - **Handles standard input case**
 
   ```js
-  return collectKey({id:1, children:[{id:2},{id:3, nested:{id:4}}]}, 'id');
+  return collectKey(
+    { id: 1, children: [{ id: 2 }, { id: 3, nested: { id: 4 } }] },
+    'id'
+  );
   ```
 
   Expected: `[1,2,3,4]`
@@ -58,7 +72,7 @@ module.exports = { collectKey };
 - **Handles alternate/edge case**
 
   ```js
-  return collectKey({a:1}, 'id');
+  return collectKey({ a: 1 }, 'id');
   ```
 
   Expected: `[]`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxSumSubarrayK([2,1,5,1,3,2], 3);
+maxSumSubarrayK([2, 1, 5, 1, 3, 2], 3);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function maxSumSubarrayK(nums, k) {
-  if(nums.length<k) return 0; let s=0; for(let i=0;i<k;i++) s+=nums[i]; let best=s; for(let i=k;i<nums.length;i++){ s+=nums[i]-nums[i-k]; best=Math.max(best,s); } return best;
+  if (nums.length < k) return 0;
+  let s = 0;
+  for (let i = 0; i < k; i++) s += nums[i];
+  let best = s;
+  for (let i = k; i < nums.length; i++) {
+    s += nums[i] - nums[i - k];
+    best = Math.max(best, s);
+  }
+  return best;
 }
 
 module.exports = { maxSumSubarrayK };
@@ -45,7 +54,7 @@ module.exports = { maxSumSubarrayK };
 - **Standard example case**
 
   ```js
-  return maxSumSubarrayK([2,1,5,1,3,2], 3);
+  return maxSumSubarrayK([2, 1, 5, 1, 3, 2], 3);
   ```
 
   Expected: `9`
@@ -53,7 +62,7 @@ module.exports = { maxSumSubarrayK };
 - **Alternate test case**
 
   ```js
-  return maxSumSubarrayK([2,3,4,1,5], 2);
+  return maxSumSubarrayK([2, 3, 4, 1, 5], 2);
   ```
 
   Expected: `7`

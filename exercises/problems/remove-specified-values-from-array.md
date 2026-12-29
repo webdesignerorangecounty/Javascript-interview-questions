@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-without([1,2,3,2,4], 2, 4);
+without([1, 2, 3, 2, 4], 2, 4);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function without(arr, ...drop) {
-  const s = new Set(drop); return arr.filter(x => !s.has(x));
+  const s = new Set(drop);
+  return arr.filter((x) => !s.has(x));
 }
 
 module.exports = { without };
@@ -50,7 +52,7 @@ module.exports = { without };
 - **Handles standard input case**
 
   ```js
-  return without([1,2,3,2,4], 2, 4);
+  return without([1, 2, 3, 2, 4], 2, 4);
   ```
 
   Expected: `[1,3]`
@@ -58,7 +60,7 @@ module.exports = { without };
 - **Handles alternate/edge case**
 
   ```js
-  return without([1,1], 1);
+  return without([1, 1], 1);
   ```
 
   Expected: `[]`
@@ -66,7 +68,7 @@ module.exports = { without };
 - **Handles minimal/empty case**
 
   ```js
-  return without([1,2]);
+  return without([1, 2]);
   ```
 
   Expected: `[1,2]`

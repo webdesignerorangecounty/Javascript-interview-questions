@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-diagonalSort([[3,3,1,1],[2,2,1,2],[1,1,1,2]]);
+diagonalSort([
+  [3, 3, 1, 1],
+  [2, 2, 1, 2],
+  [1, 1, 1, 2],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,19 @@ Expected output:
 
 ```js
 function diagonalSort(mat) {
-  const R=mat.length, C=mat[0].length, m=new Map(); for(let r=0;r<R;r++) for(let c=0;c<C;c++){ if(!m.has(r-c)) m.set(r-c,[]); m.get(r-c).push(mat[r][c]); } for(const arr of m.values()) arr.sort((a,b)=>b-a); const out=mat.map(r=>[...r]); for(let r=0;r<R;r++) for(let c=0;c<C;c++) out[r][c]=m.get(r-c).pop(); return out;
+  const R = mat.length,
+    C = mat[0].length,
+    m = new Map();
+  for (let r = 0; r < R; r++)
+    for (let c = 0; c < C; c++) {
+      if (!m.has(r - c)) m.set(r - c, []);
+      m.get(r - c).push(mat[r][c]);
+    }
+  for (const arr of m.values()) arr.sort((a, b) => b - a);
+  const out = mat.map((r) => [...r]);
+  for (let r = 0; r < R; r++)
+    for (let c = 0; c < C; c++) out[r][c] = m.get(r - c).pop();
+  return out;
 }
 
 module.exports = { diagonalSort };
@@ -45,7 +62,11 @@ module.exports = { diagonalSort };
 - **Standard example case**
 
   ```js
-  return diagonalSort([[3,3,1,1],[2,2,1,2],[1,1,1,2]]);
+  return diagonalSort([
+    [3, 3, 1, 1],
+    [2, 2, 1, 2],
+    [1, 1, 1, 2],
+  ]);
   ```
 
   Expected: `[[1,1,1,1],[1,2,2,2],[1,2,3,3]]`
@@ -61,7 +82,10 @@ module.exports = { diagonalSort };
 - **Edge/boundary case**
 
   ```js
-  return diagonalSort([[2,1],[3,1]]);
+  return diagonalSort([
+    [2, 1],
+    [3, 1],
+  ]);
   ```
 
   Expected: `[[1,1],[3,2]]`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-nextPermutation([1,2,3]);
+nextPermutation([1, 2, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,21 @@ Expected output:
 
 ```js
 function nextPermutation(nums) {
-  let i=nums.length-2; while(i>=0&&nums[i]>=nums[i+1]) i--; if(i>=0){ let j=nums.length-1; while(nums[j]<=nums[i]) j--; [nums[i],nums[j]]=[nums[j],nums[i]]; } let l=i+1, r=nums.length-1; while(l<r){ [nums[l],nums[r]]=[nums[r],nums[l]]; l++; r--; } return nums;
+  let i = nums.length - 2;
+  while (i >= 0 && nums[i] >= nums[i + 1]) i--;
+  if (i >= 0) {
+    let j = nums.length - 1;
+    while (nums[j] <= nums[i]) j--;
+    [nums[i], nums[j]] = [nums[j], nums[i]];
+  }
+  let l = i + 1,
+    r = nums.length - 1;
+  while (l < r) {
+    [nums[l], nums[r]] = [nums[r], nums[l]];
+    l++;
+    r--;
+  }
+  return nums;
 }
 
 module.exports = { nextPermutation };
@@ -45,7 +60,7 @@ module.exports = { nextPermutation };
 - **Standard example case**
 
   ```js
-  return nextPermutation([1,2,3]);
+  return nextPermutation([1, 2, 3]);
   ```
 
   Expected: `[1,3,2]`
@@ -53,7 +68,7 @@ module.exports = { nextPermutation };
 - **Alternate test case**
 
   ```js
-  return nextPermutation([3,2,1]);
+  return nextPermutation([3, 2, 1]);
   ```
 
   Expected: `[1,2,3]`
@@ -61,7 +76,7 @@ module.exports = { nextPermutation };
 - **Edge/boundary case**
 
   ```js
-  return nextPermutation([1,1,5]);
+  return nextPermutation([1, 1, 5]);
   ```
 
   Expected: `[1,5,1]`

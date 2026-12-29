@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maximumWealth([[1,2,3],[3,2,1]]);
+maximumWealth([
+  [1, 2, 3],
+  [3, 2, 1],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +38,7 @@ Expected output:
 
 ```js
 function maximumWealth(accounts) {
-  return Math.max(0, ...accounts.map(r=>r.reduce((a,b)=>a+b,0)));
+  return Math.max(0, ...accounts.map((r) => r.reduce((a, b) => a + b, 0)));
 }
 
 module.exports = { maximumWealth };
@@ -45,7 +49,10 @@ module.exports = { maximumWealth };
 - **Standard example case**
 
   ```js
-  return maximumWealth([[1,2,3],[3,2,1]]);
+  return maximumWealth([
+    [1, 2, 3],
+    [3, 2, 1],
+  ]);
   ```
 
   Expected: `6`
@@ -53,7 +60,11 @@ module.exports = { maximumWealth };
 - **Alternate test case**
 
   ```js
-  return maximumWealth([[1,5],[7,3],[3,5]]);
+  return maximumWealth([
+    [1, 5],
+    [7, 3],
+    [3, 5],
+  ]);
   ```
 
   Expected: `10`

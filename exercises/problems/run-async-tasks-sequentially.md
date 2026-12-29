@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-runSequential([async()=>1, async()=>2, async()=>3]);
+runSequential([async () => 1, async () => 2, async () => 3]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 async function runSequential(tasks) {
-  const out = []; for (const t of tasks) out.push(await t()); return out;
+  const out = [];
+  for (const t of tasks) out.push(await t());
+  return out;
 }
 
 module.exports = { runSequential };
@@ -50,7 +53,7 @@ module.exports = { runSequential };
 - **Handles standard input case**
 
   ```js
-  return await runSequential([async()=>1, async()=>2, async()=>3]);
+  return await runSequential([async () => 1, async () => 2, async () => 3]);
   ```
 
   Expected: `[1,2,3]`
@@ -66,7 +69,7 @@ module.exports = { runSequential };
 - **Handles minimal/empty case**
 
   ```js
-  return await runSequential([()=>10]);
+  return await runSequential([() => 10]);
   ```
 
   Expected: `[10]`

@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 hammingDistance(1, 4);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function hammingDistance(x, y) {
-  let v=x^y, c=0; while(v>0){ c+=v&1; v>>>=1; } return c;
+  let v = x ^ y,
+    c = 0;
+  while (v > 0) {
+    c += v & 1;
+    v >>>= 1;
+  }
+  return c;
 }
 
 module.exports = { hammingDistance };

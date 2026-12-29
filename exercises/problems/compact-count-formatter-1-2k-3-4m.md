@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [formatCompact(950), formatCompact(1500), formatCompact(2500000)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function formatCompact(n) {
-  if(n>=1e6) return Number((n/1e6).toFixed(1))+'M'; if(n>=1e3) return Number((n/1e3).toFixed(1))+'K'; return String(n);
+  if (n >= 1e6) return Number((n / 1e6).toFixed(1)) + 'M';
+  if (n >= 1e3) return Number((n / 1e3).toFixed(1)) + 'K';
+  return String(n);
 }
 
 module.exports = { formatCompact };

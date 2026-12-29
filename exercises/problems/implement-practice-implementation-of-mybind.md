@@ -27,8 +27,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const f = myBind(function(a,b){ return this.x + a + b; }, {x:10}, 5); return f(3);
+const f = myBind(
+  function (a, b) {
+    return this.x + a + b;
+  },
+  { x: 10 },
+  5
+);
+return f(3);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +58,14 @@ module.exports = { myBind };
 - **Handles standard input case**
 
   ```js
-  const f = myBind(function(a,b){ return this.x + a + b; }, {x:10}, 5); return f(3);
+  const f = myBind(
+    function (a, b) {
+      return this.x + a + b;
+    },
+    { x: 10 },
+    5
+  );
+  return f(3);
   ```
 
   Expected: `18`
@@ -58,7 +73,13 @@ module.exports = { myBind };
 - **Handles alternate/edge case**
 
   ```js
-  const g = myBind(function(){ return this.v; }, {v:'ok'}); return g();
+  const g = myBind(
+    function () {
+      return this.v;
+    },
+    { v: 'ok' }
+  );
+  return g();
   ```
 
   Expected: `"ok"`
@@ -66,7 +87,8 @@ module.exports = { myBind };
 - **Handles minimal/empty case**
 
   ```js
-  const h = myBind((a,b)=>a*b, null, 4); return h(6);
+  const h = myBind((a, b) => a * b, null, 4);
+  return h(6);
   ```
 
   Expected: `24`

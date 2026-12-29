@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myFlatMap([1,2,3], x => [x, x*2]);
+myFlatMap([1, 2, 3], (x) => [x, x * 2]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,13 @@ Expected output:
 
 ```js
 function myFlatMap(arr, fn) {
-  const out = []; for (let i=0;i<arr.length;i++) { const r = fn(arr[i], i, arr); if (Array.isArray(r)) out.push(...r); else out.push(r); } return out;
+  const out = [];
+  for (let i = 0; i < arr.length; i++) {
+    const r = fn(arr[i], i, arr);
+    if (Array.isArray(r)) out.push(...r);
+    else out.push(r);
+  }
+  return out;
 }
 
 module.exports = { myFlatMap };
@@ -50,7 +57,7 @@ module.exports = { myFlatMap };
 - **Handles standard input case**
 
   ```js
-  return myFlatMap([1,2,3], x => [x, x*2]);
+  return myFlatMap([1, 2, 3], (x) => [x, x * 2]);
   ```
 
   Expected: `[1,2,2,4,3,6]`
@@ -58,7 +65,7 @@ module.exports = { myFlatMap };
 - **Handles alternate/edge case**
 
   ```js
-  return myFlatMap([], x=>x);
+  return myFlatMap([], (x) => x);
   ```
 
   Expected: `[]`
@@ -66,7 +73,7 @@ module.exports = { myFlatMap };
 - **Handles minimal/empty case**
 
   ```js
-  return myFlatMap([1,2], x=>x+1);
+  return myFlatMap([1, 2], (x) => x + 1);
   ```
 
   Expected: `[2,3]`

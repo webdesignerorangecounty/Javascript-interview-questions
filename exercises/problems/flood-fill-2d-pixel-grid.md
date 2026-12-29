@@ -22,8 +22,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-floodFill([[1,1,1],[1,1,0],[1,0,1]], 1, 1, 2);
+floodFill(
+  [
+    [1, 1, 1],
+    [1, 1, 0],
+    [1, 0, 1],
+  ],
+  1,
+  1,
+  2
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +44,20 @@ Expected output:
 
 ```js
 function floodFill(img, sr, sc, color) {
-  const g=img.map(r=>[...r]), orig=g[sr][sc]; if(orig===color) return g; function dfs(r,c){ if(r<0||c<0||r>=g.length||c>=g[0].length||g[r][c]!==orig) return; g[r][c]=color; dfs(r+1,c);dfs(r-1,c);dfs(r,c+1);dfs(r,c-1); } dfs(sr,sc); return g;
+  const g = img.map((r) => [...r]),
+    orig = g[sr][sc];
+  if (orig === color) return g;
+  function dfs(r, c) {
+    if (r < 0 || c < 0 || r >= g.length || c >= g[0].length || g[r][c] !== orig)
+      return;
+    g[r][c] = color;
+    dfs(r + 1, c);
+    dfs(r - 1, c);
+    dfs(r, c + 1);
+    dfs(r, c - 1);
+  }
+  dfs(sr, sc);
+  return g;
 }
 
 module.exports = { floodFill };
@@ -45,7 +68,16 @@ module.exports = { floodFill };
 - **Standard example case**
 
   ```js
-  return floodFill([[1,1,1],[1,1,0],[1,0,1]], 1, 1, 2);
+  return floodFill(
+    [
+      [1, 1, 1],
+      [1, 1, 0],
+      [1, 0, 1],
+    ],
+    1,
+    1,
+    2
+  );
   ```
 
   Expected: `[[2,2,2],[2,2,0],[2,0,1]]`
@@ -53,7 +85,15 @@ module.exports = { floodFill };
 - **Alternate test case**
 
   ```js
-  return floodFill([[0,0,0],[0,0,0]], 0, 0, 0);
+  return floodFill(
+    [
+      [0, 0, 0],
+      [0, 0, 0],
+    ],
+    0,
+    0,
+    0
+  );
   ```
 
   Expected: `[[0,0,0],[0,0,0]]`

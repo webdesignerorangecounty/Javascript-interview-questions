@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-dailyTemperatures([73,74,75,71,69,72,76,73]);
+dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function dailyTemperatures(temps) {
-  const res=new Array(temps.length).fill(0), st=[]; for(let i=0;i<temps.length;i++){ while(st.length && temps[i]>temps[st[st.length-1]]){ const idx=st.pop(); res[idx]=i-idx; } st.push(i); } return res;
+  const res = new Array(temps.length).fill(0),
+    st = [];
+  for (let i = 0; i < temps.length; i++) {
+    while (st.length && temps[i] > temps[st[st.length - 1]]) {
+      const idx = st.pop();
+      res[idx] = i - idx;
+    }
+    st.push(i);
+  }
+  return res;
 }
 
 module.exports = { dailyTemperatures };
@@ -45,7 +55,7 @@ module.exports = { dailyTemperatures };
 - **Standard example case**
 
   ```js
-  return dailyTemperatures([73,74,75,71,69,72,76,73]);
+  return dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73]);
   ```
 
   Expected: `[1,1,4,2,1,1,0,0]`
@@ -53,7 +63,7 @@ module.exports = { dailyTemperatures };
 - **Alternate test case**
 
   ```js
-  return dailyTemperatures([30,40,50]);
+  return dailyTemperatures([30, 40, 50]);
   ```
 
   Expected: `[1,1,0]`

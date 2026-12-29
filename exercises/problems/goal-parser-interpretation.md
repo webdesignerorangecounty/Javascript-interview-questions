@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 interpretGoal('G()(al)');
 ```
+
 Expected output:
 
 ```text

@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-resolveObjectPromises({a:Promise.resolve(1), b:2});
+resolveObjectPromises({ a: Promise.resolve(1), b: 2 });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 async function resolveObjectPromises(obj) {
-  return Promise.all(Object.entries(obj).map(async ([k, v]) => [k, await v])).then(Object.fromEntries);
+  return Promise.all(Object.entries(obj).map(async ([k, v]) => [k, await v])).then(
+    Object.fromEntries
+  );
 }
 
 module.exports = { resolveObjectPromises };
@@ -50,7 +53,7 @@ module.exports = { resolveObjectPromises };
 - **Handles standard input case**
 
   ```js
-  return await resolveObjectPromises({a:Promise.resolve(1), b:2});
+  return await resolveObjectPromises({ a: Promise.resolve(1), b: 2 });
   ```
 
   Expected: `{"a":1,"b":2}`
@@ -66,7 +69,7 @@ module.exports = { resolveObjectPromises };
 - **Handles minimal/empty case**
 
   ```js
-  return await resolveObjectPromises({x:Promise.resolve('hi')});
+  return await resolveObjectPromises({ x: Promise.resolve('hi') });
   ```
 
   Expected: `{"x":"hi"}`

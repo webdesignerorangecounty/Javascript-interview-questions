@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 wordFrequency('JS is fun, js is fast');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function wordFrequency(str) {
-  const out = {}; for (const w of String(str).toLowerCase().match(/[a-z0-9]+/g) || []) out[w] = (out[w]||0)+1; return out;
+  const out = {};
+  for (const w of String(str)
+    .toLowerCase()
+    .match(/[a-z0-9]+/g) || [])
+    out[w] = (out[w] || 0) + 1;
+  return out;
 }
 
 module.exports = { wordFrequency };

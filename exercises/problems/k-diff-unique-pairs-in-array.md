@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[findPairs([3,1,4,1,5],2), findPairs([1,3,1,5,4],0)];
+[findPairs([3, 1, 4, 1, 5], 2), findPairs([1, 3, 1, 5, 4], 0)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function findPairs(nums, k) {
-  if(k<0) return 0; const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); let cnt=0; for(const [n,v] of m){ if(k===0){ if(v>1) cnt++; } else if(m.has(n+k)) cnt++; } return cnt;
+  if (k < 0) return 0;
+  const m = new Map();
+  for (const n of nums) m.set(n, (m.get(n) || 0) + 1);
+  let cnt = 0;
+  for (const [n, v] of m) {
+    if (k === 0) {
+      if (v > 1) cnt++;
+    } else if (m.has(n + k)) cnt++;
+  }
+  return cnt;
 }
 
 module.exports = { findPairs };
@@ -45,7 +55,7 @@ module.exports = { findPairs };
 - **Standard example case**
 
   ```js
-  return [findPairs([3,1,4,1,5],2), findPairs([1,3,1,5,4],0)];
+  return [findPairs([3, 1, 4, 1, 5], 2), findPairs([1, 3, 1, 5, 4], 0)];
   ```
 
   Expected: `[2,1]`
@@ -53,7 +63,7 @@ module.exports = { findPairs };
 - **Alternate test case**
 
   ```js
-  return findPairs([1,2,3,4,5], 1);
+  return findPairs([1, 2, 3, 4, 5], 1);
   ```
 
   Expected: `4`

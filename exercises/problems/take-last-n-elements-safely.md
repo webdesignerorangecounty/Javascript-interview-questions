@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-takeRight([1,2,3,4], 2);
+takeRight([1, 2, 3, 4], 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function takeRight(arr, n = 1) {
-  if (n <= 0) return []; return arr.slice(-n);
+  if (n <= 0) return [];
+  return arr.slice(-n);
 }
 
 module.exports = { takeRight };
@@ -50,7 +52,7 @@ module.exports = { takeRight };
 - **Handles standard input case**
 
   ```js
-  return takeRight([1,2,3,4], 2);
+  return takeRight([1, 2, 3, 4], 2);
   ```
 
   Expected: `[3,4]`
@@ -58,7 +60,7 @@ module.exports = { takeRight };
 - **Handles alternate/edge case**
 
   ```js
-  return takeRight([1,2], 5);
+  return takeRight([1, 2], 5);
   ```
 
   Expected: `[1,2]`
@@ -66,7 +68,7 @@ module.exports = { takeRight };
 - **Handles minimal/empty case**
 
   ```js
-  return takeRight([1,2], 0);
+  return takeRight([1, 2], 0);
   ```
 
   Expected: `[]`

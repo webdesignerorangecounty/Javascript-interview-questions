@@ -27,8 +27,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const t = buildTree([{id:1,parentId:null},{id:2,parentId:1},{id:3,parentId:1}]); return [t.length, t[0].children.length];
+const t = buildTree([
+  { id: 1, parentId: null },
+  { id: 2, parentId: 1 },
+  { id: 3, parentId: 1 },
+]);
+return [t.length, t[0].children.length];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +45,16 @@ Expected output:
 
 ```js
 function buildTree(nodes) {
-  const map={}, roots=[]; nodes.forEach(n=>{ map[n.id]={...n, children:[]}; }); nodes.forEach(n=>{ if(n.parentId==null) roots.push(map[n.id]); else map[n.parentId]?.children.push(map[n.id]); }); return roots;
+  const map = {},
+    roots = [];
+  nodes.forEach((n) => {
+    map[n.id] = { ...n, children: [] };
+  });
+  nodes.forEach((n) => {
+    if (n.parentId == null) roots.push(map[n.id]);
+    else map[n.parentId]?.children.push(map[n.id]);
+  });
+  return roots;
 }
 
 module.exports = { buildTree };
@@ -50,7 +65,12 @@ module.exports = { buildTree };
 - **Handles standard input case**
 
   ```js
-  const t = buildTree([{id:1,parentId:null},{id:2,parentId:1},{id:3,parentId:1}]); return [t.length, t[0].children.length];
+  const t = buildTree([
+    { id: 1, parentId: null },
+    { id: 2, parentId: 1 },
+    { id: 3, parentId: 1 },
+  ]);
+  return [t.length, t[0].children.length];
   ```
 
   Expected: `[1,2]`
@@ -66,7 +86,7 @@ module.exports = { buildTree };
 - **Handles minimal/empty case**
 
   ```js
-  return buildTree([{id:5,parentId:null}])[0].children;
+  return buildTree([{ id: 5, parentId: null }])[0].children;
   ```
 
   Expected: `[]`

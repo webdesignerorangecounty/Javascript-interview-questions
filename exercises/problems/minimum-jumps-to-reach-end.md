@@ -26,8 +26,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minJumps([2,3,1,1,4]);
+minJumps([2, 3, 1, 1, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -38,12 +39,19 @@ Expected output:
 
 ```js
 function minJumps(nums) {
-  if(nums.length<2)return 0;
-  let jumps=0,end=0,far=0;
-  for(let i=0;i<nums.length-1;i++){
-    if(i>far)return -1;
-    far=Math.max(far,i+nums[i]);
-    if(i===end){if(far===end)return -1;jumps++;end=far;if(end>=nums.length-1)return jumps;}
+  if (nums.length < 2) return 0;
+  let jumps = 0,
+    end = 0,
+    far = 0;
+  for (let i = 0; i < nums.length - 1; i++) {
+    if (i > far) return -1;
+    far = Math.max(far, i + nums[i]);
+    if (i === end) {
+      if (far === end) return -1;
+      jumps++;
+      end = far;
+      if (end >= nums.length - 1) return jumps;
+    }
   }
   return -1;
 }
@@ -56,7 +64,7 @@ module.exports = { minJumps };
 - **Standard example case**
 
   ```js
-  return minJumps([2,3,1,1,4]);
+  return minJumps([2, 3, 1, 1, 4]);
   ```
 
   Expected: `2`
@@ -64,7 +72,7 @@ module.exports = { minJumps };
 - **Alternate test case**
 
   ```js
-  return minJumps([2,3,0,1,4]);
+  return minJumps([2, 3, 0, 1, 4]);
   ```
 
   Expected: `2`
@@ -80,7 +88,7 @@ module.exports = { minJumps };
 - **Additional boundary regression**
 
   ```js
-  return [minJumps([3,2,1,0,4]),minJumps([0,1]),minJumps([2,0,1])];
+  return [minJumps([3, 2, 1, 0, 4]), minJumps([0, 1]), minJumps([2, 0, 1])];
   ```
 
   Expected: `[-1,-1,1]`

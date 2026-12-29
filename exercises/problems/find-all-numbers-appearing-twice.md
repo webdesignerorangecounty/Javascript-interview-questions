@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findDuplicates([4,3,2,7,8,2,3,1]);
+findDuplicates([4, 3, 2, 7, 8, 2, 3, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function findDuplicates(nums) {
-  const res=[]; for(let i=0;i<nums.length;i++){ const idx=Math.abs(nums[i])-1; if(nums[idx]<0) res.push(idx+1); else nums[idx]=-nums[idx]; } return res;
+  const res = [];
+  for (let i = 0; i < nums.length; i++) {
+    const idx = Math.abs(nums[i]) - 1;
+    if (nums[idx] < 0) res.push(idx + 1);
+    else nums[idx] = -nums[idx];
+  }
+  return res;
 }
 
 module.exports = { findDuplicates };
@@ -45,7 +52,7 @@ module.exports = { findDuplicates };
 - **Standard example case**
 
   ```js
-  return findDuplicates([4,3,2,7,8,2,3,1]);
+  return findDuplicates([4, 3, 2, 7, 8, 2, 3, 1]);
   ```
 
   Expected: `[2,3]`
@@ -53,7 +60,7 @@ module.exports = { findDuplicates };
 - **Alternate test case**
 
   ```js
-  return findDuplicates([1,1,2]);
+  return findDuplicates([1, 1, 2]);
   ```
 
   Expected: `[1]`

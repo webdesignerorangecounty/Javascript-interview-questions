@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isValidJson('{"a":1}'), isValidJson('{bad}')];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function isValidJson(str) {
-  try { JSON.parse(str); return true; } catch { return false; }
+  try {
+    JSON.parse(str);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 module.exports = { isValidJson };

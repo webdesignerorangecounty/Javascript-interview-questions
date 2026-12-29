@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mergeUniqueSorted([3,1], [2,3,5], [4,1]);
+mergeUniqueSorted([3, 1], [2, 3, 5], [4, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,7 @@ Expected output:
 
 ```js
 function mergeUniqueSorted(...arrays) {
-  return Array.from(new Set(arrays.flat())).sort((a,b)=>a-b);
+  return Array.from(new Set(arrays.flat())).sort((a, b) => a - b);
 }
 
 module.exports = { mergeUniqueSorted };
@@ -50,7 +51,7 @@ module.exports = { mergeUniqueSorted };
 - **Handles standard input case**
 
   ```js
-  return mergeUniqueSorted([3,1], [2,3,5], [4,1]);
+  return mergeUniqueSorted([3, 1], [2, 3, 5], [4, 1]);
   ```
 
   Expected: `[1,2,3,4,5]`
@@ -66,7 +67,7 @@ module.exports = { mergeUniqueSorted };
 - **Handles minimal/empty case**
 
   ```js
-  return mergeUniqueSorted([9,2,9]);
+  return mergeUniqueSorted([9, 2, 9]);
   ```
 
   Expected: `[2,9]`

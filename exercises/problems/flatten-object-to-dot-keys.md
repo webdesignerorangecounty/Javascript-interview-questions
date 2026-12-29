@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-flattenObject({a:{b:{c:1}}, d:2});
+flattenObject({ a: { b: { c: 1 } }, d: 2 });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,14 @@ Expected output:
 
 ```js
 function flattenObject(obj, prefix = '') {
-  const res = {}; for (const [k, v] of Object.entries(obj)) { const path = prefix ? prefix + '.' + k : k; if (v && typeof v === 'object' && !Array.isArray(v)) Object.assign(res, flattenObject(v, path)); else res[path] = v; } return res;
+  const res = {};
+  for (const [k, v] of Object.entries(obj)) {
+    const path = prefix ? prefix + '.' + k : k;
+    if (v && typeof v === 'object' && !Array.isArray(v))
+      Object.assign(res, flattenObject(v, path));
+    else res[path] = v;
+  }
+  return res;
 }
 
 module.exports = { flattenObject };
@@ -50,7 +58,7 @@ module.exports = { flattenObject };
 - **Handles standard input case**
 
   ```js
-  return flattenObject({a:{b:{c:1}}, d:2});
+  return flattenObject({ a: { b: { c: 1 } }, d: 2 });
   ```
 
   Expected: `{"a.b.c":1,"d":2}`
@@ -58,7 +66,7 @@ module.exports = { flattenObject };
 - **Handles alternate/edge case**
 
   ```js
-  return flattenObject({x:[1,2]});
+  return flattenObject({ x: [1, 2] });
   ```
 
   Expected: `{"x":[1,2]}`

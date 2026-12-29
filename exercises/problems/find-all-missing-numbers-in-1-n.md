@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findDisappearedNumbers([4,3,2,7,8,2,3,1]);
+findDisappearedNumbers([4, 3, 2, 7, 8, 2, 3, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function findDisappearedNumbers(nums) {
-  const set=new Set(nums), out=[]; for(let i=1;i<=nums.length;i++) if(!set.has(i)) out.push(i); return out;
+  const set = new Set(nums),
+    out = [];
+  for (let i = 1; i <= nums.length; i++) if (!set.has(i)) out.push(i);
+  return out;
 }
 
 module.exports = { findDisappearedNumbers };
@@ -45,7 +49,7 @@ module.exports = { findDisappearedNumbers };
 - **Standard example case**
 
   ```js
-  return findDisappearedNumbers([4,3,2,7,8,2,3,1]);
+  return findDisappearedNumbers([4, 3, 2, 7, 8, 2, 3, 1]);
   ```
 
   Expected: `[5,6]`
@@ -53,7 +57,7 @@ module.exports = { findDisappearedNumbers };
 - **Alternate test case**
 
   ```js
-  return findDisappearedNumbers([1,1]);
+  return findDisappearedNumbers([1, 1]);
   ```
 
   Expected: `[2]`
@@ -61,7 +65,7 @@ module.exports = { findDisappearedNumbers };
 - **Edge/boundary case**
 
   ```js
-  return findDisappearedNumbers([1,2]);
+  return findDisappearedNumbers([1, 2]);
   ```
 
   Expected: `[]`

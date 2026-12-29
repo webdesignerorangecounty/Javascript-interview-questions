@@ -26,8 +26,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let calls = 0; const m = memoize((a, b) => { calls++; return a + b; }); return [m(2, 3), m(2, 3), m(4, 1), calls];
+let calls = 0;
+const m = memoize((a, b) => {
+  calls++;
+  return a + b;
+});
+return [m(2, 3), m(2, 3), m(4, 1), calls];
 ```
+
 Expected output:
 
 ```text
@@ -55,7 +61,12 @@ module.exports = { memoize };
 - **Avoids recomputation for identical arguments**
 
   ```js
-  let calls = 0; const m = memoize((a, b) => { calls++; return a + b; }); return [m(2, 3), m(2, 3), m(4, 1), calls];
+  let calls = 0;
+  const m = memoize((a, b) => {
+    calls++;
+    return a + b;
+  });
+  return [m(2, 3), m(2, 3), m(4, 1), calls];
   ```
 
   Expected: `[5,5,5,2]`
@@ -63,7 +74,8 @@ module.exports = { memoize };
 - **Differentiates string vs number keys**
 
   ```js
-  const m = memoize((x) => typeof x); return [m(1), m("1")];
+  const m = memoize((x) => typeof x);
+  return [m(1), m('1')];
   ```
 
   Expected: `["number","string"]`
@@ -71,7 +83,14 @@ module.exports = { memoize };
 - **Caches falsy return values properly**
 
   ```js
-  let calls = 0; const m = memoize(() => { calls++; return 0; }); m(); m(); return calls;
+  let calls = 0;
+  const m = memoize(() => {
+    calls++;
+    return 0;
+  });
+  m();
+  m();
+  return calls;
   ```
 
   Expected: `1`

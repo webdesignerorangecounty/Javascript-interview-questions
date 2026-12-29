@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [validPalindromeII('abca'), validPalindromeII('abc')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function validPalindromeII(s) {
-  const chk=(l,r)=>{while(l<r)if(s[l++]!==s[r--])return false;return true;}; let l=0,r=s.length-1; while(l<r){ if(s[l]!==s[r]) return chk(l+1,r)||chk(l,r-1); l++;r--; } return true;
+  const chk = (l, r) => {
+    while (l < r) if (s[l++] !== s[r--]) return false;
+    return true;
+  };
+  let l = 0,
+    r = s.length - 1;
+  while (l < r) {
+    if (s[l] !== s[r]) return chk(l + 1, r) || chk(l, r - 1);
+    l++;
+    r--;
+  }
+  return true;
 }
 
 module.exports = { validPalindromeII };

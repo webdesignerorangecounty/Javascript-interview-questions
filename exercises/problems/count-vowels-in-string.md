@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 countVowels('JavaScript');
 ```
+
 Expected output:
 
 ```text

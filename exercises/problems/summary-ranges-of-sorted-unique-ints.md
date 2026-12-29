@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-summaryRanges([0,1,2,4,5,7]);
+summaryRanges([0, 1, 2, 4, 5, 7]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function summaryRanges(nums) {
-  const out=[]; for(let i=0;i<nums.length;i++){ const start=nums[i]; while(i+1<nums.length&&nums[i+1]===nums[i]+1) i++; out.push(start===nums[i] ? String(start) : start+'->'+nums[i]); } return out;
+  const out = [];
+  for (let i = 0; i < nums.length; i++) {
+    const start = nums[i];
+    while (i + 1 < nums.length && nums[i + 1] === nums[i] + 1) i++;
+    out.push(start === nums[i] ? String(start) : start + '->' + nums[i]);
+  }
+  return out;
 }
 
 module.exports = { summaryRanges };
@@ -45,7 +52,7 @@ module.exports = { summaryRanges };
 - **Standard example case**
 
   ```js
-  return summaryRanges([0,1,2,4,5,7]);
+  return summaryRanges([0, 1, 2, 4, 5, 7]);
   ```
 
   Expected: `["0->2","4->5","7"]`
@@ -61,7 +68,7 @@ module.exports = { summaryRanges };
 - **Edge/boundary case**
 
   ```js
-  return summaryRanges([0,2,3,4,6,8,9]);
+  return summaryRanges([0, 2, 3, 4, 6, 8, 9]);
   ```
 
   Expected: `["0","2->4","6","8->9"]`

@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[arrayStringsAreEqual(['ab','c'],['a','bc']), arrayStringsAreEqual(['a','cb'],['ab','c'])];
+[
+  arrayStringsAreEqual(['ab', 'c'], ['a', 'bc']),
+  arrayStringsAreEqual(['a', 'cb'], ['ab', 'c']),
+];
 ```
+
 Expected output:
 
 ```text
@@ -45,7 +49,10 @@ module.exports = { arrayStringsAreEqual };
 - **Standard example case**
 
   ```js
-  return [arrayStringsAreEqual(['ab','c'],['a','bc']), arrayStringsAreEqual(['a','cb'],['ab','c'])];
+  return [
+    arrayStringsAreEqual(['ab', 'c'], ['a', 'bc']),
+    arrayStringsAreEqual(['a', 'cb'], ['ab', 'c']),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +60,7 @@ module.exports = { arrayStringsAreEqual };
 - **Alternate test case**
 
   ```js
-  return arrayStringsAreEqual([],[]);
+  return arrayStringsAreEqual([], []);
   ```
 
   Expected: `true`
@@ -61,7 +68,7 @@ module.exports = { arrayStringsAreEqual };
 - **Edge/boundary case**
 
   ```js
-  return arrayStringsAreEqual(['abc'],['a','b','c']);
+  return arrayStringsAreEqual(['abc'], ['a', 'b', 'c']);
   ```
 
   Expected: `true`

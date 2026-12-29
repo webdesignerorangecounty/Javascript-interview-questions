@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [clamp(15, 0, 10), clamp(-5, 0, 10), clamp(6, 0, 10)];
 ```
+
 Expected output:
 
 ```text

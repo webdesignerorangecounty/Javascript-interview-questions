@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isHexColor('#7c3aed'), isHexColor('#FFF'), isHexColor('123456')];
 ```
+
 Expected output:
 
 ```text

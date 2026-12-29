@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[wordPattern('abba','dog cat cat dog'), wordPattern('abba','dog cat cat fish')];
+[wordPattern('abba', 'dog cat cat dog'), wordPattern('abba', 'dog cat cat fish')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,19 @@ Expected output:
 
 ```js
 function wordPattern(pat, s) {
-  const w=s.split(' '); if(pat.length!==w.length) return false; const m1=new Map(), m2=new Map(); for(let i=0;i<pat.length;i++){ const ch=pat[i], wd=w[i]; if((m1.has(ch)&&m1.get(ch)!==wd)||(m2.has(wd)&&m2.get(wd)!==ch)) return false; m1.set(ch,wd); m2.set(wd,ch); } return true;
+  const w = s.split(' ');
+  if (pat.length !== w.length) return false;
+  const m1 = new Map(),
+    m2 = new Map();
+  for (let i = 0; i < pat.length; i++) {
+    const ch = pat[i],
+      wd = w[i];
+    if ((m1.has(ch) && m1.get(ch) !== wd) || (m2.has(wd) && m2.get(wd) !== ch))
+      return false;
+    m1.set(ch, wd);
+    m2.set(wd, ch);
+  }
+  return true;
 }
 
 module.exports = { wordPattern };
@@ -45,7 +58,10 @@ module.exports = { wordPattern };
 - **Standard example case**
 
   ```js
-  return [wordPattern('abba','dog cat cat dog'), wordPattern('abba','dog cat cat fish')];
+  return [
+    wordPattern('abba', 'dog cat cat dog'),
+    wordPattern('abba', 'dog cat cat fish'),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +69,7 @@ module.exports = { wordPattern };
 - **Alternate test case**
 
   ```js
-  return wordPattern('aaaa','dog cat cat dog');
+  return wordPattern('aaaa', 'dog cat cat dog');
   ```
 
   Expected: `false`
@@ -61,7 +77,7 @@ module.exports = { wordPattern };
 - **Edge/boundary case**
 
   ```js
-  return wordPattern('a','hi');
+  return wordPattern('a', 'hi');
   ```
 
   Expected: `true`

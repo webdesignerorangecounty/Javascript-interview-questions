@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-levelOrder({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+levelOrder({
+  val: 3,
+  left: { val: 9 },
+  right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+});
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,21 @@ Expected output:
 
 ```js
 function levelOrder(root) {
-  if(!root) return []; const q=[root], out=[]; while(q.length){ const sz=q.length, lvl=[]; for(let i=0;i<sz;i++){ const n=q.shift(); lvl.push(n.val); if(n.left) q.push(n.left); if(n.right) q.push(n.right); } out.push(lvl); } return out;
+  if (!root) return [];
+  const q = [root],
+    out = [];
+  while (q.length) {
+    const sz = q.length,
+      lvl = [];
+    for (let i = 0; i < sz; i++) {
+      const n = q.shift();
+      lvl.push(n.val);
+      if (n.left) q.push(n.left);
+      if (n.right) q.push(n.right);
+    }
+    out.push(lvl);
+  }
+  return out;
 }
 
 module.exports = { levelOrder };
@@ -45,7 +64,11 @@ module.exports = { levelOrder };
 - **Standard example case**
 
   ```js
-  return levelOrder({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+  return levelOrder({
+    val: 3,
+    left: { val: 9 },
+    right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+  });
   ```
 
   Expected: `[[3],[9,20],[15,7]]`
@@ -61,7 +84,7 @@ module.exports = { levelOrder };
 - **Edge/boundary case**
 
   ```js
-  return levelOrder({val:1});
+  return levelOrder({ val: 1 });
   ```
 
   Expected: `[[1]]`

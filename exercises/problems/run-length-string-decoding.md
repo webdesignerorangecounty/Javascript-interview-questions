@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 rleDecode('a3b2c1');
 ```
+
 Expected output:
 
 ```text

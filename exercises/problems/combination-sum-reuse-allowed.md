@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-combinationSum([2,3,6,7], 7);
+combinationSum([2, 3, 6, 7], 7);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function combinationSum(cands, target) {
-  const out=[]; function dfs(idx, rem, cur){ if(rem===0) return out.push([...cur]); if(rem<0) return; for(let i=idx;i<cands.length;i++){ cur.push(cands[i]); dfs(i, rem-cands[i], cur); cur.pop(); } } dfs(0, target, []); return out;
+  const out = [];
+  function dfs(idx, rem, cur) {
+    if (rem === 0) return out.push([...cur]);
+    if (rem < 0) return;
+    for (let i = idx; i < cands.length; i++) {
+      cur.push(cands[i]);
+      dfs(i, rem - cands[i], cur);
+      cur.pop();
+    }
+  }
+  dfs(0, target, []);
+  return out;
 }
 
 module.exports = { combinationSum };
@@ -45,7 +57,7 @@ module.exports = { combinationSum };
 - **Standard example case**
 
   ```js
-  return combinationSum([2,3,6,7], 7);
+  return combinationSum([2, 3, 6, 7], 7);
   ```
 
   Expected: `[[2,2,3],[7]]`
@@ -61,7 +73,7 @@ module.exports = { combinationSum };
 - **Edge/boundary case**
 
   ```js
-  return combinationSum([2,3], 6);
+  return combinationSum([2, 3], 6);
   ```
 
   Expected: `[[2,2,2],[3,3]]`

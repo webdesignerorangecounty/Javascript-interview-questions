@@ -27,8 +27,10 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const next = createStepper(0, 4, 2); return [next(), next(), next()];
+const next = createStepper(0, 4, 2);
+return [next(), next(), next()];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +41,13 @@ Expected output:
 
 ```js
 function createStepper(start, end, step = 1) {
-  let cur = start; return () => { if (cur >= end) return { done: true, value: null }; const value = cur; cur += step; return { done: false, value }; };
+  let cur = start;
+  return () => {
+    if (cur >= end) return { done: true, value: null };
+    const value = cur;
+    cur += step;
+    return { done: false, value };
+  };
 }
 
 module.exports = { createStepper };
@@ -50,7 +58,8 @@ module.exports = { createStepper };
 - **Handles standard input case**
 
   ```js
-  const next = createStepper(0, 4, 2); return [next(), next(), next()];
+  const next = createStepper(0, 4, 2);
+  return [next(), next(), next()];
   ```
 
   Expected: `[{"done":false,"value":0},{"done":false,"value":2},{"done":true,"value":null}]`
@@ -58,7 +67,8 @@ module.exports = { createStepper };
 - **Handles alternate/edge case**
 
   ```js
-  const n = createStepper(5, 5); return n();
+  const n = createStepper(5, 5);
+  return n();
   ```
 
   Expected: `{"done":true,"value":null}`
@@ -66,7 +76,8 @@ module.exports = { createStepper };
 - **Handles minimal/empty case**
 
   ```js
-  const m = createStepper(1, 2); return m().value;
+  const m = createStepper(1, 2);
+  return m().value;
   ```
 
   Expected: `1`

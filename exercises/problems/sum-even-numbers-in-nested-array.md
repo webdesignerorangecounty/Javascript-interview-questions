@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sumNestedEvens([1,[2,[3,4]],6]);
+sumNestedEvens([1, [2, [3, 4]], 6]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,14 @@ Expected output:
 
 ```js
 function sumNestedEvens(arr) {
-  let s=0; for(const x of arr) s += Array.isArray(x) ? sumNestedEvens(x) : (typeof x==='number' && x%2===0 ? x : 0); return s;
+  let s = 0;
+  for (const x of arr)
+    s += Array.isArray(x)
+      ? sumNestedEvens(x)
+      : typeof x === 'number' && x % 2 === 0
+        ? x
+        : 0;
+  return s;
 }
 
 module.exports = { sumNestedEvens };
@@ -50,7 +58,7 @@ module.exports = { sumNestedEvens };
 - **Handles standard input case**
 
   ```js
-  return sumNestedEvens([1,[2,[3,4]],6]);
+  return sumNestedEvens([1, [2, [3, 4]], 6]);
   ```
 
   Expected: `12`
@@ -58,7 +66,7 @@ module.exports = { sumNestedEvens };
 - **Handles alternate/edge case**
 
   ```js
-  return sumNestedEvens([1,3,5]);
+  return sumNestedEvens([1, 3, 5]);
   ```
 
   Expected: `0`

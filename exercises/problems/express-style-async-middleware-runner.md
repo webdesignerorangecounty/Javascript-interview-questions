@@ -27,8 +27,18 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-runMiddlewares({log:[]}, [async(c,n)=>{c.log.push(1); await n(); c.log.push(3);}, async(c)=>{c.log.push(2);}]);
+runMiddlewares({ log: [] }, [
+  async (c, n) => {
+    c.log.push(1);
+    await n();
+    c.log.push(3);
+  },
+  async (c) => {
+    c.log.push(2);
+  },
+]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +49,16 @@ Expected output:
 
 ```js
 async function runMiddlewares(ctx, mws) {
-  let index = -1; async function dispatch(i) { if (i <= index) throw new Error('next called twice'); index = i; const fn = mws[i]; if (!fn) return ctx; await fn(ctx, () => dispatch(i + 1)); return ctx; } return dispatch(0);
+  let index = -1;
+  async function dispatch(i) {
+    if (i <= index) throw new Error('next called twice');
+    index = i;
+    const fn = mws[i];
+    if (!fn) return ctx;
+    await fn(ctx, () => dispatch(i + 1));
+    return ctx;
+  }
+  return dispatch(0);
 }
 
 module.exports = { runMiddlewares };
@@ -50,7 +69,16 @@ module.exports = { runMiddlewares };
 - **Handles standard input case**
 
   ```js
-  return await runMiddlewares({log:[]}, [async(c,n)=>{c.log.push(1); await n(); c.log.push(3);}, async(c)=>{c.log.push(2);}]);
+  return await runMiddlewares({ log: [] }, [
+    async (c, n) => {
+      c.log.push(1);
+      await n();
+      c.log.push(3);
+    },
+    async (c) => {
+      c.log.push(2);
+    },
+  ]);
   ```
 
   Expected: `{"log":[1,2,3]}`
@@ -58,7 +86,7 @@ module.exports = { runMiddlewares };
 - **Handles alternate/edge case**
 
   ```js
-  return await runMiddlewares({x:1}, []);
+  return await runMiddlewares({ x: 1 }, []);
   ```
 
   Expected: `{"x":1}`
@@ -66,7 +94,11 @@ module.exports = { runMiddlewares };
 - **Handles minimal/empty case**
 
   ```js
-  return await runMiddlewares({x:0}, [async(c)=>{c.x=9;}]);
+  return await runMiddlewares({ x: 0 }, [
+    async (c) => {
+      c.x = 9;
+    },
+  ]);
   ```
 
   Expected: `{"x":9}`

@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[validateStackSequences([1,2,3,4,5],[4,5,3,2,1]), validateStackSequences([1,2,3,4,5],[4,3,5,1,2])];
+[
+  validateStackSequences([1, 2, 3, 4, 5], [4, 5, 3, 2, 1]),
+  validateStackSequences([1, 2, 3, 4, 5], [4, 3, 5, 1, 2]),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +38,16 @@ Expected output:
 
 ```js
 function validateStackSequences(pushed, popped) {
-  const st=[]; let j=0; for(const x of pushed){ st.push(x); while(st.length&&st[st.length-1]===popped[j]){st.pop(); j++;} } return j===popped.length;
+  const st = [];
+  let j = 0;
+  for (const x of pushed) {
+    st.push(x);
+    while (st.length && st[st.length - 1] === popped[j]) {
+      st.pop();
+      j++;
+    }
+  }
+  return j === popped.length;
 }
 
 module.exports = { validateStackSequences };
@@ -45,7 +58,10 @@ module.exports = { validateStackSequences };
 - **Standard example case**
 
   ```js
-  return [validateStackSequences([1,2,3,4,5],[4,5,3,2,1]), validateStackSequences([1,2,3,4,5],[4,3,5,1,2])];
+  return [
+    validateStackSequences([1, 2, 3, 4, 5], [4, 5, 3, 2, 1]),
+    validateStackSequences([1, 2, 3, 4, 5], [4, 3, 5, 1, 2]),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +69,7 @@ module.exports = { validateStackSequences };
 - **Alternate test case**
 
   ```js
-  return validateStackSequences([],[]);
+  return validateStackSequences([], []);
   ```
 
   Expected: `true`
@@ -61,7 +77,7 @@ module.exports = { validateStackSequences };
 - **Edge/boundary case**
 
   ```js
-  return validateStackSequences([1],[1]);
+  return validateStackSequences([1], [1]);
   ```
 
   Expected: `true`

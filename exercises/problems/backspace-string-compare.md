@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[backspaceCompare('ab#c','ad#c'), backspaceCompare('a#c','b')];
+[backspaceCompare('ab#c', 'ad#c'), backspaceCompare('a#c', 'b')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function backspaceCompare(s, t) {
-  const build=x=>{const st=[];for(const c of x) if(c==='#') st.pop(); else st.push(c); return st.join('');}; return build(s)===build(t);
+  const build = (x) => {
+    const st = [];
+    for (const c of x)
+      if (c === '#') st.pop();
+      else st.push(c);
+    return st.join('');
+  };
+  return build(s) === build(t);
 }
 
 module.exports = { backspaceCompare };
@@ -45,7 +53,7 @@ module.exports = { backspaceCompare };
 - **Standard example case**
 
   ```js
-  return [backspaceCompare('ab#c','ad#c'), backspaceCompare('a#c','b')];
+  return [backspaceCompare('ab#c', 'ad#c'), backspaceCompare('a#c', 'b')];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +61,7 @@ module.exports = { backspaceCompare };
 - **Alternate test case**
 
   ```js
-  return backspaceCompare('a##c','#a#c');
+  return backspaceCompare('a##c', '#a#c');
   ```
 
   Expected: `true`
@@ -61,7 +69,7 @@ module.exports = { backspaceCompare };
 - **Edge/boundary case**
 
   ```js
-  return backspaceCompare('','###');
+  return backspaceCompare('', '###');
   ```
 
   Expected: `true`

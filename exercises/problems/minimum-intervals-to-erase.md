@@ -22,8 +22,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-eraseOverlap([[1,2],[2,3],[3,4],[1,3]]);
+eraseOverlap([
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [1, 3],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +40,15 @@ Expected output:
 
 ```js
 function eraseOverlap(intervals) {
-  if(!intervals.length) return 0; const s=[...intervals].sort((a,b)=>a[1]-b[1]); let end=s[0][1], drop=0; for(let i=1;i<s.length;i++){ if(s[i][0]<end) drop++; else end=s[i][1]; } return drop;
+  if (!intervals.length) return 0;
+  const s = [...intervals].sort((a, b) => a[1] - b[1]);
+  let end = s[0][1],
+    drop = 0;
+  for (let i = 1; i < s.length; i++) {
+    if (s[i][0] < end) drop++;
+    else end = s[i][1];
+  }
+  return drop;
 }
 
 module.exports = { eraseOverlap };
@@ -45,7 +59,12 @@ module.exports = { eraseOverlap };
 - **Standard example case**
 
   ```js
-  return eraseOverlap([[1,2],[2,3],[3,4],[1,3]]);
+  return eraseOverlap([
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [1, 3],
+  ]);
   ```
 
   Expected: `1`
@@ -53,7 +72,11 @@ module.exports = { eraseOverlap };
 - **Alternate test case**
 
   ```js
-  return eraseOverlap([[1,2],[1,2],[1,2]]);
+  return eraseOverlap([
+    [1, 2],
+    [1, 2],
+    [1, 2],
+  ]);
   ```
 
   Expected: `2`
@@ -61,7 +84,10 @@ module.exports = { eraseOverlap };
 - **Edge/boundary case**
 
   ```js
-  return eraseOverlap([[1,2],[2,3]]);
+  return eraseOverlap([
+    [1, 2],
+    [2, 3],
+  ]);
   ```
 
   Expected: `0`

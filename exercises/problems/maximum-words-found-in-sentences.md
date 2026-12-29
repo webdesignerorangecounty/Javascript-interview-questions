@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mostWordsFound(['alice and bob love leetcode', 'i think so too', 'this is great thanks very much']);
+mostWordsFound([
+  'alice and bob love leetcode',
+  'i think so too',
+  'this is great thanks very much',
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,7 @@ Expected output:
 
 ```js
 function mostWordsFound(sentences) {
-  return Math.max(0, ...sentences.map(s=>s.trim().split(/\s+/).length));
+  return Math.max(0, ...sentences.map((s) => s.trim().split(/\s+/).length));
 }
 
 module.exports = { mostWordsFound };
@@ -45,7 +50,11 @@ module.exports = { mostWordsFound };
 - **Standard example case**
 
   ```js
-  return mostWordsFound(['alice and bob love leetcode', 'i think so too', 'this is great thanks very much']);
+  return mostWordsFound([
+    'alice and bob love leetcode',
+    'i think so too',
+    'this is great thanks very much',
+  ]);
   ```
 
   Expected: `6`

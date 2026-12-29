@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-replaceDeep({a:'OLD', b:[1,'OLD']}, 'OLD', 'NEW');
+replaceDeep({ a: 'OLD', b: [1, 'OLD'] }, 'OLD', 'NEW');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,13 @@ Expected output:
 
 ```js
 function replaceDeep(node, fromVal, toVal) {
-  if (node === fromVal) return toVal; if (!node || typeof node !== 'object') return node; if (Array.isArray(node)) return node.map(x => replaceDeep(x, fromVal, toVal)); const out={}; for(const [k,v] of Object.entries(node)) out[k]=replaceDeep(v, fromVal, toVal); return out;
+  if (node === fromVal) return toVal;
+  if (!node || typeof node !== 'object') return node;
+  if (Array.isArray(node)) return node.map((x) => replaceDeep(x, fromVal, toVal));
+  const out = {};
+  for (const [k, v] of Object.entries(node))
+    out[k] = replaceDeep(v, fromVal, toVal);
+  return out;
 }
 
 module.exports = { replaceDeep };
@@ -50,7 +57,7 @@ module.exports = { replaceDeep };
 - **Handles standard input case**
 
   ```js
-  return replaceDeep({a:'OLD', b:[1,'OLD']}, 'OLD', 'NEW');
+  return replaceDeep({ a: 'OLD', b: [1, 'OLD'] }, 'OLD', 'NEW');
   ```
 
   Expected: `{"a":"NEW","b":[1,"NEW"]}`

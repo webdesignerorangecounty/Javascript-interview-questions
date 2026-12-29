@@ -26,8 +26,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-let n = 0; const init = once((x) => { n++; return x * 2; }); return [init(5), init(99), n];
+let n = 0;
+const init = once((x) => {
+  n++;
+  return x * 2;
+});
+return [init(5), init(99), n];
 ```
+
 Expected output:
 
 ```text
@@ -56,7 +62,12 @@ module.exports = { once };
 - **Executes only once and returns cached value**
 
   ```js
-  let n = 0; const init = once((x) => { n++; return x * 2; }); return [init(5), init(99), n];
+  let n = 0;
+  const init = once((x) => {
+    n++;
+    return x * 2;
+  });
+  return [init(5), init(99), n];
   ```
 
   Expected: `[10,10,1]`
@@ -64,7 +75,13 @@ module.exports = { once };
 - **Preserves `this` context**
 
   ```js
-  const obj = { x: 10, go: once(function(y){ return this.x + y; }) }; return [obj.go(5), obj.go(20)];
+  const obj = {
+    x: 10,
+    go: once(function (y) {
+      return this.x + y;
+    }),
+  };
+  return [obj.go(5), obj.go(20)];
   ```
 
   Expected: `[15,15]`
@@ -72,7 +89,13 @@ module.exports = { once };
 - **Handles undefined return cleanly**
 
   ```js
-  let c = 0; const f = once(() => { c++; }); f(); f(); return c;
+  let c = 0;
+  const f = once(() => {
+    c++;
+  });
+  f();
+  f();
+  return c;
   ```
 
   Expected: `1`

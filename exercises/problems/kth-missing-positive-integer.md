@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[findKthPositive([2,3,4,7,11], 5), findKthPositive([1,2,3,4], 2)];
+[findKthPositive([2, 3, 4, 7, 11], 5), findKthPositive([1, 2, 3, 4], 2)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function findKthPositive(arr, k) {
-  let l=0,r=arr.length-1; while(l<=r){ const m=(l+r)>>1; if(arr[m]-(m+1)<k) l=m+1; else r=m-1; } return l+k;
+  let l = 0,
+    r = arr.length - 1;
+  while (l <= r) {
+    const m = (l + r) >> 1;
+    if (arr[m] - (m + 1) < k) l = m + 1;
+    else r = m - 1;
+  }
+  return l + k;
 }
 
 module.exports = { findKthPositive };
@@ -45,7 +53,7 @@ module.exports = { findKthPositive };
 - **Standard example case**
 
   ```js
-  return [findKthPositive([2,3,4,7,11], 5), findKthPositive([1,2,3,4], 2)];
+  return [findKthPositive([2, 3, 4, 7, 11], 5), findKthPositive([1, 2, 3, 4], 2)];
   ```
 
   Expected: `[9,6]`
@@ -53,7 +61,7 @@ module.exports = { findKthPositive };
 - **Alternate test case**
 
   ```js
-  return findKthPositive([5,6,7], 2);
+  return findKthPositive([5, 6, 7], 2);
   ```
 
   Expected: `2`

@@ -154,7 +154,9 @@ Level: Beginner
 **Runnable illustration — Freeze shallow mutation**
 
 ```js
-const a=Object.freeze({nested:{x:1}}); a.nested.x=9; return [Object.isFrozen(a),a.nested.x];
+const a = Object.freeze({ nested: { x: 1 } });
+a.nested.x = 9;
+return [Object.isFrozen(a), a.nested.x];
 ```
 
 **Expected JSON:**
@@ -204,7 +206,15 @@ Level: Beginner
 **Runnable illustration — Loop lexical bindings**
 
 ```js
-const v=[],l=[]; for(var i=0;i<3;i++){v.push(()=>i)} for(let j=0;j<3;j++){l.push(()=>j)} return [v.map(f=>f()),l.map(f=>f())];
+const v = [],
+  l = [];
+for (var i = 0; i < 3; i++) {
+  v.push(() => i);
+}
+for (let j = 0; j < 3; j++) {
+  l.push(() => j);
+}
+return [v.map((f) => f()), l.map((f) => f())];
 ```
 
 **Expected JSON:**
@@ -236,7 +246,16 @@ Level: Intermediate
 **Runnable illustration — TDZ under typeof**
 
 ```js
-let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+let out;
+try {
+  {
+    out = typeof n;
+    let n = 1;
+  }
+} catch (e) {
+  out = e.name;
+}
+return out;
 ```
 
 **Expected JSON:**
@@ -322,7 +341,16 @@ Level: Intermediate
 **Runnable illustration — TDZ under typeof**
 
 ```js
-let out;try{{out=typeof n;let n=1}}catch(e){out=e.name}return out;
+let out;
+try {
+  {
+    out = typeof n;
+    let n = 1;
+  }
+} catch (e) {
+  out = e.name;
+}
+return out;
 ```
 
 **Expected JSON:**
@@ -462,7 +490,11 @@ Level: Beginner
 **Runnable illustration — Array reference replacement**
 
 ```js
-const a=[{n:5}]; const b=[...a]; b[0].n=8; b.push({n:2}); return [a[0].n,a.length,b.length];
+const a = [{ n: 5 }];
+const b = [...a];
+b[0].n = 8;
+b.push({ n: 2 });
+return [a[0].n, a.length, b.length];
 ```
 
 **Expected JSON:**
@@ -494,7 +526,10 @@ Level: Intermediate
 **Runnable illustration — Optional chaining side effects**
 
 ```js
-let n=0; const o=null; const v=o?.[++n]; return [v===undefined,n];
+let n = 0;
+const o = null;
+const v = o?.[++n];
+return [v === undefined, n];
 ```
 
 **Expected JSON:**
@@ -526,7 +561,7 @@ Level: Intermediate
 **Runnable illustration — Short-circuit with truthy data**
 
 ```js
-return [0||8,0??8,'ok'&&6,false&&6];
+return [0 || 8, 0 ?? 8, 'ok' && 6, false && 6];
 ```
 
 **Expected JSON:**
@@ -558,7 +593,7 @@ Level: Intermediate
 **Runnable illustration — Short-circuit with truthy data**
 
 ```js
-return [0||8,0??8,'ok'&&6,false&&6];
+return [0 || 8, 0 ?? 8, 'ok' && 6, false && 6];
 ```
 
 **Expected JSON:**

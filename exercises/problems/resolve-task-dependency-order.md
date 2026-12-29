@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-resolveOrder({ app:['db','auth'], auth:['db'], db:[] });
+resolveOrder({ app: ['db', 'auth'], auth: ['db'], db: [] });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,20 @@ Expected output:
 
 ```js
 function resolveOrder(deps) {
-  const res = [], visited = new Set(), visiting = new Set(); function dfs(n){ if(visiting.has(n)) throw new Error('Cycle'); if(visited.has(n)) return; visiting.add(n); for(const d of (deps[n]||[])) dfs(d); visiting.delete(n); visited.add(n); res.push(n); } for(const k of Object.keys(deps)) dfs(k); return res;
+  const res = [],
+    visited = new Set(),
+    visiting = new Set();
+  function dfs(n) {
+    if (visiting.has(n)) throw new Error('Cycle');
+    if (visited.has(n)) return;
+    visiting.add(n);
+    for (const d of deps[n] || []) dfs(d);
+    visiting.delete(n);
+    visited.add(n);
+    res.push(n);
+  }
+  for (const k of Object.keys(deps)) dfs(k);
+  return res;
 }
 
 module.exports = { resolveOrder };
@@ -50,7 +64,7 @@ module.exports = { resolveOrder };
 - **Handles standard input case**
 
   ```js
-  return resolveOrder({ app:['db','auth'], auth:['db'], db:[] });
+  return resolveOrder({ app: ['db', 'auth'], auth: ['db'], db: [] });
   ```
 
   Expected: `["db","auth","app"]`
@@ -58,7 +72,7 @@ module.exports = { resolveOrder };
 - **Handles alternate/edge case**
 
   ```js
-  return resolveOrder({ a:[] });
+  return resolveOrder({ a: [] });
   ```
 
   Expected: `["a"]`
@@ -66,7 +80,12 @@ module.exports = { resolveOrder };
 - **Handles minimal/empty case**
 
   ```js
-  try{ resolveOrder({a:['b'],b:['a']}); return false; }catch{ return true; }
+  try {
+    resolveOrder({ a: ['b'], b: ['a'] });
+    return false;
+  } catch {
+    return true;
+  }
   ```
 
   Expected: `true`

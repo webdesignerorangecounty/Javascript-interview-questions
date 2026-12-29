@@ -22,8 +22,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-kthSmallestMatrix([[1,5,9],[10,11,13],[12,13,15]], 8);
+kthSmallestMatrix(
+  [
+    [1, 5, 9],
+    [10, 11, 13],
+    [12, 13, 15],
+  ],
+  8
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +42,7 @@ Expected output:
 
 ```js
 function kthSmallestMatrix(mat, k) {
-  return mat.flat().sort((a,b)=>a-b)[k-1];
+  return mat.flat().sort((a, b) => a - b)[k - 1];
 }
 
 module.exports = { kthSmallestMatrix };
@@ -45,7 +53,14 @@ module.exports = { kthSmallestMatrix };
 - **Standard example case**
 
   ```js
-  return kthSmallestMatrix([[1,5,9],[10,11,13],[12,13,15]], 8);
+  return kthSmallestMatrix(
+    [
+      [1, 5, 9],
+      [10, 11, 13],
+      [12, 13, 15],
+    ],
+    8
+  );
   ```
 
   Expected: `13`
@@ -61,7 +76,13 @@ module.exports = { kthSmallestMatrix };
 - **Edge/boundary case**
 
   ```js
-  return kthSmallestMatrix([[1,2],[1,3]], 2);
+  return kthSmallestMatrix(
+    [
+      [1, 2],
+      [1, 3],
+    ],
+    2
+  );
   ```
 
   Expected: `1`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-longestCommonPrefix(['flower','flow','flight']);
+longestCommonPrefix(['flower', 'flow', 'flight']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function longestCommonPrefix(strs) {
-  if(!strs.length) return ''; let pre=strs[0]; for(let i=1;i<strs.length;i++) while(!strs[i].startsWith(pre)) pre=pre.slice(0,-1); return pre;
+  if (!strs.length) return '';
+  let pre = strs[0];
+  for (let i = 1; i < strs.length; i++)
+    while (!strs[i].startsWith(pre)) pre = pre.slice(0, -1);
+  return pre;
 }
 
 module.exports = { longestCommonPrefix };
@@ -45,7 +50,7 @@ module.exports = { longestCommonPrefix };
 - **Standard example case**
 
   ```js
-  return longestCommonPrefix(['flower','flow','flight']);
+  return longestCommonPrefix(['flower', 'flow', 'flight']);
   ```
 
   Expected: `"fl"`
@@ -53,7 +58,7 @@ module.exports = { longestCommonPrefix };
 - **Alternate test case**
 
   ```js
-  return longestCommonPrefix(['dog','racecar','car']);
+  return longestCommonPrefix(['dog', 'racecar', 'car']);
   ```
 
   Expected: `""`

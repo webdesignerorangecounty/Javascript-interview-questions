@@ -22,8 +22,15 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-insertInterval([[1,3],[6,9]], [2,5]);
+insertInterval(
+  [
+    [1, 3],
+    [6, 9],
+  ],
+  [2, 5]
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +41,18 @@ Expected output:
 
 ```js
 function insertInterval(intervals, iv) {
-  const out=[]; let i=0, [s,e]=iv; while(i<intervals.length&&intervals[i][1]<s) out.push(intervals[i++]); while(i<intervals.length&&intervals[i][0]<=e){ s=Math.min(s,intervals[i][0]); e=Math.max(e,intervals[i][1]); i++; } out.push([s,e]); while(i<intervals.length) out.push(intervals[i++]); return out;
+  const out = [];
+  let i = 0,
+    [s, e] = iv;
+  while (i < intervals.length && intervals[i][1] < s) out.push(intervals[i++]);
+  while (i < intervals.length && intervals[i][0] <= e) {
+    s = Math.min(s, intervals[i][0]);
+    e = Math.max(e, intervals[i][1]);
+    i++;
+  }
+  out.push([s, e]);
+  while (i < intervals.length) out.push(intervals[i++]);
+  return out;
 }
 
 module.exports = { insertInterval };
@@ -45,7 +63,13 @@ module.exports = { insertInterval };
 - **Standard example case**
 
   ```js
-  return insertInterval([[1,3],[6,9]], [2,5]);
+  return insertInterval(
+    [
+      [1, 3],
+      [6, 9],
+    ],
+    [2, 5]
+  );
   ```
 
   Expected: `[[1,5],[6,9]]`
@@ -53,7 +77,7 @@ module.exports = { insertInterval };
 - **Alternate test case**
 
   ```js
-  return insertInterval([], [5,7]);
+  return insertInterval([], [5, 7]);
   ```
 
   Expected: `[[5,7]]`
@@ -61,7 +85,13 @@ module.exports = { insertInterval };
 - **Edge/boundary case**
 
   ```js
-  return insertInterval([[1,2],[3,5]], [6,8]);
+  return insertInterval(
+    [
+      [1, 2],
+      [3, 5],
+    ],
+    [6, 8]
+  );
   ```
 
   Expected: `[[1,2],[3,5],[6,8]]`

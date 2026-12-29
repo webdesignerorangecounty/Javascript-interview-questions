@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 extractNumbers('order 42 costs -5 dollars and 19 cents');
 ```
+
 Expected output:
 
 ```text

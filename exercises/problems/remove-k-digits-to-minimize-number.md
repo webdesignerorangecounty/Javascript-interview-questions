@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[removeKdigits('1432219',3), removeKdigits('10200',1), removeKdigits('10',2)];
+[removeKdigits('1432219', 3), removeKdigits('10200', 1), removeKdigits('10', 2)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function removeKdigits(num, k) {
-  const st=[]; for(const d of num){ while(k>0&&st.length&&st[st.length-1]>d){st.pop();k--;} st.push(d); } while(k-->0) st.pop(); return st.join('').replace(/^0+/, '') || '0';
+  const st = [];
+  for (const d of num) {
+    while (k > 0 && st.length && st[st.length - 1] > d) {
+      st.pop();
+      k--;
+    }
+    st.push(d);
+  }
+  while (k-- > 0) st.pop();
+  return st.join('').replace(/^0+/, '') || '0';
 }
 
 module.exports = { removeKdigits };
@@ -45,7 +55,11 @@ module.exports = { removeKdigits };
 - **Standard example case**
 
   ```js
-  return [removeKdigits('1432219',3), removeKdigits('10200',1), removeKdigits('10',2)];
+  return [
+    removeKdigits('1432219', 3),
+    removeKdigits('10200', 1),
+    removeKdigits('10', 2),
+  ];
   ```
 
   Expected: `["1219","200","0"]`

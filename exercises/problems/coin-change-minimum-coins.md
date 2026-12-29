@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-coinChange([1,2,5], 11);
+coinChange([1, 2, 5], 11);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function coinChange(coins, amount) {
-  const dp=new Array(amount+1).fill(Infinity); dp[0]=0; for(let a=1;a<=amount;a++) for(const c of coins) if(a>=c) dp[a]=Math.min(dp[a], dp[a-c]+1); return dp[amount]===Infinity ? -1 : dp[amount];
+  const dp = new Array(amount + 1).fill(Infinity);
+  dp[0] = 0;
+  for (let a = 1; a <= amount; a++)
+    for (const c of coins) if (a >= c) dp[a] = Math.min(dp[a], dp[a - c] + 1);
+  return dp[amount] === Infinity ? -1 : dp[amount];
 }
 
 module.exports = { coinChange };
@@ -45,7 +50,7 @@ module.exports = { coinChange };
 - **Standard example case**
 
   ```js
-  return coinChange([1,2,5], 11);
+  return coinChange([1, 2, 5], 11);
   ```
 
   Expected: `3`

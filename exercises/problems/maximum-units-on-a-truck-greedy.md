@@ -22,8 +22,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maximumUnits([[1,3],[2,2],[3,1]], 4);
+maximumUnits(
+  [
+    [1, 3],
+    [2, 2],
+    [3, 1],
+  ],
+  4
+);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +42,16 @@ Expected output:
 
 ```js
 function maximumUnits(boxTypes, truckSize) {
-  const s=[...boxTypes].sort((a,b)=>b[1]-a[1]); let units=0, rem=truckSize; for(const [b,u] of s){ const take=Math.min(b,rem); units+=take*u; rem-=take; if(!rem) break; } return units;
+  const s = [...boxTypes].sort((a, b) => b[1] - a[1]);
+  let units = 0,
+    rem = truckSize;
+  for (const [b, u] of s) {
+    const take = Math.min(b, rem);
+    units += take * u;
+    rem -= take;
+    if (!rem) break;
+  }
+  return units;
 }
 
 module.exports = { maximumUnits };
@@ -45,7 +62,14 @@ module.exports = { maximumUnits };
 - **Standard example case**
 
   ```js
-  return maximumUnits([[1,3],[2,2],[3,1]], 4);
+  return maximumUnits(
+    [
+      [1, 3],
+      [2, 2],
+      [3, 1],
+    ],
+    4
+  );
   ```
 
   Expected: `8`
@@ -53,7 +77,15 @@ module.exports = { maximumUnits };
 - **Alternate test case**
 
   ```js
-  return maximumUnits([[5,10],[2,5],[4,7],[3,9]], 10);
+  return maximumUnits(
+    [
+      [5, 10],
+      [2, 5],
+      [4, 7],
+      [3, 9],
+    ],
+    10
+  );
   ```
 
   Expected: `91`

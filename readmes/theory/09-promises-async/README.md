@@ -95,7 +95,15 @@ Level: Intermediate
 **Illustration:** Promise executor scheduling
 
 ```js
-const a=[];const p=new Promise(r=>{a.push('executor');r(7)});p.then(n=>a.push(n));a.push('sync');await p;return a;
+const a = [];
+const p = new Promise((r) => {
+  a.push('executor');
+  r(7);
+});
+p.then((n) => a.push(n));
+a.push('sync');
+await p;
+return a;
 ```
 
 **Expected JSON:** ["executor","sync",7]
@@ -113,7 +121,9 @@ Level: Intermediate
 **Illustration:** Promise continuation return
 
 ```js
-return await Promise.resolve(3).then(n=>n+4).then(n=>n*2);
+return await Promise.resolve(3)
+  .then((n) => n + 4)
+  .then((n) => n * 2);
 ```
 
 **Expected JSON:** 14
@@ -131,7 +141,9 @@ Level: Intermediate
 **Illustration:** Recovering from rejected promise
 
 ```js
-return await Promise.reject('missing').catch(x=>x.length).then(n=>n+1);
+return await Promise.reject('missing')
+  .catch((x) => x.length)
+  .then((n) => n + 1);
 ```
 
 **Expected JSON:** 8
@@ -149,7 +161,7 @@ Level: Intermediate
 **Illustration:** Finally preserving result
 
 ```js
-return await Promise.resolve(4).finally(()=>99);
+return await Promise.resolve(4).finally(() => 99);
 ```
 
 **Expected JSON:** 4
@@ -177,7 +189,8 @@ Level: Intermediate
 **Illustration:** All result input order
 
 ```js
-const a=new Promise(r=>setTimeout(()=>r('slow'),10));return await Promise.all([a,Promise.resolve('fast'),7]);
+const a = new Promise((r) => setTimeout(() => r('slow'), 10));
+return await Promise.all([a, Promise.resolve('fast'), 7]);
 ```
 
 **Expected JSON:** ["slow","fast",7]
@@ -195,7 +208,7 @@ Level: Intermediate
 **Illustration:** AllSettled records
 
 ```js
-return await Promise.allSettled([Promise.resolve(2),Promise.reject('bad')]);
+return await Promise.allSettled([Promise.resolve(2), Promise.reject('bad')]);
 ```
 
 **Expected JSON:** [{"status":"fulfilled","value":2},{"status":"rejected","reason":"bad"}]
@@ -213,7 +226,14 @@ Level: Intermediate
 **Illustration:** Race's empty pending status
 
 ```js
-const race=Promise.race([]);let settled=false;race.then(()=>settled=true,()=>settled=true);await Promise.resolve();return settled;
+const race = Promise.race([]);
+let settled = false;
+race.then(
+  () => (settled = true),
+  () => (settled = true)
+);
+await Promise.resolve();
+return settled;
 ```
 
 **Expected JSON:** false
@@ -231,7 +251,7 @@ Level: Intermediate
 **Illustration:** Any tolerates early rejection
 
 ```js
-return await Promise.any([Promise.reject('no'),Promise.resolve('yes')]);
+return await Promise.any([Promise.reject('no'), Promise.resolve('yes')]);
 ```
 
 **Expected JSON:** "yes"
@@ -249,7 +269,11 @@ Level: Intermediate
 **Illustration:** External resolver once only
 
 ```js
-const {promise,resolve,reject}=Promise.withResolvers();resolve(4);reject('later');resolve(5);return await promise;
+const { promise, resolve, reject } = Promise.withResolvers();
+resolve(4);
+reject('later');
+resolve(5);
+return await promise;
 ```
 
 **Expected JSON:** 4
@@ -277,7 +301,12 @@ Level: Beginner
 **Illustration:** Async returning promise identity
 
 ```js
-const p=Promise.resolve(3);async function f(){return p} const q=f();return [q===p,await q];
+const p = Promise.resolve(3);
+async function f() {
+  return p;
+}
+const q = f();
+return [q === p, await q];
 ```
 
 **Expected JSON:** [false,3]
@@ -305,7 +334,14 @@ Level: Intermediate
 **Illustration:** Await in try catches rejection
 
 ```js
-async function f(){try{return await Promise.reject('fail')}catch(e){return 'caught '+e}}return await f();
+async function f() {
+  try {
+    return await Promise.reject('fail');
+  } catch (e) {
+    return 'caught ' + e;
+  }
+}
+return await f();
 ```
 
 **Expected JSON:** "caught fail"

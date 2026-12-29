@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findLengthSubarray([1,2,3,2,1], [3,2,1,4,7]);
+findLengthSubarray([1, 2, 3, 2, 1], [3, 2, 1, 4, 7]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function findLengthSubarray(a, b) {
-  let dp=new Array(b.length+1).fill(0), best=0; for(let i=1;i<=a.length;i++){ const ndp=new Array(b.length+1).fill(0); for(let j=1;j<=b.length;j++) if(a[i-1]===b[j-1]){ndp[j]=dp[j-1]+1; best=Math.max(best,ndp[j]);} dp=ndp; } return best;
+  let dp = new Array(b.length + 1).fill(0),
+    best = 0;
+  for (let i = 1; i <= a.length; i++) {
+    const ndp = new Array(b.length + 1).fill(0);
+    for (let j = 1; j <= b.length; j++)
+      if (a[i - 1] === b[j - 1]) {
+        ndp[j] = dp[j - 1] + 1;
+        best = Math.max(best, ndp[j]);
+      }
+    dp = ndp;
+  }
+  return best;
 }
 
 module.exports = { findLengthSubarray };
@@ -45,7 +57,7 @@ module.exports = { findLengthSubarray };
 - **Standard example case**
 
   ```js
-  return findLengthSubarray([1,2,3,2,1], [3,2,1,4,7]);
+  return findLengthSubarray([1, 2, 3, 2, 1], [3, 2, 1, 4, 7]);
   ```
 
   Expected: `3`
@@ -53,7 +65,7 @@ module.exports = { findLengthSubarray };
 - **Alternate test case**
 
   ```js
-  return findLengthSubarray([0,0,0], [0,0,0]);
+  return findLengthSubarray([0, 0, 0], [0, 0, 0]);
   ```
 
   Expected: `3`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxProductDifference([5,6,2,7,4]);
+maxProductDifference([5, 6, 2, 7, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function maxProductDifference(nums) {
-  const s=[...nums].sort((a,b)=>a-b), n=s.length; return s[n-1]*s[n-2] - s[0]*s[1];
+  const s = [...nums].sort((a, b) => a - b),
+    n = s.length;
+  return s[n - 1] * s[n - 2] - s[0] * s[1];
 }
 
 module.exports = { maxProductDifference };
@@ -45,7 +48,7 @@ module.exports = { maxProductDifference };
 - **Standard example case**
 
   ```js
-  return maxProductDifference([5,6,2,7,4]);
+  return maxProductDifference([5, 6, 2, 7, 4]);
   ```
 
   Expected: `34`
@@ -53,7 +56,7 @@ module.exports = { maxProductDifference };
 - **Alternate test case**
 
   ```js
-  return maxProductDifference([4,2,5,9,7,4,8]);
+  return maxProductDifference([4, 2, 5, 9, 7, 4, 8]);
   ```
 
   Expected: `64`
@@ -61,7 +64,7 @@ module.exports = { maxProductDifference };
 - **Edge/boundary case**
 
   ```js
-  return maxProductDifference([1,2,3,4]);
+  return maxProductDifference([1, 2, 3, 4]);
   ```
 
   Expected: `10`

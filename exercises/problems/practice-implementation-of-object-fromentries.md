@@ -27,8 +27,14 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myFromEntries(new Map([['a',1],['b',2]]));
+myFromEntries(
+  new Map([
+    ['a', 1],
+    ['b', 2],
+  ])
+);
 ```
+
 Expected output:
 
 ```text
@@ -41,8 +47,17 @@ Expected output:
 function myFromEntries(iter) {
   const out = {};
   for (const entry of iter) {
-    if (entry===null || (typeof entry!=='object' && typeof entry!=='function')) throw new TypeError('Expected an entry object');
-    Object.defineProperty(out, entry[0], {value:entry[1], writable:true, enumerable:true, configurable:true});
+    if (
+      entry === null ||
+      (typeof entry !== 'object' && typeof entry !== 'function')
+    )
+      throw new TypeError('Expected an entry object');
+    Object.defineProperty(out, entry[0], {
+      value: entry[1],
+      writable: true,
+      enumerable: true,
+      configurable: true,
+    });
   }
   return out;
 }
@@ -55,7 +70,12 @@ module.exports = { myFromEntries };
 - **Handles standard input case**
 
   ```js
-  return myFromEntries(new Map([['a',1],['b',2]]));
+  return myFromEntries(
+    new Map([
+      ['a', 1],
+      ['b', 2],
+    ])
+  );
   ```
 
   Expected: `{"a":1,"b":2}`
@@ -71,7 +91,7 @@ module.exports = { myFromEntries };
 - **Handles minimal/empty case**
 
   ```js
-  return myFromEntries([['k',false]]);
+  return myFromEntries([['k', false]]);
   ```
 
   Expected: `{"k":false}`
@@ -79,7 +99,15 @@ module.exports = { myFromEntries };
 - **Additional boundary regression**
 
   ```js
-  const result=myFromEntries([['__proto__',{x:1}],['constructor',2]]); return [Object.hasOwn(result,'__proto__'),Object.getPrototypeOf(result)===Object.prototype,result.constructor];
+  const result = myFromEntries([
+    ['__proto__', { x: 1 }],
+    ['constructor', 2],
+  ]);
+  return [
+    Object.hasOwn(result, '__proto__'),
+    Object.getPrototypeOf(result) === Object.prototype,
+    result.constructor,
+  ];
   ```
 
   Expected: `[true,true,2]`

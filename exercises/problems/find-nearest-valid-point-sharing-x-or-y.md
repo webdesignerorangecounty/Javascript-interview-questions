@@ -22,8 +22,15 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-nearestValidPoint(3,4,[[1,2],[3,1],[2,4],[2,3],[4,4]]);
+nearestValidPoint(3, 4, [
+  [1, 2],
+  [3, 1],
+  [2, 4],
+  [2, 3],
+  [4, 4],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +41,18 @@ Expected output:
 
 ```js
 function nearestValidPoint(x, y, pts) {
-  let best=Infinity, idx=-1; pts.forEach(([px,py],i)=>{ if(px===x||py===y){ const d=Math.abs(px-x)+Math.abs(py-y); if(d<best){best=d;idx=i;} } }); return idx;
+  let best = Infinity,
+    idx = -1;
+  pts.forEach(([px, py], i) => {
+    if (px === x || py === y) {
+      const d = Math.abs(px - x) + Math.abs(py - y);
+      if (d < best) {
+        best = d;
+        idx = i;
+      }
+    }
+  });
+  return idx;
 }
 
 module.exports = { nearestValidPoint };
@@ -45,7 +63,13 @@ module.exports = { nearestValidPoint };
 - **Standard example case**
 
   ```js
-  return nearestValidPoint(3,4,[[1,2],[3,1],[2,4],[2,3],[4,4]]);
+  return nearestValidPoint(3, 4, [
+    [1, 2],
+    [3, 1],
+    [2, 4],
+    [2, 3],
+    [4, 4],
+  ]);
   ```
 
   Expected: `2`
@@ -53,7 +77,7 @@ module.exports = { nearestValidPoint };
 - **Alternate test case**
 
   ```js
-  return nearestValidPoint(3,4,[[3,4]]);
+  return nearestValidPoint(3, 4, [[3, 4]]);
   ```
 
   Expected: `0`
@@ -61,7 +85,7 @@ module.exports = { nearestValidPoint };
 - **Edge/boundary case**
 
   ```js
-  return nearestValidPoint(3,4,[[2,3]]);
+  return nearestValidPoint(3, 4, [[2, 3]]);
   ```
 
   Expected: `-1`

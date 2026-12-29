@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxSubArray([-2,1,-3,4,-1,2,1,-5,4]);
+maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function maxSubArray(nums) {
-  let cur=nums[0], best=nums[0]; for(let i=1;i<nums.length;i++){ cur=Math.max(nums[i], cur+nums[i]); best=Math.max(best, cur); } return best;
+  let cur = nums[0],
+    best = nums[0];
+  for (let i = 1; i < nums.length; i++) {
+    cur = Math.max(nums[i], cur + nums[i]);
+    best = Math.max(best, cur);
+  }
+  return best;
 }
 
 module.exports = { maxSubArray };
@@ -45,7 +52,7 @@ module.exports = { maxSubArray };
 - **Standard example case**
 
   ```js
-  return maxSubArray([-2,1,-3,4,-1,2,1,-5,4]);
+  return maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]);
   ```
 
   Expected: `6`
@@ -61,7 +68,7 @@ module.exports = { maxSubArray };
 - **Edge/boundary case**
 
   ```js
-  return maxSubArray([-3,-1,-2]);
+  return maxSubArray([-3, -1, -2]);
   ```
 
   Expected: `-1`

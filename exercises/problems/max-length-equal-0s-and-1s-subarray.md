@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[findMaxLengthBinary([0,1]), findMaxLengthBinary([0,1,0])];
+[findMaxLengthBinary([0, 1]), findMaxLengthBinary([0, 1, 0])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function findMaxLengthBinary(nums) {
-  const first=new Map([[0,-1]]); let bal=0, best=0; nums.forEach((n,i)=>{ bal+=n===1?1:-1; if(first.has(bal)) best=Math.max(best, i-first.get(bal)); else first.set(bal,i); }); return best;
+  const first = new Map([[0, -1]]);
+  let bal = 0,
+    best = 0;
+  nums.forEach((n, i) => {
+    bal += n === 1 ? 1 : -1;
+    if (first.has(bal)) best = Math.max(best, i - first.get(bal));
+    else first.set(bal, i);
+  });
+  return best;
 }
 
 module.exports = { findMaxLengthBinary };
@@ -45,7 +54,7 @@ module.exports = { findMaxLengthBinary };
 - **Standard example case**
 
   ```js
-  return [findMaxLengthBinary([0,1]), findMaxLengthBinary([0,1,0])];
+  return [findMaxLengthBinary([0, 1]), findMaxLengthBinary([0, 1, 0])];
   ```
 
   Expected: `[2,2]`
@@ -53,7 +62,7 @@ module.exports = { findMaxLengthBinary };
 - **Alternate test case**
 
   ```js
-  return findMaxLengthBinary([0,0,1,0,0,0,1,1]);
+  return findMaxLengthBinary([0, 0, 1, 0, 0, 0, 1, 1]);
   ```
 
   Expected: `6`

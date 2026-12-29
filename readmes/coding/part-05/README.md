@@ -160,7 +160,13 @@ Level: Beginner
 
 ```js
 function firstPalindrome(words) {
-  const isP=w=>{let l=0,r=w.length-1;while(l<r)if(w[l++]!==w[r--])return false;return true;}; return words.find(isP) || '';
+  const isP = (w) => {
+    let l = 0,
+      r = w.length - 1;
+    while (l < r) if (w[l++] !== w[r--]) return false;
+    return true;
+  };
+  return words.find(isP) || '';
 }
 
 module.exports = { firstPalindrome };
@@ -184,7 +190,11 @@ Level: Beginner
 
 ```js
 function minimumDifferenceK(nums, k) {
-  const s=[...nums].sort((a,b)=>a-b); let best=Infinity; for(let i=0;i<=s.length-k;i++) best=Math.min(best, s[i+k-1]-s[i]); return best===Infinity?0:best;
+  const s = [...nums].sort((a, b) => a - b);
+  let best = Infinity;
+  for (let i = 0; i <= s.length - k; i++)
+    best = Math.min(best, s[i + k - 1] - s[i]);
+  return best === Infinity ? 0 : best;
 }
 
 module.exports = { minimumDifferenceK };
@@ -208,7 +218,12 @@ Level: Beginner
 
 ```js
 function containsNearbyDuplicate(nums, k) {
-  const m=new Map(); for(let i=0;i<nums.length;i++){ if(m.has(nums[i])&&i-m.get(nums[i])<=k) return true; m.set(nums[i],i); } return false;
+  const m = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    if (m.has(nums[i]) && i - m.get(nums[i]) <= k) return true;
+    m.set(nums[i], i);
+  }
+  return false;
 }
 
 module.exports = { containsNearbyDuplicate };
@@ -232,7 +247,14 @@ Level: Intermediate
 
 ```js
 function findKthPositive(arr, k) {
-  let l=0,r=arr.length-1; while(l<=r){ const m=(l+r)>>1; if(arr[m]-(m+1)<k) l=m+1; else r=m-1; } return l+k;
+  let l = 0,
+    r = arr.length - 1;
+  while (l <= r) {
+    const m = (l + r) >> 1;
+    if (arr[m] - (m + 1) < k) l = m + 1;
+    else r = m - 1;
+  }
+  return l + k;
 }
 
 module.exports = { findKthPositive };
@@ -256,7 +278,13 @@ Level: Beginner
 
 ```js
 function specialArray(nums) {
-  const s=[...nums].sort((a,b)=>a-b), n=s.length; for(let x=1;x<=n;x++){ const idx=s.findIndex(v=>v>=x); if(idx!==-1 && n-idx===x) return x; } return -1;
+  const s = [...nums].sort((a, b) => a - b),
+    n = s.length;
+  for (let x = 1; x <= n; x++) {
+    const idx = s.findIndex((v) => v >= x);
+    if (idx !== -1 && n - idx === x) return x;
+  }
+  return -1;
 }
 
 module.exports = { specialArray };
@@ -280,7 +308,7 @@ Level: Beginner
 
 ```js
 function findTheDistanceValue(a, b, d) {
-  return a.filter(x => b.every(y => Math.abs(x - y) > d)).length;
+  return a.filter((x) => b.every((y) => Math.abs(x - y) > d)).length;
 }
 
 module.exports = { findTheDistanceValue };
@@ -304,7 +332,12 @@ Level: Beginner
 
 ```js
 function minCostToMoveChips(pos) {
-  let odd=0,even=0; for(const p of pos) if(p%2) odd++; else even++; return Math.min(odd,even);
+  let odd = 0,
+    even = 0;
+  for (const p of pos)
+    if (p % 2) odd++;
+    else even++;
+  return Math.min(odd, even);
 }
 
 module.exports = { minCostToMoveChips };
@@ -352,7 +385,13 @@ Level: Beginner
 
 ```js
 function balancedStringSplit(s) {
-  let bal=0,cnt=0; for(const c of s){ bal += c==='L'?1:-1; if(bal===0) cnt++; } return cnt;
+  let bal = 0,
+    cnt = 0;
+  for (const c of s) {
+    bal += c === 'L' ? 1 : -1;
+    if (bal === 0) cnt++;
+  }
+  return cnt;
 }
 
 module.exports = { balancedStringSplit };
@@ -376,7 +415,12 @@ Level: Intermediate
 
 ```js
 function diStringMatch(s) {
-  let l=0, r=s.length, out=[]; for(const c of s) out.push(c==='I'?l++:r--); out.push(l); return out;
+  let l = 0,
+    r = s.length,
+    out = [];
+  for (const c of s) out.push(c === 'I' ? l++ : r--);
+  out.push(l);
+  return out;
 }
 
 module.exports = { diStringMatch };
@@ -400,7 +444,12 @@ Level: Beginner
 
 ```js
 function maxSubsequenceK(nums, k) {
-  return nums.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,k).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
+  return nums
+    .map((v, i) => [v, i])
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, k)
+    .sort((a, b) => a[1] - b[1])
+    .map((x) => x[0]);
 }
 
 module.exports = { maxSubsequenceK };
@@ -424,7 +473,15 @@ Level: Beginner
 
 ```js
 function sortByBits(arr) {
-  const bits=n=>{let c=0;while(n){c+=n&1;n>>>=1;}return c;}; return [...arr].sort((a,b)=>bits(a)-bits(b)||a-b);
+  const bits = (n) => {
+    let c = 0;
+    while (n) {
+      c += n & 1;
+      n >>>= 1;
+    }
+    return c;
+  };
+  return [...arr].sort((a, b) => bits(a) - bits(b) || a - b);
 }
 
 module.exports = { sortByBits };
@@ -448,7 +505,12 @@ Level: Beginner
 
 ```js
 function relativeSortArray(a1, a2) {
-  const rank=new Map(a2.map((v,i)=>[v,i])); return [...a1].sort((a,b)=>{ const ra=rank.has(a)?rank.get(a):Infinity, rb=rank.has(b)?rank.get(b):Infinity; return ra!==rb ? ra-rb : a-b; });
+  const rank = new Map(a2.map((v, i) => [v, i]));
+  return [...a1].sort((a, b) => {
+    const ra = rank.has(a) ? rank.get(a) : Infinity,
+      rb = rank.has(b) ? rank.get(b) : Infinity;
+    return ra !== rb ? ra - rb : a - b;
+  });
 }
 
 module.exports = { relativeSortArray };
@@ -472,7 +534,17 @@ Level: Beginner
 
 ```js
 function minimumAbsDifference(arr) {
-  const s=[...arr].sort((a,b)=>a-b); let min=Infinity, out=[]; for(let i=1;i<s.length;i++){ const d=s[i]-s[i-1]; if(d<min){min=d; out=[[s[i-1],s[i]]];} else if(d===min) out.push([s[i-1],s[i]]); } return out;
+  const s = [...arr].sort((a, b) => a - b);
+  let min = Infinity,
+    out = [];
+  for (let i = 1; i < s.length; i++) {
+    const d = s[i] - s[i - 1];
+    if (d < min) {
+      min = d;
+      out = [[s[i - 1], s[i]]];
+    } else if (d === min) out.push([s[i - 1], s[i]]);
+  }
+  return out;
 }
 
 module.exports = { minimumAbsDifference };
@@ -496,7 +568,9 @@ Level: Beginner
 
 ```js
 function maxProductDifference(nums) {
-  const s=[...nums].sort((a,b)=>a-b), n=s.length; return s[n-1]*s[n-2] - s[0]*s[1];
+  const s = [...nums].sort((a, b) => a - b),
+    n = s.length;
+  return s[n - 1] * s[n - 2] - s[0] * s[1];
 }
 
 module.exports = { maxProductDifference };
@@ -520,7 +594,8 @@ Level: Beginner
 
 ```js
 function averageEvenDiv3(nums) {
-  const f=nums.filter(x=>x%6===0); return f.length ? Math.floor(f.reduce((a,b)=>a+b,0)/f.length) : 0;
+  const f = nums.filter((x) => x % 6 === 0);
+  return f.length ? Math.floor(f.reduce((a, b) => a + b, 0) / f.length) : 0;
 }
 
 module.exports = { averageEvenDiv3 };
@@ -544,7 +619,20 @@ Level: Beginner
 
 ```js
 function commonChars(words) {
-  let base=[...words[0]]; for(let i=1;i<words.length;i++){ const pool=[...words[i]], next=[]; for(const ch of base){ const idx=pool.indexOf(ch); if(idx!==-1){next.push(ch); pool.splice(idx,1);} } base=next; } return base;
+  let base = [...words[0]];
+  for (let i = 1; i < words.length; i++) {
+    const pool = [...words[i]],
+      next = [];
+    for (const ch of base) {
+      const idx = pool.indexOf(ch);
+      if (idx !== -1) {
+        next.push(ch);
+        pool.splice(idx, 1);
+      }
+    }
+    base = next;
+  }
+  return base;
 }
 
 module.exports = { commonChars };
@@ -568,7 +656,21 @@ Level: Beginner
 
 ```js
 function mostCommonWord(p, banned) {
-  const ban=new Set(banned.map(w=>w.toLowerCase())), m=new Map(); let best='', max=0; for(const w of p.toLowerCase().match(/[a-z]+/g)||[]){ if(!ban.has(w)){ const c=(m.get(w)||0)+1; m.set(w,c); if(c>max){max=c;best=w;} } } return best;
+  const ban = new Set(banned.map((w) => w.toLowerCase())),
+    m = new Map();
+  let best = '',
+    max = 0;
+  for (const w of p.toLowerCase().match(/[a-z]+/g) || []) {
+    if (!ban.has(w)) {
+      const c = (m.get(w) || 0) + 1;
+      m.set(w, c);
+      if (c > max) {
+        max = c;
+        best = w;
+      }
+    }
+  }
+  return best;
 }
 
 module.exports = { mostCommonWord };
@@ -592,7 +694,11 @@ Level: Beginner
 
 ```js
 function findWordsRow(words) {
-  const rows=[new Set('qwertyuiop'), new Set('asdfghjkl'), new Set('zxcvbnm')]; return words.filter(w=>{ const ls=[...w.toLowerCase()]; return rows.some(r=>ls.every(c=>r.has(c))); });
+  const rows = [new Set('qwertyuiop'), new Set('asdfghjkl'), new Set('zxcvbnm')];
+  return words.filter((w) => {
+    const ls = [...w.toLowerCase()];
+    return rows.some((r) => ls.every((c) => r.has(c)));
+  });
 }
 
 module.exports = { findWordsRow };
@@ -616,7 +722,10 @@ Level: Beginner
 
 ```js
 function reverseWordsChars(s) {
-  return s.split(' ').map(w=>w.split('').reverse().join('')).join(' ');
+  return s
+    .split(' ')
+    .map((w) => w.split('').reverse().join(''))
+    .join(' ');
 }
 
 module.exports = { reverseWordsChars };
@@ -640,7 +749,17 @@ Level: Beginner
 
 ```js
 function dominantIndex(nums) {
-  let max=-Infinity, idx=-1, sec=-Infinity; nums.forEach((n,i)=>{ if(n>max){sec=max; max=n; idx=i;} else if(n>sec) sec=n; }); return max >= 2 * sec ? idx : -1;
+  let max = -Infinity,
+    idx = -1,
+    sec = -Infinity;
+  nums.forEach((n, i) => {
+    if (n > max) {
+      sec = max;
+      max = n;
+      idx = i;
+    } else if (n > sec) sec = n;
+  });
+  return max >= 2 * sec ? idx : -1;
 }
 
 module.exports = { dominantIndex };
@@ -664,7 +783,8 @@ Level: Beginner
 
 ```js
 function thirdMax(nums) {
-  const u=[...new Set(nums)].sort((a,b)=>b-a); return u.length>=3 ? u[2] : u[0];
+  const u = [...new Set(nums)].sort((a, b) => b - a);
+  return u.length >= 3 ? u[2] : u[0];
 }
 
 module.exports = { thirdMax };
@@ -688,7 +808,13 @@ Level: Beginner
 
 ```js
 function findMaxConsecutiveOnes(nums) {
-  let c=0, best=0; for(const n of nums){ c = n===1 ? c+1 : 0; best=Math.max(best,c); } return best;
+  let c = 0,
+    best = 0;
+  for (const n of nums) {
+    c = n === 1 ? c + 1 : 0;
+    best = Math.max(best, c);
+  }
+  return best;
 }
 
 module.exports = { findMaxConsecutiveOnes };
@@ -712,7 +838,13 @@ Level: Intermediate
 
 ```js
 function summaryRanges(nums) {
-  const out=[]; for(let i=0;i<nums.length;i++){ const start=nums[i]; while(i+1<nums.length&&nums[i+1]===nums[i]+1) i++; out.push(start===nums[i] ? String(start) : start+'->'+nums[i]); } return out;
+  const out = [];
+  for (let i = 0; i < nums.length; i++) {
+    const start = nums[i];
+    while (i + 1 < nums.length && nums[i + 1] === nums[i] + 1) i++;
+    out.push(start === nums[i] ? String(start) : start + '->' + nums[i]);
+  }
+  return out;
 }
 
 module.exports = { summaryRanges };
@@ -736,7 +868,23 @@ Level: Beginner
 
 ```js
 function countOccurrencesSorted(nums, target) {
-  const b=f=>{let l=0,r=nums.length-1,ans=-1;while(l<=r){const m=(l+r)>>1;if(nums[m]===target){ans=m;if(f)r=m-1;else l=m+1;}else if(nums[m]<target)l=m+1;else r=m-1;}return ans;}; const first=b(true); return first===-1?0:b(false)-first+1;
+  const b = (f) => {
+    let l = 0,
+      r = nums.length - 1,
+      ans = -1;
+    while (l <= r) {
+      const m = (l + r) >> 1;
+      if (nums[m] === target) {
+        ans = m;
+        if (f) r = m - 1;
+        else l = m + 1;
+      } else if (nums[m] < target) l = m + 1;
+      else r = m - 1;
+    }
+    return ans;
+  };
+  const first = b(true);
+  return first === -1 ? 0 : b(false) - first + 1;
 }
 
 module.exports = { countOccurrencesSorted };
@@ -760,7 +908,13 @@ Level: Intermediate
 
 ```js
 function integerBreak(n) {
-  if(n<=3) return n-1; let p=1; while(n>4){p*=3; n-=3;} return p*n;
+  if (n <= 3) return n - 1;
+  let p = 1;
+  while (n > 4) {
+    p *= 3;
+    n -= 3;
+  }
+  return p * n;
 }
 
 module.exports = { integerBreak };
@@ -808,7 +962,13 @@ Level: Beginner
 
 ```js
 function validMountainArray(a) {
-  const n=a.length; if(n<3) return false; let i=0; while(i+1<n&&a[i]<a[i+1]) i++; if(i===0||i===n-1) return false; while(i+1<n&&a[i]>a[i+1]) i++; return i===n-1;
+  const n = a.length;
+  if (n < 3) return false;
+  let i = 0;
+  while (i + 1 < n && a[i] < a[i + 1]) i++;
+  if (i === 0 || i === n - 1) return false;
+  while (i + 1 < n && a[i] > a[i + 1]) i++;
+  return i === n - 1;
 }
 
 module.exports = { validMountainArray };
@@ -832,7 +992,19 @@ Level: Intermediate
 
 ```js
 function equalPairs(g) {
-  const n=g.length, rm=new Map(); for(const r of g){ const k=r.join(','); rm.set(k,(rm.get(k)||0)+1); } let ans=0; for(let c=0;c<n;c++){ const col=[]; for(let r=0;r<n;r++) col.push(g[r][c]); ans+=rm.get(col.join(','))||0; } return ans;
+  const n = g.length,
+    rm = new Map();
+  for (const r of g) {
+    const k = r.join(',');
+    rm.set(k, (rm.get(k) || 0) + 1);
+  }
+  let ans = 0;
+  for (let c = 0; c < n; c++) {
+    const col = [];
+    for (let r = 0; r < n; r++) col.push(g[r][c]);
+    ans += rm.get(col.join(',')) || 0;
+  }
+  return ans;
 }
 
 module.exports = { equalPairs };
@@ -856,7 +1028,9 @@ Level: Beginner
 
 ```js
 function decodeXor(enc, first) {
-  const res=[first]; for(const x of enc) res.push(res[res.length-1]^x); return res;
+  const res = [first];
+  for (const x of enc) res.push(res[res.length - 1] ^ x);
+  return res;
 }
 
 module.exports = { decodeXor };
@@ -880,7 +1054,9 @@ Level: Beginner
 
 ```js
 function xorOperation(n, start) {
-  let ans=0; for(let i=0;i<n;i++) ans ^= start + 2*i; return ans;
+  let ans = 0;
+  for (let i = 0; i < n; i++) ans ^= start + 2 * i;
+  return ans;
 }
 
 module.exports = { xorOperation };
@@ -904,7 +1080,8 @@ Level: Beginner
 
 ```js
 function arithmeticTriplets(nums, diff) {
-  const s=new Set(nums); return nums.filter(x=>s.has(x+diff)&&s.has(x+2*diff)).length;
+  const s = new Set(nums);
+  return nums.filter((x) => s.has(x + diff) && s.has(x + 2 * diff)).length;
 }
 
 module.exports = { arithmeticTriplets };
@@ -928,7 +1105,11 @@ Level: Beginner
 
 ```js
 function twoOutOfThree(a, b, c) {
-  const s1=new Set(a),s2=new Set(b),s3=new Set(c), all=new Set([...s1,...s2,...s3]); return [...all].filter(x=>(s1.has(x)+s2.has(x)+s3.has(x))>=2);
+  const s1 = new Set(a),
+    s2 = new Set(b),
+    s3 = new Set(c),
+    all = new Set([...s1, ...s2, ...s3]);
+  return [...all].filter((x) => s1.has(x) + s2.has(x) + s3.has(x) >= 2);
 }
 
 module.exports = { twoOutOfThree };
@@ -952,7 +1133,9 @@ Level: Beginner
 
 ```js
 function areOccurrencesEqual(s) {
-  const m=new Map(); for(const c of s) m.set(c,(m.get(c)||0)+1); return new Set(m.values()).size <= 1;
+  const m = new Map();
+  for (const c of s) m.set(c, (m.get(c) || 0) + 1);
+  return new Set(m.values()).size <= 1;
 }
 
 module.exports = { areOccurrencesEqual };
@@ -976,7 +1159,20 @@ Level: Beginner
 
 ```js
 function countBalls(low, high) {
-  const m=new Map(); let best=0; for(let i=low;i<=high;i++){ let x=i,s=0; while(x){s+=x%10;x=Math.floor(x/10);} const c=(m.get(s)||0)+1; m.set(s,c); best=Math.max(best,c); } return best;
+  const m = new Map();
+  let best = 0;
+  for (let i = low; i <= high; i++) {
+    let x = i,
+      s = 0;
+    while (x) {
+      s += x % 10;
+      x = Math.floor(x / 10);
+    }
+    const c = (m.get(s) || 0) + 1;
+    m.set(s, c);
+    best = Math.max(best, c);
+  }
+  return best;
 }
 
 module.exports = { countBalls };
@@ -1000,7 +1196,18 @@ Level: Beginner
 
 ```js
 function nearestValidPoint(x, y, pts) {
-  let best=Infinity, idx=-1; pts.forEach(([px,py],i)=>{ if(px===x||py===y){ const d=Math.abs(px-x)+Math.abs(py-y); if(d<best){best=d;idx=i;} } }); return idx;
+  let best = Infinity,
+    idx = -1;
+  pts.forEach(([px, py], i) => {
+    if (px === x || py === y) {
+      const d = Math.abs(px - x) + Math.abs(py - y);
+      if (d < best) {
+        best = d;
+        idx = i;
+      }
+    }
+  });
+  return idx;
 }
 
 module.exports = { nearestValidPoint };
@@ -1024,7 +1231,12 @@ Level: Beginner
 
 ```js
 function arraySign(nums) {
-  let s=1; for(const n of nums){ if(n===0) return 0; if(n<0) s=-s; } return s;
+  let s = 1;
+  for (const n of nums) {
+    if (n === 0) return 0;
+    if (n < 0) s = -s;
+  }
+  return s;
 }
 
 module.exports = { arraySign };
@@ -1048,7 +1260,10 @@ Level: Beginner
 
 ```js
 function averageSalary(sal) {
-  const min=Math.min(...sal), max=Math.max(...sal), sum=sal.reduce((a,b)=>a+b,0); return (sum-min-max)/(sal.length-2);
+  const min = Math.min(...sal),
+    max = Math.max(...sal),
+    sum = sal.reduce((a, b) => a + b, 0);
+  return (sum - min - max) / (sal.length - 2);
 }
 
 module.exports = { averageSalary };
@@ -1072,7 +1287,10 @@ Level: Beginner
 
 ```js
 function canMakeAP(arr) {
-  const s=[...arr].sort((a,b)=>a-b), d=s[1]-s[0]; for(let i=2;i<s.length;i++) if(s[i]-s[i-1]!==d) return false; return true;
+  const s = [...arr].sort((a, b) => a - b),
+    d = s[1] - s[0];
+  for (let i = 2; i < s.length; i++) if (s[i] - s[i - 1] !== d) return false;
+  return true;
 }
 
 module.exports = { canMakeAP };
@@ -1096,7 +1314,19 @@ Level: Intermediate
 
 ```js
 function diagonalSort(mat) {
-  const R=mat.length, C=mat[0].length, m=new Map(); for(let r=0;r<R;r++) for(let c=0;c<C;c++){ if(!m.has(r-c)) m.set(r-c,[]); m.get(r-c).push(mat[r][c]); } for(const arr of m.values()) arr.sort((a,b)=>b-a); const out=mat.map(r=>[...r]); for(let r=0;r<R;r++) for(let c=0;c<C;c++) out[r][c]=m.get(r-c).pop(); return out;
+  const R = mat.length,
+    C = mat[0].length,
+    m = new Map();
+  for (let r = 0; r < R; r++)
+    for (let c = 0; c < C; c++) {
+      if (!m.has(r - c)) m.set(r - c, []);
+      m.get(r - c).push(mat[r][c]);
+    }
+  for (const arr of m.values()) arr.sort((a, b) => b - a);
+  const out = mat.map((r) => [...r]);
+  for (let r = 0; r < R; r++)
+    for (let c = 0; c < C; c++) out[r][c] = m.get(r - c).pop();
+  return out;
 }
 
 module.exports = { diagonalSort };
@@ -1120,7 +1350,14 @@ Level: Intermediate
 
 ```js
 function maxIceCream(costs, coins) {
-  const s=[...costs].sort((a,b)=>a-b); let c=0; for(const p of s){ if(coins<p) break; coins-=p; c++; } return c;
+  const s = [...costs].sort((a, b) => a - b);
+  let c = 0;
+  for (const p of s) {
+    if (coins < p) break;
+    coins -= p;
+    c++;
+  }
+  return c;
 }
 
 module.exports = { maxIceCream };
@@ -1144,7 +1381,17 @@ Level: Intermediate
 
 ```js
 function minSetSize(arr) {
-  const m=new Map(); for(const x of arr) m.set(x,(m.get(x)||0)+1); const freqs=[...m.values()].sort((a,b)=>b-a); let removed=0, cnt=0; for(const f of freqs){ removed+=f; cnt++; if(removed>=arr.length/2) return cnt; } return cnt;
+  const m = new Map();
+  for (const x of arr) m.set(x, (m.get(x) || 0) + 1);
+  const freqs = [...m.values()].sort((a, b) => b - a);
+  let removed = 0,
+    cnt = 0;
+  for (const f of freqs) {
+    removed += f;
+    cnt++;
+    if (removed >= arr.length / 2) return cnt;
+  }
+  return cnt;
 }
 
 module.exports = { minSetSize };
@@ -1168,7 +1415,19 @@ Level: Intermediate
 
 ```js
 function partitionLabels(s) {
-  const last={}; for(let i=0;i<s.length;i++) last[s[i]]=i; const out=[]; let start=0, end=0; for(let i=0;i<s.length;i++){ end=Math.max(end, last[s[i]]); if(i===end){ out.push(end-start+1); start=i+1; } } return out;
+  const last = {};
+  for (let i = 0; i < s.length; i++) last[s[i]] = i;
+  const out = [];
+  let start = 0,
+    end = 0;
+  for (let i = 0; i < s.length; i++) {
+    end = Math.max(end, last[s[i]]);
+    if (i === end) {
+      out.push(end - start + 1);
+      start = i + 1;
+    }
+  }
+  return out;
 }
 
 module.exports = { partitionLabels };
@@ -1192,7 +1451,16 @@ Level: Intermediate
 
 ```js
 function numRescueBoats(people, limit) {
-  const s=[...people].sort((a,b)=>a-b); let l=0,r=s.length-1, boats=0; while(l<=r){ if(s[l]+s[r]<=limit) l++; r--; boats++; } return boats;
+  const s = [...people].sort((a, b) => a - b);
+  let l = 0,
+    r = s.length - 1,
+    boats = 0;
+  while (l <= r) {
+    if (s[l] + s[r] <= limit) l++;
+    r--;
+    boats++;
+  }
+  return boats;
 }
 
 module.exports = { numRescueBoats };
@@ -1216,7 +1484,16 @@ Level: Intermediate
 
 ```js
 function removeKdigits(num, k) {
-  const st=[]; for(const d of num){ while(k>0&&st.length&&st[st.length-1]>d){st.pop();k--;} st.push(d); } while(k-->0) st.pop(); return st.join('').replace(/^0+/, '') || '0';
+  const st = [];
+  for (const d of num) {
+    while (k > 0 && st.length && st[st.length - 1] > d) {
+      st.pop();
+      k--;
+    }
+    st.push(d);
+  }
+  while (k-- > 0) st.pop();
+  return st.join('').replace(/^0+/, '') || '0';
 }
 
 module.exports = { removeKdigits };
@@ -1240,7 +1517,15 @@ Level: Intermediate
 
 ```js
 function scoreOfParentheses(s) {
-  const st=[0]; for(const c of s){ if(c==='(') st.push(0); else { const v=st.pop(); st[st.length-1]+=Math.max(2*v, 1); } } return st[0];
+  const st = [0];
+  for (const c of s) {
+    if (c === '(') st.push(0);
+    else {
+      const v = st.pop();
+      st[st.length - 1] += Math.max(2 * v, 1);
+    }
+  }
+  return st[0];
 }
 
 module.exports = { scoreOfParentheses };
@@ -1264,7 +1549,14 @@ Level: Intermediate
 
 ```js
 function minAddToMakeValid(s) {
-  let open=0, add=0; for(const c of s){ if(c==='(') open++; else if(open>0) open--; else add++; } return open+add;
+  let open = 0,
+    add = 0;
+  for (const c of s) {
+    if (c === '(') open++;
+    else if (open > 0) open--;
+    else add++;
+  }
+  return open + add;
 }
 
 module.exports = { minAddToMakeValid };
@@ -1288,7 +1580,16 @@ Level: Intermediate
 
 ```js
 function isValidAbc(s) {
-  const st=[]; for(const c of s){ st.push(c); if(st.length>=3&&st.slice(-3).join('')==='abc'){st.pop();st.pop();st.pop();} } return st.length===0;
+  const st = [];
+  for (const c of s) {
+    st.push(c);
+    if (st.length >= 3 && st.slice(-3).join('') === 'abc') {
+      st.pop();
+      st.pop();
+      st.pop();
+    }
+  }
+  return st.length === 0;
 }
 
 module.exports = { isValidAbc };
@@ -1312,7 +1613,10 @@ Level: Intermediate
 
 ```js
 function myAtoi(s) {
-  const m = /^\s*([+-]?\d+)/.exec(s); if(!m) return 0; const n = Number(m[1]); return Math.max(-2147483648, Math.min(2147483647, n));
+  const m = /^\s*([+-]?\d+)/.exec(s);
+  if (!m) return 0;
+  const n = Number(m[1]);
+  return Math.max(-2147483648, Math.min(2147483647, n));
 }
 
 module.exports = { myAtoi };
@@ -1336,7 +1640,16 @@ Level: Intermediate
 
 ```js
 function multiplyStrings(a, b) {
-  if(a==='0'||b==='0') return '0'; const res=new Array(a.length+b.length).fill(0); for(let i=a.length-1;i>=0;i--) for(let j=b.length-1;j>=0;j--){ const p=(+a[i])*(+b[j])+res[i+j+1]; res[i+j+1]=p%10; res[i+j]+=Math.floor(p/10); } while(res[0]===0) res.shift(); return res.join('');
+  if (a === '0' || b === '0') return '0';
+  const res = new Array(a.length + b.length).fill(0);
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) {
+      const p = +a[i] * +b[j] + res[i + j + 1];
+      res[i + j + 1] = p % 10;
+      res[i + j] += Math.floor(p / 10);
+    }
+  while (res[0] === 0) res.shift();
+  return res.join('');
 }
 
 module.exports = { multiplyStrings };
@@ -1360,7 +1673,10 @@ Level: Beginner
 
 ```js
 function largestPerimeter(nums) {
-  const s=[...nums].sort((a,b)=>b-a); for(let i=0;i<s.length-2;i++) if(s[i]<s[i+1]+s[i+2]) return s[i]+s[i+1]+s[i+2]; return 0;
+  const s = [...nums].sort((a, b) => b - a);
+  for (let i = 0; i < s.length - 2; i++)
+    if (s[i] < s[i + 1] + s[i + 2]) return s[i] + s[i + 1] + s[i + 2];
+  return 0;
 }
 
 module.exports = { largestPerimeter };
@@ -1384,7 +1700,16 @@ Level: Intermediate
 
 ```js
 function findPairs(nums, k) {
-  if(k<0) return 0; const m=new Map(); for(const n of nums) m.set(n,(m.get(n)||0)+1); let cnt=0; for(const [n,v] of m){ if(k===0){ if(v>1) cnt++; } else if(m.has(n+k)) cnt++; } return cnt;
+  if (k < 0) return 0;
+  const m = new Map();
+  for (const n of nums) m.set(n, (m.get(n) || 0) + 1);
+  let cnt = 0;
+  for (const [n, v] of m) {
+    if (k === 0) {
+      if (v > 1) cnt++;
+    } else if (m.has(n + k)) cnt++;
+  }
+  return cnt;
 }
 
 module.exports = { findPairs };
@@ -1408,7 +1733,17 @@ Level: Intermediate
 
 ```js
 function subarraysDivByK(nums, k) {
-  const remCnt=new Array(k).fill(0); remCnt[0]=1; let sum=0, ans=0; for(const n of nums){ sum+=n; const r=((sum%k)+k)%k; ans+=remCnt[r]; remCnt[r]++; } return ans;
+  const remCnt = new Array(k).fill(0);
+  remCnt[0] = 1;
+  let sum = 0,
+    ans = 0;
+  for (const n of nums) {
+    sum += n;
+    const r = ((sum % k) + k) % k;
+    ans += remCnt[r];
+    remCnt[r]++;
+  }
+  return ans;
 }
 
 module.exports = { subarraysDivByK };
@@ -1432,7 +1767,15 @@ Level: Intermediate
 
 ```js
 function findMaxLengthBinary(nums) {
-  const first=new Map([[0,-1]]); let bal=0, best=0; nums.forEach((n,i)=>{ bal+=n===1?1:-1; if(first.has(bal)) best=Math.max(best, i-first.get(bal)); else first.set(bal,i); }); return best;
+  const first = new Map([[0, -1]]);
+  let bal = 0,
+    best = 0;
+  nums.forEach((n, i) => {
+    bal += n === 1 ? 1 : -1;
+    if (first.has(bal)) best = Math.max(best, i - first.get(bal));
+    else first.set(bal, i);
+  });
+  return best;
 }
 
 module.exports = { findMaxLengthBinary };
@@ -1456,7 +1799,18 @@ Level: Intermediate
 
 ```js
 function findAnagrams(s, p) {
-  if(s.length<p.length) return []; const need=new Array(26).fill(0), cur=new Array(26).fill(0); for(const c of p) need[c.charCodeAt(0)-97]++; const key=need.join(','), res=[]; for(let i=0;i<s.length;i++){ cur[s.charCodeAt(i)-97]++; if(i>=p.length) cur[s.charCodeAt(i-p.length)-97]--; if(i>=p.length-1&&cur.join(',')===key) res.push(i-p.length+1); } return res;
+  if (s.length < p.length) return [];
+  const need = new Array(26).fill(0),
+    cur = new Array(26).fill(0);
+  for (const c of p) need[c.charCodeAt(0) - 97]++;
+  const key = need.join(','),
+    res = [];
+  for (let i = 0; i < s.length; i++) {
+    cur[s.charCodeAt(i) - 97]++;
+    if (i >= p.length) cur[s.charCodeAt(i - p.length) - 97]--;
+    if (i >= p.length - 1 && cur.join(',') === key) res.push(i - p.length + 1);
+  }
+  return res;
 }
 
 module.exports = { findAnagrams };
@@ -1480,7 +1834,17 @@ Level: Intermediate
 
 ```js
 function checkInclusion(s1, s2) {
-  if(s2.length<s1.length) return false; const need=new Array(26).fill(0), cur=new Array(26).fill(0); for(const c of s1) need[c.charCodeAt(0)-97]++; const t=need.join(','); for(let i=0;i<s2.length;i++){ cur[s2.charCodeAt(i)-97]++; if(i>=s1.length) cur[s2.charCodeAt(i-s1.length)-97]--; if(i>=s1.length-1&&cur.join(',')===t) return true; } return false;
+  if (s2.length < s1.length) return false;
+  const need = new Array(26).fill(0),
+    cur = new Array(26).fill(0);
+  for (const c of s1) need[c.charCodeAt(0) - 97]++;
+  const t = need.join(',');
+  for (let i = 0; i < s2.length; i++) {
+    cur[s2.charCodeAt(i) - 97]++;
+    if (i >= s1.length) cur[s2.charCodeAt(i - s1.length) - 97]--;
+    if (i >= s1.length - 1 && cur.join(',') === t) return true;
+  }
+  return false;
 }
 
 module.exports = { checkInclusion };
@@ -1504,7 +1868,11 @@ Level: Beginner
 
 ```js
 function checkStraightLine(c) {
-  const [x0,y0]=c[0], [x1,y1]=c[1]; for(let i=2;i<c.length;i++) if((y1-y0)*(c[i][0]-x0)!==(c[i][1]-y0)*(x1-x0)) return false; return true;
+  const [x0, y0] = c[0],
+    [x1, y1] = c[1];
+  for (let i = 2; i < c.length; i++)
+    if ((y1 - y0) * (c[i][0] - x0) !== (c[i][1] - y0) * (x1 - x0)) return false;
+  return true;
 }
 
 module.exports = { checkStraightLine };
@@ -1528,7 +1896,19 @@ Level: Intermediate
 
 ```js
 function longestMountain(a) {
-  let best=0, i=1; while(i<a.length-1){ if(a[i]>a[i-1]&&a[i]>a[i+1]){ let l=i-1,r=i+1; while(l>0&&a[l]>a[l-1])l--; while(r<a.length-1&&a[r]>a[r+1])r++; best=Math.max(best,r-l+1); i=r+1; } else i++; } return best;
+  let best = 0,
+    i = 1;
+  while (i < a.length - 1) {
+    if (a[i] > a[i - 1] && a[i] > a[i + 1]) {
+      let l = i - 1,
+        r = i + 1;
+      while (l > 0 && a[l] > a[l - 1]) l--;
+      while (r < a.length - 1 && a[r] > a[r + 1]) r++;
+      best = Math.max(best, r - l + 1);
+      i = r + 1;
+    } else i++;
+  }
+  return best;
 }
 
 module.exports = { longestMountain };
@@ -1552,7 +1932,11 @@ Level: Beginner
 
 ```js
 function deleteGreatestValue(grid) {
-  const rows=grid.map(r=>[...r].sort((a,b)=>a-b)); let ans=0; for(let c=0;c<rows[0].length;c++) ans+=Math.max(...rows.map(r=>r[c])); return ans;
+  const rows = grid.map((r) => [...r].sort((a, b) => a - b));
+  let ans = 0;
+  for (let c = 0; c < rows[0].length; c++)
+    ans += Math.max(...rows.map((r) => r[c]));
+  return ans;
 }
 
 module.exports = { deleteGreatestValue };
@@ -1576,7 +1960,10 @@ Level: Intermediate
 
 ```js
 function minimumTotalTriangle(tri) {
-  const dp=[...tri[tri.length-1]]; for(let r=tri.length-2;r>=0;r--) for(let c=0;c<=r;c++) dp[c]=tri[r][c]+Math.min(dp[c], dp[c+1]); return dp[0];
+  const dp = [...tri[tri.length - 1]];
+  for (let r = tri.length - 2; r >= 0; r--)
+    for (let c = 0; c <= r; c++) dp[c] = tri[r][c] + Math.min(dp[c], dp[c + 1]);
+  return dp[0];
 }
 
 module.exports = { minimumTotalTriangle };
@@ -1600,7 +1987,16 @@ Level: Intermediate
 
 ```js
 function uniquePathsWithObstacles(g) {
-  if(g[0][0]===1) return 0; const cols=g[0].length, dp=new Array(cols).fill(0); dp[0]=1; for(const row of g) for(let c=0;c<cols;c++){ if(row[c]===1) dp[c]=0; else if(c>0) dp[c]+=dp[c-1]; } return dp[cols-1];
+  if (g[0][0] === 1) return 0;
+  const cols = g[0].length,
+    dp = new Array(cols).fill(0);
+  dp[0] = 1;
+  for (const row of g)
+    for (let c = 0; c < cols; c++) {
+      if (row[c] === 1) dp[c] = 0;
+      else if (c > 0) dp[c] += dp[c - 1];
+    }
+  return dp[cols - 1];
 }
 
 module.exports = { uniquePathsWithObstacles };
@@ -1624,7 +2020,19 @@ Level: Intermediate
 
 ```js
 function nthUglyNumber(n) {
-  const u=new Array(n); u[0]=1; let i2=0,i3=0,i5=0; for(let i=1;i<n;i++){ const nxt=Math.min(u[i2]*2, u[i3]*3, u[i5]*5); u[i]=nxt; if(nxt===u[i2]*2)i2++; if(nxt===u[i3]*3)i3++; if(nxt===u[i5]*5)i5++; } return u[n-1];
+  const u = new Array(n);
+  u[0] = 1;
+  let i2 = 0,
+    i3 = 0,
+    i5 = 0;
+  for (let i = 1; i < n; i++) {
+    const nxt = Math.min(u[i2] * 2, u[i3] * 3, u[i5] * 5);
+    u[i] = nxt;
+    if (nxt === u[i2] * 2) i2++;
+    if (nxt === u[i3] * 3) i3++;
+    if (nxt === u[i5] * 5) i5++;
+  }
+  return u[n - 1];
 }
 
 module.exports = { nthUglyNumber };
@@ -1648,7 +2056,20 @@ Level: Intermediate
 
 ```js
 function maximalSquare(m) {
-  const R=m.length,C=m[0].length; let dp=new Array(C+1).fill(0), best=0; for(let r=1;r<=R;r++){ const ndp=new Array(C+1).fill(0); for(let c=1;c<=C;c++) if(m[r-1][c-1]==='1'){ ndp[c]=1+Math.min(dp[c], ndp[c-1], dp[c-1]); best=Math.max(best, ndp[c]); } dp=ndp; } return best*best;
+  const R = m.length,
+    C = m[0].length;
+  let dp = new Array(C + 1).fill(0),
+    best = 0;
+  for (let r = 1; r <= R; r++) {
+    const ndp = new Array(C + 1).fill(0);
+    for (let c = 1; c <= C; c++)
+      if (m[r - 1][c - 1] === '1') {
+        ndp[c] = 1 + Math.min(dp[c], ndp[c - 1], dp[c - 1]);
+        best = Math.max(best, ndp[c]);
+      }
+    dp = ndp;
+  }
+  return best * best;
 }
 
 module.exports = { maximalSquare };
@@ -1672,7 +2093,16 @@ Level: Intermediate
 
 ```js
 function longestPalindromeSubseq(s) {
-  const n=s.length; let dp=new Array(n).fill(0); for(let i=n-1;i>=0;i--){ const ndp=new Array(n).fill(0); ndp[i]=1; for(let j=i+1;j<n;j++) ndp[j]=s[i]===s[j]?2+dp[j-1]:Math.max(dp[j],ndp[j-1]); dp=ndp; } return dp[n-1];
+  const n = s.length;
+  let dp = new Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) {
+    const ndp = new Array(n).fill(0);
+    ndp[i] = 1;
+    for (let j = i + 1; j < n; j++)
+      ndp[j] = s[i] === s[j] ? 2 + dp[j - 1] : Math.max(dp[j], ndp[j - 1]);
+    dp = ndp;
+  }
+  return dp[n - 1];
 }
 
 module.exports = { longestPalindromeSubseq };
@@ -1696,7 +2126,24 @@ Level: Intermediate
 
 ```js
 function letterCombinations(digits) {
-  if(!digits) return []; const map={2:'abc',3:'def',4:'ghi',5:'jkl',6:'mno',7:'pqrs',8:'tuv',9:'wxyz'}; let out=['']; for(const d of digits){ const next=[]; for(const p of out) for(const c of map[d]) next.push(p+c); out=next; } return out;
+  if (!digits) return [];
+  const map = {
+    2: 'abc',
+    3: 'def',
+    4: 'ghi',
+    5: 'jkl',
+    6: 'mno',
+    7: 'pqrs',
+    8: 'tuv',
+    9: 'wxyz',
+  };
+  let out = [''];
+  for (const d of digits) {
+    const next = [];
+    for (const p of out) for (const c of map[d]) next.push(p + c);
+    out = next;
+  }
+  return out;
 }
 
 module.exports = { letterCombinations };
@@ -1720,7 +2167,10 @@ Level: Intermediate
 
 ```js
 function coinWays(amount, coins) {
-  const dp=new Array(amount+1).fill(0); dp[0]=1; for(const c of coins) for(let a=c;a<=amount;a++) dp[a]+=dp[a-c]; return dp[amount];
+  const dp = new Array(amount + 1).fill(0);
+  dp[0] = 1;
+  for (const c of coins) for (let a = c; a <= amount; a++) dp[a] += dp[a - c];
+  return dp[amount];
 }
 
 module.exports = { coinWays };
@@ -1744,7 +2194,18 @@ Level: Intermediate
 
 ```js
 function countComponents(n, edges) {
-  const p=Array.from({length:n},(_,i)=>i); const find=x=>p[x]===x?x:(p[x]=find(p[x])); let comp=n; for(const [u,v] of edges){ const pu=find(u),pv=find(v); if(pu!==pv){p[pu]=pv;comp--;} } return comp;
+  const p = Array.from({ length: n }, (_, i) => i);
+  const find = (x) => (p[x] === x ? x : (p[x] = find(p[x])));
+  let comp = n;
+  for (const [u, v] of edges) {
+    const pu = find(u),
+      pv = find(v);
+    if (pu !== pv) {
+      p[pu] = pv;
+      comp--;
+    }
+  }
+  return comp;
 }
 
 module.exports = { countComponents };
@@ -1768,7 +2229,24 @@ Level: Intermediate
 
 ```js
 function isBipartite(adj) {
-  const n=adj.length, col=new Array(n).fill(0); for(let i=0;i<n;i++)if(col[i]===0){ col[i]=1; const q=[i]; while(q.length){ const u=q.shift(); for(const v of adj[u]){ if(col[v]===col[u])return false; if(col[v]===0){col[v]=-col[u];q.push(v);} } } } return true;
+  const n = adj.length,
+    col = new Array(n).fill(0);
+  for (let i = 0; i < n; i++)
+    if (col[i] === 0) {
+      col[i] = 1;
+      const q = [i];
+      while (q.length) {
+        const u = q.shift();
+        for (const v of adj[u]) {
+          if (col[v] === col[u]) return false;
+          if (col[v] === 0) {
+            col[v] = -col[u];
+            q.push(v);
+          }
+        }
+      }
+    }
+  return true;
 }
 
 module.exports = { isBipartite };
@@ -1792,7 +2270,8 @@ Level: Beginner
 
 ```js
 function sumTreeVals(root) {
-  if(!root)return 0; return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
+  if (!root) return 0;
+  return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
 }
 
 module.exports = { sumTreeVals };
@@ -1816,7 +2295,19 @@ Level: Intermediate
 
 ```js
 function rightSideView(root) {
-  if(!root)return []; const q=[root],out=[]; while(q.length){ const sz=q.length; for(let i=0;i<sz;i++){ const n=q.shift(); if(i===sz-1)out.push(n.val); if(n.left)q.push(n.left); if(n.right)q.push(n.right); } } return out;
+  if (!root) return [];
+  const q = [root],
+    out = [];
+  while (q.length) {
+    const sz = q.length;
+    for (let i = 0; i < sz; i++) {
+      const n = q.shift();
+      if (i === sz - 1) out.push(n.val);
+      if (n.left) q.push(n.left);
+      if (n.right) q.push(n.right);
+    }
+  }
+  return out;
 }
 
 module.exports = { rightSideView };

@@ -26,8 +26,16 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[countComponents(5,[[0,1],[1,2],[3,4]]), countComponents(4,[])];
+[
+  countComponents(5, [
+    [0, 1],
+    [1, 2],
+    [3, 4],
+  ]),
+  countComponents(4, []),
+];
 ```
+
 Expected output:
 
 ```text
@@ -38,7 +46,18 @@ Expected output:
 
 ```js
 function countComponents(n, edges) {
-  const p=Array.from({length:n},(_,i)=>i); const find=x=>p[x]===x?x:(p[x]=find(p[x])); let comp=n; for(const [u,v] of edges){ const pu=find(u),pv=find(v); if(pu!==pv){p[pu]=pv;comp--;} } return comp;
+  const p = Array.from({ length: n }, (_, i) => i);
+  const find = (x) => (p[x] === x ? x : (p[x] = find(p[x])));
+  let comp = n;
+  for (const [u, v] of edges) {
+    const pu = find(u),
+      pv = find(v);
+    if (pu !== pv) {
+      p[pu] = pv;
+      comp--;
+    }
+  }
+  return comp;
 }
 
 module.exports = { countComponents };
@@ -49,7 +68,14 @@ module.exports = { countComponents };
 - **Standard example case**
 
   ```js
-  return [countComponents(5,[[0,1],[1,2],[3,4]]), countComponents(4,[])];
+  return [
+    countComponents(5, [
+      [0, 1],
+      [1, 2],
+      [3, 4],
+    ]),
+    countComponents(4, []),
+  ];
   ```
 
   Expected: `[2,4]`
@@ -57,7 +83,11 @@ module.exports = { countComponents };
 - **Alternate test case**
 
   ```js
-  return countComponents(3,[[0,1],[1,2],[0,2]]);
+  return countComponents(3, [
+    [0, 1],
+    [1, 2],
+    [0, 2],
+  ]);
   ```
 
   Expected: `1`
@@ -65,7 +95,7 @@ module.exports = { countComponents };
 - **Edge/boundary case**
 
   ```js
-  return countComponents(1,[]);
+  return countComponents(1, []);
   ```
 
   Expected: `1`

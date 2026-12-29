@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [maxScoreSplit('011101'), maxScoreSplit('00111')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function maxScoreSplit(s) {
-  let ones=0; for(const c of s) if(c==='1') ones++; let zeros=0, best=0; for(let i=0;i<s.length-1;i++){ if(s[i]==='0') zeros++; else ones--; best=Math.max(best, zeros+ones); } return best;
+  let ones = 0;
+  for (const c of s) if (c === '1') ones++;
+  let zeros = 0,
+    best = 0;
+  for (let i = 0; i < s.length - 1; i++) {
+    if (s[i] === '0') zeros++;
+    else ones--;
+    best = Math.max(best, zeros + ones);
+  }
+  return best;
 }
 
 module.exports = { maxScoreSplit };

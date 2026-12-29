@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sortArrayByParity([3,1,2,4]);
+sortArrayByParity([3, 1, 2, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,7 @@ Expected output:
 
 ```js
 function sortArrayByParity(nums) {
-  return [...nums.filter(x=>x%2===0), ...nums.filter(x=>x%2!==0)];
+  return [...nums.filter((x) => x % 2 === 0), ...nums.filter((x) => x % 2 !== 0)];
 }
 
 module.exports = { sortArrayByParity };
@@ -45,7 +46,7 @@ module.exports = { sortArrayByParity };
 - **Standard example case**
 
   ```js
-  return sortArrayByParity([3,1,2,4]);
+  return sortArrayByParity([3, 1, 2, 4]);
   ```
 
   Expected: `[2,4,3,1]`
@@ -61,7 +62,7 @@ module.exports = { sortArrayByParity };
 - **Edge/boundary case**
 
   ```js
-  return sortArrayByParity([1,3]);
+  return sortArrayByParity([1, 3]);
   ```
 
   Expected: `[1,3]`

@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 rgbToHex(124, 58, 237);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,8 @@ Expected output:
 
 ```js
 function rgbToHex(r, g, b) {
-  const toH = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0'); return '#' + toH(r) + toH(g) + toH(b);
+  const toH = (n) => Math.max(0, Math.min(255, n)).toString(16).padStart(2, '0');
+  return '#' + toH(r) + toH(g) + toH(b);
 }
 
 module.exports = { rgbToHex };

@@ -27,8 +27,11 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const t = Date.now(); const ret = await sleep(20); return [ret === 20, Date.now() - t >= 15];
+const t = Date.now();
+const ret = await sleep(20);
+return [ret === 20, Date.now() - t >= 15];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +42,7 @@ Expected output:
 
 ```js
 async function sleep(ms) {
-  return new Promise(r => setTimeout(() => r(ms), ms));
+  return new Promise((r) => setTimeout(() => r(ms), ms));
 }
 
 module.exports = { sleep };
@@ -50,7 +53,9 @@ module.exports = { sleep };
 - **Handles standard input case**
 
   ```js
-  const t = Date.now(); const ret = await sleep(20); return [ret === 20, Date.now() - t >= 15];
+  const t = Date.now();
+  const ret = await sleep(20);
+  return [ret === 20, Date.now() - t >= 15];
   ```
 
   Expected: `[true,true]`

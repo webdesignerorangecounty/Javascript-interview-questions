@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-omit({a:1,b:2,c:3}, ['b']);
+omit({ a: 1, b: 2, c: 3 }, ['b']);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function omit(obj, keys) {
-  const drop = new Set(keys); const out = {}; for (const [k, v] of Object.entries(obj)) if (!drop.has(k)) out[k] = v; return out;
+  const drop = new Set(keys);
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) if (!drop.has(k)) out[k] = v;
+  return out;
 }
 
 module.exports = { omit };
@@ -50,7 +54,7 @@ module.exports = { omit };
 - **Handles standard input case**
 
   ```js
-  return omit({a:1,b:2,c:3}, ['b']);
+  return omit({ a: 1, b: 2, c: 3 }, ['b']);
   ```
 
   Expected: `{"a":1,"c":3}`
@@ -58,7 +62,7 @@ module.exports = { omit };
 - **Handles alternate/edge case**
 
   ```js
-  return omit({a:1}, ['a']);
+  return omit({ a: 1 }, ['a']);
   ```
 
   Expected: `{}`
@@ -66,7 +70,7 @@ module.exports = { omit };
 - **Handles minimal/empty case**
 
   ```js
-  return omit({x:9}, []);
+  return omit({ x: 9 }, []);
   ```
 
   Expected: `{"x":9}`

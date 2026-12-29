@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-leftRightDifference([10,4,8,3]);
+leftRightDifference([10, 4, 8, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function leftRightDifference(nums) {
-  const tot=nums.reduce((a,b)=>a+b,0); let l=0; return nums.map(x=>{ const r=tot-l-x; const d=Math.abs(l-r); l+=x; return d; });
+  const tot = nums.reduce((a, b) => a + b, 0);
+  let l = 0;
+  return nums.map((x) => {
+    const r = tot - l - x;
+    const d = Math.abs(l - r);
+    l += x;
+    return d;
+  });
 }
 
 module.exports = { leftRightDifference };
@@ -45,7 +53,7 @@ module.exports = { leftRightDifference };
 - **Standard example case**
 
   ```js
-  return leftRightDifference([10,4,8,3]);
+  return leftRightDifference([10, 4, 8, 3]);
   ```
 
   Expected: `[15,1,11,22]`
@@ -61,7 +69,7 @@ module.exports = { leftRightDifference };
 - **Edge/boundary case**
 
   ```js
-  return leftRightDifference([1,2]);
+  return leftRightDifference([1, 2]);
   ```
 
   Expected: `[2,1]`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-rotateArr([1,2,3,4,5,6,7], 3);
+rotateArr([1, 2, 3, 4, 5, 6, 7], 3);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,19 @@ Expected output:
 
 ```js
 function rotateArr(nums, k) {
-  if(!nums.length) return nums; k%=nums.length; const rev=(l,r)=>{while(l<r){[nums[l],nums[r]]=[nums[r],nums[l]];l++;r--;}}; rev(0,nums.length-1); rev(0,k-1); rev(k,nums.length-1); return nums;
+  if (!nums.length) return nums;
+  k %= nums.length;
+  const rev = (l, r) => {
+    while (l < r) {
+      [nums[l], nums[r]] = [nums[r], nums[l]];
+      l++;
+      r--;
+    }
+  };
+  rev(0, nums.length - 1);
+  rev(0, k - 1);
+  rev(k, nums.length - 1);
+  return nums;
 }
 
 module.exports = { rotateArr };
@@ -45,7 +58,7 @@ module.exports = { rotateArr };
 - **Standard example case**
 
   ```js
-  return rotateArr([1,2,3,4,5,6,7], 3);
+  return rotateArr([1, 2, 3, 4, 5, 6, 7], 3);
   ```
 
   Expected: `[5,6,7,1,2,3,4]`
@@ -53,7 +66,7 @@ module.exports = { rotateArr };
 - **Alternate test case**
 
   ```js
-  return rotateArr([-1,-100,3,99], 2);
+  return rotateArr([-1, -100, 3, 99], 2);
   ```
 
   Expected: `[3,99,-1,-100]`

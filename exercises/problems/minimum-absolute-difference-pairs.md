@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minimumAbsDifference([4,2,1,3]);
+minimumAbsDifference([4, 2, 1, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function minimumAbsDifference(arr) {
-  const s=[...arr].sort((a,b)=>a-b); let min=Infinity, out=[]; for(let i=1;i<s.length;i++){ const d=s[i]-s[i-1]; if(d<min){min=d; out=[[s[i-1],s[i]]];} else if(d===min) out.push([s[i-1],s[i]]); } return out;
+  const s = [...arr].sort((a, b) => a - b);
+  let min = Infinity,
+    out = [];
+  for (let i = 1; i < s.length; i++) {
+    const d = s[i] - s[i - 1];
+    if (d < min) {
+      min = d;
+      out = [[s[i - 1], s[i]]];
+    } else if (d === min) out.push([s[i - 1], s[i]]);
+  }
+  return out;
 }
 
 module.exports = { minimumAbsDifference };
@@ -45,7 +56,7 @@ module.exports = { minimumAbsDifference };
 - **Standard example case**
 
   ```js
-  return minimumAbsDifference([4,2,1,3]);
+  return minimumAbsDifference([4, 2, 1, 3]);
   ```
 
   Expected: `[[1,2],[2,3],[3,4]]`
@@ -53,7 +64,7 @@ module.exports = { minimumAbsDifference };
 - **Alternate test case**
 
   ```js
-  return minimumAbsDifference([1,3,6,10,15]);
+  return minimumAbsDifference([1, 3, 6, 10, 15]);
   ```
 
   Expected: `[[1,3]]`
@@ -61,7 +72,7 @@ module.exports = { minimumAbsDifference };
 - **Edge/boundary case**
 
   ```js
-  return minimumAbsDifference([3,8,-10,23,19,-4,-14,27]);
+  return minimumAbsDifference([3, 8, -10, 23, 19, -4, -14, 27]);
   ```
 
   Expected: `[[-14,-10],[19,23],[23,27]]`

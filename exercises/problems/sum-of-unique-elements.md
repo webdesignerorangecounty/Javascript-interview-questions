@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[sumOfUnique([1,2,3,2]), sumOfUnique([1,1,1,1])];
+[sumOfUnique([1, 2, 3, 2]), sumOfUnique([1, 1, 1, 1])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function sumOfUnique(nums) {
-  const m=new Map(); for(const x of nums) m.set(x,(m.get(x)||0)+1); let s=0; for(const [k,v] of m) if(v===1) s+=k; return s;
+  const m = new Map();
+  for (const x of nums) m.set(x, (m.get(x) || 0) + 1);
+  let s = 0;
+  for (const [k, v] of m) if (v === 1) s += k;
+  return s;
 }
 
 module.exports = { sumOfUnique };
@@ -45,7 +50,7 @@ module.exports = { sumOfUnique };
 - **Standard example case**
 
   ```js
-  return [sumOfUnique([1,2,3,2]), sumOfUnique([1,1,1,1])];
+  return [sumOfUnique([1, 2, 3, 2]), sumOfUnique([1, 1, 1, 1])];
   ```
 
   Expected: `[4,0]`
@@ -53,7 +58,7 @@ module.exports = { sumOfUnique };
 - **Alternate test case**
 
   ```js
-  return sumOfUnique([1,2,3,4,5]);
+  return sumOfUnique([1, 2, 3, 4, 5]);
   ```
 
   Expected: `15`

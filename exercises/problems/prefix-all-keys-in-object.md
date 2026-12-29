@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-prefixKeys({id:1, name:'JS'}, 'user_');
+prefixKeys({ id: 1, name: 'JS' }, 'user_');
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function prefixKeys(obj, prefix) {
-  const out={}; for(const [k,v] of Object.entries(obj)) out[prefix+k]=v; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) out[prefix + k] = v;
+  return out;
 }
 
 module.exports = { prefixKeys };
@@ -50,7 +53,7 @@ module.exports = { prefixKeys };
 - **Handles standard input case**
 
   ```js
-  return prefixKeys({id:1, name:'JS'}, 'user_');
+  return prefixKeys({ id: 1, name: 'JS' }, 'user_');
   ```
 
   Expected: `{"user_id":1,"user_name":"JS"}`
@@ -66,7 +69,7 @@ module.exports = { prefixKeys };
 - **Handles minimal/empty case**
 
   ```js
-  return prefixKeys({a:1}, '');
+  return prefixKeys({ a: 1 }, '');
   ```
 
   Expected: `{"a":1}`

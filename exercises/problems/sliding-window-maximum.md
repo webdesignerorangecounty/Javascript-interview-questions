@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxSlidingWindow([1,3,-1,-3,5,3,6,7], 3);
+maxSlidingWindow([1, 3, -1, -3, 5, 3, 6, 7], 3);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function maxSlidingWindow(nums, k) {
-  const dq=[], res=[]; for(let i=0;i<nums.length;i++){ while(dq.length&&dq[0]<=i-k) dq.shift(); while(dq.length&&nums[dq[dq.length-1]]<=nums[i]) dq.pop(); dq.push(i); if(i>=k-1) res.push(nums[dq[0]]); } return res;
+  const dq = [],
+    res = [];
+  for (let i = 0; i < nums.length; i++) {
+    while (dq.length && dq[0] <= i - k) dq.shift();
+    while (dq.length && nums[dq[dq.length - 1]] <= nums[i]) dq.pop();
+    dq.push(i);
+    if (i >= k - 1) res.push(nums[dq[0]]);
+  }
+  return res;
 }
 
 module.exports = { maxSlidingWindow };
@@ -45,7 +54,7 @@ module.exports = { maxSlidingWindow };
 - **Standard example case**
 
   ```js
-  return maxSlidingWindow([1,3,-1,-3,5,3,6,7], 3);
+  return maxSlidingWindow([1, 3, -1, -3, 5, 3, 6, 7], 3);
   ```
 
   Expected: `[3,3,5,5,6,7]`
@@ -61,7 +70,7 @@ module.exports = { maxSlidingWindow };
 - **Edge/boundary case**
 
   ```js
-  return maxSlidingWindow([9,11], 2);
+  return maxSlidingWindow([9, 11], 2);
   ```
 
   Expected: `[11]`

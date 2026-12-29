@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-listPaths({user:{name:'M', id:1}, active:true});
+listPaths({ user: { name: 'M', id: 1 }, active: true });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,12 @@ Expected output:
 
 ```js
 function listPaths(obj, prefix = '') {
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return prefix ? [prefix] : []; const out=[]; for(const [k,v] of Object.entries(obj)) out.push(...listPaths(v, prefix ? prefix+'.'+k : k)); return out;
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj))
+    return prefix ? [prefix] : [];
+  const out = [];
+  for (const [k, v] of Object.entries(obj))
+    out.push(...listPaths(v, prefix ? prefix + '.' + k : k));
+  return out;
 }
 
 module.exports = { listPaths };
@@ -50,7 +56,7 @@ module.exports = { listPaths };
 - **Handles standard input case**
 
   ```js
-  return listPaths({user:{name:'M', id:1}, active:true});
+  return listPaths({ user: { name: 'M', id: 1 }, active: true });
   ```
 
   Expected: `["user.name","user.id","active"]`
@@ -66,7 +72,7 @@ module.exports = { listPaths };
 - **Handles minimal/empty case**
 
   ```js
-  return listPaths({a:{b:[1,2]}});
+  return listPaths({ a: { b: [1, 2] } });
   ```
 
   Expected: `["a.b"]`

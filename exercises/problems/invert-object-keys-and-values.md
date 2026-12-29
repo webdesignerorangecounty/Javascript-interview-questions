@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-invertObject({a:1, b:2});
+invertObject({ a: 1, b: 2 });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function invertObject(obj) {
-  const out = {}; for (const [k, v] of Object.entries(obj)) out[String(v)] = k; return out;
+  const out = {};
+  for (const [k, v] of Object.entries(obj)) out[String(v)] = k;
+  return out;
 }
 
 module.exports = { invertObject };
@@ -50,7 +53,7 @@ module.exports = { invertObject };
 - **Handles standard input case**
 
   ```js
-  return invertObject({a:1, b:2});
+  return invertObject({ a: 1, b: 2 });
   ```
 
   Expected: `{"1":"a","2":"b"}`
@@ -58,7 +61,7 @@ module.exports = { invertObject };
 - **Handles alternate/edge case**
 
   ```js
-  return invertObject({x:'y'});
+  return invertObject({ x: 'y' });
   ```
 
   Expected: `{"y":"x"}`

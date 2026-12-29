@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 numJewelsInStones('aA', 'aAAbbbb');
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,10 @@ Expected output:
 
 ```js
 function numJewelsInStones(jewels, stones) {
-  const s=new Set(jewels); let c=0; for(const ch of stones) if(s.has(ch)) c++; return c;
+  const s = new Set(jewels);
+  let c = 0;
+  for (const ch of stones) if (s.has(ch)) c++;
+  return c;
 }
 
 module.exports = { numJewelsInStones };

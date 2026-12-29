@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countOccurrencesSorted([1,2,2,2,3,4], 2);
+countOccurrencesSorted([1, 2, 2, 2, 3, 4], 2);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,23 @@ Expected output:
 
 ```js
 function countOccurrencesSorted(nums, target) {
-  const b=f=>{let l=0,r=nums.length-1,ans=-1;while(l<=r){const m=(l+r)>>1;if(nums[m]===target){ans=m;if(f)r=m-1;else l=m+1;}else if(nums[m]<target)l=m+1;else r=m-1;}return ans;}; const first=b(true); return first===-1?0:b(false)-first+1;
+  const b = (f) => {
+    let l = 0,
+      r = nums.length - 1,
+      ans = -1;
+    while (l <= r) {
+      const m = (l + r) >> 1;
+      if (nums[m] === target) {
+        ans = m;
+        if (f) r = m - 1;
+        else l = m + 1;
+      } else if (nums[m] < target) l = m + 1;
+      else r = m - 1;
+    }
+    return ans;
+  };
+  const first = b(true);
+  return first === -1 ? 0 : b(false) - first + 1;
 }
 
 module.exports = { countOccurrencesSorted };
@@ -45,7 +62,7 @@ module.exports = { countOccurrencesSorted };
 - **Standard example case**
 
   ```js
-  return countOccurrencesSorted([1,2,2,2,3,4], 2);
+  return countOccurrencesSorted([1, 2, 2, 2, 3, 4], 2);
   ```
 
   Expected: `3`
@@ -53,7 +70,7 @@ module.exports = { countOccurrencesSorted };
 - **Alternate test case**
 
   ```js
-  return countOccurrencesSorted([1,2,3], 9);
+  return countOccurrencesSorted([1, 2, 3], 9);
   ```
 
   Expected: `0`

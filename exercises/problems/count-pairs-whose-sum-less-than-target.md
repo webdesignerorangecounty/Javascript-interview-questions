@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countPairsLess([-1,1,2,3,1], 2);
+countPairsLess([-1, 1, 2, 3, 1], 2);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function countPairsLess(nums, target) {
-  const s=[...nums].sort((a,b)=>a-b); let l=0,r=s.length-1,c=0; while(l<r){ if(s[l]+s[r]<target){ c+=r-l; l++; } else r--; } return c;
+  const s = [...nums].sort((a, b) => a - b);
+  let l = 0,
+    r = s.length - 1,
+    c = 0;
+  while (l < r) {
+    if (s[l] + s[r] < target) {
+      c += r - l;
+      l++;
+    } else r--;
+  }
+  return c;
 }
 
 module.exports = { countPairsLess };
@@ -45,7 +56,7 @@ module.exports = { countPairsLess };
 - **Standard example case**
 
   ```js
-  return countPairsLess([-1,1,2,3,1], 2);
+  return countPairsLess([-1, 1, 2, 3, 1], 2);
   ```
 
   Expected: `3`
@@ -53,7 +64,7 @@ module.exports = { countPairsLess };
 - **Alternate test case**
 
   ```js
-  return countPairsLess([-6,2,5,-2,-7,-1,3], -2);
+  return countPairsLess([-6, 2, 5, -2, -7, -1, 3], -2);
   ```
 
   Expected: `10`

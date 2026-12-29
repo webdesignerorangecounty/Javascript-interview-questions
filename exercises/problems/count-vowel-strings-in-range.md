@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-vowelStrings(['are','amy','u'], 0, 2);
+vowelStrings(['are', 'amy', 'u'], 0, 2);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function vowelStrings(words, l, r) {
-  const v=new Set('aeiou'); let c=0; for(let i=l;i<=r;i++){ const w=words[i]; if(v.has(w[0])&&v.has(w[w.length-1])) c++; } return c;
+  const v = new Set('aeiou');
+  let c = 0;
+  for (let i = l; i <= r; i++) {
+    const w = words[i];
+    if (v.has(w[0]) && v.has(w[w.length - 1])) c++;
+  }
+  return c;
 }
 
 module.exports = { vowelStrings };
@@ -45,7 +52,7 @@ module.exports = { vowelStrings };
 - **Standard example case**
 
   ```js
-  return vowelStrings(['are','amy','u'], 0, 2);
+  return vowelStrings(['are', 'amy', 'u'], 0, 2);
   ```
 
   Expected: `2`
@@ -53,7 +60,7 @@ module.exports = { vowelStrings };
 - **Alternate test case**
 
   ```js
-  return vowelStrings(['hey','aeo','mu','ooo','artro'], 1, 4);
+  return vowelStrings(['hey', 'aeo', 'mu', 'ooo', 'artro'], 1, 4);
   ```
 
   Expected: `3`

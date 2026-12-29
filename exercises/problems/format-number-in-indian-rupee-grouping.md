@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [formatInr(199), formatInr(125000)];
 ```
+
 Expected output:
 
 ```text

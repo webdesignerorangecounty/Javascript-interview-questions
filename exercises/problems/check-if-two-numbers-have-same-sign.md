@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [sameSign(5, 10), sameSign(-3, -9), sameSign(-3, 9)];
 ```
+
 Expected output:
 
 ```text

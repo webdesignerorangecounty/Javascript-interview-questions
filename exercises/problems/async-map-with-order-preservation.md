@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-mapAsync([1,2,3], async x => x * x);
+mapAsync([1, 2, 3], async (x) => x * x);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +51,7 @@ module.exports = { mapAsync };
 - **Handles standard input case**
 
   ```js
-  return await mapAsync([1,2,3], async x => x * x);
+  return await mapAsync([1, 2, 3], async (x) => x * x);
   ```
 
   Expected: `[1,4,9]`
@@ -58,7 +59,7 @@ module.exports = { mapAsync };
 - **Handles alternate/edge case**
 
   ```js
-  return await mapAsync([], async x => x);
+  return await mapAsync([], async (x) => x);
   ```
 
   Expected: `[]`
@@ -66,7 +67,7 @@ module.exports = { mapAsync };
 - **Handles minimal/empty case**
 
   ```js
-  return await mapAsync(['a'], async (s,i)=>s+i);
+  return await mapAsync(['a'], async (s, i) => s + i);
   ```
 
   Expected: `["a0"]`

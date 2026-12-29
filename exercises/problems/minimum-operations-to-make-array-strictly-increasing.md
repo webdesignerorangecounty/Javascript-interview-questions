@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minOperationsInc([1,1,1]);
+minOperationsInc([1, 1, 1]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function minOperationsInc(nums) {
-  let ops=0, prev=-Infinity; for(const n of nums){ if(n<=prev){ const nxt=prev+1; ops+=nxt-n; prev=nxt; } else prev=n; } return ops;
+  let ops = 0,
+    prev = -Infinity;
+  for (const n of nums) {
+    if (n <= prev) {
+      const nxt = prev + 1;
+      ops += nxt - n;
+      prev = nxt;
+    } else prev = n;
+  }
+  return ops;
 }
 
 module.exports = { minOperationsInc };
@@ -45,7 +55,7 @@ module.exports = { minOperationsInc };
 - **Standard example case**
 
   ```js
-  return minOperationsInc([1,1,1]);
+  return minOperationsInc([1, 1, 1]);
   ```
 
   Expected: `3`
@@ -53,7 +63,7 @@ module.exports = { minOperationsInc };
 - **Alternate test case**
 
   ```js
-  return minOperationsInc([1,5,2,4,1]);
+  return minOperationsInc([1, 5, 2, 4, 1]);
   ```
 
   Expected: `14`

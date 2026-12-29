@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-canCompleteCircuit([1,2,3,4,5],[3,4,5,1,2]);
+canCompleteCircuit([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,19 @@ Expected output:
 
 ```js
 function canCompleteCircuit(gas, cost) {
-  let tot=0, cur=0, start=0; for(let i=0;i<gas.length;i++){ const diff=gas[i]-cost[i]; tot+=diff; cur+=diff; if(cur<0){start=i+1; cur=0;} } return tot>=0 ? start : -1;
+  let tot = 0,
+    cur = 0,
+    start = 0;
+  for (let i = 0; i < gas.length; i++) {
+    const diff = gas[i] - cost[i];
+    tot += diff;
+    cur += diff;
+    if (cur < 0) {
+      start = i + 1;
+      cur = 0;
+    }
+  }
+  return tot >= 0 ? start : -1;
 }
 
 module.exports = { canCompleteCircuit };
@@ -45,7 +58,7 @@ module.exports = { canCompleteCircuit };
 - **Standard example case**
 
   ```js
-  return canCompleteCircuit([1,2,3,4,5],[3,4,5,1,2]);
+  return canCompleteCircuit([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]);
   ```
 
   Expected: `3`
@@ -53,7 +66,7 @@ module.exports = { canCompleteCircuit };
 - **Alternate test case**
 
   ```js
-  return canCompleteCircuit([2,3,4],[3,4,3]);
+  return canCompleteCircuit([2, 3, 4], [3, 4, 3]);
   ```
 
   Expected: `-1`
@@ -61,7 +74,7 @@ module.exports = { canCompleteCircuit };
 - **Edge/boundary case**
 
   ```js
-  return canCompleteCircuit([5],[4]);
+  return canCompleteCircuit([5], [4]);
   ```
 
   Expected: `0`

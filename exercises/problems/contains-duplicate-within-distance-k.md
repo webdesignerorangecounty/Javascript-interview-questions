@@ -22,8 +22,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[containsNearbyDuplicate([1,2,3,1],3), containsNearbyDuplicate([1,2,3,1,2,3],2)];
+[
+  containsNearbyDuplicate([1, 2, 3, 1], 3),
+  containsNearbyDuplicate([1, 2, 3, 1, 2, 3], 2),
+];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +38,12 @@ Expected output:
 
 ```js
 function containsNearbyDuplicate(nums, k) {
-  const m=new Map(); for(let i=0;i<nums.length;i++){ if(m.has(nums[i])&&i-m.get(nums[i])<=k) return true; m.set(nums[i],i); } return false;
+  const m = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    if (m.has(nums[i]) && i - m.get(nums[i]) <= k) return true;
+    m.set(nums[i], i);
+  }
+  return false;
 }
 
 module.exports = { containsNearbyDuplicate };
@@ -45,7 +54,10 @@ module.exports = { containsNearbyDuplicate };
 - **Standard example case**
 
   ```js
-  return [containsNearbyDuplicate([1,2,3,1],3), containsNearbyDuplicate([1,2,3,1,2,3],2)];
+  return [
+    containsNearbyDuplicate([1, 2, 3, 1], 3),
+    containsNearbyDuplicate([1, 2, 3, 1, 2, 3], 2),
+  ];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +65,7 @@ module.exports = { containsNearbyDuplicate };
 - **Alternate test case**
 
   ```js
-  return containsNearbyDuplicate([1,0,1,1], 1);
+  return containsNearbyDuplicate([1, 0, 1, 1], 1);
   ```
 
   Expected: `true`

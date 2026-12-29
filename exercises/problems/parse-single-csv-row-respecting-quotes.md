@@ -30,6 +30,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 parseCsvLine('"Kumar, Mohit",30,"React, Next"');
 ```
+
 Expected output:
 
 ```text
@@ -40,20 +41,35 @@ Expected output:
 
 ```js
 function parseCsvLine(line) {
-  const out=[];let cur='',quoted=false,closed=false;
-  for(let i=0;i<line.length;i++){
-    const c=line[i];
-    if(quoted){
-      if(c!=='"')cur+=c;
-      else if(line[i+1]==='"'){cur+='"';i++;}
-      else{quoted=false;closed=true;}
-    } else if(c===','){out.push(cur);cur='';closed=false;}
-    else if(closed)throw new SyntaxError('Unexpected character after closing quote');
-    else if(c==='"'){if(cur)throw new SyntaxError('Unexpected quote');quoted=true;}
-    else cur+=c;
+  const out = [];
+  let cur = '',
+    quoted = false,
+    closed = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (quoted) {
+      if (c !== '"') cur += c;
+      else if (line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        quoted = false;
+        closed = true;
+      }
+    } else if (c === ',') {
+      out.push(cur);
+      cur = '';
+      closed = false;
+    } else if (closed)
+      throw new SyntaxError('Unexpected character after closing quote');
+    else if (c === '"') {
+      if (cur) throw new SyntaxError('Unexpected quote');
+      quoted = true;
+    } else cur += c;
   }
-  if(quoted)throw new SyntaxError('Unclosed quote');
-  out.push(cur);return out;
+  if (quoted) throw new SyntaxError('Unclosed quote');
+  out.push(cur);
+  return out;
 }
 
 module.exports = { parseCsvLine };
@@ -88,7 +104,13 @@ module.exports = { parseCsvLine };
 - **Additional boundary regression**
 
   ```js
-  let invalid=false;try{parseCsvLine('"abc')}catch(e){invalid=e instanceof SyntaxError}return [parseCsvLine('"say ""yes""",,last'),invalid];
+  let invalid = false;
+  try {
+    parseCsvLine('"abc');
+  } catch (e) {
+    invalid = e instanceof SyntaxError;
+  }
+  return [parseCsvLine('"say ""yes""",,last'), invalid];
   ```
 
   Expected: `[["say \"yes\"","","last"],true]`

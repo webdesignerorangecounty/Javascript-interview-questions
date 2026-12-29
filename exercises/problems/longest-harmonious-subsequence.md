@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-findLHS([1,3,2,2,5,2,3,7]);
+findLHS([1, 3, 2, 2, 5, 2, 3, 7]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function findLHS(nums) {
-  const m=new Map(); for(const x of nums) m.set(x,(m.get(x)||0)+1); let best=0; for(const [k,v] of m) if(m.has(k+1)) best=Math.max(best, v+m.get(k+1)); return best;
+  const m = new Map();
+  for (const x of nums) m.set(x, (m.get(x) || 0) + 1);
+  let best = 0;
+  for (const [k, v] of m) if (m.has(k + 1)) best = Math.max(best, v + m.get(k + 1));
+  return best;
 }
 
 module.exports = { findLHS };
@@ -45,7 +50,7 @@ module.exports = { findLHS };
 - **Standard example case**
 
   ```js
-  return findLHS([1,3,2,2,5,2,3,7]);
+  return findLHS([1, 3, 2, 2, 5, 2, 3, 7]);
   ```
 
   Expected: `5`
@@ -53,7 +58,7 @@ module.exports = { findLHS };
 - **Alternate test case**
 
   ```js
-  return findLHS([1,2,3,4]);
+  return findLHS([1, 2, 3, 4]);
   ```
 
   Expected: `2`
@@ -61,7 +66,7 @@ module.exports = { findLHS };
 - **Edge/boundary case**
 
   ```js
-  return findLHS([1,1,1,1]);
+  return findLHS([1, 1, 1, 1]);
   ```
 
   Expected: `0`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxProduct([2,3,-2,4]);
+maxProduct([2, 3, -2, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function maxProduct(nums) {
-  let min=nums[0], max=nums[0], best=nums[0]; for(let i=1;i<nums.length;i++){ const x=nums[i]; const cands=[x, x*max, x*min]; max=Math.max(...cands); min=Math.min(...cands); best=Math.max(best, max); } return best;
+  let min = nums[0],
+    max = nums[0],
+    best = nums[0];
+  for (let i = 1; i < nums.length; i++) {
+    const x = nums[i];
+    const cands = [x, x * max, x * min];
+    max = Math.max(...cands);
+    min = Math.min(...cands);
+    best = Math.max(best, max);
+  }
+  return best;
 }
 
 module.exports = { maxProduct };
@@ -45,7 +56,7 @@ module.exports = { maxProduct };
 - **Standard example case**
 
   ```js
-  return maxProduct([2,3,-2,4]);
+  return maxProduct([2, 3, -2, 4]);
   ```
 
   Expected: `6`
@@ -53,7 +64,7 @@ module.exports = { maxProduct };
 - **Alternate test case**
 
   ```js
-  return maxProduct([-2,0,-1]);
+  return maxProduct([-2, 0, -1]);
   ```
 
   Expected: `0`
@@ -61,7 +72,7 @@ module.exports = { maxProduct };
 - **Edge/boundary case**
 
   ```js
-  return maxProduct([-2,3,-4]);
+  return maxProduct([-2, 3, -4]);
   ```
 
   Expected: `24`

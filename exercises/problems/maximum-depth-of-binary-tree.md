@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxDepth({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+maxDepth({
+  val: 3,
+  left: { val: 9 },
+  right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+});
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,8 @@ Expected output:
 
 ```js
 function maxDepth(root) {
-  if(!root) return 0; return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+  if (!root) return 0;
+  return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
 }
 
 module.exports = { maxDepth };
@@ -45,7 +51,11 @@ module.exports = { maxDepth };
 - **Standard example case**
 
   ```js
-  return maxDepth({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+  return maxDepth({
+    val: 3,
+    left: { val: 9 },
+    right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+  });
   ```
 
   Expected: `3`
@@ -61,7 +71,7 @@ module.exports = { maxDepth };
 - **Edge/boundary case**
 
   ```js
-  return maxDepth({val:1});
+  return maxDepth({ val: 1 });
   ```
 
   Expected: `1`

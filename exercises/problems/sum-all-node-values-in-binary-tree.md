@@ -26,8 +26,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-sumTreeVals({val:1,left:{val:2},right:{val:3}});
+sumTreeVals({ val: 1, left: { val: 2 }, right: { val: 3 } });
 ```
+
 Expected output:
 
 ```text
@@ -38,7 +39,8 @@ Expected output:
 
 ```js
 function sumTreeVals(root) {
-  if(!root)return 0; return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
+  if (!root) return 0;
+  return root.val + sumTreeVals(root.left) + sumTreeVals(root.right);
 }
 
 module.exports = { sumTreeVals };
@@ -49,7 +51,7 @@ module.exports = { sumTreeVals };
 - **Standard example case**
 
   ```js
-  return sumTreeVals({val:1,left:{val:2},right:{val:3}});
+  return sumTreeVals({ val: 1, left: { val: 2 }, right: { val: 3 } });
   ```
 
   Expected: `6`
@@ -65,7 +67,7 @@ module.exports = { sumTreeVals };
 - **Edge/boundary case**
 
   ```js
-  return sumTreeVals({val:-5});
+  return sumTreeVals({ val: -5 });
   ```
 
   Expected: `-5`

@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-maxIceCream([1,3,2,4,1], 7);
+maxIceCream([1, 3, 2, 4, 1], 7);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,14 @@ Expected output:
 
 ```js
 function maxIceCream(costs, coins) {
-  const s=[...costs].sort((a,b)=>a-b); let c=0; for(const p of s){ if(coins<p) break; coins-=p; c++; } return c;
+  const s = [...costs].sort((a, b) => a - b);
+  let c = 0;
+  for (const p of s) {
+    if (coins < p) break;
+    coins -= p;
+    c++;
+  }
+  return c;
 }
 
 module.exports = { maxIceCream };
@@ -45,7 +53,7 @@ module.exports = { maxIceCream };
 - **Standard example case**
 
   ```js
-  return maxIceCream([1,3,2,4,1], 7);
+  return maxIceCream([1, 3, 2, 4, 1], 7);
   ```
 
   Expected: `4`
@@ -53,7 +61,7 @@ module.exports = { maxIceCream };
 - **Alternate test case**
 
   ```js
-  return maxIceCream([10,6,8,7,7,8], 5);
+  return maxIceCream([10, 6, 8, 7, 7, 8], 5);
   ```
 
   Expected: `0`
@@ -61,7 +69,7 @@ module.exports = { maxIceCream };
 - **Edge/boundary case**
 
   ```js
-  return maxIceCream([1,6,3,1,2,5], 20);
+  return maxIceCream([1, 6, 3, 1, 2, 5], 20);
   ```
 
   Expected: `6`

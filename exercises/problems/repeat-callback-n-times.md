@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-times(4, i => i * 2);
+times(4, (i) => i * 2);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function times(n, fn) {
-  const out = []; for (let i=0;i<n;i++) out.push(fn(i)); return out;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(fn(i));
+  return out;
 }
 
 module.exports = { times };
@@ -50,7 +53,7 @@ module.exports = { times };
 - **Handles standard input case**
 
   ```js
-  return times(4, i => i * 2);
+  return times(4, (i) => i * 2);
   ```
 
   Expected: `[0,2,4,6]`
@@ -58,7 +61,7 @@ module.exports = { times };
 - **Handles alternate/edge case**
 
   ```js
-  return times(0, i => i);
+  return times(0, (i) => i);
   ```
 
   Expected: `[]`
@@ -66,7 +69,7 @@ module.exports = { times };
 - **Handles minimal/empty case**
 
   ```js
-  return times(2, ()=>'x');
+  return times(2, () => 'x');
   ```
 
   Expected: `["x","x"]`

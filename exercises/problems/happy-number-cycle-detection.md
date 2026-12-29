@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [isHappy(19), isHappy(2)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function isHappy(n) {
-  const seen=new Set(); while(n!==1&&!seen.has(n)){ seen.add(n); let s=0; while(n>0){ const d=n%10; s+=d*d; n=Math.floor(n/10); } n=s; } return n===1;
+  const seen = new Set();
+  while (n !== 1 && !seen.has(n)) {
+    seen.add(n);
+    let s = 0;
+    while (n > 0) {
+      const d = n % 10;
+      s += d * d;
+      n = Math.floor(n / 10);
+    }
+    n = s;
+  }
+  return n === 1;
 }
 
 module.exports = { isHappy };

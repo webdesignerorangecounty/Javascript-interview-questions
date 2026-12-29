@@ -27,8 +27,17 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-flattenTree([{id:1,children:[{id:2,children:[]},{id:3,children:[{id:4,children:[]}]}]}]);
+flattenTree([
+  {
+    id: 1,
+    children: [
+      { id: 2, children: [] },
+      { id: 3, children: [{ id: 4, children: [] }] },
+    ],
+  },
+]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +48,15 @@ Expected output:
 
 ```js
 function flattenTree(roots) {
-  const out=[]; function walk(list){ for(const n of list){ out.push(n.id); if(n.children?.length) walk(n.children); } } walk(roots); return out;
+  const out = [];
+  function walk(list) {
+    for (const n of list) {
+      out.push(n.id);
+      if (n.children?.length) walk(n.children);
+    }
+  }
+  walk(roots);
+  return out;
 }
 
 module.exports = { flattenTree };
@@ -50,7 +67,15 @@ module.exports = { flattenTree };
 - **Handles standard input case**
 
   ```js
-  return flattenTree([{id:1,children:[{id:2,children:[]},{id:3,children:[{id:4,children:[]}]}]}]);
+  return flattenTree([
+    {
+      id: 1,
+      children: [
+        { id: 2, children: [] },
+        { id: 3, children: [{ id: 4, children: [] }] },
+      ],
+    },
+  ]);
   ```
 
   Expected: `[1,2,3,4]`
@@ -66,7 +91,7 @@ module.exports = { flattenTree };
 - **Handles minimal/empty case**
 
   ```js
-  return flattenTree([{id:9}]);
+  return flattenTree([{ id: 9 }]);
   ```
 
   Expected: `[9]`

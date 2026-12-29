@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-reverseInPlace([1,2,3,4]);
+reverseInPlace([1, 2, 3, 4]);
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,14 @@ Expected output:
 
 ```js
 function reverseInPlace(arr) {
-  let l=0, r=arr.length-1; while(l<r){ [arr[l],arr[r]]=[arr[r],arr[l]]; l++; r--; } return arr;
+  let l = 0,
+    r = arr.length - 1;
+  while (l < r) {
+    [arr[l], arr[r]] = [arr[r], arr[l]];
+    l++;
+    r--;
+  }
+  return arr;
 }
 
 module.exports = { reverseInPlace };
@@ -50,7 +58,7 @@ module.exports = { reverseInPlace };
 - **Handles standard input case**
 
   ```js
-  return reverseInPlace([1,2,3,4]);
+  return reverseInPlace([1, 2, 3, 4]);
   ```
 
   Expected: `[4,3,2,1]`

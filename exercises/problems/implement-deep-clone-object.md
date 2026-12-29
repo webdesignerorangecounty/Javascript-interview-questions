@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const orig = { a: 1, b: { c: [2, 3] } }; const copy = deepClone(orig); copy.b.c.push(4); return [orig.b.c, copy.b.c];
+const orig = { a: 1, b: { c: [2, 3] } };
+const copy = deepClone(orig);
+copy.b.c.push(4);
+return [orig.b.c, copy.b.c];
 ```
+
 Expected output:
 
 ```text
@@ -44,11 +48,21 @@ function deepClone(value) {
     if (v === null || typeof v !== 'object') return v;
     if (seen.has(v)) return seen.get(v);
     if (v instanceof Date) {
-      const date = new Date(v.getTime()); seen.set(v,date); return date;
+      const date = new Date(v.getTime());
+      seen.set(v, date);
+      return date;
     }
-    const out = Array.isArray(v) ? new Array(v.length) : Object.create(Object.getPrototypeOf(v));
-    seen.set(v,out);
-    for (const key of Object.keys(v)) Object.defineProperty(out,key,{value:visit(v[key]),enumerable:true,writable:true,configurable:true});
+    const out = Array.isArray(v)
+      ? new Array(v.length)
+      : Object.create(Object.getPrototypeOf(v));
+    seen.set(v, out);
+    for (const key of Object.keys(v))
+      Object.defineProperty(out, key, {
+        value: visit(v[key]),
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
     return out;
   }
   return visit(value);
@@ -62,7 +76,10 @@ module.exports = { deepClone };
 - **Clones nested objects independently**
 
   ```js
-  const orig = { a: 1, b: { c: [2, 3] } }; const copy = deepClone(orig); copy.b.c.push(4); return [orig.b.c, copy.b.c];
+  const orig = { a: 1, b: { c: [2, 3] } };
+  const copy = deepClone(orig);
+  copy.b.c.push(4);
+  return [orig.b.c, copy.b.c];
   ```
 
   Expected: `[[2,3],[2,3,4]]`
@@ -70,7 +87,7 @@ module.exports = { deepClone };
 - **Handles primitives and null**
 
   ```js
-  return [deepClone(null), deepClone(12), deepClone("hi")];
+  return [deepClone(null), deepClone(12), deepClone('hi')];
   ```
 
   Expected: `[null,12,"hi"]`
@@ -78,7 +95,10 @@ module.exports = { deepClone };
 - **Clones Date objects**
 
   ```js
-  const d = new Date(1700000000000); const c = deepClone({ d }); c.d.setFullYear(2030); return [d.getFullYear() !== c.d.getFullYear()];
+  const d = new Date(1700000000000);
+  const c = deepClone({ d });
+  c.d.setFullYear(2030);
+  return [d.getFullYear() !== c.d.getFullYear()];
   ```
 
   Expected: `[true]`
@@ -86,7 +106,16 @@ module.exports = { deepClone };
 - **Additional boundary regression**
 
   ```js
-  const shared={a:1}; const original={x:shared,y:shared}; original.self=original; const copy=deepClone(original); return [copy!==original,copy.x===copy.y,copy.x!==shared,copy.self===copy];
+  const shared = { a: 1 };
+  const original = { x: shared, y: shared };
+  original.self = original;
+  const copy = deepClone(original);
+  return [
+    copy !== original,
+    copy.x === copy.y,
+    copy.x !== shared,
+    copy.self === copy,
+  ];
   ```
 
   Expected: `[true,true,true,true]`

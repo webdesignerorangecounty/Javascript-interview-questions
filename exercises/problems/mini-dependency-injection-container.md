@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-const c = createContainer(); c.register('db', ()=>({ok:true})); c.register('svc', (r)=>({db:r.resolve('db')})); return c.resolve('svc').db.ok;
+const c = createContainer();
+c.register('db', () => ({ ok: true }));
+c.register('svc', (r) => ({ db: r.resolve('db') }));
+return c.resolve('svc').db.ok;
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +43,19 @@ true
 
 ```js
 function createContainer() {
-  const regs = new Map(), inst = new Map(); return { register:(k, fn)=>regs.set(k, fn), resolve(k){ if(!inst.has(k)){ const fn = regs.get(k); if(!fn) throw new Error('Missing '+k); inst.set(k, fn(this)); } return inst.get(k); } };
+  const regs = new Map(),
+    inst = new Map();
+  return {
+    register: (k, fn) => regs.set(k, fn),
+    resolve(k) {
+      if (!inst.has(k)) {
+        const fn = regs.get(k);
+        if (!fn) throw new Error('Missing ' + k);
+        inst.set(k, fn(this));
+      }
+      return inst.get(k);
+    },
+  };
 }
 
 module.exports = { createContainer };
@@ -50,7 +66,10 @@ module.exports = { createContainer };
 - **Handles standard input case**
 
   ```js
-  const c = createContainer(); c.register('db', ()=>({ok:true})); c.register('svc', (r)=>({db:r.resolve('db')})); return c.resolve('svc').db.ok;
+  const c = createContainer();
+  c.register('db', () => ({ ok: true }));
+  c.register('svc', (r) => ({ db: r.resolve('db') }));
+  return c.resolve('svc').db.ok;
   ```
 
   Expected: `true`
@@ -58,7 +77,13 @@ module.exports = { createContainer };
 - **Handles alternate/edge case**
 
   ```js
-  const c = createContainer(); try{ c.resolve('x'); return false; }catch{ return true; }
+  const c = createContainer();
+  try {
+    c.resolve('x');
+    return false;
+  } catch {
+    return true;
+  }
   ```
 
   Expected: `true`
@@ -66,7 +91,10 @@ module.exports = { createContainer };
 - **Handles minimal/empty case**
 
   ```js
-  const c = createContainer(); let count=0; c.register('s', ()=>({id:++count})); return c.resolve('s').id === c.resolve('s').id;
+  const c = createContainer();
+  let count = 0;
+  c.register('s', () => ({ id: ++count }));
+  return c.resolve('s').id === c.resolve('s').id;
   ```
 
   Expected: `true`

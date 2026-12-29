@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countAllKeys({a:1, b:{c:2, d:{e:3}}});
+countAllKeys({ a: 1, b: { c: 2, d: { e: 3 } } });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function countAllKeys(obj) {
-  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 0; let c = 0; for (const [k, v] of Object.entries(obj)) c += 1 + countAllKeys(v); return c;
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return 0;
+  let c = 0;
+  for (const [k, v] of Object.entries(obj)) c += 1 + countAllKeys(v);
+  return c;
 }
 
 module.exports = { countAllKeys };
@@ -50,7 +54,7 @@ module.exports = { countAllKeys };
 - **Handles standard input case**
 
   ```js
-  return countAllKeys({a:1, b:{c:2, d:{e:3}}});
+  return countAllKeys({ a: 1, b: { c: 2, d: { e: 3 } } });
   ```
 
   Expected: `5`

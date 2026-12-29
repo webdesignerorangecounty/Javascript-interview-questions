@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minEatingSpeed([3,6,7,11], 8);
+minEatingSpeed([3, 6, 7, 11], 8);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,16 @@ Expected output:
 
 ```js
 function minEatingSpeed(piles, h) {
-  let l=1, r=Math.max(...piles); while(l<r){ const m=(l+r)>>1; let hrs=0; for(const p of piles) hrs+=Math.ceil(p/m); if(hrs<=h) r=m; else l=m+1; } return l;
+  let l = 1,
+    r = Math.max(...piles);
+  while (l < r) {
+    const m = (l + r) >> 1;
+    let hrs = 0;
+    for (const p of piles) hrs += Math.ceil(p / m);
+    if (hrs <= h) r = m;
+    else l = m + 1;
+  }
+  return l;
 }
 
 module.exports = { minEatingSpeed };
@@ -45,7 +55,7 @@ module.exports = { minEatingSpeed };
 - **Standard example case**
 
   ```js
-  return minEatingSpeed([3,6,7,11], 8);
+  return minEatingSpeed([3, 6, 7, 11], 8);
   ```
 
   Expected: `4`
@@ -53,7 +63,7 @@ module.exports = { minEatingSpeed };
 - **Alternate test case**
 
   ```js
-  return minEatingSpeed([30,11,23,4,20], 5);
+  return minEatingSpeed([30, 11, 23, 4, 20], 5);
   ```
 
   Expected: `30`
@@ -61,7 +71,7 @@ module.exports = { minEatingSpeed };
 - **Edge/boundary case**
 
   ```js
-  return minEatingSpeed([30,11,23,4,20], 6);
+  return minEatingSpeed([30, 11, 23, 4, 20], 6);
   ```
 
   Expected: `23`

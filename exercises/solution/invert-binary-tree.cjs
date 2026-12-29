@@ -1,5 +1,10 @@
 function invertTree(root) {
-  if(!root) return null; return { val: root.val, left: invertTree(root.right), right: invertTree(root.left) };
+  if (!root) return null;
+  return {
+    val: root.val,
+    left: invertTree(root.right),
+    right: invertTree(root.left),
+  };
 }
 
 module.exports = { invertTree };

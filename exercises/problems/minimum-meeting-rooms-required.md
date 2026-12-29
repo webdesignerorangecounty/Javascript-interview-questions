@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-minMeetingRooms([[0,30],[5,10],[15,20]]);
+minMeetingRooms([
+  [0, 30],
+  [5, 10],
+  [15, 20],
+]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,15 @@ Expected output:
 
 ```js
 function minMeetingRooms(intervals) {
-  const starts=intervals.map(x=>x[0]).sort((a,b)=>a-b), ends=intervals.map(x=>x[1]).sort((a,b)=>a-b); let rooms=0, e=0; for(const s of starts){ if(s<ends[e]) rooms++; else e++; } return rooms;
+  const starts = intervals.map((x) => x[0]).sort((a, b) => a - b),
+    ends = intervals.map((x) => x[1]).sort((a, b) => a - b);
+  let rooms = 0,
+    e = 0;
+  for (const s of starts) {
+    if (s < ends[e]) rooms++;
+    else e++;
+  }
+  return rooms;
 }
 
 module.exports = { minMeetingRooms };
@@ -45,7 +58,11 @@ module.exports = { minMeetingRooms };
 - **Standard example case**
 
   ```js
-  return minMeetingRooms([[0,30],[5,10],[15,20]]);
+  return minMeetingRooms([
+    [0, 30],
+    [5, 10],
+    [15, 20],
+  ]);
   ```
 
   Expected: `2`
@@ -53,7 +70,10 @@ module.exports = { minMeetingRooms };
 - **Alternate test case**
 
   ```js
-  return minMeetingRooms([[7,10],[2,4]]);
+  return minMeetingRooms([
+    [7, 10],
+    [2, 4],
+  ]);
   ```
 
   Expected: `1`

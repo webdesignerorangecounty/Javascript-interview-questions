@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [subtractProductAndSum(234), subtractProductAndSum(4421)];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function subtractProductAndSum(n) {
-  let p=1,s=0; while(n>0){ const d=n%10; p*=d; s+=d; n=Math.floor(n/10); } return p-s;
+  let p = 1,
+    s = 0;
+  while (n > 0) {
+    const d = n % 10;
+    p *= d;
+    s += d;
+    n = Math.floor(n / 10);
+  }
+  return p - s;
 }
 
 module.exports = { subtractProductAndSum };

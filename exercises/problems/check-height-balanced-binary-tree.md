@@ -22,8 +22,13 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-isBalancedTree({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+isBalancedTree({
+  val: 3,
+  left: { val: 9 },
+  right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+});
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +39,15 @@ true
 
 ```js
 function isBalancedTree(root) {
-  function h(n){ if(!n) return 0; const l=h(n.left); if(l===-1) return -1; const r=h(n.right); if(r===-1||Math.abs(l-r)>1) return -1; return 1+Math.max(l,r); } return h(root)!==-1;
+  function h(n) {
+    if (!n) return 0;
+    const l = h(n.left);
+    if (l === -1) return -1;
+    const r = h(n.right);
+    if (r === -1 || Math.abs(l - r) > 1) return -1;
+    return 1 + Math.max(l, r);
+  }
+  return h(root) !== -1;
 }
 
 module.exports = { isBalancedTree };
@@ -45,7 +58,11 @@ module.exports = { isBalancedTree };
 - **Standard example case**
 
   ```js
-  return isBalancedTree({val:3,left:{val:9},right:{val:20,left:{val:15},right:{val:7}}});
+  return isBalancedTree({
+    val: 3,
+    left: { val: 9 },
+    right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+  });
   ```
 
   Expected: `true`
@@ -53,7 +70,7 @@ module.exports = { isBalancedTree };
 - **Alternate test case**
 
   ```js
-  return isBalancedTree({val:1,left:{val:2,left:{val:3}}});
+  return isBalancedTree({ val: 1, left: { val: 2, left: { val: 3 } } });
   ```
 
   Expected: `false`

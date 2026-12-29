@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-countConsistentStrings('ab', ['ad','bd','aaab','baa','badab']);
+countConsistentStrings('ab', ['ad', 'bd', 'aaab', 'baa', 'badab']);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,8 @@ Expected output:
 
 ```js
 function countConsistentStrings(allowed, words) {
-  const set=new Set(allowed); return words.filter(w=>[...w].every(c=>set.has(c))).length;
+  const set = new Set(allowed);
+  return words.filter((w) => [...w].every((c) => set.has(c))).length;
 }
 
 module.exports = { countConsistentStrings };
@@ -45,7 +47,7 @@ module.exports = { countConsistentStrings };
 - **Standard example case**
 
   ```js
-  return countConsistentStrings('ab', ['ad','bd','aaab','baa','badab']);
+  return countConsistentStrings('ab', ['ad', 'bd', 'aaab', 'baa', 'badab']);
   ```
 
   Expected: `2`
@@ -53,7 +55,7 @@ module.exports = { countConsistentStrings };
 - **Alternate test case**
 
   ```js
-  return countConsistentStrings('abc', ['a','b','c','ab','ac','bc','abc']);
+  return countConsistentStrings('abc', ['a', 'b', 'c', 'ab', 'ac', 'bc', 'abc']);
   ```
 
   Expected: `7`

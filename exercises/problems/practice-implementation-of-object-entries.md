@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-myEntries({a:1, b:2});
+myEntries({ a: 1, b: 2 });
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,9 @@ Expected output:
 
 ```js
 function myEntries(obj) {
-  const out = []; for (const k of Object.keys(obj)) out.push([k, obj[k]]); return out;
+  const out = [];
+  for (const k of Object.keys(obj)) out.push([k, obj[k]]);
+  return out;
 }
 
 module.exports = { myEntries };
@@ -50,7 +53,7 @@ module.exports = { myEntries };
 - **Handles standard input case**
 
   ```js
-  return myEntries({a:1, b:2});
+  return myEntries({ a: 1, b: 2 });
   ```
 
   Expected: `[["a",1],["b",2]]`
@@ -66,7 +69,7 @@ module.exports = { myEntries };
 - **Handles minimal/empty case**
 
   ```js
-  return myEntries({x:null});
+  return myEntries({ x: null });
   ```
 
   Expected: `[["x",null]]`

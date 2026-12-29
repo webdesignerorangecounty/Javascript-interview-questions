@@ -27,8 +27,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[median([3,1,2]), median([1,2,3,4])];
+[median([3, 1, 2]), median([1, 2, 3, 4])];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function median(arr) {
-  if (!arr.length) return null; const s = [...arr].sort((a,b)=>a-b); const m = Math.floor(s.length/2); return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
+  if (!arr.length) return null;
+  const s = [...arr].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
 module.exports = { median };
@@ -50,7 +54,7 @@ module.exports = { median };
 - **Handles standard input case**
 
   ```js
-  return [median([3,1,2]), median([1,2,3,4])];
+  return [median([3, 1, 2]), median([1, 2, 3, 4])];
   ```
 
   Expected: `[2,2.5]`

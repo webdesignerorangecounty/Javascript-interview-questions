@@ -28,8 +28,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-deepEqual({a:1,b:[2,3]}, {b:[2,3],a:1});
+deepEqual({ a: 1, b: [2, 3] }, { b: [2, 3], a: 1 });
 ```
+
 Expected output:
 
 ```text
@@ -40,20 +41,35 @@ true
 
 ```js
 function deepEqual(a, b) {
-  const left=new WeakMap(), right=new WeakMap();
-  function equal(x,y){
-    if(Object.is(x,y))return true;
-    if(!x||!y||typeof x!=='object'||typeof y!=='object')return false;
-    if(Array.isArray(x)!==Array.isArray(y)||Object.getPrototypeOf(x)!==Object.getPrototypeOf(y))return false;
-    if(x instanceof Date)return Object.is(x.getTime(),y.getTime());
-    if(Array.isArray(x)&&x.length!==y.length)return false;
-    if(!Array.isArray(x)&&Object.getPrototypeOf(x)!==Object.prototype&&Object.getPrototypeOf(x)!==null)return false;
-    if(left.has(x)||right.has(y))return left.get(x)===y&&right.get(y)===x;
-    left.set(x,y);right.set(y,x);
-    const kx=Object.keys(x),ky=Object.keys(y);
-    return kx.length===ky.length&&kx.every(k=>Object.hasOwn(y,k)&&equal(x[k],y[k]));
+  const left = new WeakMap(),
+    right = new WeakMap();
+  function equal(x, y) {
+    if (Object.is(x, y)) return true;
+    if (!x || !y || typeof x !== 'object' || typeof y !== 'object') return false;
+    if (
+      Array.isArray(x) !== Array.isArray(y) ||
+      Object.getPrototypeOf(x) !== Object.getPrototypeOf(y)
+    )
+      return false;
+    if (x instanceof Date) return Object.is(x.getTime(), y.getTime());
+    if (Array.isArray(x) && x.length !== y.length) return false;
+    if (
+      !Array.isArray(x) &&
+      Object.getPrototypeOf(x) !== Object.prototype &&
+      Object.getPrototypeOf(x) !== null
+    )
+      return false;
+    if (left.has(x) || right.has(y)) return left.get(x) === y && right.get(y) === x;
+    left.set(x, y);
+    right.set(y, x);
+    const kx = Object.keys(x),
+      ky = Object.keys(y);
+    return (
+      kx.length === ky.length &&
+      kx.every((k) => Object.hasOwn(y, k) && equal(x[k], y[k]))
+    );
   }
-  return equal(a,b);
+  return equal(a, b);
 }
 
 module.exports = { deepEqual };
@@ -64,7 +80,7 @@ module.exports = { deepEqual };
 - **Handles standard input case**
 
   ```js
-  return deepEqual({a:1,b:[2,3]}, {b:[2,3],a:1});
+  return deepEqual({ a: 1, b: [2, 3] }, { b: [2, 3], a: 1 });
   ```
 
   Expected: `true`
@@ -72,7 +88,7 @@ module.exports = { deepEqual };
 - **Handles alternate/edge case**
 
   ```js
-  return deepEqual({a:1,b:2}, {a:1,b:3});
+  return deepEqual({ a: 1, b: 2 }, { a: 1, b: 3 });
   ```
 
   Expected: `false`
@@ -80,7 +96,7 @@ module.exports = { deepEqual };
 - **Handles minimal/empty case**
 
   ```js
-  return deepEqual([1,2], {0:1,1:2});
+  return deepEqual([1, 2], { 0: 1, 1: 2 });
   ```
 
   Expected: `false`
@@ -88,7 +104,16 @@ module.exports = { deepEqual };
 - **Array length, sparse arrays and cyclic graph regression**
 
   ```js
-  const a={v:1};a.self=a;const b={v:1};b.self=b;return [deepEqual([1],[1,,]),deepEqual(a,b),deepEqual(new Date(0),new Date(1)),deepEqual([,],[undefined])];
+  const a = { v: 1 };
+  a.self = a;
+  const b = { v: 1 };
+  b.self = b;
+  return [
+    deepEqual([1], [1, ,]),
+    deepEqual(a, b),
+    deepEqual(new Date(0), new Date(1)),
+    deepEqual([,], [undefined]),
+  ];
   ```
 
   Expected: `[false,true,false,false]`

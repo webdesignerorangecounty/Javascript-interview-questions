@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-carFleet(12, [10,8,0,5,3], [2,4,1,1,3]);
+carFleet(12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,17 @@ Expected output:
 
 ```js
 function carFleet(target, pos, speed) {
-  const cars=pos.map((p,i)=>[p,(target-p)/speed[i]]).sort((a,b)=>b[0]-a[0]); let fleets=0, slow=0; for(const [,t] of cars) if(t>slow){fleets++; slow=t;} return fleets;
+  const cars = pos
+    .map((p, i) => [p, (target - p) / speed[i]])
+    .sort((a, b) => b[0] - a[0]);
+  let fleets = 0,
+    slow = 0;
+  for (const [, t] of cars)
+    if (t > slow) {
+      fleets++;
+      slow = t;
+    }
+  return fleets;
 }
 
 module.exports = { carFleet };
@@ -45,7 +56,7 @@ module.exports = { carFleet };
 - **Standard example case**
 
   ```js
-  return carFleet(12, [10,8,0,5,3], [2,4,1,1,3]);
+  return carFleet(12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]);
   ```
 
   Expected: `3`
@@ -61,7 +72,7 @@ module.exports = { carFleet };
 - **Edge/boundary case**
 
   ```js
-  return carFleet(100, [0,2,4], [4,2,1]);
+  return carFleet(100, [0, 2, 4], [4, 2, 1]);
   ```
 
   Expected: `1`

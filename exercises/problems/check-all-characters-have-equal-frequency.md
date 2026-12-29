@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [areOccurrencesEqual('abacbc'), areOccurrencesEqual('aaabb')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,9 @@ Expected output:
 
 ```js
 function areOccurrencesEqual(s) {
-  const m=new Map(); for(const c of s) m.set(c,(m.get(c)||0)+1); return new Set(m.values()).size <= 1;
+  const m = new Map();
+  for (const c of s) m.set(c, (m.get(c) || 0) + 1);
+  return new Set(m.values()).size <= 1;
 }
 
 module.exports = { areOccurrencesEqual };

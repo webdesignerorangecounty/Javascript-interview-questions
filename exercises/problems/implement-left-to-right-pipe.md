@@ -27,8 +27,12 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-pipe((x)=>x+1, (x)=>x*3)(4);
+pipe(
+  (x) => x + 1,
+  (x) => x * 3
+)(4);
 ```
+
 Expected output:
 
 ```text
@@ -50,7 +54,10 @@ module.exports = { pipe };
 - **Handles standard input case**
 
   ```js
-  return pipe((x)=>x+1, (x)=>x*3)(4);
+  return pipe(
+    (x) => x + 1,
+    (x) => x * 3
+  )(4);
   ```
 
   Expected: `15`
@@ -58,7 +65,10 @@ module.exports = { pipe };
 - **Handles alternate/edge case**
 
   ```js
-  return pipe((s)=>s.trim(), (s)=>s.toUpperCase())('  hi ');
+  return pipe(
+    (s) => s.trim(),
+    (s) => s.toUpperCase()
+  )('  hi ');
   ```
 
   Expected: `"HI"`

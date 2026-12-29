@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [formatMs(65000), formatMs(5000), formatMs(0)];
 ```
+
 Expected output:
 
 ```text
@@ -39,7 +40,10 @@ Expected output:
 
 ```js
 function formatMs(ms) {
-  const tot = Math.floor(ms/1000); const m = String(Math.floor(tot/60)).padStart(2,'0'); const s = String(tot%60).padStart(2,'0'); return m+':'+s;
+  const tot = Math.floor(ms / 1000);
+  const m = String(Math.floor(tot / 60)).padStart(2, '0');
+  const s = String(tot % 60).padStart(2, '0');
+  return m + ':' + s;
 }
 
 module.exports = { formatMs };

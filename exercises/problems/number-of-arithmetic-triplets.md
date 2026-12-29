@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-arithmeticTriplets([0,1,4,6,7,10], 3);
+arithmeticTriplets([0, 1, 4, 6, 7, 10], 3);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,8 @@ Expected output:
 
 ```js
 function arithmeticTriplets(nums, diff) {
-  const s=new Set(nums); return nums.filter(x=>s.has(x+diff)&&s.has(x+2*diff)).length;
+  const s = new Set(nums);
+  return nums.filter((x) => s.has(x + diff) && s.has(x + 2 * diff)).length;
 }
 
 module.exports = { arithmeticTriplets };
@@ -45,7 +47,7 @@ module.exports = { arithmeticTriplets };
 - **Standard example case**
 
   ```js
-  return arithmeticTriplets([0,1,4,6,7,10], 3);
+  return arithmeticTriplets([0, 1, 4, 6, 7, 10], 3);
   ```
 
   Expected: `2`
@@ -53,7 +55,7 @@ module.exports = { arithmeticTriplets };
 - **Alternate test case**
 
   ```js
-  return arithmeticTriplets([4,5,6,7,8,9], 2);
+  return arithmeticTriplets([4, 5, 6, 7, 8, 9], 2);
   ```
 
   Expected: `2`
@@ -61,7 +63,7 @@ module.exports = { arithmeticTriplets };
 - **Edge/boundary case**
 
   ```js
-  return arithmeticTriplets([1,2], 1);
+  return arithmeticTriplets([1, 2], 1);
   ```
 
   Expected: `0`

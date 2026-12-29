@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-robCircle([2,3,2]);
+robCircle([2, 3, 2]);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,18 @@ Expected output:
 
 ```js
 function robCircle(nums) {
-  if(nums.length===1) return nums[0]; const line=a=>{ let p2=0,p1=0; for(const n of a){const c=Math.max(p1,p2+n);p2=p1;p1=c;} return p1; }; return Math.max(line(nums.slice(0,-1)), line(nums.slice(1)));
+  if (nums.length === 1) return nums[0];
+  const line = (a) => {
+    let p2 = 0,
+      p1 = 0;
+    for (const n of a) {
+      const c = Math.max(p1, p2 + n);
+      p2 = p1;
+      p1 = c;
+    }
+    return p1;
+  };
+  return Math.max(line(nums.slice(0, -1)), line(nums.slice(1)));
 }
 
 module.exports = { robCircle };
@@ -45,7 +57,7 @@ module.exports = { robCircle };
 - **Standard example case**
 
   ```js
-  return robCircle([2,3,2]);
+  return robCircle([2, 3, 2]);
   ```
 
   Expected: `3`
@@ -53,7 +65,7 @@ module.exports = { robCircle };
 - **Alternate test case**
 
   ```js
-  return robCircle([1,2,3,1]);
+  return robCircle([1, 2, 3, 1]);
   ```
 
   Expected: `4`

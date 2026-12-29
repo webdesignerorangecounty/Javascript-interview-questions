@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[isIsomorphic('egg','add'), isIsomorphic('foo','bar')];
+[isIsomorphic('egg', 'add'), isIsomorphic('foo', 'bar')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,15 @@ Expected output:
 
 ```js
 function isIsomorphic(s, t) {
-  if(s.length!==t.length) return false; const m1=new Map(), m2=new Map(); for(let i=0;i<s.length;i++){ if(m1.get(s[i])!==m2.get(t[i])) return false; m1.set(s[i],i); m2.set(t[i],i); } return true;
+  if (s.length !== t.length) return false;
+  const m1 = new Map(),
+    m2 = new Map();
+  for (let i = 0; i < s.length; i++) {
+    if (m1.get(s[i]) !== m2.get(t[i])) return false;
+    m1.set(s[i], i);
+    m2.set(t[i], i);
+  }
+  return true;
 }
 
 module.exports = { isIsomorphic };
@@ -45,7 +54,7 @@ module.exports = { isIsomorphic };
 - **Standard example case**
 
   ```js
-  return [isIsomorphic('egg','add'), isIsomorphic('foo','bar')];
+  return [isIsomorphic('egg', 'add'), isIsomorphic('foo', 'bar')];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +62,7 @@ module.exports = { isIsomorphic };
 - **Alternate test case**
 
   ```js
-  return isIsomorphic('paper','title');
+  return isIsomorphic('paper', 'title');
   ```
 
   Expected: `true`
@@ -61,7 +70,7 @@ module.exports = { isIsomorphic };
 - **Edge/boundary case**
 
   ```js
-  return isIsomorphic('ab','aa');
+  return isIsomorphic('ab', 'aa');
   ```
 
   Expected: `false`

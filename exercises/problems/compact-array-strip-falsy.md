@@ -29,6 +29,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 compact([0, 1, false, 2, '', 3, null, undefined, NaN]);
 ```
+
 Expected output:
 
 ```text

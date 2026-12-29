@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-[isMonotonic([1,2,2,3]), isMonotonic([1,3,2])];
+[isMonotonic([1, 2, 2, 3]), isMonotonic([1, 3, 2])];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,13 @@ Expected output:
 
 ```js
 function isMonotonic(nums) {
-  let inc=true, dec=true; for(let i=1;i<nums.length;i++){ if(nums[i]>nums[i-1]) dec=false; if(nums[i]<nums[i-1]) inc=false; } return inc||dec;
+  let inc = true,
+    dec = true;
+  for (let i = 1; i < nums.length; i++) {
+    if (nums[i] > nums[i - 1]) dec = false;
+    if (nums[i] < nums[i - 1]) inc = false;
+  }
+  return inc || dec;
 }
 
 module.exports = { isMonotonic };
@@ -45,7 +52,7 @@ module.exports = { isMonotonic };
 - **Standard example case**
 
   ```js
-  return [isMonotonic([1,2,2,3]), isMonotonic([1,3,2])];
+  return [isMonotonic([1, 2, 2, 3]), isMonotonic([1, 3, 2])];
   ```
 
   Expected: `[true,false]`
@@ -53,7 +60,7 @@ module.exports = { isMonotonic };
 - **Alternate test case**
 
   ```js
-  return isMonotonic([6,5,4,4]);
+  return isMonotonic([6, 5, 4, 4]);
   ```
 
   Expected: `true`

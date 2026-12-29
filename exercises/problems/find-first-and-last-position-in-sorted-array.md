@@ -22,8 +22,9 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ## Example
 
 ```js
-searchRange([5,7,7,8,8,10], 8);
+searchRange([5, 7, 7, 8, 8, 10], 8);
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,22 @@ Expected output:
 
 ```js
 function searchRange(nums, target) {
-  const find=first=>{ let l=0,r=nums.length-1,ans=-1; while(l<=r){ const m=(l+r)>>1; if(nums[m]===target){ ans=m; if(first) r=m-1; else l=m+1; } else if(nums[m]<target) l=m+1; else r=m-1; } return ans; }; return [find(true), find(false)];
+  const find = (first) => {
+    let l = 0,
+      r = nums.length - 1,
+      ans = -1;
+    while (l <= r) {
+      const m = (l + r) >> 1;
+      if (nums[m] === target) {
+        ans = m;
+        if (first) r = m - 1;
+        else l = m + 1;
+      } else if (nums[m] < target) l = m + 1;
+      else r = m - 1;
+    }
+    return ans;
+  };
+  return [find(true), find(false)];
 }
 
 module.exports = { searchRange };
@@ -45,7 +61,7 @@ module.exports = { searchRange };
 - **Standard example case**
 
   ```js
-  return searchRange([5,7,7,8,8,10], 8);
+  return searchRange([5, 7, 7, 8, 8, 10], 8);
   ```
 
   Expected: `[3,4]`
@@ -53,7 +69,7 @@ module.exports = { searchRange };
 - **Alternate test case**
 
   ```js
-  return searchRange([5,7,7,8,8,10], 6);
+  return searchRange([5, 7, 7, 8, 8, 10], 6);
   ```
 
   Expected: `[-1,-1]`

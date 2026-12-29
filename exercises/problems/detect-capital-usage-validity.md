@@ -24,6 +24,7 @@ Work against the explicitly demonstrated input/output contract. Full API compati
 ```js
 [detectCapitalUse('USA'), detectCapitalUse('FlaG'), detectCapitalUse('Google')];
 ```
+
 Expected output:
 
 ```text
@@ -34,7 +35,11 @@ Expected output:
 
 ```js
 function detectCapitalUse(w) {
-  return w===w.toUpperCase() || w===w.toLowerCase() || (w[0]===w[0]?.toUpperCase() && w.slice(1)===w.slice(1).toLowerCase());
+  return (
+    w === w.toUpperCase() ||
+    w === w.toLowerCase() ||
+    (w[0] === w[0]?.toUpperCase() && w.slice(1) === w.slice(1).toLowerCase())
+  );
 }
 
 module.exports = { detectCapitalUse };
@@ -45,7 +50,11 @@ module.exports = { detectCapitalUse };
 - **Standard example case**
 
   ```js
-  return [detectCapitalUse('USA'), detectCapitalUse('FlaG'), detectCapitalUse('Google')];
+  return [
+    detectCapitalUse('USA'),
+    detectCapitalUse('FlaG'),
+    detectCapitalUse('Google'),
+  ];
   ```
 
   Expected: `[true,false,true]`
