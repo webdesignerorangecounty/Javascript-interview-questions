@@ -698,6 +698,28 @@ Level: Advanced
 
 **Why it matters / practical detail:** When proxying an object with inherited getters, forwarding the original receiver ensures that getters use the expected this value. Calling target[key] directly may produce different behavior.
 
+**Runnable illustration — Inherited getter with explicit receiver**
+
+```js
+const proto = {
+  get name() {
+    return this.firstName;
+  },
+};
+const obj = Object.create(proto);
+obj.firstName = 'Ali';
+const receiver = { firstName: 'Sara' };
+return [obj.name, Reflect.get(obj, 'name', receiver)];
+```
+
+**Expected JSON:**
+
+```json
+["Ali","Sara"]
+```
+
+[Trace and bilingual reasoning](../output-prediction/README.md#o126)
+
 **Hinglish:** Reflect.get mein receiver specify karne se getter ka this control hota hai, even property prototype par ho. Proxy forwarding mein useful hai.
 
 **Example se samjho:** Inherited getter ka correct this preserve karne ke liye Reflect.get ke receiver argument ko forward karo. target[key] direct read mein receiver change ho sakta hai.

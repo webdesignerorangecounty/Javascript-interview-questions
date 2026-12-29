@@ -1,6 +1,6 @@
 # Output prediction
 
-125 standalone code tracing questions with explicit expected values; run them with the repo QA command.
+126 standalone code tracing questions with explicit expected values; run them with the repo QA command.
 
 | ID | Topic | Level |
 |---|---|---|
@@ -129,6 +129,7 @@
 | [O123](#o123) | TDZ under typeof | Intermediate |
 | [O124](#o124) | JSON circular throw | Intermediate |
 | [O125](#o125) | Number.isInteger precision caveat | Advanced |
+| [O126](#o126) | Inherited getter with explicit receiver | Advanced |
 
 ## O001
 
@@ -4560,6 +4561,46 @@ return [
 **Hinglish:** 5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.
 
 **Example se samjho:** Number pehle round hokar 5 represent kar sakta hai; isInteger true hona isSafeInteger guarantee nahi karta.
+
+</details>
+
+[Back to list](#output-prediction)
+
+---
+
+## O126
+
+**Inherited getter with explicit receiver** · Advanced
+
+What value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.
+
+<details><summary>Code, expected JSON result and reasoning</summary>
+
+**English:** Ordinary access uses obj as the getter receiver, while Reflect.get uses the explicitly supplied receiver.
+
+**Why it matters / practical detail:** An inherited getter receives the original object during ordinary property access. Reflect.get can instead invoke that same getter with a different receiver, changing the value observed through this.
+
+```js
+const proto = {
+  get name() {
+    return this.firstName;
+  },
+};
+const obj = Object.create(proto);
+obj.firstName = 'Ali';
+const receiver = { firstName: 'Sara' };
+return [obj.name, Reflect.get(obj, 'name', receiver)];
+```
+
+**Expected JSON:**
+
+```json
+["Ali","Sara"]
+```
+
+**Hinglish:** Normal obj.name access mein getter ka this obj hota hai, isliye Ali milta hai. Reflect.get mein receiver alag pass karne se this receiver ban jata hai, isliye Sara milta hai.
+
+**Example se samjho:** Normal obj.name access mein inherited getter ko obj milta hai. Reflect.get ka third argument receiver ko replace karta hai, isliye getter this.firstName se Sara read karta hai.
 
 </details>
 
