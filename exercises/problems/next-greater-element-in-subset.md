@@ -1,0 +1,59 @@
+# Next Greater Element in Subset
+
+**Level:** Beginner · **Topics:** Stacks, Hashing
+
+## Task
+
+For each element in `sub`, find its next greater element in `nums`, else `-1`. Implement `nextGreaterElement(sub, nums)` and export `{ nextGreaterElement }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+nextGreaterElement([4,1,2], [1,3,4,2]);
+```
+Expected output:
+
+```text
+[-1,3,-1]
+```
+
+## Start
+
+1. Open [starter code](../starter/next-greater-element-in-subset.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs next-greater-element-in-subset starter` from the repository root.
+4. Review the [sample solution](../solution/next-greater-element-in-subset.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return nextGreaterElement([4,1,2], [1,3,4,2]);
+  ```
+
+  Expected: `[-1,3,-1]`
+
+- **Alternate test case**
+
+  ```js
+  return nextGreaterElement([2,4], [1,2,3,4]);
+  ```
+
+  Expected: `[3,-1]`
+
+- **Edge/boundary case**
+
+  ```js
+  return nextGreaterElement([], [1]);
+  ```
+
+  Expected: `[]`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

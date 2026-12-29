@@ -1,0 +1,64 @@
+# Parse HTTP Cookie String Into Object
+
+**Level:** Beginner · **Topics:** Strings, Objects
+
+## Task
+
+Implement `parseCookies(header)` and export `{ parseCookies }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+parseCookies('theme=dark; token=abc%3D1');
+```
+Expected output:
+
+```text
+{"theme":"dark","token":"abc=1"}
+```
+
+## Start
+
+1. Open [starter code](../starter/parse-http-cookie-string-into-object.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs parse-http-cookie-string-into-object starter` from the repository root.
+4. Review the [sample solution](../solution/parse-http-cookie-string-into-object.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return parseCookies('theme=dark; token=abc%3D1');
+  ```
+
+  Expected: `{"theme":"dark","token":"abc=1"}`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return parseCookies('');
+  ```
+
+  Expected: `{}`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return parseCookies('a=1');
+  ```
+
+  Expected: `{"a":"1"}`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

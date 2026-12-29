@@ -1,0 +1,64 @@
+# Practice implementation of Array findIndex
+
+**Level:** Beginner · **Topics:** Arrays
+
+## Task
+
+Implement `myFindIndex(arr, pred)` and export `{ myFindIndex }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+myFindIndex([10,20,30], x=>x>15);
+```
+Expected output:
+
+```text
+1
+```
+
+## Start
+
+1. Open [starter code](../starter/practice-implementation-of-array-findindex.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs practice-implementation-of-array-findindex starter` from the repository root.
+4. Review the [sample solution](../solution/practice-implementation-of-array-findindex.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return myFindIndex([10,20,30], x=>x>15);
+  ```
+
+  Expected: `1`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return myFindIndex([1,2], x=>x>9);
+  ```
+
+  Expected: `-1`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return myFindIndex([], ()=>true);
+  ```
+
+  Expected: `-1`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

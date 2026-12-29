@@ -1,0 +1,59 @@
+# Word Pattern Bijection Match
+
+**Level:** Beginner · **Topics:** Hashing, Strings
+
+## Task
+
+Verify bijection between pattern letters and space-separated words. Implement `wordPattern(pat, s)` and export `{ wordPattern }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+[wordPattern('abba','dog cat cat dog'), wordPattern('abba','dog cat cat fish')];
+```
+Expected output:
+
+```text
+[true,false]
+```
+
+## Start
+
+1. Open [starter code](../starter/word-pattern-bijection-match.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs word-pattern-bijection-match starter` from the repository root.
+4. Review the [sample solution](../solution/word-pattern-bijection-match.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return [wordPattern('abba','dog cat cat dog'), wordPattern('abba','dog cat cat fish')];
+  ```
+
+  Expected: `[true,false]`
+
+- **Alternate test case**
+
+  ```js
+  return wordPattern('aaaa','dog cat cat dog');
+  ```
+
+  Expected: `false`
+
+- **Edge/boundary case**
+
+  ```js
+  return wordPattern('a','hi');
+  ```
+
+  Expected: `true`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

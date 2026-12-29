@@ -1,0 +1,64 @@
+# Reverse Words in Sentence
+
+**Level:** Beginner · **Topics:** Strings
+
+## Task
+
+Implement `reverseWords(str)` and export `{ reverseWords }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+reverseWords('  learn  mern stack  ');
+```
+Expected output:
+
+```text
+"stack mern learn"
+```
+
+## Start
+
+1. Open [starter code](../starter/reverse-words-in-sentence.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs reverse-words-in-sentence starter` from the repository root.
+4. Review the [sample solution](../solution/reverse-words-in-sentence.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return reverseWords('  learn  mern stack  ');
+  ```
+
+  Expected: `"stack mern learn"`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return reverseWords('');
+  ```
+
+  Expected: `""`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return reverseWords('single');
+  ```
+
+  Expected: `"single"`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

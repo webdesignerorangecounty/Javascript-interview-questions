@@ -1,0 +1,64 @@
+# Recursively Freeze Object Tree
+
+**Level:** Intermediate · **Topics:** Objects, Recursion
+
+## Task
+
+Implement `deepFreeze(obj)` and export `{ deepFreeze }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+const o = deepFreeze({a:{b:1}}); return [Object.isFrozen(o), Object.isFrozen(o.a)];
+```
+Expected output:
+
+```text
+[true,true]
+```
+
+## Start
+
+1. Open [starter code](../starter/recursively-freeze-object-tree.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs recursively-freeze-object-tree starter` from the repository root.
+4. Review the [sample solution](../solution/recursively-freeze-object-tree.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  const o = deepFreeze({a:{b:1}}); return [Object.isFrozen(o), Object.isFrozen(o.a)];
+  ```
+
+  Expected: `[true,true]`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return deepFreeze(42);
+  ```
+
+  Expected: `42`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return Object.isFrozen(deepFreeze([1,2]));
+  ```
+
+  Expected: `true`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

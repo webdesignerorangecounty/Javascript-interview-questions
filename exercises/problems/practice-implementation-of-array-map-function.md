@@ -1,0 +1,64 @@
+# Practice implementation of Array Map Function
+
+**Level:** Beginner · **Topics:** Arrays, Higher Order Functions
+
+## Task
+
+Write `myMap(arr, cb)` mirroring `Array.prototype.map` behavior. Implement `myMap(arr, cb)` and export `{ myMap }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+myMap([1,2,3], (x, i) => x * 2 + i);
+```
+Expected output:
+
+```text
+[2,5,8]
+```
+
+## Start
+
+1. Open [starter code](../starter/practice-implementation-of-array-map-function.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs practice-implementation-of-array-map-function starter` from the repository root.
+4. Review the [sample solution](../solution/practice-implementation-of-array-map-function.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return myMap([1,2,3], (x, i) => x * 2 + i);
+  ```
+
+  Expected: `[2,5,8]`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return myMap([], (x)=>x);
+  ```
+
+  Expected: `[]`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return myMap(['a','b'], (s)=>s.toUpperCase());
+  ```
+
+  Expected: `["A","B"]`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

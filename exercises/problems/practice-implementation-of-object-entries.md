@@ -1,0 +1,64 @@
+# Practice implementation of Object.entries
+
+**Level:** Beginner · **Topics:** Objects
+
+## Task
+
+Implement `myEntries(obj)` and export `{ myEntries }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+myEntries({a:1, b:2});
+```
+Expected output:
+
+```text
+[["a",1],["b",2]]
+```
+
+## Start
+
+1. Open [starter code](../starter/practice-implementation-of-object-entries.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs practice-implementation-of-object-entries starter` from the repository root.
+4. Review the [sample solution](../solution/practice-implementation-of-object-entries.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return myEntries({a:1, b:2});
+  ```
+
+  Expected: `[["a",1],["b",2]]`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return myEntries({});
+  ```
+
+  Expected: `[]`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return myEntries({x:null});
+  ```
+
+  Expected: `[["x",null]]`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

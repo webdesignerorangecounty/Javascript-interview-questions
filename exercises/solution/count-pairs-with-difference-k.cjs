@@ -1,0 +1,5 @@
+function countKDifference(nums, k) {
+  let c=0; for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) if(Math.abs(nums[i]-nums[j])===k) c++; return c;
+}
+
+module.exports = { countKDifference };

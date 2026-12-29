@@ -1,0 +1,64 @@
+# Implement Stoppable Counter Timer
+
+**Level:** Intermediate · **Topics:** Timers, Closures
+
+## Task
+
+Implement `startTick(limit, ms)` and export `{ startTick }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+startTick(3, 10);
+```
+Expected output:
+
+```text
+[1,2,3]
+```
+
+## Start
+
+1. Open [starter code](../starter/implement-stoppable-counter-timer.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs implement-stoppable-counter-timer starter` from the repository root.
+4. Review the [sample solution](../solution/implement-stoppable-counter-timer.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return await startTick(3, 10);
+  ```
+
+  Expected: `[1,2,3]`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return await startTick(1, 5);
+  ```
+
+  Expected: `[1]`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return await startTick(2, 5);
+  ```
+
+  Expected: `[1,2]`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

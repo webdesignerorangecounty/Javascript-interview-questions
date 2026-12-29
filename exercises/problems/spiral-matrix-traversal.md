@@ -1,0 +1,59 @@
+# Spiral Matrix Traversal
+
+**Level:** Intermediate · **Topics:** Matrix, Arrays
+
+## Task
+
+Return elements of an m×n matrix in clockwise spiral order. Implement `spiralOrder(mat)` and export `{ spiralOrder }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+spiralOrder([[1,2,3],[4,5,6],[7,8,9]]);
+```
+Expected output:
+
+```text
+[1,2,3,6,9,8,7,4,5]
+```
+
+## Start
+
+1. Open [starter code](../starter/spiral-matrix-traversal.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs spiral-matrix-traversal starter` from the repository root.
+4. Review the [sample solution](../solution/spiral-matrix-traversal.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return spiralOrder([[1,2,3],[4,5,6],[7,8,9]]);
+  ```
+
+  Expected: `[1,2,3,6,9,8,7,4,5]`
+
+- **Alternate test case**
+
+  ```js
+  return spiralOrder([[1,2],[3,4]]);
+  ```
+
+  Expected: `[1,2,4,3]`
+
+- **Edge/boundary case**
+
+  ```js
+  return spiralOrder([[7]]);
+  ```
+
+  Expected: `[7]`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

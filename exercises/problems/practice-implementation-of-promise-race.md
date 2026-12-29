@@ -1,0 +1,64 @@
+# Practice implementation of Promise.race
+
+**Level:** Intermediate · **Topics:** Promises
+
+## Task
+
+Resolve or reject with the first settled promise in iterable. Implement `myPromiseRace(promises)` and export `{ myPromiseRace }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+myPromiseRace([new Promise(r=>setTimeout(()=>r('slow'),30)), Promise.resolve('fast')]);
+```
+Expected output:
+
+```text
+"fast"
+```
+
+## Start
+
+1. Open [starter code](../starter/practice-implementation-of-promise-race.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs practice-implementation-of-promise-race starter` from the repository root.
+4. Review the [sample solution](../solution/practice-implementation-of-promise-race.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return await myPromiseRace([new Promise(r=>setTimeout(()=>r('slow'),30)), Promise.resolve('fast')]);
+  ```
+
+  Expected: `"fast"`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return await myPromiseRace([42]);
+  ```
+
+  Expected: `42`
+
+- **Handles minimal/empty case**
+
+  ```js
+  try{ await myPromiseRace([Promise.reject('err')]); return 'ok'; }catch(e){ return e; }
+  ```
+
+  Expected: `"err"`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

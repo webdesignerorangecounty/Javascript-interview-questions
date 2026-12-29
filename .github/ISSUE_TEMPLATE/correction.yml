@@ -1,0 +1,27 @@
+name: Technical correction
+description: Report a faulty answer, output or code contract
+title: "[Correction]: "
+labels: []
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: Question ID or exercise link
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the problem and expected behavior
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and version (Node/browser)
+  - type: textarea
+    id: source
+    attributes:
+      label: Official reference or minimal reproducer
+    validations:
+      required: true

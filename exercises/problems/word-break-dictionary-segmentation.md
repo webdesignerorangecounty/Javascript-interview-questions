@@ -1,0 +1,59 @@
+# Word Break Dictionary Segmentation
+
+**Level:** Intermediate · **Topics:** Dynamic Programming, Strings
+
+## Task
+
+Return true if string `s` can be segmented into dictionary words. Implement `wordBreak(s, wordDict)` and export `{ wordBreak }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+wordBreak('leetcode', ['leet','code']);
+```
+Expected output:
+
+```text
+true
+```
+
+## Start
+
+1. Open [starter code](../starter/word-break-dictionary-segmentation.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs word-break-dictionary-segmentation starter` from the repository root.
+4. Review the [sample solution](../solution/word-break-dictionary-segmentation.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return wordBreak('leetcode', ['leet','code']);
+  ```
+
+  Expected: `true`
+
+- **Alternate test case**
+
+  ```js
+  return wordBreak('catsandog', ['cats','dog','sand','and','cat']);
+  ```
+
+  Expected: `false`
+
+- **Edge/boundary case**
+
+  ```js
+  return wordBreak('applepenapple', ['apple','pen']);
+  ```
+
+  Expected: `true`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

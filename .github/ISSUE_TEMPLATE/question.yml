@@ -1,0 +1,27 @@
+name: Suggest a new question
+description: Submit a distinct JavaScript learning topic
+title: "[Question]: "
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Original question, explanation and rationale
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: Optional runnable example and expected result
+  - type: checkboxes
+    id: originality
+    attributes:
+      label: Originality
+      options:
+        - label: I checked for similar questions and own or can license the content.
+          required: true

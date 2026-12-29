@@ -1,0 +1,59 @@
+# Find All Missing Numbers in 1..N
+
+**Level:** Beginner · **Topics:** Arrays, Hashing
+
+## Task
+
+Return all integers in `[1..n]` absent from array. Implement `findDisappearedNumbers(nums)` and export `{ findDisappearedNumbers }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+findDisappearedNumbers([4,3,2,7,8,2,3,1]);
+```
+Expected output:
+
+```text
+[5,6]
+```
+
+## Start
+
+1. Open [starter code](../starter/find-all-missing-numbers-in-1-n.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs find-all-missing-numbers-in-1-n starter` from the repository root.
+4. Review the [sample solution](../solution/find-all-missing-numbers-in-1-n.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return findDisappearedNumbers([4,3,2,7,8,2,3,1]);
+  ```
+
+  Expected: `[5,6]`
+
+- **Alternate test case**
+
+  ```js
+  return findDisappearedNumbers([1,1]);
+  ```
+
+  Expected: `[2]`
+
+- **Edge/boundary case**
+
+  ```js
+  return findDisappearedNumbers([1,2]);
+  ```
+
+  Expected: `[]`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

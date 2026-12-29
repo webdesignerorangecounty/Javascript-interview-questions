@@ -1,0 +1,61 @@
+{
+  "selected": 508,
+  "excludedFailing": 3,
+  "failures": [
+    {
+      "slug": "max-by-property",
+      "reason": "unexpected undefined"
+    },
+    {
+      "slug": "min-by-property",
+      "reason": "unexpected undefined"
+    },
+    {
+      "slug": "queue-two-stacks",
+      "reason": "unexpected undefined"
+    }
+  ],
+  "editoriallyRetained": 470,
+  "editorialDuplicateExclusions": {
+    "balanced-brackets-js": "valid-parentheses",
+    "two-arrays-median-diff": "array-difference",
+    "rotate-array-js": "rotate-array-inplace",
+    "string-anagram-check": "valid-anagram-counts",
+    "promise-sequence-reduce": "async-sequence-sum",
+    "cumulative-running-sum": "running-sum-1d",
+    "object-diff-shallow": "diff-two-objects",
+    "partition-by-predicate": "partition-array",
+    "truncate-ellipsis": "truncate-string",
+    "levenshtein-edit-dist": "edit-distance-levenshtein",
+    "longest-common-subsequence": "longest-common-subseq",
+    "max-area-island": "max-area-of-island",
+    "tree-max-depth-json": "max-depth-binary-tree",
+    "tree-lowest-common-ancestor": "lca-bst",
+    "tree-count-leaves-json": "flatten-object-keys-count",
+    "tree-diameter-edges": "diameter-binary-tree",
+    "shortest-path-binary-matrix": "clone-graph-adjacency",
+    "binary-search-first-bad": "search-insert-position",
+    "dsa-longest-substr-atmost-2-distinct": "fruits-into-baskets",
+    "array-frequency-top-k": "top-k-frequent",
+    "pivot-records-by": "key-by-field",
+    "csv-line-parser": "csv-line-parser-quotes",
+    "debounce-count-tracker": "implement-debounce",
+    "array-flat-depth-two": "flatten-nested-array"
+  },
+  "editorialSafetyScopeExclusions": [
+    "circular-safe-stringify",
+    "deep-equal-arrays-unordered",
+    "deep-merge-arrays-concat",
+    "deep-pick-keys",
+    "defaults-deep-merge",
+    "flatten-dictionary-keys",
+    "get-nested-path",
+    "json-stringify-mini",
+    "mask-credit-card",
+    "object-assign-polyfill",
+    "parse-query-params",
+    "query-string-parse-multi",
+    "set-nested-path",
+    "validate-password-js"
+  ]
+}

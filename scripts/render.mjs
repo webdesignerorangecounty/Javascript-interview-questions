@@ -1,0 +1,130 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+function write(f,data){const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data.trimEnd()+'\n')}
+const lines=f=>read(f).trim().split(/\r?\n/).filter(l=>l && !l.startsWith('#'));
+const concepts=lines('content/core.tsv').map((x,i)=>{const [topic,level,q,answer]=x.split('|');return {id:'Q'+String(i+1).padStart(3,'0'),topic,level,q,answer}});
+const outputs=lines('content/outputs.txt').map((x,i)=>{const [title,level,body,expected,explanation]=x.split('~!~');return {id:'O'+String(i+1).padStart(3,'0'),title,level,body,expected,explanation}});
+const tasks=JSON.parse(read('exercises/catalog.json'));
+const topics=[...new Set(concepts.map(c=>c.topic))];
+const label=s=>s.replace(/^\d+-/,'').split('-').map(w=>w==='dom'?'DOM':w==='intl'?'Intl':w==='regexp'?'RegExp':w[0].toUpperCase()+w.slice(1)).join(' ');
+const code='\x60\x60\x60';
+function cell(s){return String(s).replaceAll('|','\\|').replaceAll('\n',' ')}
+const counts=Object.fromEntries(['Beginner','Intermediate','Advanced'].map(level=>[level,concepts.filter(c=>c.level===level).length+outputs.filter(c=>c.level===level).length]));
+for(const topic of topics){
+ const rows=concepts.filter(r=>r.topic===topic);
+ const intro='Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).';
+ const toc=rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')').join('\n');
+ const body=rows.map(r=>'## '+r.id+'\n\n**'+r.q+'**\n\nLevel: '+r.level+'\n\n<details><summary>Interview answer</summary>\n\n'+r.answer+'\n\n</details>\n\n[Back to chapter](#'+topic.replace(/^\d+-/,'')+') · [All topics](../README.md#interview-theory)').join('\n\n---\n\n');
+ write('questions/'+topic+'.md','# '+label(topic)+'\n\n'+intro+'\n\n'+toc+'\n\n'+body);
+}
+const outputsToc=outputs.map(r=>'| ['+r.id+'](#'+r.id.toLowerCase()+') | '+cell(r.title)+' | '+r.level+' |').join('\n');
+const outputsBody=outputs.map(r=>'## '+r.id+'\n\n**'+r.title+'** · '+r.level+'\n\nWhat value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.\n\n'+code+'js\n'+r.body+'\n'+code+'\n\n<details><summary>Expected JSON result and reasoning</summary>\n\n'+code+'json\n'+r.expected+'\n'+code+'\n\n'+r.explanation+'\n\n</details>\n\n[Back to list](#output-prediction)').join('\n\n---\n\n');
+write('output-prediction/README.md','# Output prediction\n\n'+outputs.length+' standalone code tracing questions with explicit expected values; run them with the repo QA command.\n\n| ID | Topic | Level |\n|---|---|---|\n'+outputsToc+'\n\n'+outputsBody);
+const difficulty={Easy:'Beginner',Medium:'Intermediate',Hard:'Advanced'};
+const fixtureCount=tasks.reduce((n,t)=>n+t.tests.length,0);
+const sorted=tasks.slice().sort((a,b)=>['Easy','Medium','Hard'].indexOf(a.difficulty)-['Easy','Medium','Hard'].indexOf(b.difficulty)||a.title.localeCompare(b.title,'en'));
+const taskIndex=sorted.map(t=>'| ['+cell(t.title)+'](problems/'+t.slug+'.md) | '+(difficulty[t.difficulty]||t.difficulty)+' | '+cell((t.tags||[]).join(', '))+' | '+t.tests.length+' |').join('\n');
+write('exercises/README.md','# Coding exercises\n\n'+tasks.length+' selected standalone JavaScript utility and algorithm implementations, adapted from Mohit Decodes Practice Lab, with starter code, sample solutions and '+fixtureCount+' automated fixture assertions. [Provenance and limitations](../SOURCES.md).\n\nThese are educational, bounded contracts—not certified general-purpose polyfills or production libraries. Assume trusted local fixture inputs only unless an exercise explicitly says otherwise. Do not use them for real credentials, private data, authentication, payments or untrusted inputs.\n\n| Exercise | Level | Topics | Tests |\n|---|---|---|---:|\n'+taskIndex);
+for(const t of tasks){
+ const examples=(t.examples||[]).map(e=>code+'js\n'+e.input+'\n'+code+'\nExpected: '+code.replace('','','') /* replace below */).map((s,i)=>s.slice(0,s.indexOf('Expected:'))+'Expected output:\n\n'+code+'text\n'+String(t.examples[i].output)+'\n'+code).join('\n\n');
+ const fixture=t.tests.map(x=>'- **'+x.label+'**\n\n  '+code+'js\n  '+x.code+'\n  '+code+'\n\n  Expected: `'+JSON.stringify(x.expected).replaceAll('`','\\`')+'`').join('\n\n');
+ const constr=(t.constraints||[]).map(c=>'- '+c).join('\n');
+ const doc='# '+t.title+'\n\n**Level:** '+(difficulty[t.difficulty]||t.difficulty)+' · **Topics:** '+(t.tags||[]).join(', ')+'\n\n## Task\n\n'+t.prompt+'\n\nWork against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.\n\n'+(constr?'## Scope\n\n'+constr+'\n\n':'')+(examples?'## Example\n\n'+examples+'\n\n':'')+'## Start\n\n1. Open [starter code](../starter/'+t.slug+'.cjs).\n2. Implement the exported function.\n3. Run `node scripts/check.mjs '+t.slug+' starter` from the repository root.\n4. Review the [sample solution](../solution/'+t.slug+'.cjs) and compare approaches.\n\n## Fixture contract\n\n'+fixture+'\n\n## Follow-up\n\nExplain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.\n\n[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)';
+ write('exercises/problems/'+t.slug+'.md',doc);write('exercises/starter/'+t.slug+'.cjs',t.starterCode);write('exercises/solution/'+t.slug+'.cjs',t.solutionCode);
+}
+const topicRows=topics.map(t=>'| ['+label(t)+'](questions/'+t+'.md) | '+concepts.filter(r=>r.topic===t).length+' |').join('\n');
+const total=concepts.length+outputs.length+tasks.length;
+write('README.md',`# JavaScript Interview Questions & Coding Practice — 2027 Edition
+
+<p align="center">
+  <strong>Mohit Decodes · Free Coding for All</strong><br>
+  Beginner to Advanced · JavaScript · Browser APIs · Async · DSA
+</p>
+
+**${total.toLocaleString('en-US')} interview preparation items**: ${concepts.length} original theory answers + ${outputs.length} executable output-prediction questions + ${tasks.length} selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
+
+Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
+
+## Learning resources
+
+- [Theory — ${concepts.length} questions](#interview-theory)
+- [Output prediction — ${outputs.length} exercises](output-prediction/README.md)
+- [Coding — ${tasks.length} challenges](exercises/README.md)
+- [30-day interview plan](STUDY-PLAN.md)
+- [Coverage, provenance and limitations](SOURCES.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+
+## Interview theory
+
+All answers are hidden in expandable sections; try answering first. Use GitHub's file search or Ctrl/Cmd+F on a chapter. Level is a study suggestion, not a formal assessment.
+
+| Chapter | Questions |
+|---|---:|
+${topicRows}
+
+Theory + output difficulty: ${counts.Beginner} beginner, ${counts.Intermediate} intermediate, ${counts.Advanced} advanced. Coding tasks have their own source difficulty labels and executable fixtures.
+
+## What is current in this edition?
+
+The annual standard checked on **29 December 2026** is [ECMAScript 2026 / ECMA-262 17th edition](https://ecma-international.org/publications-and-standards/standards/ecma-262/), published June 2026. [TC39's rolling draft](https://tc39.es/ecma262/) is a different, evolving document currently labeled ECMAScript 2027. A standard's publication does not imply universal runtime support. New methods and syntax are discussed with support caveats. See [official specification archive](https://tc39.es/ecma262/2026/) and [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
+
+## Run and test locally
+
+Use Node.js 26 (locally verified v26.13.0); no external npm dependencies. CI is configured to also assess Node 24 compatibility on push.
+
+\`\`\`bash
+git clone https://github.com/mohitdjcet/Javascript-interview-questions.git
+cd Javascript-interview-questions
+npm test
+\`\`\`
+
+- The QA command checks uniqueness of IDs/questions, the authored output expectations and each selected coding solution against its fixture cases.
+- Try a coding problem by editing its starter file; use the individual command documented on that problem.
+- \`npm run build\` regenerates the Markdown from source content.
+- Educational exercises have limited stated contracts; passing fixtures is not proof of exhaustive correctness or production security.
+
+## Learn with Mohit
+
+- [Mohit Decodes website](https://mohitdecodes.in/)
+- [Free Practice Lab](https://practice.mohitdecodes.in/)
+- [YouTube tutorials](https://www.youtube.com/@mohitdecodes)
+- [Report a content correction](https://github.com/mohitdjcet/Javascript-interview-questions/issues/new)
+
+## Licensing and attribution
+
+See [LICENSE.md](LICENSE.md) and [SOURCES.md](SOURCES.md). Original educational explanations are offered under CC BY 4.0 and original authored example/tooling code under MIT. Adapted Practice Lab items are separately marked. No text, code or media from the benchmark README is reproduced.
+
+Made for learners preparing for real development interviews. If you find a factual error, open a reproducible issue with an official reference and runtime version.
+`);
+write('SOURCES.md',`# Sources, provenance and scope
+
+- Original theory and independently authored output cases are newly organized for Mohit Decodes, using common language concepts. Technical reference sources: [ECMA-262 2026](https://tc39.es/ecma262/2026/), [TC39 draft and proposals](https://tc39.es/), [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), [MDN Web APIs](https://developer.mozilla.org/en-US/docs/Web/API), [WHATWG DOM](https://dom.spec.whatwg.org/), [WHATWG Fetch](https://fetch.spec.whatwg.org/), [Node documentation](https://nodejs.org/docs/latest/api/), [OWASP cheat sheets](https://cheatsheetseries.owasp.org/).
+- The selected coding collection is adapted from **Mohit Decodes Practice Lab**, [practice.mohitdecodes.in](https://practice.mohitdecodes.in/), originating in the author's repository production release (commit 0697d5d, author Mohit Kumar). Per-item source slugs appear in \`exercises/catalog.json\`. Public problem data only was used; no student records, private credentials, deployment configuration, paid PDF or private assessment data were included.
+- Editorial audit selected one named implementation per task entry function, rejected numbered template variants and exact duplicate prompts/code, then removed confirmed semantic duplicates and unsafe/misleading examples. \`exercises/import-report.json\` records the initial fixture failures and editorial exclusions.
+- Structural reference: [sudheerj/javascript-interview-questions](https://github.com/sudheerj/javascript-interview-questions) was consulted as a topic/organization benchmark only. The commonly taught language ideas and ordinary coding problems aren't claimed as original discoveries. Its specific wording, code, images and sponsorship material were not copied.
+- Output cases express independent runnable scenarios; they are counted separately from theory and implementation challenges. No claim that every concept occurs only once across exercise formats.
+- Tests cover published fixtures only. Implementations may deliberately simplify library behaviors; do not call them standards-conforming polyfills or production-ready libraries. Browser, accessibility, security and performance discussion answers are conceptual and not browser integration test results.
+
+Verified reference edition: December 29, 2026. Runtime support evolves independently of standards.
+`);
+write('STUDY-PLAN.md',`# 30-day JavaScript interview sprint
+
+| Days | Study | Practice |
+|---|---|---|
+| 1–3 | Chapters 1–2 | Predict coercion and scope cases; explain typeof and equality. |
+| 4–6 | Chapters 3–4 | Implement curry, memoization, shallow copying, property descriptors; test edge cases. |
+| 7–9 | Chapters 5–7 | Prototype delegation, class private state, arrays and numeric corner cases. |
+| 10–12 | Chapters 8–9 | Unicode, regex, promises; practice retry and concurrency. |
+| 13–15 | Chapters 10–12 | Event loops, modules, iterator lifecycles and async generators. |
+| 16–18 | Chapters 13–15 | Dates, DOM, events, network and storage; draw data flow. |
+| 19–21 | Chapters 16–18 | Security, performance and testing; build a correction checklist. |
+| 22–24 | Chapters 19–20 | Design scenarios, version-aware modern APIs, review browser compatibility. |
+| 25–27 | Coding index | Choose one array/string, graph/tree and dynamic-programming problem daily. |
+| 28–30 | Mock interview | Explain two theory questions, predict one output and implement one task under time limit. Review failed tests. |
+
+Keep a list of assumptions and unknowns, not only scores. Revisit incorrect answers without memorizing the output.
+`);
+console.log(JSON.stringify({concepts:concepts.length,outputs:outputs.length,coding:tasks.length,total,fixtureCount}));

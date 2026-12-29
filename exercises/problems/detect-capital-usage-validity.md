@@ -1,0 +1,59 @@
+# Detect Capital Usage Validity
+
+**Level:** Beginner · **Topics:** Strings
+
+## Task
+
+Return true if word is all caps, all lowercase, or Titlecase. Implement `detectCapitalUse(w)` and export `{ detectCapitalUse }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+[detectCapitalUse('USA'), detectCapitalUse('FlaG'), detectCapitalUse('Google')];
+```
+Expected output:
+
+```text
+[true,false,true]
+```
+
+## Start
+
+1. Open [starter code](../starter/detect-capital-usage-validity.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs detect-capital-usage-validity starter` from the repository root.
+4. Review the [sample solution](../solution/detect-capital-usage-validity.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return [detectCapitalUse('USA'), detectCapitalUse('FlaG'), detectCapitalUse('Google')];
+  ```
+
+  Expected: `[true,false,true]`
+
+- **Alternate test case**
+
+  ```js
+  return detectCapitalUse('m');
+  ```
+
+  Expected: `true`
+
+- **Edge/boundary case**
+
+  ```js
+  return detectCapitalUse('leetcode');
+  ```
+
+  Expected: `true`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

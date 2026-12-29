@@ -1,0 +1,59 @@
+# Find Single Unique Element (XOR)
+
+**Level:** Beginner · **Topics:** Bit Manipulation, Arrays
+
+## Task
+
+Every element appears twice except one — find it in O(1) space. Implement `singleNumber(nums)` and export `{ singleNumber }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+singleNumber([2,2,1]);
+```
+Expected output:
+
+```text
+1
+```
+
+## Start
+
+1. Open [starter code](../starter/find-single-unique-element-xor.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs find-single-unique-element-xor starter` from the repository root.
+4. Review the [sample solution](../solution/find-single-unique-element-xor.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return singleNumber([2,2,1]);
+  ```
+
+  Expected: `1`
+
+- **Alternate test case**
+
+  ```js
+  return singleNumber([4,1,2,1,2]);
+  ```
+
+  Expected: `4`
+
+- **Edge/boundary case**
+
+  ```js
+  return singleNumber([7]);
+  ```
+
+  Expected: `7`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

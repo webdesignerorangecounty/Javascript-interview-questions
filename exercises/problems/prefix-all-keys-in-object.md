@@ -1,0 +1,64 @@
+# Prefix All Keys in Object
+
+**Level:** Beginner · **Topics:** Objects
+
+## Task
+
+Implement `prefixKeys(obj, prefix)` and export `{ prefixKeys }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+prefixKeys({id:1, name:'JS'}, 'user_');
+```
+Expected output:
+
+```text
+{"user_id":1,"user_name":"JS"}
+```
+
+## Start
+
+1. Open [starter code](../starter/prefix-all-keys-in-object.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs prefix-all-keys-in-object starter` from the repository root.
+4. Review the [sample solution](../solution/prefix-all-keys-in-object.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  return prefixKeys({id:1, name:'JS'}, 'user_');
+  ```
+
+  Expected: `{"user_id":1,"user_name":"JS"}`
+
+- **Handles alternate/edge case**
+
+  ```js
+  return prefixKeys({}, 'p_');
+  ```
+
+  Expected: `{}`
+
+- **Handles minimal/empty case**
+
+  ```js
+  return prefixKeys({a:1}, '');
+  ```
+
+  Expected: `{"a":1}`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

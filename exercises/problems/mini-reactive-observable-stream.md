@@ -1,0 +1,64 @@
+# Mini Reactive Observable Stream
+
+**Level:** Advanced · **Topics:** Design Patterns, Functions
+
+## Task
+
+Implement `fromArray(arr)` and export `{ fromArray }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Scope
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+## Example
+
+```js
+const out=[]; fromArray([1,2,3,4]).filter(x=>x%2===0).map(x=>x*10).subscribe(v=>out.push(v)); return out;
+```
+Expected output:
+
+```text
+[20,40]
+```
+
+## Start
+
+1. Open [starter code](../starter/mini-reactive-observable-stream.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs mini-reactive-observable-stream starter` from the repository root.
+4. Review the [sample solution](../solution/mini-reactive-observable-stream.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Handles standard input case**
+
+  ```js
+  const out=[]; fromArray([1,2,3,4]).filter(x=>x%2===0).map(x=>x*10).subscribe(v=>out.push(v)); return out;
+  ```
+
+  Expected: `[20,40]`
+
+- **Handles alternate/edge case**
+
+  ```js
+  const out=[]; fromArray([]).subscribe(v=>out.push(v)); return out;
+  ```
+
+  Expected: `[]`
+
+- **Handles minimal/empty case**
+
+  ```js
+  let s=0; fromArray([5,5]).subscribe(x=>s+=x); return s;
+  ```
+
+  Expected: `10`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

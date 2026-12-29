@@ -1,0 +1,59 @@
+# Valid Palindrome After At Most 1 Deletion
+
+**Level:** Beginner · **Topics:** Two Pointers, Strings
+
+## Task
+
+Check if `s` can become palindrome by deleting at most one character. Implement `validPalindromeII(s)` and export `{ validPalindromeII }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+[validPalindromeII('abca'), validPalindromeII('abc')];
+```
+Expected output:
+
+```text
+[true,false]
+```
+
+## Start
+
+1. Open [starter code](../starter/valid-palindrome-after-at-most-1-deletion.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs valid-palindrome-after-at-most-1-deletion starter` from the repository root.
+4. Review the [sample solution](../solution/valid-palindrome-after-at-most-1-deletion.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return [validPalindromeII('abca'), validPalindromeII('abc')];
+  ```
+
+  Expected: `[true,false]`
+
+- **Alternate test case**
+
+  ```js
+  return validPalindromeII('aba');
+  ```
+
+  Expected: `true`
+
+- **Edge/boundary case**
+
+  ```js
+  return validPalindromeII('deeee');
+  ```
+
+  Expected: `true`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

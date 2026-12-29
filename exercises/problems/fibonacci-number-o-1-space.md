@@ -1,0 +1,59 @@
+# Fibonacci Number (O(1) Space)
+
+**Level:** Beginner · **Topics:** Dynamic Programming, Math
+
+## Task
+
+Compute the Nth Fibonacci number cleanly in O(n) time & O(1) space. Implement `fib(n)` and export `{ fib }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+[fib(2), fib(4), fib(10)];
+```
+Expected output:
+
+```text
+[1,3,55]
+```
+
+## Start
+
+1. Open [starter code](../starter/fibonacci-number-o-1-space.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs fibonacci-number-o-1-space starter` from the repository root.
+4. Review the [sample solution](../solution/fibonacci-number-o-1-space.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return [fib(2), fib(4), fib(10)];
+  ```
+
+  Expected: `[1,3,55]`
+
+- **Alternate test case**
+
+  ```js
+  return fib(0);
+  ```
+
+  Expected: `0`
+
+- **Edge/boundary case**
+
+  ```js
+  return fib(1);
+  ```
+
+  Expected: `1`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)

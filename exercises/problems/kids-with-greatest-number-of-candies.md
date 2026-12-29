@@ -1,0 +1,59 @@
+# Kids With Greatest Number of Candies
+
+**Level:** Beginner · **Topics:** Arrays
+
+## Task
+
+For each kid, return whether `candies[i] + extra >= max(candies)`. Implement `kidsWithCandies(candies, extra)` and export `{ kidsWithCandies }`.
+
+Work against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.
+
+## Example
+
+```js
+kidsWithCandies([2,3,5,1,3], 3);
+```
+Expected output:
+
+```text
+[true,true,true,false,true]
+```
+
+## Start
+
+1. Open [starter code](../starter/kids-with-greatest-number-of-candies.cjs).
+2. Implement the exported function.
+3. Run `node scripts/check.mjs kids-with-greatest-number-of-candies starter` from the repository root.
+4. Review the [sample solution](../solution/kids-with-greatest-number-of-candies.cjs) and compare approaches.
+
+## Fixture contract
+
+- **Standard example case**
+
+  ```js
+  return kidsWithCandies([2,3,5,1,3], 3);
+  ```
+
+  Expected: `[true,true,true,false,true]`
+
+- **Alternate test case**
+
+  ```js
+  return kidsWithCandies([4,2,1,1,2], 1);
+  ```
+
+  Expected: `[true,false,false,false,false]`
+
+- **Edge/boundary case**
+
+  ```js
+  return kidsWithCandies([12,1,12], 10);
+  ```
+
+  Expected: `[true,false,true]`
+
+## Follow-up
+
+Explain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.
+
+[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)
