@@ -1,6 +1,6 @@
 # Expanded code and diagram library
 
-Every theory question and every coding solution has a rendered chapter entry. All 125 output questions also contain full snippets in the root.
+All 448 theory answers include original bilingual practical detail. Every coding chapter now contains the complete solution and all executable worked test cases with independently verified expected results. All 125 output questions include full snippets and extended reasoning in the [output prediction guide](../output-prediction/README.md).
 
 [Main repository index](../README.md#question-index)
 

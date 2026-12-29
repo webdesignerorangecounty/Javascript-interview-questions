@@ -9,7 +9,7 @@
 
 **1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
-Every item includes independent **English + Roman-script Hinglish** explanations, with English first, relevant code/examples next, and Hinglish last. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
+Every English question includes English reasoning, relevant code/output, then Roman-script Hinglish. Educational interview preparation; no employer question claims.
 
 ## Learning resources
 
@@ -28,31 +28,31 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 
 ## Interview theory
 
-Detailed chapter answers are expandable. All bilingual answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and 105 complete coding solutions are inline here. Every coding item links to a rendered chapter with its full code, then to the detailed exercise for fixtures and starter files. The expanded library avoids the GitHub README size limit without dropping any answer or solution. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
+Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and 105 complete coding solutions are inline here. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
 
 | Chapter | Questions |
 |---|---:|
-| [Language Fundamentals](questions/01-language-fundamentals.md) | 30 |
-| [Type Conversion](questions/02-type-conversion.md) | 18 |
-| [Functions Closures](questions/03-functions-closures.md) | 27 |
-| [Objects Prototypes](questions/04-objects-prototypes.md) | 25 |
-| [Classes Inheritance](questions/05-classes-inheritance.md) | 15 |
-| [Arrays Collections](questions/06-arrays-collections.md) | 35 |
-| [Numbers Bigint Math](questions/07-numbers-bigint-math.md) | 16 |
-| [Strings Unicode RegExp](questions/08-strings-unicode-regexp.md) | 22 |
-| [Promises Async](questions/09-promises-async.md) | 25 |
-| [Event Loop Concurrency](questions/10-event-loop-concurrency.md) | 18 |
-| [Modules Build Tooling](questions/11-modules-build-tooling.md) | 18 |
-| [Iterators Generators](questions/12-iterators-generators.md) | 14 |
-| [Date Intl Json](questions/13-date-intl-json.md) | 16 |
-| [DOM Events](questions/14-dom-events.md) | 29 |
-| [Network Browser Storage](questions/15-network-browser-storage.md) | 26 |
-| [Security](questions/16-security.md) | 20 |
-| [Performance Memory](questions/17-performance-memory.md) | 18 |
-| [Testing Debugging](questions/18-testing-debugging.md) | 19 |
-| [System Design Practices](questions/19-system-design-practices.md) | 20 |
-| [Modern Ecmascript](questions/20-modern-ecmascript.md) | 25 |
-| [Browser Runtime Scenarios](questions/21-browser-runtime-scenarios.md) | 12 |
+| [Language Fundamentals](questions/01-language-fundamentals.md) · [Deep dive](readmes/theory/01-language-fundamentals/README.md) | 30 |
+| [Type Conversion](questions/02-type-conversion.md) · [Deep dive](readmes/theory/02-type-conversion/README.md) | 18 |
+| [Functions Closures](questions/03-functions-closures.md) · [Deep dive](readmes/theory/03-functions-closures/README.md) | 27 |
+| [Objects Prototypes](questions/04-objects-prototypes.md) · [Deep dive](readmes/theory/04-objects-prototypes/README.md) | 25 |
+| [Classes Inheritance](questions/05-classes-inheritance.md) · [Deep dive](readmes/theory/05-classes-inheritance/README.md) | 15 |
+| [Arrays Collections](questions/06-arrays-collections.md) · [Deep dive](readmes/theory/06-arrays-collections/README.md) | 35 |
+| [Numbers Bigint Math](questions/07-numbers-bigint-math.md) · [Deep dive](readmes/theory/07-numbers-bigint-math/README.md) | 16 |
+| [Strings Unicode RegExp](questions/08-strings-unicode-regexp.md) · [Deep dive](readmes/theory/08-strings-unicode-regexp/README.md) | 22 |
+| [Promises Async](questions/09-promises-async.md) · [Deep dive](readmes/theory/09-promises-async/README.md) | 25 |
+| [Event Loop Concurrency](questions/10-event-loop-concurrency.md) · [Deep dive](readmes/theory/10-event-loop-concurrency/README.md) | 18 |
+| [Modules Build Tooling](questions/11-modules-build-tooling.md) · [Deep dive](readmes/theory/11-modules-build-tooling/README.md) | 18 |
+| [Iterators Generators](questions/12-iterators-generators.md) · [Deep dive](readmes/theory/12-iterators-generators/README.md) | 14 |
+| [Date Intl Json](questions/13-date-intl-json.md) · [Deep dive](readmes/theory/13-date-intl-json/README.md) | 16 |
+| [DOM Events](questions/14-dom-events.md) · [Deep dive](readmes/theory/14-dom-events/README.md) | 29 |
+| [Network Browser Storage](questions/15-network-browser-storage.md) · [Deep dive](readmes/theory/15-network-browser-storage/README.md) | 26 |
+| [Security](questions/16-security.md) · [Deep dive](readmes/theory/16-security/README.md) | 20 |
+| [Performance Memory](questions/17-performance-memory.md) · [Deep dive](readmes/theory/17-performance-memory/README.md) | 18 |
+| [Testing Debugging](questions/18-testing-debugging.md) · [Deep dive](readmes/theory/18-testing-debugging/README.md) | 19 |
+| [System Design Practices](questions/19-system-design-practices.md) · [Deep dive](readmes/theory/19-system-design-practices/README.md) | 20 |
+| [Modern Ecmascript](questions/20-modern-ecmascript.md) · [Deep dive](readmes/theory/20-modern-ecmascript/README.md) | 25 |
+| [Browser Runtime Scenarios](questions/21-browser-runtime-scenarios.md) · [Deep dive](readmes/theory/21-browser-runtime-scenarios/README.md) | 12 |
 
 <!-- SAME-PAGE:INDEX:START -->
 ## Question index
@@ -1179,7 +1179,7 @@ Theory + output difficulty: 65 beginner, 403 intermediate, 105 advanced. Coding 
 
 ## What is current in this edition?
 
-The annual standard checked on **29 December 2026** is [ECMAScript 2026 / ECMA-262 17th edition](https://ecma-international.org/publications-and-standards/standards/ecma-262/), published June 2026. [TC39's rolling draft](https://tc39.es/ecma262/) is a different, evolving document currently labeled ECMAScript 2027. A standard's publication does not imply universal runtime support. New methods and syntax are discussed with support caveats. See [official specification archive](https://tc39.es/ecma262/2026/) and [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
+As of **29 December 2026**, the annual standard is [ECMAScript 2026 / ECMA-262 17th edition](https://ecma-international.org/publications-and-standards/standards/ecma-262/), published June 2026. [TC39's rolling draft](https://tc39.es/ecma262/) is a different, evolving document currently labeled ECMAScript 2027. Publication does not imply universal runtime support. See [official specification archive](https://tc39.es/ecma262/2026/) and [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
 
 ## Run and test locally
 

@@ -16,6 +16,7 @@ Markdown is generated. Update the source rather than manually editing generated 
 |---|---|
 | Theory question/English answer | `content/core.tsv` |
 | Theory Hinglish answer | `content/bilingual/theory.tsv` |
+| Detailed original theory examples and output reasoning (English and Hinglish) | `content/deep-dive/theory.tsv`, `content/deep-dive/outputs.tsv` |
 | Output case, code, expected JSON and English reasoning | `content/outputs.txt` |
 | Output Hinglish explanation | `content/bilingual/outputs.tsv` |
 | Coding prompt, starter/solution, fixtures | `exercises/catalog.json` |

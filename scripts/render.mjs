@@ -5,6 +5,7 @@ import { readmeGroups, theoryChapter, codingChapterPath, codingChapter, codingId
 import { sampleIds } from './sample-ids.mjs';
 import { attachBilingual, bilingual, englishAnswer, hinglishAnswer } from './bilingual.mjs';
 import {fileURLToPath} from 'node:url';
+import { attachDeepDives, expandedBilingual, workedCases } from './deep-dive.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=f=>fs.readFileSync(path.join(root,f),'utf8');
 function write(f,data){const p=path.join(root,f);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data.trimEnd()+'\n')}
@@ -13,6 +14,7 @@ const concepts=lines('content/core.tsv').map((x,i)=>{const [topic,level,q,answer
 const outputs=lines('content/outputs.txt').map((x,i)=>{const [title,level,body,expected,explanation]=x.split('~!~');return {id:'O'+String(i+1).padStart(3,'0'),title,level,body:JSON.parse(body),expected,explanation}});
 const tasks=JSON.parse(read('exercises/catalog.json'));
 const languageCoverage=attachBilingual(concepts,outputs,tasks);
+attachDeepDives(concepts,outputs);
 const topics=[...new Set(concepts.map(c=>c.topic))];
 const label=s=>s.replace(/^\d+-/,'').split('-').map(w=>w==='dom'?'DOM':w==='intl'?'Intl':w==='regexp'?'RegExp':w[0].toUpperCase()+w.slice(1)).join(' ');
 const code='\x60\x60\x60';
@@ -30,11 +32,11 @@ for(const topic of topics){
  const rows=concepts.filter(r=>r.topic===topic);
  const intro='Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).';
  const toc=rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')').join('\n');
- const body=rows.map(r=>'## '+r.id+'\n\n**'+r.q+'**\n\nLevel: '+r.level+'\n\n<details><summary>Interview answer</summary>\n\n'+bilingual(r.answer,r.hinglish,relatedExample(r))+'\n\n</details>\n\n[Back to chapter](#'+topic.replace(/^\d+-/,'')+') · [All topics](../README.md#interview-theory)').join('\n\n---\n\n');
+ const body=rows.map(r=>'## '+r.id+'\n\n**'+r.q+'**\n\nLevel: '+r.level+'\n\n<details><summary>Interview answer</summary>\n\n'+expandedBilingual(r.answer,r.hinglish,relatedExample(r),r.deepDive)+'\n\n</details>\n\n[Back to chapter](#'+topic.replace(/^\d+-/,'')+') · [All topics](../README.md#interview-theory)').join('\n\n---\n\n');
  write('questions/'+topic+'.md','# '+label(topic)+'\n\n'+intro+'\n\n'+toc+'\n\n'+body);
 }
 const outputsToc=outputs.map(r=>'| ['+r.id+'](#'+r.id.toLowerCase()+') | '+cell(r.title)+' | '+r.level+' |').join('\n');
-const outputsBody=outputs.map(r=>'## '+r.id+'\n\n**'+r.title+'** · '+r.level+'\n\nWhat value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.\n\n<details><summary>Code, expected JSON result and reasoning</summary>\n\n'+bilingual(r.explanation,r.hinglish,code+'js\n'+r.body+'\n'+code+'\n\n**Expected JSON:**\n\n'+code+'json\n'+r.expected+'\n'+code)+'\n\n</details>\n\n[Back to list](#output-prediction)').join('\n\n---\n\n');
+const outputsBody=outputs.map(r=>'## '+r.id+'\n\n**'+r.title+'** · '+r.level+'\n\nWhat value does this function return? CommonJS/ESM top-level behaviors are not assumed: every snippet is evaluated within its own async function body.\n\n<details><summary>Code, expected JSON result and reasoning</summary>\n\n'+expandedBilingual(r.explanation,r.hinglish,code+'js\n'+r.body+'\n'+code+'\n\n**Expected JSON:**\n\n'+code+'json\n'+r.expected+'\n'+code,r.deepDive)+'\n\n</details>\n\n[Back to list](#output-prediction)').join('\n\n---\n\n');
 write('output-prediction/README.md','# Output prediction\n\n'+outputs.length+' standalone code tracing questions with explicit expected values; run them with the repo QA command.\n\n| ID | Topic | Level |\n|---|---|---|\n'+outputsToc+'\n\n'+outputsBody);
 const difficulty={Easy:'Beginner',Medium:'Intermediate',Hard:'Advanced'};
 const fixtureCount=tasks.reduce((n,t)=>n+t.tests.length,0);
@@ -48,21 +50,21 @@ for(const t of tasks){
  const doc='# '+t.title+'\n\n**Level:** '+(difficulty[t.difficulty]||t.difficulty)+' · **Topics:** '+(t.tags||[]).join(', ')+'\n\n## Task\n\n'+t.prompt+'\n\nWork against the explicitly demonstrated input/output contract. Full API compatibility, unsupported input types and arbitrary hostile inputs are not implied.\n\n'+(constr?'## Scope\n\n'+constr+'\n\n':'')+'## Start\n\n1. Open [starter code](../starter/'+t.slug+'.cjs).\n2. Implement the exported function.\n3. Run `node scripts/check.mjs '+t.slug+' starter` from the repository root.\n4. Review the [sample solution](../solution/'+t.slug+'.cjs) and compare approaches.\n\n## Solution explained\n\n'+englishAnswer(t.explanation)+'\n\n'+(examples?'## Example\n\n'+examples+'\n\n':'')+'## Full sample solution\n\n'+code+'js\n'+t.solutionCode+'\n'+code+'\n\n## Fixture contract\n\n'+fixture+'\n\n'+hinglishAnswer(t.hinglish)+'\n\n## Follow-up\n\nExplain its time and space complexity, what assumptions the solution makes, and which additional edge cases you would test.\n\n[Back to exercises](../README.md) · [Source and limits](../../SOURCES.md)';
  write('exercises/problems/'+t.slug+'.md',doc);write('exercises/starter/'+t.slug+'.cjs',t.starterCode);write('exercises/solution/'+t.slug+'.cjs',t.solutionCode);
 }
-const topicRows=topics.map(t=>'| ['+label(t)+'](questions/'+t+'.md) | '+concepts.filter(r=>r.topic===t).length+' |').join('\n');
+const topicRows=topics.map(t=>'| ['+label(t)+'](questions/'+t+'.md) · [Deep dive]('+theoryChapter(t)+') | '+concepts.filter(r=>r.topic===t).length+' |').join('\n');
 const total=concepts.length+outputs.length+tasks.length;
 // Render manageable, expanded chapter READMEs; direct anchor links remain stable.
 for(const topic of topics){
  const rows=concepts.filter(r=>r.topic===topic);
  const title=label(topic);
- const doc=['# '+title,'[All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/'+topic+'.md)','## Questions',...rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')'),'## Answers',...rows.flatMap(r=>['### '+r.id,'**'+r.q+'**','Level: '+r.level,bilingual(r.answer,r.hinglish,theoryExample(r,outputs))])].join('\n\n');
+ const doc=['# '+title,'[All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/'+topic+'.md)','## Questions',...rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')'),'## Answers',...rows.flatMap(r=>['### '+r.id,'**'+r.q+'**','Level: '+r.level,expandedBilingual(r.answer,r.hinglish,theoryExample(r,outputs),r.deepDive)])].join('\n\n');
  write(theoryChapter(topic),doc);
 }
 for(let start=0;start<tasks.length;start+=100){
  const list=tasks.slice(start,start+100).map((t,j)=>({t,id:codingId(start+j)}));
- const doc=['# Coding solutions · '+list[0].id+'–'+list.at(-1).id,'[All questions](../../../README.md#question-index) · [Exercise index](../../../exercises/README.md)','## Questions',...list.map(({t,id})=>'- ['+id+' · '+t.title+'](#'+id.toLowerCase()+')'),'## Answers',...list.flatMap(({t,id})=>['### '+id,'**'+t.title+'**',t.prompt,'Level: '+(difficulty[t.difficulty]||t.difficulty),bilingual(t.explanation,t.hinglish,codingExample(t)+'\n\n[Problem, starter and full fixture contract](../../../exercises/problems/'+t.slug+'.md)')])].join('\n\n');
+ const doc=['# Coding solutions · '+list[0].id+'–'+list.at(-1).id,'[All questions](../../../README.md#question-index) · [Exercise index](../../../exercises/README.md)','## Questions',...list.map(({t,id})=>'- ['+id+' · '+t.title+'](#'+id.toLowerCase()+')'),'## Answers',...list.flatMap(({t,id})=>['### '+id,'**'+t.title+'**',t.prompt,'Level: '+(difficulty[t.difficulty]||t.difficulty),bilingual(t.explanation,t.hinglish,codingExample(t)+'\n\n'+workedCases(t)+'\n\n[Problem, starter and full fixture contract](../../../exercises/problems/'+t.slug+'.md)')])].join('\n\n');
  write(codingChapterPath(start),doc);
 }
-const chapterIndex=['# Expanded code and diagram library','Every theory question and every coding solution has a rendered chapter entry. All '+outputs.length+' output questions also contain full snippets in the root.','[Main repository index](../README.md#question-index)','## Theory',...topics.map(t=>'- ['+label(t)+'](theory/'+t+'/README.md)'),'## Coding solutions',...Array.from({length:Math.ceil(tasks.length/100)},(_,i)=>'- ['+codingId(i*100)+'–'+codingId(Math.min(tasks.length-1,i*100+99))+'](coding/'+codingChapter(i*100)+'/README.md)')].join('\n\n');
+const chapterIndex=['# Expanded code and diagram library','All '+concepts.length+' theory answers include original bilingual practical detail. Every coding chapter now contains the complete solution and all executable worked test cases with independently verified expected results. All '+outputs.length+' output questions include full snippets and extended reasoning in the [output prediction guide](../output-prediction/README.md).','[Main repository index](../README.md#question-index)','## Theory',...topics.map(t=>'- ['+label(t)+'](theory/'+t+'/README.md)'),'## Coding solutions',...Array.from({length:Math.ceil(tasks.length/100)},(_,i)=>'- ['+codingId(i*100)+'–'+codingId(Math.min(tasks.length-1,i*100+99))+'](coding/'+codingChapter(i*100)+'/README.md)')].join('\n\n');
 write('readmes/README.md',chapterIndex);
 
 const groups=readmeGroups(concepts,outputs,tasks,label);
@@ -78,7 +80,7 @@ const readme=`# JavaScript Interview Questions & Coding Practice — 2027 Editio
 
 **${total.toLocaleString('en-US')} interview preparation items**: ${concepts.length} original theory answers + ${outputs.length} executable output-prediction questions + ${tasks.length} selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
-Every item includes independent **English + Roman-script Hinglish** explanations, with English first, relevant code/examples next, and Hinglish last. Questions remain in English. Use this repository as a searchable reference and a practical study companion. These are educational interview-style questions, not verified questions from any specific employer.
+Every English question includes English reasoning, relevant code/output, then Roman-script Hinglish. Educational interview preparation; no employer question claims.
 
 ## Learning resources
 
@@ -97,7 +99,7 @@ Every item includes independent **English + Roman-script Hinglish** explanations
 
 ## Interview theory
 
-Detailed chapter answers are expandable. All bilingual answers, ${outputs.length} output snippets, ${Object.keys(sampleIds).length} tested theory illustrations, five concept diagrams and ${inlineCodingSet(tasks).size} complete coding solutions are inline here. Every coding item links to a rendered chapter with its full code, then to the detailed exercise for fixtures and starter files. The expanded library avoids the GitHub README size limit without dropping any answer or solution. Use Ctrl/Cmd+F to search. Level is a study suggestion, not a formal assessment.
+Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, ${outputs.length} output snippets, ${Object.keys(sampleIds).length} tested theory illustrations, five concept diagrams and ${inlineCodingSet(tasks).size} complete coding solutions are inline here. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
 
 | Chapter | Questions |
 |---|---:|
@@ -109,7 +111,7 @@ Theory + output difficulty: ${counts.Beginner} beginner, ${counts.Intermediate} 
 
 ## What is current in this edition?
 
-The annual standard checked on **29 December 2026** is [ECMAScript 2026 / ECMA-262 17th edition](https://ecma-international.org/publications-and-standards/standards/ecma-262/), published June 2026. [TC39's rolling draft](https://tc39.es/ecma262/) is a different, evolving document currently labeled ECMAScript 2027. A standard's publication does not imply universal runtime support. New methods and syntax are discussed with support caveats. See [official specification archive](https://tc39.es/ecma262/2026/) and [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
+As of **29 December 2026**, the annual standard is [ECMAScript 2026 / ECMA-262 17th edition](https://ecma-international.org/publications-and-standards/standards/ecma-262/), published June 2026. [TC39's rolling draft](https://tc39.es/ecma262/) is a different, evolving document currently labeled ECMAScript 2027. Publication does not imply universal runtime support. See [official specification archive](https://tc39.es/ecma262/2026/) and [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide).
 
 ## Run and test locally
 

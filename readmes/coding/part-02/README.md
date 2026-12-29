@@ -237,6 +237,46 @@ function lengthOfLIS(nums) {
 module.exports = { lengthOfLIS };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return lengthOfLIS([10, 9, 2, 5, 3, 7, 101, 18]);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return lengthOfLIS([7, 7, 7]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return lengthOfLIS([]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/longest-increasing-subsequence-o-n-log-n.md)
 
 **Hinglish:** tails[length] best smallest ending value represent. Lower bound update se future longer subsequence opportunity preserve.
@@ -268,6 +308,63 @@ async function retryAsync(fn, retries = 3) {
 
 module.exports = { retryAsync };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+let n = 0;
+return await retryAsync(async () => {
+  n++;
+  if (n < 3) throw 'no';
+  return 'yes';
+}, 3);
+```
+
+**Expected JSON:**
+
+```json
+"yes"
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+try {
+  await retryAsync(async () => {
+    throw 'fail';
+  }, 1);
+  return 'ok';
+} catch (e) {
+  return e;
+}
+```
+
+**Expected JSON:**
+
+```json
+"fail"
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return await retryAsync(async () => 42, 0);
+```
+
+**Expected JSON:**
+
+```json
+42
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/retry-async-operation-n-times.md)
 
@@ -301,6 +398,46 @@ function minEatingSpeed(piles, h) {
 
 module.exports = { minEatingSpeed };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return minEatingSpeed([3, 6, 7, 11], 8);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minEatingSpeed([30, 11, 23, 4, 20], 5);
+```
+
+**Expected JSON:**
+
+```json
+30
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minEatingSpeed([30, 11, 23, 4, 20], 6);
+```
+
+**Expected JSON:**
+
+```json
+23
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/koko-eating-bananas-binary-search-answer.md)
 
@@ -338,6 +475,79 @@ async function promisePool(tasks, concurrency = 2) {
 
 module.exports = { promisePool };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+- Positive integer concurrency; a rejected task rejects the pool result (already-started work is not canceled).
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return await promisePool([async () => 1, async () => 2, async () => 3], 2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  3
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return await promisePool([], 3);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return await promisePool([async () => 'a'], 1);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "a"
+]
+```
+
+**Case 4 — Additional boundary regression**
+
+```js
+let failed = false;
+try {
+  await promisePool([() => 1], 0);
+} catch (e) {
+  failed = e instanceof RangeError;
+}
+return [failed, await promisePool([], 2)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  []
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/concurrent-async-pool-limit.md)
 
@@ -379,6 +589,46 @@ function shipWithinDays(weights, days) {
 module.exports = { shipWithinDays };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return shipWithinDays([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5);
+```
+
+**Expected JSON:**
+
+```json
+15
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return shipWithinDays([3, 2, 2, 4, 1, 4], 3);
+```
+
+**Expected JSON:**
+
+```json
+6
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return shipWithinDays([1, 2, 3], 3);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/minimum-ship-capacity-within-d-days.md)
 
 **Hinglish:** Capacity mid se sequential weights add, exceed par next day. Required days <=target toh lower capacity try.
@@ -411,6 +661,57 @@ function maxSlidingWindow(nums, k) {
 module.exports = { maxSlidingWindow };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return maxSlidingWindow([1, 3, -1, -3, 5, 3, 6, 7], 3);
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  3,
+  5,
+  5,
+  6,
+  7
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maxSlidingWindow([1], 1);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maxSlidingWindow([9, 11], 2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  11
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/sliding-window-maximum.md)
 
 **Hinglish:** Window ke bahar old indices pop/shift, smaller tail remove. Deque front har complete k window ka largest value.
@@ -437,6 +738,51 @@ function sumNested(val) {
 
 module.exports = { sumNested };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return sumNested([1, [2, { a: 3, b: [4, 'x'] }]]);
+```
+
+**Expected JSON:**
+
+```json
+10
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return sumNested({});
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return sumNested(7);
+```
+
+**Expected JSON:**
+
+```json
+7
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/sum-all-numbers-recursively.md)
 
@@ -471,6 +817,46 @@ function largestRectangleArea(heights) {
 
 module.exports = { largestRectangleArea };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return largestRectangleArea([2, 1, 5, 6, 2, 3]);
+```
+
+**Expected JSON:**
+
+```json
+10
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return largestRectangleArea([2, 4]);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return largestRectangleArea([5]);
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/largest-rectangle-in-histogram.md)
 
@@ -507,6 +893,85 @@ function insertInterval(intervals, iv) {
 module.exports = { insertInterval };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return insertInterval(
+  [
+    [1, 3],
+    [6, 9],
+  ],
+  [2, 5]
+);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    5
+  ],
+  [
+    6,
+    9
+  ]
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return insertInterval([], [5, 7]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    5,
+    7
+  ]
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return insertInterval(
+  [
+    [1, 2],
+    [3, 5],
+  ],
+  [6, 8]
+);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    2
+  ],
+  [
+    3,
+    5
+  ],
+  [
+    6,
+    8
+  ]
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/insert-and-merge-new-interval.md)
 
 **Hinglish:** New interval se pehle disjoint copy, overlap start/end expand, phir merged aur later intervals append.
@@ -530,6 +995,65 @@ function myBind(fn, ctx, ...preset) {
 
 module.exports = { myBind };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+const f = myBind(
+  function (a, b) {
+    return this.x + a + b;
+  },
+  { x: 10 },
+  5
+);
+return f(3);
+```
+
+**Expected JSON:**
+
+```json
+18
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+const g = myBind(
+  function () {
+    return this.v;
+  },
+  { v: 'ok' }
+);
+return g();
+```
+
+**Expected JSON:**
+
+```json
+"ok"
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+const h = myBind((a, b) => a * b, null, 4);
+return h(6);
+```
+
+**Expected JSON:**
+
+```json
+24
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/implement-practice-implementation-of-mybind.md)
 
@@ -563,6 +1087,58 @@ function eraseOverlap(intervals) {
 module.exports = { eraseOverlap };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return eraseOverlap([
+  [1, 2],
+  [2, 3],
+  [3, 4],
+  [1, 3],
+]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return eraseOverlap([
+  [1, 2],
+  [1, 2],
+  [1, 2],
+]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return eraseOverlap([
+  [1, 2],
+  [2, 3],
+]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/minimum-intervals-to-erase.md)
 
 **Hinglish:** End time sort se maximum nonoverlapping intervals keep karte hain. Start<last end ho toh remove count++.
@@ -589,6 +1165,53 @@ function canAttendMeetings(intervals) {
 module.exports = { canAttendMeetings };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return canAttendMeetings([
+  [0, 30],
+  [5, 10],
+  [15, 20],
+]);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return canAttendMeetings([
+  [7, 10],
+  [2, 4],
+]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return canAttendMeetings([]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/can-attend-all-meetings.md)
 
 **Hinglish:** Meetings start order mein, previous end current start se bada toh attend impossible. Touching endpoints allowed.
@@ -612,6 +1235,58 @@ function sortBy(arr, key) {
 
 module.exports = { sortBy };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return sortBy([{ n: 3 }, { n: 1 }, { n: 2 }], 'n').map((x) => x.n);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  3
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return sortBy([{ s: 'b' }, { s: 'a' }], 's').map((x) => x.s);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "a",
+  "b"
+]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return sortBy([], 'n');
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/sort-objects-by-property.md)
 
@@ -645,6 +1320,53 @@ function minMeetingRooms(intervals) {
 module.exports = { minMeetingRooms };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return minMeetingRooms([
+  [0, 30],
+  [5, 10],
+  [15, 20],
+]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minMeetingRooms([
+  [7, 10],
+  [2, 4],
+]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minMeetingRooms([]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/minimum-meeting-rooms-required.md)
 
 **Hinglish:** Next meeting start earliest existing end se pehle ho toh rooms count badhao; varna ended room reuse.
@@ -672,6 +1394,51 @@ function capitalizeWords(str) {
 
 module.exports = { capitalizeWords };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return capitalizeWords('hello world js');
+```
+
+**Expected JSON:**
+
+```json
+"Hello World Js"
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return capitalizeWords('');
+```
+
+**Expected JSON:**
+
+```json
+""
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return capitalizeWords('MOHIT');
+```
+
+**Expected JSON:**
+
+```json
+"Mohit"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/capitalize-first-letter-of-each-word.md)
 
@@ -733,6 +1500,54 @@ function orangesRotting(grid) {
 module.exports = { orangesRotting };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return orangesRotting([
+  [2, 1, 1],
+  [1, 1, 0],
+  [0, 1, 1],
+]);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return orangesRotting([
+  [2, 1, 1],
+  [0, 1, 1],
+  [1, 0, 1],
+]);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return orangesRotting([[0, 2]]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/rotting-oranges-minimum-minutes.md)
 
 **Hinglish:** Sab rotten oranges initial queue mein. Har BFS level ek minute, neighbors fresh count reduce. Fresh remain toh -1.
@@ -756,6 +1571,51 @@ function truncate(str, maxLen) {
 
 module.exports = { truncate };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return truncate('Mohit Decodes', 5);
+```
+
+**Expected JSON:**
+
+```json
+"Mohit..."
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return truncate('Hi', 5);
+```
+
+**Expected JSON:**
+
+```json
+"Hi"
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return truncate('abc', 3);
+```
+
+**Expected JSON:**
+
+```json
+"abc"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/truncate-text-with-ellipsis.md)
 
@@ -795,6 +1655,49 @@ function canFinish(n, prereqs) {
 module.exports = { canFinish };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return canFinish(2, [[1, 0]]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return canFinish(2, [
+  [1, 0],
+  [0, 1],
+]);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return canFinish(3, []);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/course-schedule-cycle-detection.md)
 
 **Hinglish:** Prerequisite edges aur indegree banao. Zero indegree queue process se unlocked courses add; count<n means cycle.
@@ -818,6 +1721,51 @@ function countVowels(str) {
 
 module.exports = { countVowels };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return countVowels('JavaScript');
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return countVowels('rhythm');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return countVowels('AEIOU');
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/count-vowels-in-string.md)
 
@@ -858,6 +1806,46 @@ function ladderLength(begin, end, wordList) {
 module.exports = { ladderLength };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return ladderLength('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log', 'cog']);
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return ladderLength('hit', 'cog', ['hot', 'dot', 'dog', 'lot', 'log']);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return ladderLength('a', 'c', ['c']);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/word-ladder-shortest-transformation.md)
 
 **Hinglish:** Har word ke ek character ko a-z replace karo, dictionary valid neighbor queue. Level count shortest transformation.
@@ -881,6 +1869,51 @@ function reverseWords(str) {
 
 module.exports = { reverseWords };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return reverseWords('  learn  mern stack  ');
+```
+
+**Expected JSON:**
+
+```json
+"stack mern learn"
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return reverseWords('');
+```
+
+**Expected JSON:**
+
+```json
+""
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return reverseWords('single');
+```
+
+**Expected JSON:**
+
+```json
+"single"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/reverse-words-in-sentence.md)
 
@@ -917,6 +1950,46 @@ function findDuplicate(nums) {
 module.exports = { findDuplicate };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return findDuplicate([1, 3, 4, 2, 2]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findDuplicate([3, 1, 3, 4, 2]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findDuplicate([1, 1]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/find-duplicate-number-o-1-space.md)
 
 **Hinglish:** Slow/fast indexes cycle meet, slow start se reset. Equal speed next meet duplicate value identify.
@@ -943,6 +2016,51 @@ function firstUniqueChar(str) {
 
 module.exports = { firstUniqueChar };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return firstUniqueChar('leetcode');
+```
+
+**Expected JSON:**
+
+```json
+"l"
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return firstUniqueChar('aabb');
+```
+
+**Expected JSON:**
+
+```json
+null
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return firstUniqueChar('stress');
+```
+
+**Expected JSON:**
+
+```json
+"t"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/find-first-non-repeating-character.md)
 
@@ -982,6 +2100,59 @@ function sortColors(nums) {
 module.exports = { sortColors };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return sortColors([2, 0, 2, 1, 1, 0]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  0,
+  1,
+  1,
+  2,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return sortColors([2, 0, 1]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  1,
+  2
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return sortColors([1]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/sort-colors-dutch-national-flag.md)
 
 **Hinglish:** Mid 0 ho toh left swap, 2 ho toh right swap (mid recheck), 1 ho toh advance; in-place three regions.
@@ -1007,6 +2178,57 @@ function chunkString(str, size) {
 
 module.exports = { chunkString };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return chunkString('abcdefg', 3);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "abc",
+  "def",
+  "g"
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return chunkString('', 2);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return chunkString('ab', 5);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "ab"
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/split-string-into-equal-chunks.md)
 
@@ -1046,6 +2268,58 @@ function nextPermutation(nums) {
 module.exports = { nextPermutation };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return nextPermutation([1, 2, 3]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  3,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return nextPermutation([3, 2, 1]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  3
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return nextPermutation([1, 1, 5]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  5,
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/next-lexicographical-permutation.md)
 
 **Hinglish:** Descending suffix ke pehle pivot dhoondho, rightmost larger swap aur suffix reverse se next lexicographic arrangement.
@@ -1074,6 +2348,54 @@ function isValidJson(str) {
 
 module.exports = { isValidJson };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [isValidJson('{"a":1}'), isValidJson('{bad}')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return isValidJson('123');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return isValidJson('');
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/safe-json-validator.md)
 
@@ -1106,6 +2428,46 @@ function firstMissingPositive(nums) {
 module.exports = { firstMissingPositive };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return firstMissingPositive([3, 4, -1, 1]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return firstMissingPositive([1, 2, 0]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return firstMissingPositive([7, 8, 9]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/first-missing-positive-integer.md)
 
 **Hinglish:** In-place swaps se number i+1 ko position i par. First incorrect index+1 missing, all present toh n+1.
@@ -1129,6 +2491,57 @@ function extractNumbers(str) {
 
 module.exports = { extractNumbers };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return extractNumbers('order 42 costs -5 dollars and 19 cents');
+```
+
+**Expected JSON:**
+
+```json
+[
+  42,
+  -5,
+  19
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return extractNumbers('none');
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return extractNumbers('100');
+```
+
+**Expected JSON:**
+
+```json
+[
+  100
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/extract-all-numbers-from-string.md)
 
@@ -1174,6 +2587,46 @@ function minWindow(s, t) {
 module.exports = { minWindow };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return minWindow('ADOBECODEBANC', 'ABC');
+```
+
+**Expected JSON:**
+
+```json
+"BANC"
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minWindow('a', 'aa');
+```
+
+**Expected JSON:**
+
+```json
+""
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minWindow('a', 'a');
+```
+
+**Expected JSON:**
+
+```json
+"a"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/minimum-window-substring.md)
 
 **Hinglish:** Right expand jab tak t ke counts covered, left shrink karke minimal length track; missing char badhe toh expand again.
@@ -1201,6 +2654,51 @@ function slugify(str) {
 
 module.exports = { slugify };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return slugify('Learn Next.js 16 & React!');
+```
+
+**Expected JSON:**
+
+```json
+"learn-next-js-16-react"
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return slugify('  Hello  World ');
+```
+
+**Expected JSON:**
+
+```json
+"hello-world"
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return slugify('---');
+```
+
+**Expected JSON:**
+
+```json
+""
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/convert-title-to-url-slug.md)
 
@@ -1236,6 +2734,46 @@ function characterReplacement(s, k) {
 module.exports = { characterReplacement };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return characterReplacement('AABABBA', 1);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return characterReplacement('ABAB', 2);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return characterReplacement('A', 0);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/longest-repeating-character-replacement.md)
 
 **Hinglish:** Longest same-letter window ke liye replacements=windowLength-maxFreq. Budget k exceed ho toh left move.
@@ -1259,6 +2797,58 @@ function union(...arrays) {
 
 module.exports = { union };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return union([1, 2], [2, 3], [3, 4]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  3,
+  4
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return union([], [1]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1
+]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return union([]);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/union-of-multiple-arrays.md)
 
@@ -1295,6 +2885,46 @@ function numDecodings(s) {
 module.exports = { numDecodings };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return numDecodings('226');
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return numDecodings('06');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return numDecodings('12');
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/decode-ways-string-counter.md)
 
 **Hinglish:** Current nonzero digit previous ways add, 10..26 pair valid toh two-back ways add. Zero alone invalid.
@@ -1319,6 +2949,57 @@ function without(arr, ...drop) {
 
 module.exports = { without };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return without([1, 2, 3, 2, 4], 2, 4);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  3
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return without([1, 1], 1);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return without([1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/remove-specified-values-from-array.md)
 
@@ -1349,6 +3030,46 @@ function canPartition(nums) {
 module.exports = { canPartition };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return canPartition([1, 5, 11, 5]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return canPartition([1, 2, 3, 5]);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return canPartition([2, 2]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/partition-equal-subset-sum.md)
 
 **Hinglish:** Total odd toh impossible; Set of reachable sums mein current number add karke target half check.
@@ -1373,6 +3094,57 @@ function takeRight(arr, n = 1) {
 
 module.exports = { takeRight };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return takeRight([1, 2, 3, 4], 2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  4
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return takeRight([1, 2], 5);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2
+]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return takeRight([1, 2], 0);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/take-last-n-elements-safely.md)
 
@@ -1417,6 +3189,46 @@ function findMedianSortedArrays(a, b) {
 module.exports = { findMedianSortedArrays };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return findMedianSortedArrays([1, 3], [2]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findMedianSortedArrays([1, 2], [3, 4]);
+```
+
+**Expected JSON:**
+
+```json
+2.5
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findMedianSortedArrays([], [5]);
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/median-of-two-sorted-arrays.md)
 
 **Hinglish:** Shorter sorted array partition search aur combined half size se second partition. Odd max-left, even average boundary values.
@@ -1440,6 +3252,56 @@ function drop(arr, n = 1) {
 
 module.exports = { drop };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return drop([1, 2, 3], 2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  3
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return drop([1, 2], 0);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2
+]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return drop([1], 5);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/drop-first-n-elements.md)
 
@@ -1477,6 +3339,59 @@ function searchMatrix(m, target) {
 module.exports = { searchMatrix };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return searchMatrix(
+  [
+    [1, 3, 5, 7],
+    [10, 11, 16, 20],
+    [23, 30, 34, 60],
+  ],
+  3
+);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return searchMatrix(
+  [
+    [1, 3, 5, 7],
+    [10, 11, 16, 20],
+  ],
+  13
+);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return searchMatrix([[1]], 1);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/search-sorted-2d-matrix.md)
 
 **Hinglish:** Sorted 2D matrix ko virtual 1D treat karo, index/cols floor row aur modulo column. Target compare se half discard.
@@ -1505,6 +3420,61 @@ function flattenOnce(arr) {
 module.exports = { flattenOnce };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return flattenOnce([1, [2, [3]], 4]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  [
+    3
+  ],
+  4
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return flattenOnce([]);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return flattenOnce([[1], [2]]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/flatten-array-exactly-one-level.md)
 
 **Hinglish:** Top-level item array ho toh its elements push; nonarray direct push. Recursion nahi so exactly one-level flatten.
@@ -1528,6 +3498,59 @@ function kthSmallestMatrix(mat, k) {
 
 module.exports = { kthSmallestMatrix };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return kthSmallestMatrix(
+  [
+    [1, 5, 9],
+    [10, 11, 13],
+    [12, 13, 15],
+  ],
+  8
+);
+```
+
+**Expected JSON:**
+
+```json
+13
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return kthSmallestMatrix([[-5]], 1);
+```
+
+**Expected JSON:**
+
+```json
+-5
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return kthSmallestMatrix(
+  [
+    [1, 2],
+    [1, 3],
+  ],
+  2
+);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/kth-smallest-element-in-sorted-matrix.md)
 
@@ -1554,6 +3577,51 @@ function average(arr) {
 module.exports = { average };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return average([10, 20, 30]);
+```
+
+**Expected JSON:**
+
+```json
+20
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return average([]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return average([5]);
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/compute-numeric-average.md)
 
 **Hinglish:** Reduce se sum nikalo aur array length se divide karo. Empty array par zero return karo taaki division by zero na ho.
@@ -1578,6 +3646,50 @@ function maxDepth(root) {
 
 module.exports = { maxDepth };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return maxDepth({
+  val: 3,
+  left: { val: 9 },
+  right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+});
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maxDepth(null);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maxDepth({ val: 1 });
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/maximum-depth-of-binary-tree.md)
 
@@ -1605,6 +3717,54 @@ function median(arr) {
 
 module.exports = { median };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [median([3, 1, 2]), median([1, 2, 3, 4])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  2.5
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return median([]);
+```
+
+**Expected JSON:**
+
+```json
+null
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return median([9]);
+```
+
+**Expected JSON:**
+
+```json
+9
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/find-array-median.md)
 
@@ -1635,6 +3795,62 @@ function invertTree(root) {
 module.exports = { invertTree };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return invertTree({ val: 2, left: { val: 1 }, right: { val: 3 } });
+```
+
+**Expected JSON:**
+
+```json
+{
+  "val": 2,
+  "left": {
+    "val": 3,
+    "left": null,
+    "right": null
+  },
+  "right": {
+    "val": 1,
+    "left": null,
+    "right": null
+  }
+}
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return invertTree(null);
+```
+
+**Expected JSON:**
+
+```json
+null
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return invertTree({ val: 1 });
+```
+
+**Expected JSON:**
+
+```json
+{
+  "val": 1,
+  "left": null,
+  "right": null
+}
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/invert-binary-tree.md)
 
 **Hinglish:** Har new node same val, left original right se recursively copy aur right original left se. Source tree intact.
@@ -1662,6 +3878,61 @@ function range(start, end, step = 1) {
 
 module.exports = { range };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return range(0, 5);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  1,
+  2,
+  3,
+  4
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return range(5, 0, -2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  5,
+  3,
+  1
+]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return range(2, 2);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/create-numeric-range-array.md)
 
@@ -1701,6 +3972,66 @@ function levelOrder(root) {
 module.exports = { levelOrder };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return levelOrder({
+  val: 3,
+  left: { val: 9 },
+  right: { val: 20, left: { val: 15 }, right: { val: 7 } },
+});
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    3
+  ],
+  [
+    9,
+    20
+  ],
+  [
+    15,
+    7
+  ]
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return levelOrder(null);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return levelOrder({ val: 1 });
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1
+  ]
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/binary-tree-level-order-traversal-bfs.md)
 
 **Hinglish:** Current queue size ek level hai; nodes pop, val list aur children enqueue. Har depth ka separate array.
@@ -1727,6 +4058,51 @@ function sumBy(arr, key) {
 
 module.exports = { sumBy };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return sumBy([{ p: 10 }, { p: 25 }], 'p');
+```
+
+**Expected JSON:**
+
+```json
+35
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return sumBy([{ v: 2 }, { v: 3 }], (x) => x.v * 2);
+```
+
+**Expected JSON:**
+
+```json
+10
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return sumBy([], 'p');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/sum-array-objects-by-key.md)
 
@@ -1755,6 +4131,50 @@ function isValidBST(root, min = -Infinity, max = Infinity) {
 
 module.exports = { isValidBST };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return isValidBST({ val: 2, left: { val: 1 }, right: { val: 3 } });
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isValidBST({
+  val: 5,
+  left: { val: 1 },
+  right: { val: 4, left: { val: 3 }, right: { val: 6 } },
+});
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isValidBST(null);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/validate-binary-search-tree.md)
 
@@ -1785,6 +4205,62 @@ function lowestCommonAncestorBST(root, p, q) {
 
 module.exports = { lowestCommonAncestorBST };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return lowestCommonAncestorBST(
+  {
+    val: 6,
+    left: { val: 2, left: { val: 0 }, right: { val: 4 } },
+    right: { val: 8 },
+  },
+  2,
+  8
+);
+```
+
+**Expected JSON:**
+
+```json
+6
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return lowestCommonAncestorBST(
+  {
+    val: 6,
+    left: { val: 2, left: { val: 0 }, right: { val: 4 } },
+    right: { val: 8 },
+  },
+  0,
+  4
+);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return lowestCommonAncestorBST({ val: 2, left: { val: 1 } }, 2, 1);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/lowest-common-ancestor-of-bst.md)
 
@@ -1819,6 +4295,50 @@ function diameterOfTree(root) {
 module.exports = { diameterOfTree };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return diameterOfTree({
+  val: 1,
+  left: { val: 2, left: { val: 4 }, right: { val: 5 } },
+  right: { val: 3 },
+});
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return diameterOfTree({ val: 1, left: { val: 2 } });
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return diameterOfTree(null);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/diameter-of-binary-tree.md)
 
 **Hinglish:** Recursive depth calculate karte waqt left+right edges ka largest diameter record karo.
@@ -1846,6 +4366,79 @@ function keyBy(arr, key) {
 module.exports = { keyBy };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+- Returns a null-prototype dictionary; last duplicate wins.
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return keyBy(
+  [
+    { id: 'u1', n: 'A' },
+    { id: 'u2', n: 'B' },
+  ],
+  'id'
+).u2;
+```
+
+**Expected JSON:**
+
+```json
+{
+  "id": "u2",
+  "n": "B"
+}
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return keyBy([], 'id');
+```
+
+**Expected JSON:**
+
+```json
+{}
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return keyBy([{ x: 9 }], (o) => o.x)['9'];
+```
+
+**Expected JSON:**
+
+```json
+{
+  "x": 9
+}
+```
+
+**Case 4 — Additional boundary regression**
+
+```js
+const result = keyBy([{ id: '__proto__', v: 7 }], 'id');
+return [result.__proto__.v, Object.hasOwn(result, '__proto__')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  7,
+  true
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/index-object-array-by-key.md)
 
 **Hinglish:** Property/callback se key nikalo aur item under key store; duplicate last wins, special prototype names normal keys.
@@ -1872,6 +4465,46 @@ function isSameTree(a, b) {
 module.exports = { isSameTree };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return isSameTree({ val: 1, left: { val: 2 } }, { val: 1, left: { val: 2 } });
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isSameTree({ val: 1, left: { val: 2 } }, { val: 1, right: { val: 2 } });
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isSameTree(null, null);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/same-binary-tree-check.md)
 
 **Hinglish:** Dono null true, ek null false; val aur left-left/right-right recursively equal check.
@@ -1897,6 +4530,59 @@ function fromPairs(pairs) {
 
 module.exports = { fromPairs };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return fromPairs([
+  ['a', 1],
+  ['b', 2],
+]);
+```
+
+**Expected JSON:**
+
+```json
+{
+  "a": 1,
+  "b": 2
+}
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return fromPairs([]);
+```
+
+**Expected JSON:**
+
+```json
+{}
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return fromPairs([['x', null]]);
+```
+
+**Expected JSON:**
+
+```json
+{
+  "x": null
+}
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/convert-key-value-pairs-to-object.md)
 
@@ -1930,6 +4616,51 @@ function reverseList(head) {
 module.exports = { reverseList };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+const h = reverseList({ val: 1, next: { val: 2, next: { val: 3, next: null } } });
+return [h.val, h.next.val, h.next.next.val];
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  2,
+  1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return reverseList(null);
+```
+
+**Expected JSON:**
+
+```json
+null
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return reverseList({ val: 9, next: null }).val;
+```
+
+**Expected JSON:**
+
+```json
+9
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/reverse-linked-list-nodes.md)
 
 **Hinglish:** Current.next ko previous par set karne se pehle original next save. Pointer advance; final previous new head.
@@ -1957,6 +4688,57 @@ function isEmpty(val) {
 
 module.exports = { isEmpty };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [isEmpty(null), isEmpty([]), isEmpty({}), isEmpty(''), isEmpty({ a: 1 })];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  true,
+  true,
+  true,
+  false
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return isEmpty(new Set());
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return isEmpty([1]);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/check-whether-value-is-empty.md)
 
@@ -1995,6 +4777,60 @@ function mergeTwoLists(l1, l2) {
 module.exports = { mergeTwoLists };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+let h = mergeTwoLists(
+  { val: 1, next: { val: 3, next: null } },
+  { val: 2, next: { val: 4, next: null } }
+);
+const out = [];
+while (h) {
+  out.push(h.val);
+  h = h.next;
+}
+return out;
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  3,
+  4
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return mergeTwoLists(null, null);
+```
+
+**Expected JSON:**
+
+```json
+null
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return mergeTwoLists({ val: 5, next: null }, null).val;
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/merge-two-sorted-linked-lists.md)
 
 **Hinglish:** Dono heads compare aur smaller node link karo. Ek list exhaust par doosri remainder attach.
@@ -2021,6 +4857,55 @@ function cleanObject(obj) {
 
 module.exports = { cleanObject };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return cleanObject({ a: 1, b: null, c: undefined, d: 0, e: '' });
+```
+
+**Expected JSON:**
+
+```json
+{
+  "a": 1,
+  "d": 0,
+  "e": ""
+}
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return cleanObject({ x: null });
+```
+
+**Expected JSON:**
+
+```json
+{}
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return cleanObject({});
+```
+
+**Expected JSON:**
+
+```json
+{}
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/strip-null-and-undefined-from-object.md)
 
@@ -2052,6 +4937,49 @@ function middleNodeVal(head) {
 module.exports = { middleNodeVal };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return middleNodeVal({ val: 1, next: { val: 2, next: { val: 3, next: null } } });
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return middleNodeVal({
+  val: 1,
+  next: { val: 2, next: { val: 3, next: { val: 4, next: null } } },
+});
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return middleNodeVal(null);
+```
+
+**Expected JSON:**
+
+```json
+null
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/find-middle-of-linked-list.md)
 
 **Hinglish:** Fast 2 steps, slow 1 step se slow middle tak, even length mein later middle result.
@@ -2079,6 +5007,55 @@ function deepFreeze(obj) {
 
 module.exports = { deepFreeze };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+const o = deepFreeze({ a: { b: 1 } });
+return [Object.isFrozen(o), Object.isFrozen(o.a)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  true
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return deepFreeze(42);
+```
+
+**Expected JSON:**
+
+```json
+42
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return Object.isFrozen(deepFreeze([1, 2]));
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/recursively-freeze-object-tree.md)
 
@@ -2116,6 +5093,46 @@ function countSubstrings(s) {
 module.exports = { countSubstrings };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return countSubstrings('aaa');
+```
+
+**Expected JSON:**
+
+```json
+6
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return countSubstrings('abc');
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return countSubstrings('');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/count-palindromic-substrings.md)
 
 **Hinglish:** Har center pair se left/right expand; equality jitni baar continue, utne palindromic substrings count.
@@ -2146,6 +5163,63 @@ function mergeSorted(a, b) {
 module.exports = { mergeSorted };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return mergeSorted([1, 3, 5], [2, 4, 6]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return mergeSorted([], [1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2
+]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return mergeSorted([1], []);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/merge-two-sorted-arrays.md)
 
 **Hinglish:** Dono sorted arrays ke current values compare, smaller push. Ek khatam toh doosri remainder append.
@@ -2171,6 +5245,59 @@ function countBits(n) {
 
 module.exports = { countBits };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return countBits(5);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  1,
+  1,
+  2,
+  1,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return countBits(0);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return countBits(2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  1,
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/counting-bits-0-n-popcount.md)
 
@@ -2204,6 +5331,51 @@ function binarySearch(arr, target) {
 module.exports = { binarySearch };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return binarySearch([1, 3, 5, 7, 9], 7);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return binarySearch([1, 3, 5], 4);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return binarySearch([], 1);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/binary-search-index-finder.md)
 
 **Hinglish:** Mid compare, smaller target left aur bigger right. Match index, no match -1.
@@ -2229,6 +5401,54 @@ function factorial(n) {
 
 module.exports = { factorial };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [factorial(0), factorial(5)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  120
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return factorial(1);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return factorial(6);
+```
+
+**Expected JSON:**
+
+```json
+720
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/iterative-factorial-calculator.md)
 
@@ -2265,6 +5485,49 @@ function isHappy(n) {
 module.exports = { isHappy };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [isHappy(19), isHappy(2)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isHappy(1);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isHappy(7);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/happy-number-cycle-detection.md)
 
 **Hinglish:** Digits squares add karo. 1 mila toh happy, seen number repeat ho toh endless cycle unhappy.
@@ -2290,6 +5553,56 @@ function isPrime(n) {
 
 module.exports = { isPrime };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [isPrime(1), isPrime(2), isPrime(17), isPrime(18)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  false,
+  true,
+  true,
+  false
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return isPrime(97);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return isPrime(0);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/prime-number-checker.md)
 
@@ -2324,6 +5637,56 @@ function plusOne(digits) {
 module.exports = { plusOne };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return plusOne([1, 2, 9]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  3,
+  0
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return plusOne([9, 9]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  0,
+  0
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return plusOne([0]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/plus-one-to-big-integer-array.md)
 
 **Hinglish:** Rightmost digit +1. 9 ho toh 0 carry left, all 9s ho toh leading 1 add.
@@ -2353,6 +5716,51 @@ function gcd(a, b) {
 module.exports = { gcd };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return gcd(48, 18);
+```
+
+**Expected JSON:**
+
+```json
+6
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return gcd(7, 13);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return gcd(0, 5);
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/greatest-common-divisor-gcd.md)
 
 **Hinglish:** GCD(a,b)=GCD(b,a%b); b zero hone par remaining absolute value gcd.
@@ -2378,6 +5786,77 @@ function isPowerOfTwo(n) {
 
 module.exports = { isPowerOfTwo };
 ```
+
+**Contract constraints:**
+
+- Input is a Number safe integer; BigInt avoids truncating the bitwise operation to 32 bits.
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [isPowerOfTwo(1), isPowerOfTwo(16), isPowerOfTwo(3), isPowerOfTwo(0)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  true,
+  false,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isPowerOfTwo(-4);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isPowerOfTwo(1024);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 4 — Additional boundary regression**
+
+```js
+return [
+  isPowerOfTwo(2 ** 40),
+  isPowerOfTwo(2 ** 40 + 1),
+  isPowerOfTwo(1.5),
+  isPowerOfTwo(2 ** 53),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false,
+  false,
+  false
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/check-power-of-two-o-1.md)
 
@@ -2408,6 +5887,51 @@ function lcm(a, b) {
 
 module.exports = { lcm };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return lcm(4, 6);
+```
+
+**Expected JSON:**
+
+```json
+12
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return lcm(0, 5);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return lcm(7, 3);
+```
+
+**Expected JSON:**
+
+```json
+21
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/least-common-multiple-lcm.md)
 
@@ -2449,6 +5973,75 @@ function generateSpiral(n) {
 module.exports = { generateSpiral };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return generateSpiral(3);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    2,
+    3
+  ],
+  [
+    8,
+    9,
+    4
+  ],
+  [
+    7,
+    6,
+    5
+  ]
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return generateSpiral(1);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1
+  ]
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return generateSpiral(2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    2
+  ],
+  [
+    4,
+    3
+  ]
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/generate-n-n-spiral-matrix.md)
 
 **Hinglish:** 1 se n*n tak values top, right, bottom reverse aur left reverse mein fill karo. Har side ke baad boundary shrink karo.
@@ -2472,6 +6065,54 @@ function cToF(c) {
 
 module.exports = { cToF };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [cToF(0), cToF(100)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  32,
+  212
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return cToF(-40);
+```
+
+**Expected JSON:**
+
+```json
+-40
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return cToF(37);
+```
+
+**Expected JSON:**
+
+```json
+98.6
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/temperature-scale-converter.md)
 
@@ -2506,6 +6147,46 @@ function lcs(a, b) {
 module.exports = { lcs };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return lcs('abcde', 'ace');
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return lcs('abc', 'def');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return lcs('', 'a');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/longest-common-subsequence-lcs.md)
 
 **Hinglish:** Characters match par 1+diagonal, mismatch par max(top,left). DP final cell longest common subsequence length.
@@ -2539,6 +6220,51 @@ function rleEncode(str) {
 
 module.exports = { rleEncode };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return rleEncode('aaabbc');
+```
+
+**Expected JSON:**
+
+```json
+"a3b2c1"
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return rleEncode('');
+```
+
+**Expected JSON:**
+
+```json
+""
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return rleEncode('x');
+```
+
+**Expected JSON:**
+
+```json
+"x1"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/run-length-string-encoding.md)
 
@@ -2576,6 +6302,46 @@ function canCompleteCircuit(gas, cost) {
 module.exports = { canCompleteCircuit };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return canCompleteCircuit([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return canCompleteCircuit([2, 3, 4], [3, 4, 3]);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return canCompleteCircuit([5], [4]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/gas-station-circular-tour.md)
 
 **Hinglish:** Current segment gas-cost negative ho toh us segment se start impossible; next station candidate. Overall total>=0 required.
@@ -2599,6 +6365,51 @@ function rleDecode(str) {
 
 module.exports = { rleDecode };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return rleDecode('a3b2c1');
+```
+
+**Expected JSON:**
+
+```json
+"aaabbc"
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return rleDecode('');
+```
+
+**Expected JSON:**
+
+```json
+""
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return rleDecode('z4');
+```
+
+**Expected JSON:**
+
+```json
+"zzzz"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/run-length-string-decoding.md)
 
@@ -2638,6 +6449,66 @@ function minJumps(nums) {
 module.exports = { minJumps };
 ```
 
+**Contract constraints:**
+
+- Nonnegative integer jump lengths; returns -1 when the final position is unreachable.
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return minJumps([2, 3, 1, 1, 4]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minJumps([2, 3, 0, 1, 4]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minJumps([0]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 4 — Additional boundary regression**
+
+```js
+return [minJumps([3, 2, 1, 0, 4]), minJumps([0, 1]), minJumps([2, 0, 1])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  -1,
+  -1,
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/minimum-jumps-to-reach-end.md)
 
 **Hinglish:** Current jump range end tak max next reachable track. End par jumps++, no progress ho toh unreachable -1.
@@ -2668,6 +6539,46 @@ function pivotIndex(nums) {
 module.exports = { pivotIndex };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return pivotIndex([1, 7, 3, 6, 5, 6]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return pivotIndex([1, 2, 3]);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return pivotIndex([2, 1, -1]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/find-pivot-equilibrium-index.md)
 
 **Hinglish:** Total sum calculate, har i par right=total-left-current. Equal left/right par pivot return.
@@ -2697,6 +6608,61 @@ function myFlatMap(arr, fn) {
 
 module.exports = { myFlatMap };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return myFlatMap([1, 2, 3], (x) => [x, x * 2]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  2,
+  4,
+  3,
+  6
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return myFlatMap([], (x) => x);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return myFlatMap([1, 2], (x) => x + 1);
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  3
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/practice-implementation-of-array-flatmap.md)
 
@@ -2729,6 +6695,46 @@ function findMaxAverage(nums, k) {
 module.exports = { findMaxAverage };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return findMaxAverage([1, 12, -5, -6, 50, 3], 4);
+```
+
+**Expected JSON:**
+
+```json
+12.75
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findMaxAverage([5], 1);
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findMaxAverage([0, 4, 0, 3, 2], 1);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/maximum-average-subarray-of-length-k.md)
 
 **Hinglish:** First k ka sum; next window mein entering add aur leaving subtract. Maximum sum divided by k answer.
@@ -2757,6 +6763,78 @@ function myEvery(arr, pred) {
 module.exports = { myEvery };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+- Ordinary arrays; empty slots are skipped.
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [
+  myEvery([2, 4, 6], (x) => x % 2 === 0),
+  myEvery([2, 3], (x) => x % 2 === 0),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return myEvery([], () => false);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return myEvery([1], (x) => x === 1);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 4 — Additional boundary regression**
+
+```js
+let calls = 0;
+const result = myEvery(new Array(3), () => {
+  calls++;
+  return false;
+});
+return [result, calls];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  0
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/practice-implementation-of-array-every.md)
 
 **Hinglish:** Har present element test karo; predicate false mila toh immediately false. Empty ya only holes hain toh true.
@@ -2784,6 +6862,78 @@ function mySome(arr, pred) {
 
 module.exports = { mySome };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+- Ordinary arrays; empty slots are skipped.
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return [
+  mySome([1, 3, 4], (x) => x % 2 === 0),
+  mySome([1, 3], (x) => x % 2 === 0),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return mySome([], () => true);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return mySome([5], (x) => x === 5);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 4 — Additional boundary regression**
+
+```js
+let calls = 0;
+const result = mySome(new Array(3), () => {
+  calls++;
+  return true;
+});
+return [result, calls];
+```
+
+**Expected JSON:**
+
+```json
+[
+  false,
+  0
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/practice-implementation-of-array-some.md)
 
@@ -2821,6 +6971,51 @@ function asteroidCollision(asts) {
 module.exports = { asteroidCollision };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return asteroidCollision([5, 10, -5]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  5,
+  10
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return asteroidCollision([8, -8]);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return asteroidCollision([10, 2, -5]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  10
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/asteroid-collision-simulation.md)
 
 **Hinglish:** Right-moving positive aur incoming left-moving negative face-to-face collide. Smaller destroy, equal dono, surviving stack answer.
@@ -2845,6 +7040,51 @@ function myFindIndex(arr, pred) {
 
 module.exports = { myFindIndex };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return myFindIndex([10, 20, 30], (x) => x > 15);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return myFindIndex([1, 2], (x) => x > 9);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return myFindIndex([], () => true);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/practice-implementation-of-array-findindex.md)
 
@@ -2876,6 +7116,53 @@ function nextGreaterElement(sub, nums) {
 module.exports = { nextGreaterElement };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return nextGreaterElement([4, 1, 2], [1, 3, 4, 2]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  -1,
+  3,
+  -1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return nextGreaterElement([2, 4], [1, 2, 3, 4]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  -1
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return nextGreaterElement([], [1]);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/next-greater-element-in-subset.md)
 
 **Hinglish:** Reference array scan mein bigger incoming value pending smaller top ka next greater banata hai; subset query Map lookup.
@@ -2901,6 +7188,65 @@ function myEntries(obj) {
 
 module.exports = { myEntries };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return myEntries({ a: 1, b: 2 });
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    "a",
+    1
+  ],
+  [
+    "b",
+    2
+  ]
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return myEntries({});
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return myEntries({ x: null });
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    "x",
+    null
+  ]
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/practice-implementation-of-object-entries.md)
 
@@ -2940,6 +7286,46 @@ function decodeString(s) {
 module.exports = { decodeString };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return decodeString('3[a2[c]]');
+```
+
+**Expected JSON:**
+
+```json
+"accaccacc"
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return decodeString('2[abc]3[cd]ef');
+```
+
+**Expected JSON:**
+
+```json
+"abcabccdcdcdef"
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return decodeString('abc');
+```
+
+**Expected JSON:**
+
+```json
+"abc"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/decode-3-a2-c-nested-string.md)
 
 **Hinglish:** Digit count parse, '[' outer prefix store, ']' par inner text repeated count times previous prefix mein append.
@@ -2978,6 +7364,85 @@ function myFromEntries(iter) {
 module.exports = { myFromEntries };
 ```
 
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return myFromEntries(
+  new Map([
+    ['a', 1],
+    ['b', 2],
+  ])
+);
+```
+
+**Expected JSON:**
+
+```json
+{
+  "a": 1,
+  "b": 2
+}
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return myFromEntries([]);
+```
+
+**Expected JSON:**
+
+```json
+{}
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return myFromEntries([['k', false]]);
+```
+
+**Expected JSON:**
+
+```json
+{
+  "k": false
+}
+```
+
+**Case 4 — Additional boundary regression**
+
+```js
+const result = myFromEntries([
+  ['__proto__', { x: 1 }],
+  ['constructor', 2],
+]);
+return [
+  Object.hasOwn(result, '__proto__'),
+  Object.getPrototypeOf(result) === Object.prototype,
+  result.constructor,
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  true,
+  2
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/practice-implementation-of-object-fromentries.md)
 
 **Hinglish:** Pairs se key/value read aur defineProperty se write; '__proto__' setter invoke kiye bina normal own key create.
@@ -3010,6 +7475,49 @@ function isIsomorphic(s, t) {
 module.exports = { isIsomorphic };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [isIsomorphic('egg', 'add'), isIsomorphic('foo', 'bar')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isIsomorphic('paper', 'title');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isIsomorphic('ab', 'aa');
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/check-isomorphic-strings.md)
 
 **Hinglish:** s char -> t char aur reverse consistent honi chahiye. Conflict ya unequal length false.
@@ -3035,6 +7543,55 @@ function negate(pred) {
 
 module.exports = { negate };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+const isOdd = negate((n) => n % 2 === 0);
+return [1, 2, 3, 4].filter(isOdd);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  3
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return negate(() => true)();
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return negate(() => false)();
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/negate-higher-order-predicate.md)
 
@@ -3072,6 +7629,52 @@ function wordPattern(pat, s) {
 module.exports = { wordPattern };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  wordPattern('abba', 'dog cat cat dog'),
+  wordPattern('abba', 'dog cat cat fish'),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return wordPattern('aaaa', 'dog cat cat dog');
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return wordPattern('a', 'hi');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/word-pattern-bijection-match.md)
 
 **Hinglish:** Pattern letters aur word count equal hona chahiye. Do maps se har letter-word ki one-to-one mapping verify karo.
@@ -3097,6 +7700,53 @@ function partial(fn, ...bound) {
 
 module.exports = { partial };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+const add10 = partial((a, b, c) => a + b + c, 4, 6);
+return add10(5);
+```
+
+**Expected JSON:**
+
+```json
+15
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+const greet = partial((g, n) => g + ', ' + n, 'Hi');
+return greet('Mohit');
+```
+
+**Expected JSON:**
+
+```json
+"Hi, Mohit"
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return partial(() => 9)();
+```
+
+**Expected JSON:**
+
+```json
+9
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/implement-partial-function-application.md)
 
@@ -3134,6 +7784,59 @@ function rotateArr(nums, k) {
 module.exports = { rotateArr };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return rotateArr([1, 2, 3, 4, 5, 6, 7], 3);
+```
+
+**Expected JSON:**
+
+```json
+[
+  5,
+  6,
+  7,
+  1,
+  2,
+  3,
+  4
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return rotateArr([-1, -100, 3, 99], 2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  99,
+  -1,
+  -100
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return rotateArr([], 2);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/rotate-array-right-k-steps-o-1-space.md)
 
 **Hinglish:** k ko length modulo lo; poori array reverse, phir first k aur baaki elements reverse karo. Right rotation bina extra array ke ho jayegi.
@@ -3159,6 +7862,59 @@ function times(n, fn) {
 
 module.exports = { times };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return times(4, (i) => i * 2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  2,
+  4,
+  6
+]
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return times(0, (i) => i);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return times(2, () => 'x');
+```
+
+**Expected JSON:**
+
+```json
+[
+  "x",
+  "x"
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/repeat-callback-n-times.md)
 
@@ -3196,6 +7952,46 @@ function maxSubarraySumCircular(nums) {
 module.exports = { maxSubarraySumCircular };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return maxSubarraySumCircular([5, -3, 5]);
+```
+
+**Expected JSON:**
+
+```json
+10
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maxSubarraySumCircular([1, -2, 3, -2]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maxSubarraySumCircular([-3, -2, -3]);
+```
+
+**Expected JSON:**
+
+```json
+-2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/maximum-sum-circular-subarray.md)
 
 **Hinglish:** Kadane max/min run karo; circular best total-min contiguous segment, but all negative case normal max choose.
@@ -3223,6 +8019,57 @@ function zipObject(keys, vals) {
 
 module.exports = { zipObject };
 ```
+
+**Contract constraints:**
+
+- Handle empty/edge inputs cleanly
+- Do not mutate input objects/arrays unnecessarily
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Handles standard input case**
+
+```js
+return zipObject(['a', 'b'], [1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+{
+  "a": 1,
+  "b": 2
+}
+```
+
+**Case 2 — Handles alternate/edge case**
+
+```js
+return zipObject(['a', 'b'], [1]);
+```
+
+**Expected JSON:**
+
+```json
+{
+  "a": 1,
+  "b": null
+}
+```
+
+**Case 3 — Handles minimal/empty case**
+
+```js
+return zipObject([], []);
+```
+
+**Expected JSON:**
+
+```json
+{}
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/combine-keys-and-values-arrays.md)
 
@@ -3254,6 +8101,49 @@ function isAnagram(s, t) {
 
 module.exports = { isAnagram };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [isAnagram('anagram', 'nagaram'), isAnagram('rat', 'car')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isAnagram('a', 'ab');
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isAnagram('', '');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/valid-anagram-o-n-frequency.md)
 
@@ -3293,6 +8183,55 @@ function searchRange(nums, target) {
 
 module.exports = { searchRange };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return searchRange([5, 7, 7, 8, 8, 10], 8);
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  4
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return searchRange([5, 7, 7, 8, 8, 10], 6);
+```
+
+**Expected JSON:**
+
+```json
+[
+  -1,
+  -1
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return searchRange([], 0);
+```
+
+**Expected JSON:**
+
+```json
+[
+  -1,
+  -1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/find-first-and-last-position-in-sorted-array.md)
 

@@ -4,6 +4,7 @@ import { blocks, verify } from './same-page.mjs';
 import { readmeGroups, theoryChapter, codingChapterPath, codingId, codingExample, theoryExample, inlineCodingSet } from './readme-groups.mjs';
 import { sampleIds } from './sample-ids.mjs';
 import { attachBilingual, englishAnswer, hinglishAnswer } from './bilingual.mjs';
+import { attachDeepDives, workedCases } from './deep-dive.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,7 @@ const label=s=>s.replace(/^\d+-/,'').split('-').map(w=>w==='dom'?'DOM':w==='intl
 const theoryReadme=concepts.map((r,i)=>({...r,id:'Q'+String(i+1).padStart(3,'0')}));
 const outputReadme=lines('content/outputs.txt').map((x,i)=>{const [title,level,body,expected,explanation]=x.split('~!~');return {id:'O'+String(i+1).padStart(3,'0'),title,level,body:JSON.parse(body),expected,explanation}});
 const languageCoverage=attachBilingual(theoryReadme,outputReadme,exercises);
+attachDeepDives(theoryReadme,outputReadme);
 // Validate each canonical question independently, not by searching for a shared label.
 function ordered(body,parts,id){
  let cursor=0;
@@ -39,16 +41,16 @@ function questionBody(doc,id){
 }
 for(const r of theoryReadme){
  const body=questionBody(read('questions/'+r.topic+'.md'),r.id);
- const parts=[englishAnswer(r.answer)];
+ const parts=[englishAnswer(r.answer),r.deepDive.english];
  if(sampleIds[r.id]){
   const sample=outputReadme[sampleIds[r.id]-1];
   parts.push(sample.body,sample.expected);
  }
- parts.push(hinglishAnswer(r.hinglish));
+ parts.push(hinglishAnswer(r.hinglish),r.deepDive.hinglish);
  ordered(body,parts,r.id);
 }
 for(const r of outputReadme){
- ordered(questionBody(read('output-prediction/README.md'),r.id),[englishAnswer(r.explanation),r.body,r.expected,hinglishAnswer(r.hinglish)],r.id);
+ ordered(questionBody(read('output-prediction/README.md'),r.id),[englishAnswer(r.explanation),r.deepDive.english,r.body,r.expected,hinglishAnswer(r.hinglish),r.deepDive.hinglish],r.id);
 }
 for(const r of exercises){
  const doc=read('exercises/problems/'+r.slug+'.md');
@@ -69,9 +71,9 @@ for(const r of theoryReadme){
  const file=theoryChapter(r.topic), doc=read(file), body=expandedBody(doc,r.id);
  checkedChapterFiles.add(file);
  const example=theoryExample(r,outputReadme);
- const parts=[englishAnswer(r.answer)];
+ const parts=[englishAnswer(r.answer),r.deepDive.english];
  if(example)parts.push(example);
- parts.push(hinglishAnswer(r.hinglish));
+ parts.push(hinglishAnswer(r.hinglish),r.deepDive.hinglish);
  ordered(body,parts,r.id+' expanded');
  if(sampleIds[r.id])chapterTheoryCodeCount++;
  if(example.includes('**Concept diagram**'))chapterDiagramCount++;
@@ -79,7 +81,7 @@ for(const r of theoryReadme){
 for(const [i,t] of exercises.entries()){
  const file=codingChapterPath(i), doc=read(file), body=expandedBody(doc,codingId(i));
  checkedChapterFiles.add(file);
- ordered(body,[englishAnswer(t.explanation),codingExample(t),hinglishAnswer(t.hinglish)],codingId(i)+' expanded');
+ ordered(body,[englishAnswer(t.explanation),codingExample(t),workedCases(t),hinglishAnswer(t.hinglish)],codingId(i)+' expanded');
  assert.ok(body.includes('../../../exercises/problems/'+t.slug+'.md'));
  chapterCodingCount++;
 }
@@ -134,5 +136,5 @@ for(const x of selected){
   ePass++;
  }catch(err){fails.push(x.title+': '+err.message)}
 }
-console.log(JSON.stringify({runtime:process.version,concepts:concepts.length,outputCases:outputs.length,codingExercises:exercises.length,total:allConcepts,outputPassed:oPass,exercisePassed:ePass,fixtureAssertions:asserts,bilingualCoverage:languageCoverage,readmeBytes:Buffer.byteLength(readme,'utf8'),rootInlineCoding:rootCode.size,expandedChapterFiles:checkedChapterFiles.size,chapterTheoryCodeCount,chapterDiagramCount,chapterCodingCount,failures:fails},null,2));
+console.log(JSON.stringify({runtime:process.version,concepts:concepts.length,outputCases:outputs.length,codingExercises:exercises.length,total:allConcepts,outputPassed:oPass,exercisePassed:ePass,fixtureAssertions:asserts,bilingualCoverage:languageCoverage,readmeBytes:Buffer.byteLength(readme,'utf8'),rootInlineCoding:rootCode.size,expandedChapterFiles:checkedChapterFiles.size,chapterTheoryCodeCount,chapterDiagramCount,chapterCodingCount,deepDiveTheory:theoryReadme.length,deepDiveOutputs:outputReadme.length,workedCodingChapters:exercises.length,failures:fails},null,2));
 if(fails.length)process.exitCode=1;

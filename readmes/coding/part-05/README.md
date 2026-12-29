@@ -172,6 +172,46 @@ function firstPalindrome(words) {
 module.exports = { firstPalindrome };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return firstPalindrome(['abc', 'car', 'ada', 'racecar', 'cool']);
+```
+
+**Expected JSON:**
+
+```json
+"ada"
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return firstPalindrome(['def', 'ghi']);
+```
+
+**Expected JSON:**
+
+```json
+""
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return firstPalindrome(['racecar']);
+```
+
+**Expected JSON:**
+
+```json
+"racecar"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/find-first-palindromic-string-in-array.md)
 
 **Hinglish:** Har word palindrome check; pehla matching return. None ho toh empty string.
@@ -199,6 +239,49 @@ function minimumDifferenceK(nums, k) {
 
 module.exports = { minimumDifferenceK };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [minimumDifferenceK([90], 1), minimumDifferenceK([9, 4, 1, 7], 2)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minimumDifferenceK([1, 2, 5, 6], 2);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minimumDifferenceK([1, 10], 2);
+```
+
+**Expected JSON:**
+
+```json
+9
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/min-difference-between-highest-and-lowest-of-k-scores.md)
 
@@ -228,6 +311,52 @@ function containsNearbyDuplicate(nums, k) {
 
 module.exports = { containsNearbyDuplicate };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  containsNearbyDuplicate([1, 2, 3, 1], 3),
+  containsNearbyDuplicate([1, 2, 3, 1, 2, 3], 2),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return containsNearbyDuplicate([1, 0, 1, 1], 1);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return containsNearbyDuplicate([], 1);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/contains-duplicate-within-distance-k.md)
 
@@ -260,6 +389,49 @@ function findKthPositive(arr, k) {
 module.exports = { findKthPositive };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [findKthPositive([2, 3, 4, 7, 11], 5), findKthPositive([1, 2, 3, 4], 2)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  9,
+  6
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findKthPositive([5, 6, 7], 2);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findKthPositive([1], 1);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/kth-missing-positive-integer.md)
 
 **Hinglish:** Sorted positive array mein index i tak missing count arr[i]-i-1. Binary search pehla missing-count >=k, final l+k answer.
@@ -290,6 +462,54 @@ function specialArray(nums) {
 module.exports = { specialArray };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  specialArray([3, 5]),
+  specialArray([0, 0]),
+  specialArray([0, 4, 3, 0, 4]),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  -1,
+  3
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return specialArray([1]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return specialArray([]);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/special-array-with-x-elements-x.md)
 
 **Hinglish:** Candidate x ke pehle >=x index dhoondho; n-index exactly x ho toh special. Koi match nahi -1.
@@ -313,6 +533,46 @@ function findTheDistanceValue(a, b, d) {
 
 module.exports = { findTheDistanceValue };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return findTheDistanceValue([4, 5, 8], [10, 9, 1, 8], 2);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findTheDistanceValue([1, 4, 2, 3], [-4, -3, 6, 10, 20, 30], 3);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findTheDistanceValue([], [1], 1);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/find-distance-value-between-two-arrays.md)
 
@@ -343,6 +603,49 @@ function minCostToMoveChips(pos) {
 module.exports = { minCostToMoveChips };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [minCostToMoveChips([1, 2, 3]), minCostToMoveChips([2, 2, 2, 3, 3])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minCostToMoveChips([1, 1000000000]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minCostToMoveChips([2]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/min-cost-move-chips-same-position.md)
 
 **Hinglish:** Two-unit moves free, parity change 1 cost. All chips one parity par, min(even,odd) cost.
@@ -366,6 +669,50 @@ function maximum69Number(n) {
 
 module.exports = { maximum69Number };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [maximum69Number(9669), maximum69Number(9996), maximum69Number(9999)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  9969,
+  9999,
+  9999
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maximum69Number(6);
+```
+
+**Expected JSON:**
+
+```json
+9
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maximum69Number(9);
+```
+
+**Expected JSON:**
+
+```json
+9
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/maximum-69-number-flip-one-digit.md)
 
@@ -397,6 +744,49 @@ function balancedStringSplit(s) {
 module.exports = { balancedStringSplit };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [balancedStringSplit('RLRRLLRLRL'), balancedStringSplit('RLRRRLLRLL')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  4,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return balancedStringSplit('LLLLRRRR');
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return balancedStringSplit('');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/split-balanced-l-r-strings.md)
 
 **Hinglish:** L +1 R -1 (or opposite) balance. Zero par complete balanced substring, split immediately maximum count.
@@ -426,6 +816,62 @@ function diStringMatch(s) {
 module.exports = { diStringMatch };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return diStringMatch('IDID');
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  4,
+  1,
+  3,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return diStringMatch('III');
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  1,
+  2,
+  3
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return diStringMatch('DDI');
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  2,
+  0,
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/reconstruct-permutation-from-i-d-pattern.md)
 
 **Hinglish:** Low=0, high=s.length. 'I' par low++, 'D' par high--. End final unused value append.
@@ -454,6 +900,61 @@ function maxSubsequenceK(nums, k) {
 
 module.exports = { maxSubsequenceK };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [maxSubsequenceK([2, 1, 3, 3], 2), maxSubsequenceK([-1, -2, 3, 4], 3)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    3,
+    3
+  ],
+  [
+    -1,
+    3,
+    4
+  ]
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maxSubsequenceK([3, 4, 3, 3], 2);
+```
+
+**Expected JSON:**
+
+```json
+[
+  3,
+  4
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maxSubsequenceK([5], 1);
+```
+
+**Expected JSON:**
+
+```json
+[
+  5
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/find-subsequence-of-length-k-with-largest-sum.md)
 
@@ -487,6 +988,61 @@ function sortByBits(arr) {
 module.exports = { sortByBits };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return sortByBits([0, 1, 2, 3, 4, 5, 6, 7, 8]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  0,
+  1,
+  2,
+  4,
+  8,
+  3,
+  5,
+  6,
+  7
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return sortByBits([1024, 512, 256, 128]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  128,
+  256,
+  512,
+  1024
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return sortByBits([]);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/sort-integers-by-number-of-1-bits.md)
 
 **Hinglish:** Popcount primary comparator, equal count par numeric ascending. Nonnegative integer bit domain.
@@ -515,6 +1071,65 @@ function relativeSortArray(a1, a2) {
 
 module.exports = { relativeSortArray };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return relativeSortArray([2, 3, 1, 3, 2, 4, 6, 7, 9, 2, 19], [2, 1, 4, 3, 9, 6]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  2,
+  2,
+  1,
+  4,
+  3,
+  3,
+  9,
+  6,
+  7,
+  19
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return relativeSortArray([28, 6, 22, 8, 44, 17], [22, 28, 8, 6]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  22,
+  28,
+  8,
+  6,
+  17,
+  44
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return relativeSortArray([], []);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/relative-sort-array-by-reference-order.md)
 
@@ -550,6 +1165,77 @@ function minimumAbsDifference(arr) {
 module.exports = { minimumAbsDifference };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return minimumAbsDifference([4, 2, 1, 3]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    2
+  ],
+  [
+    2,
+    3
+  ],
+  [
+    3,
+    4
+  ]
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minimumAbsDifference([1, 3, 6, 10, 15]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    3
+  ]
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minimumAbsDifference([3, 8, -10, 23, 19, -4, -14, 27]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    -14,
+    -10
+  ],
+  [
+    19,
+    23
+  ],
+  [
+    23,
+    27
+  ]
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/minimum-absolute-difference-pairs.md)
 
 **Hinglish:** Sorted nearest difference adjacent hi mil sakti hai. Gap min update aur equal gap pairs collect.
@@ -576,6 +1262,46 @@ function maxProductDifference(nums) {
 module.exports = { maxProductDifference };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return maxProductDifference([5, 6, 2, 7, 4]);
+```
+
+**Expected JSON:**
+
+```json
+34
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maxProductDifference([4, 2, 5, 9, 7, 4, 8]);
+```
+
+**Expected JSON:**
+
+```json
+64
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maxProductDifference([1, 2, 3, 4]);
+```
+
+**Expected JSON:**
+
+```json
+10
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/max-product-difference-between-two-pairs.md)
 
 **Hinglish:** Ascending array first two ka product aur last two largest product, difference max. Positive input domain.
@@ -600,6 +1326,52 @@ function averageEvenDiv3(nums) {
 
 module.exports = { averageEvenDiv3 };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  averageEvenDiv3([1, 3, 6, 10, 12, 15]),
+  averageEvenDiv3([1, 2, 4, 7, 10]),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  9,
+  0
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return averageEvenDiv3([6, 12, 18]);
+```
+
+**Expected JSON:**
+
+```json
+12
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return averageEvenDiv3([]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/average-value-of-even-numbers-divisible-by-3.md)
 
@@ -637,6 +1409,55 @@ function commonChars(words) {
 
 module.exports = { commonChars };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return commonChars(['bella', 'label', 'roller']);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "e",
+  "l",
+  "l"
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return commonChars(['cool', 'lock', 'cook']);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "c",
+  "o"
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return commonChars(['a']);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "a"
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/find-common-characters-across-all-words.md)
 
@@ -676,6 +1497,48 @@ function mostCommonWord(p, banned) {
 module.exports = { mostCommonWord };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return mostCommonWord('Bob hit a ball, the hit BALL flew far after it was hit.', [
+  'hit',
+]);
+```
+
+**Expected JSON:**
+
+```json
+"ball"
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return mostCommonWord('a.', []);
+```
+
+**Expected JSON:**
+
+```json
+"a"
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return mostCommonWord('Hi hi bye', ['hi']);
+```
+
+**Expected JSON:**
+
+```json
+"bye"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/most-common-non-banned-word.md)
 
 **Hinglish:** Paragraph lowercase aur word tokens extract karo. Banned Set mein words skip, remaining frequencies ka maximum choose.
@@ -704,6 +1567,52 @@ function findWordsRow(words) {
 module.exports = { findWordsRow };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return findWordsRow(['Hello', 'Alaska', 'Dad', 'Peace']);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "Alaska",
+  "Dad"
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findWordsRow(['omk']);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findWordsRow(['adsdf', 'sfd']);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "adsdf",
+  "sfd"
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/keyboard-row-single-row-words.md)
 
 **Hinglish:** QWERTY rows Sets; word ke saare lowercase letters same row mein hon toh original word retain.
@@ -730,6 +1639,46 @@ function reverseWordsChars(s) {
 
 module.exports = { reverseWordsChars };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return reverseWordsChars("Let's take MohitDecodes");
+```
+
+**Expected JSON:**
+
+```json
+"s'teL ekat sedoceDtihoM"
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return reverseWordsChars('Mr Ding');
+```
+
+**Expected JSON:**
+
+```json
+"rM gniD"
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return reverseWordsChars('a');
+```
+
+**Expected JSON:**
+
+```json
+"a"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/reverse-each-word-in-sentence-preserving-order.md)
 
@@ -765,6 +1714,49 @@ function dominantIndex(nums) {
 module.exports = { dominantIndex };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [dominantIndex([3, 6, 1, 0]), dominantIndex([1, 2, 3, 4])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  -1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return dominantIndex([1]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return dominantIndex([0, 0, 0, 1]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/dominant-index-twice-every-other.md)
 
 **Hinglish:** Largest value ka index track, other values 2*x se compare. Condition break toh -1, otherwise index.
@@ -789,6 +1781,50 @@ function thirdMax(nums) {
 
 module.exports = { thirdMax };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [thirdMax([3, 2, 1]), thirdMax([1, 2]), thirdMax([2, 2, 3, 1])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return thirdMax([5]);
+```
+
+**Expected JSON:**
+
+```json
+5
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return thirdMax([1, 1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/third-distinct-maximum-number.md)
 
@@ -820,6 +1856,46 @@ function findMaxConsecutiveOnes(nums) {
 module.exports = { findMaxConsecutiveOnes };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return findMaxConsecutiveOnes([1, 1, 0, 1, 1, 1]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findMaxConsecutiveOnes([0, 0]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findMaxConsecutiveOnes([1]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/max-consecutive-ones-streak.md)
 
 **Hinglish:** 1 par running count++, non-one par reset, largest count returned.
@@ -849,6 +1925,55 @@ function summaryRanges(nums) {
 
 module.exports = { summaryRanges };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return summaryRanges([0, 1, 2, 4, 5, 7]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "0->2",
+  "4->5",
+  "7"
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return summaryRanges([]);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return summaryRanges([0, 2, 3, 4, 6, 8, 9]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  "0",
+  "2->4",
+  "6",
+  "8->9"
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/summary-ranges-of-sorted-unique-ints.md)
 
@@ -890,6 +2015,46 @@ function countOccurrencesSorted(nums, target) {
 module.exports = { countOccurrencesSorted };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return countOccurrencesSorted([1, 2, 2, 2, 3, 4], 2);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return countOccurrencesSorted([1, 2, 3], 9);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return countOccurrencesSorted([], 1);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/binary-search-count-target-occurrences.md)
 
 **Hinglish:** First occurrence left search, last right search; both boundaries se count. Absent target zero.
@@ -920,6 +2085,49 @@ function integerBreak(n) {
 module.exports = { integerBreak };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [integerBreak(2), integerBreak(10)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  36
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return integerBreak(4);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return integerBreak(8);
+```
+
+**Expected JSON:**
+
+```json
+18
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/integer-break-maximum-product.md)
 
 **Hinglish:** Maximum product ke liye 3s prefer karo, remainder 4 ko 2+2 ke product jaisa rakho. n<=3 par n-1.
@@ -943,6 +2151,50 @@ function sameSign(a, b) {
 
 module.exports = { sameSign };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [sameSign(5, 10), sameSign(-3, -9), sameSign(-3, 9)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return sameSign(1, 1);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return sameSign(-1, 1);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/check-if-two-numbers-have-same-sign.md)
 
@@ -973,6 +2225,54 @@ function validMountainArray(a) {
 
 module.exports = { validMountainArray };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  validMountainArray([0, 3, 2, 1]),
+  validMountainArray([3, 5, 5]),
+  validMountainArray([2, 1]),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return validMountainArray([0, 2, 3, 4, 5, 2, 1, 0]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return validMountainArray([1, 2, 3]);
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/check-strict-mountain-array.md)
 
@@ -1010,6 +2310,55 @@ function equalPairs(g) {
 module.exports = { equalPairs };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return equalPairs([
+  [3, 2, 1],
+  [1, 7, 6],
+  [2, 7, 7],
+]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return equalPairs([
+  [3, 1, 2, 2],
+  [1, 4, 4, 5],
+  [2, 4, 2, 2],
+  [2, 4, 2, 2],
+]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return equalPairs([[5]]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/equal-row-and-column-pairs.md)
 
 **Hinglish:** Rows sequence keys count karo, har column sequence matching row frequency add. Order equality required.
@@ -1035,6 +2384,59 @@ function decodeXor(enc, first) {
 
 module.exports = { decodeXor };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return decodeXor([1, 2, 3], 1);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  0,
+  2,
+  1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return decodeXor([6, 2, 7, 3], 4);
+```
+
+**Expected JSON:**
+
+```json
+[
+  4,
+  2,
+  0,
+  7,
+  4
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return decodeXor([], 5);
+```
+
+**Expected JSON:**
+
+```json
+[
+  5
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/decode-xored-array.md)
 
@@ -1062,6 +2464,49 @@ function xorOperation(n, start) {
 module.exports = { xorOperation };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [xorOperation(5, 0), xorOperation(4, 3)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  8,
+  8
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return xorOperation(1, 7);
+```
+
+**Expected JSON:**
+
+```json
+7
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return xorOperation(10, 5);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/xor-operation-in-arithmetic-array.md)
 
 **Hinglish:** Sequence arithmetic formula se each value, running XOR acc starting zero. n items process.
@@ -1086,6 +2531,46 @@ function arithmeticTriplets(nums, diff) {
 
 module.exports = { arithmeticTriplets };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return arithmeticTriplets([0, 1, 4, 6, 7, 10], 3);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return arithmeticTriplets([4, 5, 6, 7, 8, 9], 2);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return arithmeticTriplets([1, 2], 1);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/number-of-arithmetic-triplets.md)
 
@@ -1115,6 +2600,51 @@ function twoOutOfThree(a, b, c) {
 module.exports = { twoOutOfThree };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return twoOutOfThree([1, 1, 3, 2], [2, 3], [3]).sort((x, y) => x - y);
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  3
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return twoOutOfThree([1, 2], [3, 4], [5, 6]);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return twoOutOfThree([1], [1], [2]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/numbers-present-in-at-least-two-arrays.md)
 
 **Hinglish:** Har array ke within duplicates ignore; cross-array membership count>=2 value output.
@@ -1140,6 +2670,49 @@ function areOccurrencesEqual(s) {
 
 module.exports = { areOccurrencesEqual };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [areOccurrencesEqual('abacbc'), areOccurrencesEqual('aaabb')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return areOccurrencesEqual('a');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return areOccurrencesEqual('');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/check-all-characters-have-equal-frequency.md)
 
@@ -1178,6 +2751,49 @@ function countBalls(low, high) {
 module.exports = { countBalls };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [countBalls(1, 10), countBalls(5, 15)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return countBalls(19, 28);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return countBalls(5, 5);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/find-box-with-maximum-count.md)
 
 **Hinglish:** Low..high each integer digits sum box ID. Frequency per box++ aur highest count track.
@@ -1213,6 +2829,52 @@ function nearestValidPoint(x, y, pts) {
 module.exports = { nearestValidPoint };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return nearestValidPoint(3, 4, [
+  [1, 2],
+  [3, 1],
+  [2, 4],
+  [2, 3],
+  [4, 4],
+]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return nearestValidPoint(3, 4, [[3, 4]]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return nearestValidPoint(3, 4, [[2, 3]]);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/find-nearest-valid-point-sharing-x-or-y.md)
 
 **Hinglish:** Same x ya same y wale point valid hain; Manhattan distance compare karo. Smallest distance ka pehla index, none par -1.
@@ -1242,6 +2904,54 @@ function arraySign(nums) {
 module.exports = { arraySign };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  arraySign([-1, -2, -3, -4, 3, 2, 1]),
+  arraySign([1, 5, 0, 2, -3]),
+  arraySign([-1, 1, -1, 1, -1]),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  0,
+  -1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return arraySign([5]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return arraySign([-5]);
+```
+
+**Expected JSON:**
+
+```json
+-1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/sign-of-the-product-of-an-array.md)
 
 **Hinglish:** Product calculate karne ki zarurat nahi; negative parity sign decide, zero whole product sign 0.
@@ -1269,6 +2979,46 @@ function averageSalary(sal) {
 module.exports = { averageSalary };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return averageSalary([4000, 3000, 1000, 2000]);
+```
+
+**Expected JSON:**
+
+```json
+2500
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return averageSalary([1000, 2000, 3000]);
+```
+
+**Expected JSON:**
+
+```json
+2000
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return averageSalary([10, 20, 30, 40]);
+```
+
+**Expected JSON:**
+
+```json
+25
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/average-salary-excluding-min-and-max.md)
 
 **Hinglish:** Total salary sum mein se minimum aur maximum subtract karo, baaki n-2 count se divide. At least 3 salary values required hain.
@@ -1295,6 +3045,49 @@ function canMakeAP(arr) {
 
 module.exports = { canMakeAP };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [canMakeAP([3, 5, 1]), canMakeAP([1, 2, 4])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return canMakeAP([1, 1, 1]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return canMakeAP([5, 10]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/can-form-arithmetic-progression.md)
 
@@ -1332,6 +3125,85 @@ function diagonalSort(mat) {
 module.exports = { diagonalSort };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return diagonalSort([
+  [3, 3, 1, 1],
+  [2, 2, 1, 2],
+  [1, 1, 1, 2],
+]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    1,
+    1,
+    1
+  ],
+  [
+    1,
+    2,
+    2,
+    2
+  ],
+  [
+    1,
+    2,
+    3,
+    3
+  ]
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return diagonalSort([[5]]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    5
+  ]
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return diagonalSort([
+  [2, 1],
+  [3, 1],
+]);
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    1,
+    1
+  ],
+  [
+    3,
+    2
+  ]
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/sort-matrix-diagonally.md)
 
 **Hinglish:** Same diagonal cells r-c key share karte hain. Har group numeric sort karo, phir respective positions mein write.
@@ -1362,6 +3234,46 @@ function maxIceCream(costs, coins) {
 
 module.exports = { maxIceCream };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return maxIceCream([1, 3, 2, 4, 1], 7);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maxIceCream([10, 6, 8, 7, 7, 8], 5);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maxIceCream([1, 6, 3, 1, 2, 5], 20);
+```
+
+**Expected JSON:**
+
+```json
+6
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/maximum-ice-cream-bars-with-coins.md)
 
@@ -1396,6 +3308,52 @@ function minSetSize(arr) {
 
 module.exports = { minSetSize };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  minSetSize([3, 3, 3, 3, 5, 5, 5, 2, 2, 7]),
+  minSetSize([7, 7, 7, 7, 7, 7]),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minSetSize([1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minSetSize([1, 9, 2, 8]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/reduce-array-size-to-the-half.md)
 
@@ -1433,6 +3391,54 @@ function partitionLabels(s) {
 module.exports = { partitionLabels };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return partitionLabels('ababcbacadefegdehijhklij');
+```
+
+**Expected JSON:**
+
+```json
+[
+  9,
+  7,
+  8
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return partitionLabels('eccbbbbdec');
+```
+
+**Expected JSON:**
+
+```json
+[
+  10
+]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return partitionLabels('a');
+```
+
+**Expected JSON:**
+
+```json
+[
+  1
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/partition-string-into-disjoint-label-chunks.md)
 
 **Hinglish:** Each character ka last index map. Current end=max(end,last[char]); i===end par partition finish.
@@ -1465,6 +3471,54 @@ function numRescueBoats(people, limit) {
 
 module.exports = { numRescueBoats };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  numRescueBoats([1, 2], 3),
+  numRescueBoats([3, 2, 2, 1], 3),
+  numRescueBoats([3, 5, 3, 4], 5),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  3,
+  4
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return numRescueBoats([2], 3);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return numRescueBoats([2, 2, 2], 4);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/boats-to-save-people-weight-limit.md)
 
@@ -1499,6 +3553,54 @@ function removeKdigits(num, k) {
 module.exports = { removeKdigits };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  removeKdigits('1432219', 3),
+  removeKdigits('10200', 1),
+  removeKdigits('10', 2),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  "1219",
+  "200",
+  "0"
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return removeKdigits('9', 1);
+```
+
+**Expected JSON:**
+
+```json
+"0"
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return removeKdigits('112', 1);
+```
+
+**Expected JSON:**
+
+```json
+"11"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/remove-k-digits-to-minimize-number.md)
 
 **Hinglish:** Small incoming digit ke liye larger top pop with k budget. Leftover k tail remove, leading zeros strip.
@@ -1531,6 +3633,54 @@ function scoreOfParentheses(s) {
 module.exports = { scoreOfParentheses };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  scoreOfParentheses('()'),
+  scoreOfParentheses('(())'),
+  scoreOfParentheses('(()(()))'),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2,
+  6
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return scoreOfParentheses('()()');
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return scoreOfParentheses('((()))');
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/score-of-balanced-parentheses.md)
 
 **Hinglish:** () ka score 1 hai, adjacent pair scores add hote hain; nesting (A) score double karti hai. Balanced input assumption.
@@ -1561,6 +3711,54 @@ function minAddToMakeValid(s) {
 
 module.exports = { minAddToMakeValid };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  minAddToMakeValid('())'),
+  minAddToMakeValid('((('),
+  minAddToMakeValid('()'),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  3,
+  0
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minAddToMakeValid('()))((');
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minAddToMakeValid('');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/minimum-additions-to-make-parentheses-valid.md)
 
@@ -1595,6 +3793,49 @@ function isValidAbc(s) {
 module.exports = { isValidAbc };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [isValidAbc('aabcbc'), isValidAbc('abccba')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isValidAbc('abcabcababcc');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isValidAbc('ab');
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/check-string-valid-by-inserting-abc.md)
 
 **Hinglish:** Repeated 'abc' patterns nesting se bhi emerge ho sakte hain; stack last three abc detect karke pop. Empty means valid.
@@ -1621,6 +3862,50 @@ function myAtoi(s) {
 
 module.exports = { myAtoi };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [myAtoi('   -42'), myAtoi('4193 with words'), myAtoi('words 987')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  -42,
+  4193,
+  0
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return myAtoi('-91283472332');
+```
+
+**Expected JSON:**
+
+```json
+-2147483648
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return myAtoi('');
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/string-to-integer-myatoi.md)
 
@@ -1655,6 +3940,49 @@ function multiplyStrings(a, b) {
 module.exports = { multiplyStrings };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [multiplyStrings('2', '3'), multiplyStrings('123', '456')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  "6",
+  "56088"
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return multiplyStrings('0', '999');
+```
+
+**Expected JSON:**
+
+```json
+"0"
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return multiplyStrings('99', '99');
+```
+
+**Expected JSON:**
+
+```json
+"9801"
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/multiply-two-non-negative-numeric-strings.md)
 
 **Hinglish:** Long multiplication har digit pair contribution positions i+j ke aas-paas add. Carry normalize aur zero formatting.
@@ -1681,6 +4009,49 @@ function largestPerimeter(nums) {
 
 module.exports = { largestPerimeter };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [largestPerimeter([2, 1, 2]), largestPerimeter([1, 2, 1, 10])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  5,
+  0
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return largestPerimeter([3, 6, 2, 3]);
+```
+
+**Expected JSON:**
+
+```json
+8
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return largestPerimeter([1, 1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/largest-perimeter-triangle.md)
 
@@ -1714,6 +4085,49 @@ function findPairs(nums, k) {
 
 module.exports = { findPairs };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [findPairs([3, 1, 4, 1, 5], 2), findPairs([1, 3, 1, 5, 4], 0)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findPairs([1, 2, 3, 4, 5], 1);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findPairs([1], 0);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/k-diff-unique-pairs-in-array.md)
 
@@ -1749,6 +4163,46 @@ function subarraysDivByK(nums, k) {
 module.exports = { subarraysDivByK };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return subarraysDivByK([4, 5, 0, -2, -3, 1], 5);
+```
+
+**Expected JSON:**
+
+```json
+7
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return subarraysDivByK([5], 9);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return subarraysDivByK([0, 0], 2);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/subarray-sums-divisible-by-k.md)
 
 **Hinglish:** Prefix remainder k ke saath normalize karo, including negative sum. Pehle same remainder ki frequency add; initial zero remainder count 1.
@@ -1780,6 +4234,49 @@ function findMaxLengthBinary(nums) {
 
 module.exports = { findMaxLengthBinary };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [findMaxLengthBinary([0, 1]), findMaxLengthBinary([0, 1, 0])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findMaxLengthBinary([0, 0, 1, 0, 0, 0, 1, 1]);
+```
+
+**Expected JSON:**
+
+```json
+6
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findMaxLengthBinary([1]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/max-length-equal-0s-and-1s-subarray.md)
 
@@ -1816,6 +4313,58 @@ function findAnagrams(s, p) {
 module.exports = { findAnagrams };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [findAnagrams('cbaebabacd', 'abc'), findAnagrams('abab', 'ab')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  [
+    0,
+    6
+  ],
+  [
+    0,
+    1,
+    2
+  ]
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return findAnagrams('a', 'ab');
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return findAnagrams('abc', 'abc');
+```
+
+**Expected JSON:**
+
+```json
+[
+  0
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/find-all-anagram-start-indices-in-string.md)
 
 **Hinglish:** Pattern length jitni window. Incoming count add/outgoing remove, counts equal par starting index collect.
@@ -1850,6 +4399,49 @@ function checkInclusion(s1, s2) {
 module.exports = { checkInclusion };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [checkInclusion('ab', 'eidbaooo'), checkInclusion('ab', 'eidboaoo')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return checkInclusion('adc', 'dcda');
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return checkInclusion('ab', 'a');
+```
+
+**Expected JSON:**
+
+```json
+false
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/permutation-in-string-sliding-window.md)
 
 **Hinglish:** Permutation contiguous substring ke letter counts same hote hain. Fixed-size window match milte hi true.
@@ -1877,6 +4469,68 @@ function checkStraightLine(c) {
 
 module.exports = { checkStraightLine };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  checkStraightLine([
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 5],
+  ]),
+  checkStraightLine([
+    [1, 1],
+    [2, 2],
+    [3, 4],
+  ]),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return checkStraightLine([
+  [0, 0],
+  [0, 1],
+  [0, -1],
+]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return checkStraightLine([
+  [1, 2],
+  [2, 5],
+]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/check-straight-line-through-coordinates.md)
 
@@ -1914,6 +4568,49 @@ function longestMountain(a) {
 module.exports = { longestMountain };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [longestMountain([2, 1, 4, 7, 3, 2, 5]), longestMountain([2, 2, 2])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  5,
+  0
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return longestMountain([0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0]);
+```
+
+**Expected JSON:**
+
+```json
+11
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return longestMountain([1, 2]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/longest-mountain-subarray-length.md)
 
 **Hinglish:** Peak ke around left uphill/right downhill length; dono nonempty valid. Max contiguous mountain length.
@@ -1942,6 +4639,52 @@ function deleteGreatestValue(grid) {
 module.exports = { deleteGreatestValue };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return deleteGreatestValue([
+  [1, 2, 4],
+  [3, 3, 1],
+]);
+```
+
+**Expected JSON:**
+
+```json
+8
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return deleteGreatestValue([[10]]);
+```
+
+**Expected JSON:**
+
+```json
+10
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return deleteGreatestValue([
+  [1, 2],
+  [2, 1],
+]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/maximum-nesting-number-grid-row-max.md)
 
 **Hinglish:** Har row ka greatest remove hota rehta hai. Rows sort karke aligned column maxima sum same score; original grid copy.
@@ -1968,6 +4711,46 @@ function minimumTotalTriangle(tri) {
 
 module.exports = { minimumTotalTriangle };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return minimumTotalTriangle([[2], [3, 4], [6, 5, 7], [4, 1, 8, 3]]);
+```
+
+**Expected JSON:**
+
+```json
+11
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return minimumTotalTriangle([[-10]]);
+```
+
+**Expected JSON:**
+
+```json
+-10
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return minimumTotalTriangle([[1], [2, 3]]);
+```
+
+**Expected JSON:**
+
+```json
+3
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/triangle-minimum-path-sum.md)
 
@@ -2001,6 +4784,53 @@ function uniquePathsWithObstacles(g) {
 
 module.exports = { uniquePathsWithObstacles };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return uniquePathsWithObstacles([
+  [0, 0, 0],
+  [0, 1, 0],
+  [0, 0, 0],
+]);
+```
+
+**Expected JSON:**
+
+```json
+2
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return uniquePathsWithObstacles([
+  [0, 1],
+  [0, 0],
+]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return uniquePathsWithObstacles([[1]]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/unique-paths-ii-with-obstacles.md)
 
@@ -2037,6 +4867,49 @@ function nthUglyNumber(n) {
 
 module.exports = { nthUglyNumber };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [nthUglyNumber(10), nthUglyNumber(1)];
+```
+
+**Expected JSON:**
+
+```json
+[
+  12,
+  1
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return nthUglyNumber(7);
+```
+
+**Expected JSON:**
+
+```json
+8
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return nthUglyNumber(15);
+```
+
+**Expected JSON:**
+
+```json
+24
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/find-nth-ugly-number-factors-2-3-5.md)
 
@@ -2075,6 +4948,54 @@ function maximalSquare(m) {
 module.exports = { maximalSquare };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return maximalSquare([
+  ['1', '0', '1', '0', '0'],
+  ['1', '0', '1', '1', '1'],
+  ['1', '1', '1', '1', '1'],
+  ['1', '0', '0', '1', '0'],
+]);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return maximalSquare([['0']]);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return maximalSquare([
+  ['1', '1'],
+  ['1', '1'],
+]);
+```
+
+**Expected JSON:**
+
+```json
+4
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/maximal-square-of-1s-area-in-binary-matrix.md)
 
 **Hinglish:** 1 cell par min(upper,left,diagonal)+1 side length, zero resets. Max side squared area.
@@ -2107,6 +5028,49 @@ function longestPalindromeSubseq(s) {
 
 module.exports = { longestPalindromeSubseq };
 ```
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [longestPalindromeSubseq('bbbab'), longestPalindromeSubseq('cbbd')];
+```
+
+**Expected JSON:**
+
+```json
+[
+  4,
+  2
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return longestPalindromeSubseq('a');
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return longestPalindromeSubseq('abcd');
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/longest-palindromic-subsequence-length.md)
 
@@ -2149,6 +5113,60 @@ function letterCombinations(digits) {
 module.exports = { letterCombinations };
 ```
 
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return letterCombinations('23');
+```
+
+**Expected JSON:**
+
+```json
+[
+  "ad",
+  "ae",
+  "af",
+  "bd",
+  "be",
+  "bf",
+  "cd",
+  "ce",
+  "cf"
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return letterCombinations('');
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return letterCombinations('2');
+```
+
+**Expected JSON:**
+
+```json
+[
+  "a",
+  "b",
+  "c"
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/letter-combinations-of-a-phone-number.md)
 
 **Hinglish:** Digit->letters mapping. Har position available char choose, next recurse; all digits processed par string save.
@@ -2175,6 +5193,53 @@ function coinWays(amount, coins) {
 
 module.exports = { coinWays };
 ```
+
+**Contract constraints:**
+
+- Handle empty and boundary inputs cleanly
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [coinWays(5, [1, 2, 5]), coinWays(3, [2])];
+```
+
+**Expected JSON:**
+
+```json
+[
+  4,
+  0
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return coinWays(0, [1]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return coinWays(10, [10]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/coin-change-ii-number-of-combinations.md)
 
@@ -2210,6 +5275,64 @@ function countComponents(n, edges) {
 
 module.exports = { countComponents };
 ```
+
+**Contract constraints:**
+
+- Handle empty and boundary inputs cleanly
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  countComponents(5, [
+    [0, 1],
+    [1, 2],
+    [3, 4],
+  ]),
+  countComponents(4, []),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  2,
+  4
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return countComponents(3, [
+  [0, 1],
+  [1, 2],
+  [0, 2],
+]);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return countComponents(1, []);
+```
+
+**Expected JSON:**
+
+```json
+1
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/count-connected-components-in-undirected-graph.md)
 
@@ -2252,6 +5375,66 @@ function isBipartite(adj) {
 module.exports = { isBipartite };
 ```
 
+**Contract constraints:**
+
+- Handle empty and boundary inputs cleanly
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return [
+  isBipartite([
+    [1, 3],
+    [0, 2],
+    [1, 3],
+    [0, 2],
+  ]),
+  isBipartite([
+    [1, 2, 3],
+    [0, 2],
+    [0, 1, 3],
+    [0, 2],
+  ]),
+];
+```
+
+**Expected JSON:**
+
+```json
+[
+  true,
+  false
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return isBipartite([[]]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return isBipartite([[1], [0]]);
+```
+
+**Expected JSON:**
+
+```json
+true
+```
+
+The case bodies execute against the sample solution in the automated test suite.
+
 [Problem, starter and full fixture contract](../../../exercises/problems/check-if-undirected-graph-is-bipartite.md)
 
 **Hinglish:** Graph ko 0/1 colors alternately assign karo. Already colored neighbor same color ho toh odd-cycle conflict, bipartite nahi.
@@ -2276,6 +5459,50 @@ function sumTreeVals(root) {
 
 module.exports = { sumTreeVals };
 ```
+
+**Contract constraints:**
+
+- Handle empty and boundary inputs cleanly
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return sumTreeVals({ val: 1, left: { val: 2 }, right: { val: 3 } });
+```
+
+**Expected JSON:**
+
+```json
+6
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return sumTreeVals(null);
+```
+
+**Expected JSON:**
+
+```json
+0
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return sumTreeVals({ val: -5 });
+```
+
+**Expected JSON:**
+
+```json
+-5
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/sum-all-node-values-in-binary-tree.md)
 
@@ -2312,6 +5539,61 @@ function rightSideView(root) {
 
 module.exports = { rightSideView };
 ```
+
+**Contract constraints:**
+
+- Handle empty and boundary inputs cleanly
+
+**Worked test cases (actual verified input and result)**
+
+**Case 1 — Standard example case**
+
+```js
+return rightSideView({
+  val: 1,
+  left: { val: 2, right: { val: 5 } },
+  right: { val: 3, right: { val: 4 } },
+});
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  3,
+  4
+]
+```
+
+**Case 2 — Alternate test case**
+
+```js
+return rightSideView(null);
+```
+
+**Expected JSON:**
+
+```json
+[]
+```
+
+**Case 3 — Edge/boundary case**
+
+```js
+return rightSideView({ val: 1, left: { val: 2 } });
+```
+
+**Expected JSON:**
+
+```json
+[
+  1,
+  2
+]
+```
+
+The case bodies execute against the sample solution in the automated test suite.
 
 [Problem, starter and full fixture contract](../../../exercises/problems/binary-tree-right-side-view.md)
 
