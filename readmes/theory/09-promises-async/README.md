@@ -2,6 +2,15 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/09-promises-async.md)
 
+## Quick comparison cheat sheet
+
+| Combinator | Resolves When | Rejects When | Return Shape |
+|---|---|---|---|
+| `Promise.all` | All fulfill | First rejection | Array of values |
+| `Promise.allSettled` | All settle | Never | Array of `{status, value/reason}` |
+| `Promise.race` | First settles | First settles (if rejected) | First outcome |
+| `Promise.any` | First fulfills | All reject (`AggregateError`) | First fulfilled value |
+
 ## Questions
 
 - [Q189 · What three states does a promise have?](#q189)
@@ -68,10 +77,13 @@ Level: Beginner
 
 **Concept diagram**
 
-```text
-pending --fulfill(value)--> fulfilled(value)
-        \--reject(reason)--> rejected(reason)
-fulfilled/rejected are settled; subsequent attempts cannot change outcome.
+```mermaid
+stateDiagram-v2
+  [*] --> Pending
+  Pending --> Fulfilled: resolve(value)
+  Pending --> Rejected: reject(reason)
+  Fulfilled --> [*]: immutable settled
+  Rejected --> [*]: immutable settled
 ```
 
 **Hinglish:** Promise pending, fulfilled ya rejected state mein hota hai. Fulfilled/rejected collectively settled hain aur settlement once happens.

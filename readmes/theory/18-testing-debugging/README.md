@@ -54,6 +54,15 @@ Level: Beginner
 
 **Why it matters / practical detail:** A unit test exercises a small behavior in isolation, for example a pure discount calculation with fixed inputs. Mock only the dependencies needed to keep the contract independent.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Arrange (Setup & Mocks)"] --> B["Act (Invoke Unit)"]
+  B --> C["Assert (Verify Output & Contracts)"]
+  C --> D["Teardown (Restore Timers / Spies)"]
+```
+
 **Hinglish:** Unit test small function/component behavior isolated check karta hai, predictable inputs aur assertions ke saath. External dependencies controlled rakho.
 
 **Example se samjho:** Unit test small isolated behavior check karta hai, jaise pure calculation fixed input. Sirf necessary dependencies mock karo, implementation details par overfit na karo.

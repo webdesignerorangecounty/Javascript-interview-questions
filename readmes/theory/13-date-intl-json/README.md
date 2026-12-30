@@ -48,6 +48,15 @@ Level: Intermediate
 
 **Why it matters / practical detail:** Date stores an epoch-millisecond time value rather than a time-zone identity. Local and UTC getters interpret that instant differently; preserve the intended calendar context separately.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Date(ms since 1970-01-01 UTC)"] --> B["Internal UTC Epoch Number"]
+  B --> C["toISOString() -> UTC"]
+  B --> D["toLocaleString() / Intl -> Local TZ"]
+```
+
 **Illustration:** JSON date conversion
 
 ```js

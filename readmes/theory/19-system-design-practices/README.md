@@ -56,6 +56,16 @@ Level: Intermediate
 
 **Why it matters / practical detail:** Explicit transitions distinguish pending, success, error and cancelled states. Loosely related booleans can accidentally represent contradictory UI states.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Idle State"] -- "SUBMIT" --> B["Loading State"]
+  B -- "SUCCESS" --> C["Resolved State"]
+  B -- "ERROR" --> D["Error State"]
+  D -- "RETRY" --> B
+```
+
 **Hinglish:** Explicit states/events impossible combinations reduce karte hain aur transition tests easy banate hain. Loading/success/error/canceled flows clear rakho.
 
 **Example se samjho:** Pending/success/error/cancelled states explicit rakho. Multiple loose booleans contradictory state represent kar sakte hain.

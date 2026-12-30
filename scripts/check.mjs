@@ -88,7 +88,7 @@ for(const [i,t] of exercises.entries()){
 for(const file of checkedChapterFiles) assert.ok(Buffer.byteLength(read(file),'utf8')<500*1024,file+' exceeds GitHub display cap');
 assert.equal(chapterTheoryCodeCount,Object.keys(sampleIds).length);
 assert.equal(chapterCodingCount,exercises.length);
-assert.equal(chapterDiagramCount,5);
+assert.equal(chapterDiagramCount,21);
 const groups=readmeGroups(theoryReadme,outputReadme,exercises,label), same=blocks(groups), readme=read('README.md');
 assert.ok(readme.includes(same.index)&&readme.includes(same.answers),'README navigation drift: run npm run build');
 verify(readme,groups);

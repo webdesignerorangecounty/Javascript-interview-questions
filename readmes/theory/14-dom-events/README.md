@@ -2,6 +2,13 @@
 
 [All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/14-dom-events.md)
 
+## Quick comparison cheat sheet
+
+| Pattern | Trigger Frequency | Typical Use Case |
+|---|---|---|
+| Debounce | After `N` ms of inactivity | Search autocomplete, resize end |
+| Throttle | At most once every `N` ms | Scroll progress, drag, analytics |
+
 ## Questions
 
 - [Q280 · What is the Document Object Model?](#q280)
@@ -73,6 +80,15 @@ Level: Beginner
 **English:** A tree-oriented API representing a document's nodes and related properties. JavaScript can traverse and modify that tree; DOM is a web platform API, not core ECMAScript.
 
 **Why it matters / practical detail:** The DOM models document structure as nodes accessible to browser APIs. Modifying a node can affect the rendered page, unlike changing a plain JavaScript object not connected to document rendering.
+
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["Event Capture Phase (Window -> Target)"] --> B["Target Phase (e.target)"]
+  B --> C["Bubble Phase (Target -> Window)"]
+  C --> D["Event Delegation on Parent Container"]
+```
 
 **Hinglish:** DOM web document ko node tree ki tarah represent karta hai, jise APIs se read, traverse aur modify kar sakte ho.
 

@@ -2,6 +2,13 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Pattern | Trigger Frequency | Typical Use Case |
+|---|---|---|
+| Debounce | After `N` ms of inactivity | Search autocomplete, resize end |
+| Throttle | At most once every `N` ms | Scroll progress, drag, analytics |
+
 - [Q280 · What is the Document Object Model?](#q280)
 - [Q281 · How do querySelector and querySelectorAll differ?](#q281)
 - [Q282 · What distinguishes a live HTMLCollection from a static NodeList?](#q282)

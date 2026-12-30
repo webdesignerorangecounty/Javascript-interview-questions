@@ -2,6 +2,14 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Feature | ES Modules (`import`) | CommonJS (`require`) |
+|---|---|---|
+| Loading | Static / Async | Synchronous / Dynamic |
+| Bindings | Live read-only | Value copy at load |
+| Top-level `await` | Supported | Not supported |
+
 - [Q232 · What does an ECMAScript module provide?](#q232)
 - [Q233 · What distinguishes a named export from a default export?](#q233)
 - [Q234 · When is dynamic import appropriate?](#q234)

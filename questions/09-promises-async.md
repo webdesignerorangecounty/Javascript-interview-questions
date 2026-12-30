@@ -2,6 +2,15 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Combinator | Resolves When | Rejects When | Return Shape |
+|---|---|---|---|
+| `Promise.all` | All fulfill | First rejection | Array of values |
+| `Promise.allSettled` | All settle | Never | Array of `{status, value/reason}` |
+| `Promise.race` | First settles | First settles (if rejected) | First outcome |
+| `Promise.any` | First fulfills | All reject (`AggregateError`) | First fulfilled value |
+
 - [Q189 · What three states does a promise have?](#q189)
 - [Q190 · What does it mean for a promise to be resolved but still pending?](#q190)
 - [Q191 · Does calling the Promise constructor defer its executor?](#q191)

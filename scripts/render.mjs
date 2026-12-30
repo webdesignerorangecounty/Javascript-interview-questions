@@ -28,9 +28,22 @@ function relatedExample(r){
  return '\n\n**Runnable illustration — '+e.title+'**\n\n'+code+'js\n'+e.body+'\n'+code+'\n\n**Expected JSON:**\n\n'+code+'json\n'+e.expected+'\n'+code+'\n\n[Trace and bilingual reasoning](../output-prediction/README.md#'+e.id.toLowerCase()+')';
 }
 const counts=Object.fromEntries(['Beginner','Intermediate','Advanced'].map(level=>[level,concepts.filter(c=>c.level===level).length+outputs.filter(c=>c.level===level).length]));
+const chapterTables={
+ '01-language-fundamentals':'| Keyword | Scope | Hoisted | Reassign | Redeclare | TDZ |\n|---|---|---|---|---|---|\n| `var` | Function / Global | Yes (`undefined`) | Yes | Yes | No |\n| `let` | Block | Yes (uninitialized) | Yes | No | Yes |\n| `const` | Block | Yes (uninitialized) | No (binding) | No | Yes |',
+ '02-type-conversion':'| Operator | Coercion | `NaN === NaN` | `+0 === -0` | Best Use |\n|---|---|---|---|---|\n| `==` | Yes (Abstract) | `false` | `true` | Rarely (`x == null`) |\n| `===` | No (Strict) | `false` | `true` | Default comparisons |\n| `Object.is` | No | `true` | `false` | Exact value identity |',
+ '03-functions-closures':'| Method | Invocation | `this` Binding | Arguments |\n|---|---|---|---|\n| `fn.call(ctx, a, b)` | Immediate | `ctx` | Comma-separated |\n| `fn.apply(ctx, [a, b])` | Immediate | `ctx` | Array / Array-like |\n| `fn.bind(ctx, a)` | Returns new fn | Locked to `ctx` | Partially applied |',
+ '04-objects-prototypes':'| Feature | Shallow Copy (`{...o}`) | `structuredClone(o)` | `JSON.parse(JSON.stringify(o))` |\n|---|---|---|---|\n| Nested objects | Shared reference | Deep cloned | Deep cloned |\n| `Date` / `Map` / `Set` | Reference | Preserved | Lost / stringified |\n| Cyclic refs | Works | Supported | Throws TypeError |',
+ '06-arrays-collections':'| Structure | Key Types | Ordered | Size Check | GC Behavior |\n|---|---|---|---|---|\n| `Object` | String / Symbol | Mostly | `Object.keys(o).length` | Strong refs |\n| `Map` | Any value | Insertion order | `map.size` | Strong refs |\n| `WeakMap` | Objects / Symbols | Not iterable | None | Weakly held keys |',
+ '09-promises-async':'| Combinator | Resolves When | Rejects When | Return Shape |\n|---|---|---|---|\n| `Promise.all` | All fulfill | First rejection | Array of values |\n| `Promise.allSettled` | All settle | Never | Array of `{status, value/reason}` |\n| `Promise.race` | First settles | First settles (if rejected) | First outcome |\n| `Promise.any` | First fulfills | All reject (`AggregateError`) | First fulfilled value |',
+ '10-event-loop-concurrency':'| Queue | Priority | Examples |\n|---|---|---|\n| Call Stack | Immediate (Run-to-completion) | Sync function frames |\n| Microtask Queue | Drains completely after each task | `Promise.then`, `queueMicrotask`, `MutationObserver` |\n| Macrotask Queue | One task per loop tick | `setTimeout`, `setInterval`, I/O, UI events |',
+ '11-modules-build-tooling':'| Feature | ES Modules (`import`) | CommonJS (`require`) |\n|---|---|---|\n| Loading | Static / Async | Synchronous / Dynamic |\n| Bindings | Live read-only | Value copy at load |\n| Top-level `await` | Supported | Not supported |',
+ '14-dom-events':'| Pattern | Trigger Frequency | Typical Use Case |\n|---|---|---|\n| Debounce | After `N` ms of inactivity | Search autocomplete, resize end |\n| Throttle | At most once every `N` ms | Scroll progress, drag, analytics |',
+ '15-network-browser-storage':'| Storage | Capacity | Lifetime | Sent on HTTP Requests? |\n|---|---|---|---|\n| `localStorage` | ~5–10 MB | Persists across restarts | No |\n| `sessionStorage` | ~5 MB | Current tab session | No |\n| `Cookie` | ~4 KB | `Expires` / `Max-Age` | Yes (matching domain/path) |\n| `IndexedDB` | Large (GBs) | Persistent | No |'
+};
+const chapterNote=t=>chapterTables[t]?'\n\n### Quick comparison cheat sheet\n\n'+chapterTables[t]:'';
 for(const topic of topics){
  const rows=concepts.filter(r=>r.topic===topic);
- const intro='Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).';
+ const intro='Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).'+chapterNote(topic);
  const toc=rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')').join('\n');
  const body=rows.map(r=>'## '+r.id+'\n\n**'+r.q+'**\n\nLevel: '+r.level+'\n\n<details><summary>Interview answer</summary>\n\n'+expandedBilingual(r.answer,r.hinglish,relatedExample(r),r.deepDive)+'\n\n</details>\n\n[Back to chapter](#'+topic.replace(/^\d+-/,'')+') · [All topics](../README.md#interview-theory)').join('\n\n---\n\n');
  write('questions/'+topic+'.md','# '+label(topic)+'\n\n'+intro+'\n\n'+toc+'\n\n'+body);
@@ -56,7 +69,7 @@ const total=concepts.length+outputs.length+tasks.length;
 for(const topic of topics){
  const rows=concepts.filter(r=>r.topic===topic);
  const title=label(topic);
- const doc=['# '+title,'[All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/'+topic+'.md)','## Questions',...rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')'),'## Answers',...rows.flatMap(r=>['### '+r.id,'**'+r.q+'**','Level: '+r.level,expandedBilingual(r.answer,r.hinglish,theoryExample(r,outputs),r.deepDive)])].join('\n\n');
+ const doc=['# '+title,'[All questions](../../../README.md#question-index) · [Original detailed chapter](../../../questions/'+topic+'.md)',...(chapterTables[topic]?['## Quick comparison cheat sheet',chapterTables[topic]]:[]),'## Questions',...rows.map(r=>'- ['+r.id+' · '+r.q+'](#'+r.id.toLowerCase()+')'),'## Answers',...rows.flatMap(r=>['### '+r.id,'**'+r.q+'**','Level: '+r.level,expandedBilingual(r.answer,r.hinglish,theoryExample(r,outputs),r.deepDive)])].join('\n\n');
  write(theoryChapter(topic),doc);
 }
 for(let start=0;start<tasks.length;start+=100){
@@ -73,12 +86,20 @@ const readme=`# JavaScript Interview Questions & Coding Practice — 2027 Editio
 
 <p align="center">
   <strong>Mohit Decodes · Free Coding for All</strong><br>
-  Beginner to Advanced · JavaScript · Browser APIs · Async · DSA
+  Beginner to Advanced · JavaScript · ES2026 · Browser APIs · Async · DSA · Coding Exercises
 </p>
+
+[![Stars](https://img.shields.io/github/stars/mohitdjcet/Javascript-interview-questions?style=flat-square&color=f7df1e)](https://github.com/mohitdjcet/Javascript-interview-questions/stargazers)
+[![Questions](https://img.shields.io/badge/Interview%20Q%26A-${total}-2563eb?style=flat-square)](#question-index)
+[![Diagrams](https://img.shields.io/badge/Mermaid%20Diagrams-21-0d9488?style=flat-square)](#interview-theory)
+[![Coding Labs](https://img.shields.io/badge/Tested%20Exercises-${tasks.length}-7c3aed?style=flat-square)](exercises/README.md)
+[![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY%204.0-16a34a?style=flat-square)](LICENSE.md)
 
 [![Mohit Decodes YouTube channel](assets/mohit-decodes-youtube-banner.jpg)](https://www.youtube.com/@MohitDecodes)
 
-**${total.toLocaleString('en-US')} interview preparation items**: ${concepts.length} original theory answers + ${outputs.length} executable output-prediction questions + ${tasks.length} selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
+> ⭐ **Star this repository** if it helps your frontend or full-stack interview preparation!
+
+**${total.toLocaleString('en-US')} interview preparation items**: ${concepts.length} original theory answers + ${outputs.length} executable output-prediction questions + ${tasks.length} selected, tested coding exercises + **21 Mermaid architecture diagrams** + comparison cheat sheets.
 
 Every English question includes English reasoning, relevant code/output, then Roman-script Hinglish. Educational interview preparation; no employer question claims.
 
@@ -93,13 +114,20 @@ Every English question includes English reasoning, relevant code/output, then Ro
 - [Coverage, provenance and limitations](SOURCES.md)
 - [Contribute a correction or original example](CONTRIBUTING.md) · [Good first issues](https://github.com/mohitdjcet/Javascript-interview-questions/labels/good%20first%20issue)
 
-## More Mohit Decodes interview guides
+## Complete Mohit Decodes Interview & Live Projects Ecosystem
 
-[React](https://github.com/mohitdjcet/reactjs-Interview-questions) · [Node.js](https://github.com/mohitdjcet/nodejs-Interview-questions) · [Java](https://github.com/mohitdjcet/java-interview-question) · [Python](https://github.com/mohitdjcet/python-interview-question) · [Angular](https://github.com/mohitdjcet/angular-interview-questions)
+| Interview Q&A Guides | Live Interactive Projects (GitHub Pages) |
+|---|---|
+| [JavaScript (1,043 Q&A)](https://github.com/mohitdjcet/Javascript-interview-questions) | [500 JavaScript Projects](https://mohitdjcet.github.io/500-javascript-projects/) |
+| [React 19 (600 Q&A)](https://github.com/mohitdjcet/reactjs-Interview-questions) | [500 React Projects](https://mohitdjcet.github.io/500-react-projects/) |
+| [React Native (550+ Q&A)](https://github.com/mohitdjcet/react-native-interview-questions) | [500 React Native Projects](https://mohitdjcet.github.io/500-react-native-projects/) |
+| [Node.js (575 Q&A)](https://github.com/mohitdjcet/nodejs-Interview-questions) | [500 Python Projects](https://mohitdjcet.github.io/500-python-projects/) |
+| [Python (572 Q&A)](https://github.com/mohitdjcet/python-interview-question) | [500 Angular Projects](https://mohitdjcet.github.io/500-angular-projects/) |
+| [Java 25/27 (650 Q&A)](https://github.com/mohitdjcet/java-interview-question) | [Angular 22 (525 Q&A)](https://github.com/mohitdjcet/angular-interview-questions) |
 
 ## Interview theory
 
-Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, ${outputs.length} output snippets, ${Object.keys(sampleIds).length} tested theory illustrations, five concept diagrams and ${inlineCodingSet(tasks).size} complete coding solutions are inline here. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
+Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, ${outputs.length} output snippets, ${Object.keys(sampleIds).length} tested theory illustrations, **21 interactive Mermaid diagrams** and ${inlineCodingSet(tasks).size} complete coding solutions inline. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
 
 | Chapter | Questions |
 |---|---:|

@@ -2,6 +2,15 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Storage | Capacity | Lifetime | Sent on HTTP Requests? |
+|---|---|---|---|
+| `localStorage` | ~5–10 MB | Persists across restarts | No |
+| `sessionStorage` | ~5 MB | Current tab session | No |
+| `Cookie` | ~4 KB | `Expires` / `Max-Age` | Yes (matching domain/path) |
+| `IndexedDB` | Large (GBs) | Persistent | No |
+
 - [Q309 · What does fetch return?](#q309)
 - [Q310 · Does fetch reject for a 404 or 500?](#q310)
 - [Q311 · Why can't a Response body simply be parsed twice?](#q311)

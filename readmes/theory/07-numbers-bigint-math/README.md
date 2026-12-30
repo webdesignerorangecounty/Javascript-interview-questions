@@ -48,6 +48,15 @@ Level: Beginner
 
 **Why it matters / practical detail:** Binary floating point cannot encode every decimal fraction exactly, so each operand and operation can be rounded. Use decimal-aware arithmetic or a suitable tolerance when comparing quantities measured in fractional units.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["0.1 + 0.2 in IEEE-754 Binary64"] --> B["Binary rounding approximation"]
+  B --> C["0.30000000000000004"]
+  C --> D["Fix: Number.EPSILON or integer cents / BigInt"]
+```
+
 **Illustration:** Floating rounding formatting
 
 ```js

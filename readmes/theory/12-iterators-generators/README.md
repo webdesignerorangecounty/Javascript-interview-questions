@@ -44,6 +44,16 @@ Level: Intermediate
 
 **Why it matters / practical detail:** An iterable exposes a method that creates an iterator, enabling for-of and spread consumption. A plain object is not iterable merely because it has properties.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["Iterable [Symbol.iterator]()"] --> B["Iterator Object"]
+  B --> C["next() -> { value, done }"]
+  C -- "done: false" --> C
+  C -- "done: true" --> D["Loop / Spread Stops"]
+```
+
 **Hinglish:** Iterable object Symbol.iterator method provide karta hai jo iterator return karta hai. for-of isi protocol se values consume karta hai.
 
 **Example se samjho:** Iterable Symbol.iterator method se iterator provide karta hai. Plain object mein properties hone ka matlab automatically for-of support nahi.

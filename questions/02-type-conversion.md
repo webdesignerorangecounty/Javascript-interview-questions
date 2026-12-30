@@ -2,6 +2,14 @@
 
 Practice explaining the answer before uncovering it. See [all topics](../README.md#interview-theory).
 
+### Quick comparison cheat sheet
+
+| Operator | Coercion | `NaN === NaN` | `+0 === -0` | Best Use |
+|---|---|---|---|---|
+| `==` | Yes (Abstract) | `false` | `true` | Rarely (`x == null`) |
+| `===` | No (Strict) | `false` | `true` | Default comparisons |
+| `Object.is` | No | `true` | `false` | Exact value identity |
+
 - [Q031 · When does strict equality return true?](#q031)
 - [Q032 · How is Object.is different from ===?](#q032)
 - [Q033 · What equality algorithm does Set use?](#q033)

@@ -60,6 +60,15 @@ Level: Beginner
 
 **Why it matters / practical detail:** Changing a character at a string index does not alter the original string. Construct a replacement string or split into an editable representation when editing text.
 
+**Concept diagram**
+
+```mermaid
+flowchart LR
+  A["let s = 'hello'"] --> B["s[0] = 'H' (ignored / TypeError in strict)"]
+  B --> C["Strings are immutable UTF-16 sequences"]
+  C --> D["s.toUpperCase() creates new string"]
+```
+
 **Hinglish:** String immutable primitive hai. s[0] change karne se original string update nahi; replace ya slice se new string banti hai.
 
 **Example se samjho:** String index assign karne se original text modify nahi hota. Replacement string banaao ya editing ke liye suitable array use karo.

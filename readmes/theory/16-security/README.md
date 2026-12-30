@@ -56,6 +56,15 @@ Level: Beginner
 
 **Why it matters / practical detail:** The same-origin policy limits how a page can read sensitive data belonging to other origins while allowing some cross-origin resource loading. It is an important isolation mechanism, not an authentication system.
 
+**Concept diagram**
+
+```mermaid
+flowchart TD
+  A["Origin = Scheme + Host + Port"] --> B{"Same Origin?"}
+  B -- "Yes" --> C["DOM / Storage / Response Allowed"]
+  B -- "No" --> D["Blocked unless Server Sends CORS Headers"]
+```
+
 **Hinglish:** Same-origin policy malicious site ko doosre origin ki sensitive DOM/data read karne se restrict karti hai. Origin scheme, host aur port se determine hota hai.
 
 **Example se samjho:** Same-origin policy dusre origin ka sensitive response read karne par restrictions lagati hai. Ye authentication/authorization ka substitute nahi.
