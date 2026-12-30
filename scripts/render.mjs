@@ -118,7 +118,7 @@ Every English question includes English reasoning, relevant code/output, then Ro
 
 | Interview Q&A Guides | Live Interactive Projects (GitHub Pages) |
 |---|---|
-| [JavaScript (1,043 Q&A)](https://github.com/mohitdjcet/Javascript-interview-questions) | [500 JavaScript Projects](https://mohitdjcet.github.io/500-javascript-projects/) |
+| [JavaScript (${total.toLocaleString('en-US')} Q&A)](https://github.com/mohitdjcet/Javascript-interview-questions) | [500 JavaScript Projects](https://mohitdjcet.github.io/500-javascript-projects/) |
 | [React 19 (600 Q&A)](https://github.com/mohitdjcet/reactjs-Interview-questions) | [500 React Projects](https://mohitdjcet.github.io/500-react-projects/) |
 | [React Native (550+ Q&A)](https://github.com/mohitdjcet/react-native-interview-questions) | [500 React Native Projects](https://mohitdjcet.github.io/500-react-native-projects/) |
 | [Node.js (575 Q&A)](https://github.com/mohitdjcet/nodejs-Interview-questions) | [500 Python Projects](https://mohitdjcet.github.io/500-python-projects/) |
