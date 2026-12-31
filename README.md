@@ -7,16 +7,16 @@
 
 [![Mohit Decodes YouTube channel](assets/mohit-decodes-youtube-banner.jpg)](https://www.youtube.com/@MohitDecodes)
 
-**1,043 interview preparation items**: 448 original theory answers + 125 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
+**1,044 interview preparation items**: 448 original theory answers + 126 executable output-prediction questions + 470 selected, tested coding exercises. No repeated numeric variants counted as separate questions by the exercise importer.
 
 Every English question includes English reasoning, relevant code/output, then Roman-script Hinglish. Educational interview preparation; no employer question claims.
 
 ## Learning resources
 
-- [**Complete question and coding index — all 1,043 items**](#question-index)
+- [**Complete question and coding index — all 1,044 items**](#question-index)
 - [Theory chapters — 448 questions](#interview-theory)
 - [Expanded code & diagram library (all chapter READMEs)](readmes/README.md)
-- [Output prediction — 125 exercises](output-prediction/README.md)
+- [Output prediction — 126 exercises](output-prediction/README.md)
 - [Coding — 470 challenges](exercises/README.md)
 - [30-day interview plan](STUDY-PLAN.md)
 - [Coverage, provenance and limitations](SOURCES.md)
@@ -28,7 +28,7 @@ Every English question includes English reasoning, relevant code/output, then Ro
 
 ## Interview theory
 
-Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, 125 output snippets, 101 tested theory illustrations, five concept diagrams and 105 complete coding solutions are inline here. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
+Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,428 worked coding fixtures. This root includes compact answers, 126 output snippets, 102 tested theory illustrations, five concept diagrams and 105 complete coding solutions are inline here. Coding items link to complete solutions, fixtures and starter files. Search with Ctrl/Cmd+F. Levels are study suggestions.
 
 | Chapter | Questions |
 |---|---:|
@@ -57,7 +57,7 @@ Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,
 <!-- SAME-PAGE:INDEX:START -->
 ## Question index
 
-**1,043 questions and practice items** · Select any question below to jump directly to its visible answer **on this README page**.
+**1,044 questions and practice items** · Select any question below to jump directly to its visible answer **on this README page**.
 
 [Jump to the answers section](#answers-on-this-page)
 
@@ -699,6 +699,7 @@ Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,
 - [O123. TDZ under typeof](#o123)
 - [O124. JSON circular throw](#o124)
 - [O125. Number.isInteger precision caveat](#o125)
+- [O126. Inherited getter with explicit receiver](#o126)
 
 ### 23. Coding exercises and sample solutions
 
@@ -1175,7 +1176,7 @@ Chapter library: original bilingual use cases, pitfalls, output reasoning and 1,
 
 <!-- SAME-PAGE:INDEX:END -->
 
-Theory + output difficulty: 65 beginner, 403 intermediate, 105 advanced. Coding tasks have their own source difficulty labels and executable fixtures.
+Theory + output difficulty: 65 beginner, 403 intermediate, 106 advanced. Coding tasks have their own source difficulty labels and executable fixtures.
 
 ## What is current in this edition?
 
@@ -2472,6 +2473,24 @@ return [
 **What does Reflect.get's receiver argument matter for?**
 
 **English:** It specifies this for a getter and participates in normal property lookup behavior. A proxy get trap can pass the receiver through to preserve delegation semantics.
+
+**Illustration:** Inherited getter with explicit receiver
+
+```js
+const proto = {
+  get name() {
+    return this.firstName;
+  },
+};
+const obj = Object.create(proto);
+obj.firstName = 'Ali';
+const receiver = { firstName: 'Sara' };
+return [obj.name, Reflect.get(obj, 'name', receiver)];
+```
+
+**Expected JSON:** ["Ali","Sara"]
+
+[Chapter](readmes/theory/04-objects-prototypes/README.md#q098)
 
 **Hinglish:** Reflect.get mein receiver specify karne se getter ka this control hota hai, even property prototype par ho. Proxy forwarding mein useful hai.
 
@@ -8964,6 +8983,32 @@ return [
 ```
 
 **Hinglish:** 5.0000000000000001 literal Number 5 tak round hota hai, integer true. 9007199254740992 safe integer range se bahar.
+
+### O126
+
+**Inherited getter with explicit receiver**
+
+**English:** Ordinary access uses obj as the getter receiver, while Reflect.get uses the explicitly supplied receiver.
+
+```js
+const proto = {
+  get name() {
+    return this.firstName;
+  },
+};
+const obj = Object.create(proto);
+obj.firstName = 'Ali';
+const receiver = { firstName: 'Sara' };
+return [obj.name, Reflect.get(obj, 'name', receiver)];
+```
+
+**Expected JSON:**
+
+```json
+["Ali","Sara"]
+```
+
+**Hinglish:** Normal obj.name access mein getter ka this obj hota hai, isliye Ali milta hai. Reflect.get mein receiver alag pass karne se this receiver ban jata hai, isliye Sara milta hai.
 
 ## Answers · 23. Coding exercises and sample solutions
 
